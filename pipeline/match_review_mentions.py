@@ -470,6 +470,12 @@ def build_lexicon(db: Path, con=None) -> Lexicon:
         join entities.person_link pl on pl.entry_id = pe.entry_id
         join raw.source_pages sp on sp.page_id = pe.page_id
         where pe.entity_type = 'BalletArtists'""").fetchall()}
+    lex.graduate_by_season = {(str(pid), season) for pid, season in con.execute("""
+        select distinct pl.person_id, sp.season
+        from raw.person_entry pe
+        join entities.person_link pl on pl.entry_id = pe.entry_id
+        join raw.source_pages sp on sp.page_id = pe.page_id
+        where pe.entity_type = 'Graduates'""").fetchall()}
     lex.company_seasons = collections.defaultdict(set)
     for pid, s2 in lex.company_by_season:
         lex.company_seasons[pid].add(s2)
@@ -706,12 +712,87 @@ FEM_HON = {"г-жа", "г-жи", "г-жъ", "г-жею", "г-же", "восп-ц
            "уч-ца", "уч-цы", "в-ца", "в-цы", "балерина", "танцовщица"}
 MASC_HON = {"г.", "гг.", "г-нъ", "г-да", "в-къ", "уч-къ", "восп-къ"}
 PUPIL_HON = {"восп-ца", "восп-цы", "восп-къ", "уч-ца", "уч-цы", "уч-къ",
-             "в-ца", "в-цы", "в-къ"}
+             "в-ца", "в-цы", "в-къ", "восп."}
 FEM_CANON = ("ова", "ева", "ина", "ына", "ская", "цкая", "ая", "а")
 MASC_CANON = ("овъ", "евъ", "инъ", "ынъ", "скій", "цкій", "ъ")
 FEM_SURFACE = ("ая", "ой", "ую", "ою", "ой", "ы")
 MASC_SURFACE = ("ій", "ый", "имъ", "аго", "ого", "ому", "омъ", "ъ", "ымъ")
 SURFACE_ORDINAL = re.compile(r"(\d+)-([яй])")
+
+
+# A pupil word that introduces a list of names, and the evidence token it stands
+# for (gender + pupil status, read by surface_gender and the pupil guard). The
+# matcher's HONORIFIC pattern knows only the abbreviations «в-ца», «восп-цы»; the
+# reviews also spell the word out («воспитанницы» 160x) and use the plural «в-ки»
+# (ranked-link audit L090, L147: pupils linked to company members). Read here
+# without making them honorifics, so spans and the review_mention_links.csv keys
+# stay as they are (2026-11-29, docs/eval/link_faults_2026-11-29).
+PUPIL_WORD = re.compile(
+    r"(?<![А-Яа-яЀ-ЏёЁ])(воспитанниц\w*|учениц\w*|воспитанник\w*|учени(?:къ|ки|ковъ)|"
+    r"в-ки|восп-ки|уч-ки|в-цы|восп-цы|уч-цы|восп\.)", re.I)
+SCHOOL_PHRASE = re.compile(
+    r"\s*(?:Императорскаго\s+)?(?:С\.\s*-\s*Петербургскаго\s+|Московскаго\s+)?"
+    r"[Тт]еатральнаго\s+[Уу]чилища[\s:—–-]*")
+LIST_ITEM_RUN = re.compile(
+    r"^(?:[\s,]|и(?=\s)|[А-ЯЁЀ-ЏЪѢІѲѴA-Z]\.|[А-ЯЁЀ-ЏЪѢІѲѴA-Z][\w'’-]+|\d+(?:-[яйе][яй]?)?)*$")
+
+
+LIST_HONORIFICS = {"г-жи", "г-жъ", "гг.", "г-да", "в-цы", "восп-цы", "уч-цы", "в-ки", "восп-ки", "уч-ки"}
+
+def pupil_list_intro(text: str, a: int) -> str:
+    """The evidence token for a name at `a` standing inside a list that a pupil
+    word or an honorific introduces, or ''. Only list items (names, initials,
+    ordinals -- bare digits included --, «,», «и») may stand between the
+    introducer and the name; «;», a full stop or any other word ends the list.
+
+    The honorific case (2026-11-29): the honorific pass in scan_block stops a
+    list at a bare-digit ordinal («г-жи Ѳедорова 3, Грекова 1, …»), and names
+    after it reached the bare pass with no evidence. Making that pass step over
+    the digit lengthens later spans and reorders mentions, which would orphan or
+    silently misapply review_mention_links.csv rows; reading the introducer
+    here leaves spans and order exactly as they were."""
+    window = text[max(0, a - 400):a]
+    hits = [(m.end(), m.group(1), "pupil") for m in PUPIL_WORD.finditer(window)]
+    hits += [(m.end(), m.group(1), "hon") for m in HONORIFIC.finditer(window)]
+    if not hits:
+        return ""
+    end, word, kind = max(hits)
+    rest = re.sub(r"^[\s:—–-]+", " ", window[end:])
+    sp = SCHOOL_PHRASE.match(rest)
+    if sp:
+        rest = rest[sp.end():]
+    if not LIST_ITEM_RUN.match(rest):
+        return ""
+    w = word.strip().lower()
+    if kind == "hon":
+        # only a PLURAL honorific governs a list: «г-жа М. Петипа, Бекефи» is a
+        # pas de deux, one woman and then a man
+        return w if w in LIST_HONORIFICS else ""
+    if w.startswith(("воспитанниц", "учениц")) or w in ("в-цы", "восп-цы", "уч-цы"):
+        return "восп-цы"
+    if w == "восп.":
+        return "восп."
+    return "восп-къ"
+
+def contradicts_honorific(surface: str, honorific: str) -> bool:
+    """Does the printed name itself point to the other gender from the honorific?
+    Only the reliable signals: a gendered surname form (-овъ/-скій vs -ова/-ская,
+    canon_gender), a feminine nominative ordinal `-я`, and `-й` on a surname that is
+    not feminine in form (`Легатъ 1-й` after «г-жи»; `Павловой 2-й` is the feminine
+    oblique and says nothing)."""
+    h = honorific.strip().lower()
+    want = "f" if h in FEM_HON else ("m" if h in MASC_HON else None)
+    if not want:
+        return False
+    fam = SURFACE_ORDINAL.sub("", surface).strip()
+    g = canon_gender(fam)
+    m = SURFACE_ORDINAL.search(surface)
+    if not g and m:
+        if m.group(2) == "я":
+            g = "f"
+        elif not fam.endswith(("ой", "ою", "ая", "ую")):
+            g = "m"
+    return bool(g and g != want)
 
 
 def canon_gender(family: str) -> str | None:
@@ -1094,6 +1175,7 @@ def _rank_core(ids: list[str], surface: str, honorific: str, season: str,
 
 # ------------------------------------------------------------------- matching
 
+HONORIFIC_GLUE = re.compile(r"\s*(?:,|и|;)\s*")
 ORDINAL = re.compile(r"\s*(\d+-[яйе][яй]?)")
 # A BARE-digit ordinal after a name: `г-жи Ѳедорова 3, Грекова 1, …`, `Симонова 2`,
 # the form several seasons print instead of `3-я`. Ranked-link audit 2026-11-28
@@ -1191,7 +1273,7 @@ WORK_MENTION_LINKS = Path("docs/eval/review_work_mention_links.csv")
 # scope `whole`, no performer in the block is the season's person of that name.
 HISTORICAL_PASSAGES = Path("docs/eval/review_historical_passages.csv")
 CREATOR_CUE = re.compile(
-    r"соч[.и]|сочин|музык|декорац|художник|кисти|балетмейстер|поставлен|постановк|"
+    r"соч[.и]|сочин|музык|декорац|художник|кисти|балетмейстер|поставлен|"
     r"режиссер|либретт|программ|машин|костюм|аксессуар|рисунк|автор|капельмейстер|"
     r"дирижер|оркестр|композитор", re.I)
 _STOP = re.compile(r"[.;](?=\s+[А-ЯЁѢІѲA-Z«„])")
@@ -1207,6 +1289,28 @@ def sentence_tail(window: str) -> str:
         if x.group() == ";" or len(word) > 4:
             start = x.end()
     return window[start:]
+
+
+# A review's author line: initials and a surname in capitals, alone in a short
+# block, perhaps with a pseudonym in brackets -- «А. ЛЕВИНСОНЪ.», «В. СВѢТЛОВА.»,
+# «Э. А. СТАРКА (ЗИГФРИДА).», «Н. Н. ТАМАРИНА (ОКУЛОВА).» (from 1908-09 on). The
+# critics are not on the staff lists; «А. ЛЕВИНСОНЪ» had been linked to the dancer
+# Анна Левинсонъ 1-я (ranked-link audit L131). A name there is left unlinked.
+BYLINE_BLOCK = re.compile(
+    r"^\s*(?:[А-ЯЁЀ-ЏЪѢІѲѴ]\.\s*){1,3}[А-ЯЁЀ-ЏЪѢІѲѴ][А-ЯЁЀ-ЏЪѢІѲѴ'’-]{2,}"
+    r"(?:\s*\([А-ЯЁЀ-ЏЪѢІѲѴа-яёѣіѳѵъ'’ -]+\))?\.?\s*$")
+
+
+def byline_guard(ms: list[dict]) -> int:
+    n = 0
+    for m in ms:
+        if m.get("mention_type") == "person" and m.get("entity_id"):
+            m["entity_id"] = ""
+            m["link_method"] = m["link_method"] + "+byline"
+            m["link_confidence"] = "unlinked"
+            m["rank_reason"] = "author line (BYLINE_BLOCK)"
+            n += 1
+    return n
 
 
 def whole_old_cast_blocks(path: Path = HISTORICAL_PASSAGES) -> set[str]:
@@ -1228,7 +1332,10 @@ def old_cast_guard(ms: list[dict], text: str, lex: "Lexicon") -> int:
     cue earlier in the same sentence: соч., музыка, декораціи, балетмейстеръ
     ...), composers, people on no company or graduate list (designers,
     machinists, props), and anyone whose printed initials match («М. М.
-    Петипа»). review_mention_links.csv rulings are applied afterwards and win,
+    Петипа»). (2026-11-29: the exemption was "on no company or graduate list",
+    which let «Евгеніи Соколовой» and «Леоновъ» in the 1879 «Млада» cast through;
+    it is now "known only from the production lists".)
+    review_mention_links.csv rulings are applied afterwards and win,
     so the right people RG kept in an old cast stay linked.
     """
     n = 0
@@ -1237,7 +1344,10 @@ def old_cast_guard(ms: list[dict], text: str, lex: "Lexicon") -> int:
         if m.get("mention_type") != "person" or not pid:
             continue
         meta = lex.person_meta.get(pid, {})
-        if meta.get("composer") or not ({"BalletArtists", "Graduates"} & set(meta.get("sections") or ())):
+        secs = set(meta.get("sections") or ())
+        # composers, and people known only from the production lists (designers,
+        # machinists, props) are creators; anyone else may be an old-cast performer
+        if meta.get("composer") or (secs and secs <= {"ProductionTeam"}):
             continue
         a = int(m["char_start"])
         if CREATOR_CUE.search(sentence_tail(text[max(0, a - 160):a])):
@@ -1334,9 +1444,13 @@ def scan_block(text: str, block_type: str, lex: Lexicon,
         if kind == "person" and evidence.strip().lower() in PUPIL_HON and season:
             # in the company this season or any earlier one: a pupil cannot
             # have been a member already
+            # -- except someone on THIS season's graduate list, who is still a
+            # pupil here even if the company list already carries the name
+            # (2026-11-29: Барашъ, Сѣдова, Масловъ were dropped as adults)
             adults = [i for i in ids
                       if any(s2 <= season for s2 in
-                             getattr(lex, "company_seasons", {}).get(i, ()))]
+                             getattr(lex, "company_seasons", {}).get(i, ()))
+                      and (i, season) not in getattr(lex, "graduate_by_season", set())]
             if adults:
                 ids = [i for i in ids if i not in adults]
                 eid = ids[0] if len(ids) == 1 else ""
@@ -1471,9 +1585,19 @@ def scan_block(text: str, block_type: str, lex: Lexicon,
                      "cast-list", "high", "role—performer")
 
     # 3. people -- honorific-anchored list spans
+    # After «;» the honorific's evidence (gender, pupil status) stops counting
+    # once a name CONTRADICTS it (2026-11-29, docs/eval/link_faults_2026-11-29):
+    # «г-жи … Павлова 1-я; Легатъ 1-й, Легатъ 3-й, Кшесинскій 2-й» -- the men
+    # after a list of women, read as women (ranked-link audit L100). A semicolon
+    # alone is not enough: in «гг. …; Тихомировъ 2-й, Царманъ» the men simply
+    # continue, and in a cast list «…—г-жа Андерсонъ; Симонъ» the next item is a
+    # role. The list itself runs on either way, so spans, surfaces and the
+    # review_mention_links.csv keys stay as before.
     for h in HONORIFIC.finditer(text):
         pos = h.end()
         consumed = 0
+        hon = h.group(1).strip()
+        after_semi = False
         while pos < len(text) and consumed < 40:
             t = TOKEN.match(text, pos)
             if not t or not CAP.search(t.group()):
@@ -1493,15 +1617,18 @@ def scan_block(text: str, block_type: str, lex: Lexicon,
                 # (Зюльме, Монна, Матильда are all IN the role dictionary)
                 consumed += 1
                 pos = b
-                glue = re.match(r"\s*(?:,|и|;)\s*", text[pos:])
+                glue = HONORIFIC_GLUE.match(text, pos)
                 if not glue:
                     break
-                pos += glue.end()
+                if ";" in glue.group():
+                    after_semi = True
+                pos = glue.end()
                 continue
+            if after_semi and hon and contradicts_honorific(text[a:b], hon):
+                hon = ""
             ids = lex.person.get(key, [])
             if ids:
-                emit("person", a, b, ids, "honorific-list", "high",
-                     h.group(1).strip())
+                emit("person", a, b, ids, "honorific-list", "high", hon)
             elif key in lex.theater and theater_ok(lex, lex.theater[key], text, b):
                 # `артистовъ Императорскихъ Московскихъ театровъ` sits inside an
                 # honorific span but names an institution, not a person
@@ -1517,10 +1644,12 @@ def scan_block(text: str, block_type: str, lex: Lexicon,
                 claimed.add((a, b))
             consumed += 1
             pos = b
-            glue = re.match(r"\s*(?:,|и|;)\s*", text[pos:])
+            glue = HONORIFIC_GLUE.match(text, pos)
             if not glue:
                 break
-            pos += glue.end()
+            if ";" in glue.group():
+                after_semi = True
+            pos = glue.end()
 
     # 4. people, works and institutions -- bare capitalised tokens
     for t in TOKEN.finditer(text):
@@ -1538,9 +1667,21 @@ def scan_block(text: str, block_type: str, lex: Lexicon,
                 emit("person", a, b, lex.person[key], "bare-sentence-initial",
                      "low", "sentence start")
             else:
-                emit("person", a, b, lex.person[key], "bare",
-                     "high" if initial_led else "medium",
-                     "preceded by initials" if initial_led else "")
+                # inside a list a pupil word introduces («воспитанницы …
+                # Новикова, Токарева», «в-ки … Монаховъ»): the pupil guard and
+                # the word's gender apply, as for an honorific (2026-11-29)
+                pupil = "" if initial_led else pupil_list_intro(text, a)
+                if pupil and contradicts_honorific(text[a:b], pupil):
+                    # pupil status survives, gender does not
+                    pupil = "восп." if pupil in PUPIL_HON else ""
+                if pupil:
+                    emit("person", a, b, lex.person[key],
+                         "bare+pupil-list" if pupil in PUPIL_HON else "bare+list",
+                         "medium", pupil)
+                else:
+                    emit("person", a, b, lex.person[key], "bare",
+                         "high" if initial_led else "medium",
+                         "preceded by initials" if initial_led else "")
         elif key in lex.work:
             emit("work", a, b, lex.work[key], "bare", "medium", "")
         elif initial_led:
@@ -1607,6 +1748,7 @@ def main() -> None:
     n_blocks = n_foreign = 0
     old_cast = whole_old_cast_blocks()
     n_guarded = 0
+    n_byline = 0
     with open(a.reviews_dir / "review_block.csv", encoding="utf-8") as f:
         for b in csv.DictReader(f):
             page = keep.get(b["page_id"])
@@ -1624,6 +1766,8 @@ def main() -> None:
                                 page["genre"], page["city"])
             if b["block_id"] in old_cast:
                 n_guarded += old_cast_guard(ms, text, lex)
+            if BYLINE_BLOCK.match(raw):
+                n_byline += byline_guard(ms)
             ballet_ctx = bool(BALLET_CONTEXT.search(text))
             for m in ms:
                 m.update(page_id=b["page_id"], block_id=b["block_id"],
@@ -1637,6 +1781,7 @@ def main() -> None:
 
     print(f"  old-cast guard: {n_guarded} performer link(s) left unlinked in "
           f"{len(old_cast)} whole old-cast blocks ({HISTORICAL_PASSAGES})")
+    print(f"  author lines: {n_byline} person link(s) left unlinked")
     apply_mention_links(rows)
     # RG's decisions and the checked worklist, not scan reads: labelled "curated"
     apply_mention_links(rows, WORK_MENTION_LINKS, "work", "work_id", "curated")

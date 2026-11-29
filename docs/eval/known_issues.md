@@ -145,8 +145,10 @@ own entry.**
   `outputs/backups/review_city_fix_2026-11-28`. Тихомировъ 1892-93 Moscow → Василій ruled and applied
   2026-11-28. Гельцеръ 1896-97 SP: scan read, quoted 1879 «Млада» cast; it and 5 other new links inside ruled old-cast blocks
   unlinked 2026-11-28 (`city_fix.md`, follow-up). Old-cast guard built 2026-11-28 (`old_cast_guard()`;
-  no production change: identical output on current data). Still open: the
-  «г-жи» list that stops at a bare digit (25 rulings would need re-keying), semicolon carry-over, pupils' lists. Also: Люкомъ, Елена
+  no production change: identical output on current data). The four remaining faults
+  (semicolon carry-over, pupils' lists, «г-жи» list stopping at a bare digit, author lines) APPLIED 2026-11-29
+  (RG "Yes, apply them"; `docs/eval/link_faults_2026-11-29/README.md`; backup `outputs/backups/review_linkfaults_2026-11-29`): 192 links (126 resolved, 38 moved, 28 to ties); Легатъ
+  rulings (1-й → Николай, 3-й → Сергѣй, 1899-00 SP) made and applied 2026-11-29. Also: Люкомъ, Елена
   has two person records (merge); «Ю. Перро» linked to the Charles Perrault record.
 - **Review text measured on production, 2026-11-28** (`docs/eval/review_text_measurement_2026-11-28/README.md`): body
   98.3% of words (12 gold pages), captions 93.9% (131 words only). Open from it: names misread ~3x as often as other
@@ -182,7 +184,7 @@ own entry.**
 - `research_dataset.sqlite` was rebuilt locally on 2026-11-26 and matches production, but it is not republished: the
   published copy lacks every change since the last publish (review drift rulings, «g.» fix, 1911-12 and 1912-13
   seasons, review-layer rebuilds, the 2026-11-27 review-name links and masculine-genitive fixes, the 2026-11-28 historical-cast unlinks, the
-  2026-11-27/28 Musicians heading and institution fixes, ~3,385 rows; the 2026-11-28 review ordinal fix, 247 mention links, and city fix, 61). Run `pipeline/merge_datasette_metadata.py` (event table sort).
+  2026-11-27/28 Musicians heading and institution fixes, ~3,385 rows; the 2026-11-28 review ordinal fix, 247 mention links, and city fix, 61; the 2026-11-29 link-fault fixes, 192). Run `pipeline/merge_datasette_metadata.py` (event table sort).
   `review_credit` credit_ids were renumbered by the «g.» rebuild.
 
 ### 6. Housekeeping

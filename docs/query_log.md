@@ -29880,3 +29880,34 @@ Matcher with `old_cast_guard()` on a copy of production: "old-cast guard: 152 pe
 output compared with outputs/reviews/mentions/review_mention.csv: 0 spans or fields differ (all 152 are covered by ruling rows, applied after).
 With the ruling file emptied (test of the guard alone): the six mentions unlinked earlier today (Кшесинскій, Кузнецова, Горшенковой, Ѳедорова,
 Гельцеръ, Петрова) all come out unlinked by the guard.
+
+## 2026-11-29 — Four remaining link faults: measured and tested on a copy (not applied)
+
+`docs/eval/link_faults_2026-11-29/measure_semicolon.py`: names reached only by carrying an honorific list across «;» = 34
+(conflicting gender 6, all 1899-00 SP p020 b005); rows in semicolon_rows.csv.
+Pupil words in review_passage text (reflowed): воспитанницы 160, воспитанники 64, в-цы 48, восп. 48, воспитанница 44, восп-цы 24,
+ученики 22, воспитанницъ 19, в-ки 17 (and smaller).
+Author-line blocks: «В. СВѢТЛОВА.», «Э. А. СТАРКА (ЗИГФРИДА).», «В. Г. КАРАТЫГИНА.», «Н. Н. ТАМАРИНА (ОКУЛОВА).», «А. ЛЕВИНСОНЪ.»,
+«А. ЛЕВИНСОНА.»; person mentions linked there: 2 (both → Левинсонъ 1-я, Анна Ѳедоровна).
+Chain outputs/rebuild_linkfaults_2026-11-29/chain.sh on a copy, compared with production (except all, both ways):
+research.review_mention 192 person_id changes (126 tie->linked, 38 moved, 28 linked->tie); same person: link_method 1,267,
+candidates_n 164, candidate_ids 357, link_confidence 5. review_assertion 14 performer changes; review_dance_performer 36;
+review_solo and review_dance_composer 0 person changes. Alignment 24,949 / 0 shift blocks. Detail: link_faults_2026-11-29/README.md.
+
+## 2026-11-29 — Link-fault fixes applied to production: checks
+
+Production checksum = pre-copy checksum; backup outputs/backups/review_linkfaults_2026-11-29/; tested copy promoted (checksums equal).
+check_person_link_alignment: 24,949 links, 0 shift blocks. research_dataset.sqlite rebuilt; compared with the previous export
+(except, both ways): review_assertion 23, review_dance_performer 118, review_mention 1,733, review_solo 2 rows; other 31 tables identical.
+`select count(person_id) from review_mention where mention_type='person'` (sqlite): 20,315 (previous export 20,217).
+
+## 2026-11-29 — Rulings applied: «Легатъ 1-й» -> Николай, «Легатъ 3-й» -> Сергѣй (1899-00 SP p020)
+
+```sql
+select a.printed_family_name, p.display_name, a.heading_path from research.person_appearance a join research.person p using(person_id)
+where p.display_name like 'Легатъ%' and a.season='1899-00' and a.entity_type='BalletArtists' order by 1;
+```
+Result: «Легатъ» Евгенія Густавовна (Артистки); «Легатъ 1-й» Николай Густавовичъ; «Легатъ 2-й» Иванъ Густавовичъ; «Легатъ 3-й» Сергѣй Густавовичъ (display «Легатъ 2-й»).
+Two rows appended to review_mention_links.csv; chain outputs/rebuild_legat_2026-11-29 on a copy: 2 person_id changes (mentions 10878, 10879,
+scan-verified), all other differing rows candidate order only. Promoted after backup; alignment 24,949 / 0 shift blocks; sqlite rebuilt
+(mentions 10878, 10879 linked as above).
