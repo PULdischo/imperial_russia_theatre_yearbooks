@@ -29694,3 +29694,189 @@ thread's changes hold — Fokine works ballet, «Конекъ» duplicate gone (
 mentions absent, 1913-14 «Papillons» linked, review_work 17. Moved since by other sessions (not examined here): review_mention
 27,531 -> 27,530, review_credit 2,421 -> 2,420 (divertissement 18 -> 17, unidentified title 1 -> 3), research.work 3,136 -> 3,109
 (1912-13 C curation, dbb841e: 27 title folds).
+
+## 2026-11-28 — Post-transfer integrity check and sizing of the review / jubilee layers
+
+Integrity (all run against a scratch copy or scratch output dir; production untouched):
+- `check_person_link_alignment.py` on a copy of `outputs/full_run/imperial_theaters.duckdb`: 24,949 links, 52 informational mismatches, 0 shift blocks.
+- `quality_checks.py --parsed-dir outputs/full_run/parsed`: 5 flags (credit_summary_not_additive 4, duplicate_person_on_page 1), same as the last run_history line.
+- `eval_against_gold.py`: roster 99.5%, repertoire 97.8%, total 98.9% (same as the last run_history line; not appended there, no change made).
+- `parse_and_validate.py` re-run from `outputs/full_run/raw` (1,816 files) into scratch: all five parsed CSVs and validation_errors.csv byte-identical to `outputs/full_run/parsed`.
+
+```sql
+select count(distinct p.page_id), count(*), sum(length(text)), sum(case when p.reading_order_uncertain then 1 else 0 end)
+from research.review_page p join research.review_passage b using(page_id);
+select genre, count(*), count(distinct season) from research.review_page group by 1 order by 2 desc;
+select coalesce(link_method,'(none)'), count(*), sum(case when person_id is null then 1 else 0 end)
+from research.review_mention where mention_type='person' group by 1 order by 2 desc;
+select mention_type, count(*), count(person_id)+count(work_id)+count(theater_id) from research.review_mention group by 1 order by 2 desc;
+select count(*), count(performer_person_id), count(work_id), count(event_id) from research.review_assertion;
+select source_type, link_status, count(*) from research.jubilee_obituary group by all order by 1,3 desc;
+select count(*), sum(case when link_method like '%ranked%' then 1 else 0 end),
+       sum(case when candidates_n>1 and person_id is not null then 1 else 0 end),
+       sum(case when link_method='scan-verified' then 1 else 0 end)
+from research.review_mention where mention_type='person';
+select count(*), count(date_check), count(tier_check), count(evidence_verbatim) from research.jubilee_obituary;
+```
+
+Result: review_page 1,073 pages joined to 4,729 passages, 1,412,560 characters, 180 pages reading_order_uncertain; by genre Ballet 707 pages (21 seasons), Opera 262 (6), All 110 (2). Person mentions 21,931, 20,102 linked; 11,230 linked by a "+ranked" method, 13,695 linked where candidates_n > 1, 2,852 scan-verified. Work mentions 3,741 (3,091 linked); theater 588 (116); role 1,130 (0); dance_number 140 (0). review_assertion 2,691: performer linked 2,522, work 1,903, event 551. jubilee_obituary 770: section 155 linked / 248 no_record / 30 null; review 63 / 24 / 7; roster 113 linked; repertoire 9 / 105 / 16. date_check filled 289, tier_check 393, evidence_verbatim 452.
+
+## 2026-11-28 — Review text accuracy measured on production against the 12 gold pages
+
+Script `docs/eval/review_text_measurement_2026-11-28/measure_production_text.py` reads
+`select coalesce(text,''), coalesce(caption_text,'') from research.review_passage where page_id=? order by block_index`
+for each gold page and scores it against `docs/eval/gold_reviews/`.
+
+Result: body 2,448 words, 74 wrong (96.98%); 32 of them are the reading-order fault on 1896-97 SP p017 (text present, block out of order), leaving 42 (98.28%). Captions 131 words, 8 wrong (93.89%). Detail and hand classification: the README in that folder.
+
+```sql
+-- Q9 gold-page misread names: how the mention layer linked them
+select m.page_id, m.surface, m.link_method, m.candidates_n, p.display_name
+from research.review_mention m left join research.person p using(person_id)
+where m.mention_type='person' and m.page_id in ('review_1902-03_SP_ballet_p009','review_1899-00_SP_ballet_p025','review_1906-07_MSK_ballet_p006','review_1905-06_SP_ballet_p005','review_1901-02_MSK_ballet_p018')
+and (m.surface ilike '%Легать%' or m.surface ilike '%Сирышин%' or m.surface ilike '%Прѣсников%' or m.surface ilike '%Рощъ%' or m.surface ilike '%Аспергер%' or m.surface ilike '%Кустерер%' or m.surface ilike '%Цалисон%')
+order by 1,2;
+```
+Result: 11 rows. Легать 1-й -> Легатъ 1-й Николай; Легать 3-й (x2) -> Легатъ 2-й Сергѣй; Рощъ -> Рошъ Анна; Кустерерь/Кустереръ -> Кустереръ Альбертина; Аспергерь -> Аспергеръ Оскаръ; Цалисонъ (x4) -> Цалисонъ Полина. No row for Сирышинская or Прѣсникова.
+
+```sql
+select page_id, surface, mention_type, person_id is not null, unlinked_reason, candidates_n from research.review_mention
+where page_id='review_1902-03_SP_ballet_p009' and (surface ilike '%ышинск%' or surface ilike '%ѣсников%');
+select display_name from research.person where display_name ilike 'Легатъ%' or display_name ilike 'Прѣсников%' or display_name ilike 'Спрышин%';
+```
+Result: 0 rows (the two misread names have no mention at all). Persons: 8 Легатъ records (none "3-й"), 3 Спрышинская, no Прѣсниковъ.
+
+```sql
+-- Q10 caption volume
+select count(*), sum(length(caption_text)), (select sum(length(text)) from research.review_passage)
+from research.review_passage where caption_text is not null and caption_text<>'';
+```
+Result: 897 figure blocks, 76,941 caption characters; body 1,412,560.
+
+```sql
+-- Q11/Q12 person-mention spellings ending consonant+ь that also occur with ъ
+with s as (select surface, count(*) n from research.review_mention where mention_type='person' group by 1)
+select a.surface, a.n, b.n from s a join s b
+on regexp_matches(a.surface, '[бвгджзклмнпрстфхцчшщ]ь$') and b.surface = regexp_replace(a.surface, 'ь$', 'ъ') order by a.n desc;
+```
+Result: 18 spellings, 137 mentions (Легать 51 vs 145 with ъ; Галать 33/18; Аслинь 14/33; Шолларь 10/3; Мендесь 8/53; then ≤4 each).
+
+Also: 438 gold body tokens equal a research.person surname (first word of display_name).
+
+## 2026-11-28 — Ranked-link audit: sample of review person links chosen by ranking
+
+Sample drawn by `docs/eval/ranked_link_audit_2026-11-28/build_sample.py` (seed 20261128) from
+`select mention_id from research.review_mention where mention_type='person' and link_method=? order by mention_id`
+for each of 'honorific-list+ranked' (8,624; 120 drawn), 'bare+ranked' (2,499; 60), 'bare-sentence-initial+ranked' (107; 20).
+Worksheet facts per candidate from `research.person` and `research.person_appearance` (printed_family_name, season, city, entity_type, heading_path).
+
+Result (blind readers + hand adjudication, README in that folder): wrong 1/120, 8/60 (+1 undecidable), 0/20; weighted ≈3.6%, ≈400 of 11,230.
+
+Corpus checks (`corpus_checks.py`, over the same three methods, reading `research.review_mention` joined to `research.review_passage`
+and `research.person_appearance`): A (linked person never on a list in the review's city, another candidate is) 168 links
+(bare 96, honorific-list 70, sentence-initial 2); B (ordinal printed after the name not carried by the linked person that
+season, carried by another candidate) 89 (69 / 18 / 2); 185 distinct mentions.
+
+Correction to the earlier entry today: «Легать 3-й» -> Легатъ 2-й, Сергѣй (1899-00 SP p025) is right; Sergei is printed
+«Легатъ 3-й» in person_appearance for SP BalletArtists 1894-95 and 1897-98–1903-04.
+
+## 2026-11-28 — Ordinal-after-name fix tested on a copy of production
+
+All on a copy of `outputs/full_run/imperial_theaters.duckdb` in the scratchpad; production untouched.
+`match_review_mentions.py` (unchanged) on the copy reproduces `outputs/reviews/mentions/review_mention.csv` (0 span or link differences; candidate order only).
+Fixed matcher -> `build_reviews_duckdb.py` -> `build_review_assertions.py` on the copy, then compared with production attached read-only:
+
+```sql
+select count(*) from research.review_mention a full join prod.research.review_mention b using(mention_id) where a.mention_id is null or b.mention_id is null;
+select count(*) from research.review_mention a join prod.research.review_mention b using(mention_id) where a.person_id is distinct from b.person_id;
+select count(*) from research.review_mention a join prod.research.review_mention b using(mention_id)
+ where a.work_id is distinct from b.work_id or a.theater_id is distinct from b.theater_id or a.surface<>b.surface or a.char_start<>b.char_start;
+select count(*) from research.review_assertion a join prod.research.review_assertion b using(assertion_id) where a.performer_person_id is distinct from b.performer_person_id;
+select count(*) from research.review_assertion a join prod.research.review_assertion b using(assertion_id) where a.work_id is distinct from b.work_id or a.event_id is distinct from b.event_id;
+```
+
+Result: 0 mention ids differ; 247 person_id changes (146 tie->linked, 89 moved, 12 linked->tie); 0 other mention fields; 0 assertion performer, work or event changes. Person mentions joining research.person 20,102 -> 20,236. Of the 185 links flagged by corpus_checks.py, 86 of 89 ordinal flags and 74 of 168 city flags change. Detail: docs/eval/ranked_link_audit_2026-11-28/ordinal_fix.md.
+
+## 2026-11-28 — Ordinal fix applied to production: checks
+
+Copy of production rebuilt by `outputs/rebuild_ordinal_2026-11-28/chain.sh`; every table in every schema compared with production by
+`select count(*) from (select * from <s>.<t> except all select * from prod.<s>.<t>)` both ways (`diff.py` in that folder).
+Result: 3 of 73 tables differ: entities.review_mention 404/404, research.review_dance_performer 31/31, research.review_mention 372/372.
+research.review_mention breakdown: person_id changed 247 (134 with method change, 89 without, 24 with method and confidence); confidence only (medium -> low) 18; candidate_ids order only 107.
+
+After promotion:
+```sql
+select count(*), count(person_id) from research.review_mention where mention_type='person';
+select link_method, count(*) from research.review_mention where mention_type='person' and link_method like '%ranked' group by 1 order by 1;
+```
+Result: 21,931 person mentions, 20,236 linked (was 20,102). bare+ranked 2,610; bare-sentence-initial+ranked 110; honorific-list+ranked 8,644. check_person_link_alignment: 24,949 links, 0 shift blocks.
+
+## 2026-11-28 — City check after ranking, tested on a copy (not applied)
+
+Chain `outputs/rebuild_city_2026-11-28/chain.sh` on a copy of production (which already holds the ordinal fix); every table compared with
+production (`diff.py`, `except all` both ways). Result: 6 of 73 tables differ. research.review_mention / entities.review_mention 425
+(49 person changes: 36 moved, 13 linked->tie; 376 candidate-order only); research.review_assertion 11 (1 performer change, 10 order);
+research.review_dance_performer 25 (9 performer changes); research.review_solo 2 (piccolo «Григорьевъ» Moscow 1903-04, 1905-06 unlinked
+from Григорьевъ, Сергѣй Леонидовичъ); research.review_dance_composer 3 (order only). Alignment 24,949 links, 0 shift blocks.
+Two earlier designs measured the same way on the matcher output alone: flat city score 920 links changed (810 linked->tie, 443 of
+them previously linked to the right-city person); check without the "elsewhere" rule 68 changed, including pupils sent to orchestra
+musicians. Detail: docs/eval/ranked_link_audit_2026-11-28/city_fix.md.
+
+## 2026-11-28 — City check, final version (research city source, context guard, dancer preference, initials guard), tested on a copy
+
+Supersedes the earlier "City check after ranking" entry today (same day, design changed after RG's notes on city as a pattern
+and on school lists being printed per city). Chain `outputs/rebuild_city_2026-11-28/chain.sh` re-run on a fresh copy; every
+table compared with production (`diff.py`). Result: 6 of 73 differ. research/entities.review_mention 387 rows (61 person_id
+changes: 37 moved, 19 linked->tie, 5 tie->linked; the rest candidate order); research.review_assertion 8 (2 performer changes);
+research.review_dance_performer 13 (10 performer changes); research.review_solo 2 (piccolo «Григорьевъ» unlinked);
+research.review_dance_composer 3 (order only). review_credit person changes 0. Alignment 24,949 links, 0 shift blocks.
+City source now `select person_id, season, city from research.person_appearance where city is not null` (raw fallback).
+Detail: docs/eval/ranked_link_audit_2026-11-28/city_fix.md.
+
+## 2026-11-28 — City fix applied to production: checks
+
+Production checksum = pre-copy checksum; backup `outputs/backups/review_city_fix_2026-11-28/`; tested copy promoted (checksums equal).
+check_person_link_alignment: 24,949 links, 0 shift blocks. research_dataset.sqlite rebuilt and compared table by table with the
+previous export (`except` both ways): review_assertion 8, review_dance_composer 3, review_dance_performer 13, review_mention 387,
+review_solo 2 rows; the other 30 tables identical.
+
+## 2026-11-28 — Context of the 1892-93 Moscow «г. Тихомировъ» mention (city-fix loss)
+
+```sql
+select m.block_id, m.char_start, m.char_end, p.printed_folio, b.text from research.review_mention m
+ join research.review_passage b using(block_id) join research.review_page p on p.page_id=m.page_id
+ where m.page_id='review_1892-93_MSK_ballet_p011' and m.surface='Тихомировъ';
+select p.display_name, a.season, a.city, a.entity_type, a.heading_path from research.person_appearance a join research.person p using(person_id)
+ where p.display_name like 'Тихом%' and a.season in ('1892-93','1893-94') order by 2,1;
+```
+
+Result: block review_1892-93_MSK_ballet_p011__b003, folio 342: the changes in the Moscow company — Moscow school graduates taken on «съ 1 сентября 1893 г.», «кромѣ того, съ того же числа опредѣленъ окончившій курсъ балетнаго отдѣленія С.-Петербургскаго Театральнаго Училища—г. Тихомировъ.» Lists: 1892-93 Василій Дмитріевичъ on the SP Graduates list (Ученики); Сергѣй 1-й and Владиміръ 2-й on the SP BalletArtists list; Марія Ивановна SP BalletArtists. 1893-94: Василій on the Moscow BalletArtists list; Сергѣй and Владиміръ still SP; Марія Moscow.
+(An earlier attempt filtered canonical_family_name ilike 'Тихомир%' and missed the «Тихоміровъ» spelling: 2 rows, Марія only.)
+
+## 2026-11-28 — Ruling applied: 1892-93 Moscow «г. Тихомировъ» -> Василій
+
+Row appended to docs/eval/review_mention_links.csv (block review_1892-93_MSK_ballet_p011__b003, «Тихомировъ», occurrence 0, person 6d97a172-…).
+Chain `outputs/rebuild_vasily_2026-11-28/chain.sh` on a copy; compared with production: review_mention 1 person change (mention 732,
+honorific-list/none -> scan-verified/Тихоміровъ, Василій Дмитріевичъ), 310 candidate-order only; review_assertion, review_dance_performer,
+review_dance_composer candidate-order only (0 person changes). Promoted after backup (checksums verified); alignment 24,949 / 0 shift blocks;
+sqlite rebuilt, mention 732 = 6d97a172-…, scan-verified.
+
+## 2026-11-28 — New links inside ruled old-cast blocks; six unlinked
+
+```sql
+-- production vs the morning backup (outputs/backups/review_ordinal_fix_2026-11-28), blocks from review_historical_passages.csv (60)
+select a.mention_id, a.block_id, a.surface, pa.display_name, pb.display_name
+from research.review_mention a join morning.research.review_mention b using(mention_id) join hb on hb.hb_block=a.block_id
+left join research.person pa on pa.person_id=a.person_id left join research.person pb on pb.person_id=b.person_id
+where a.mention_type='person' and a.person_id is distinct from b.person_id;
+```
+Result: 6 rows, all scope whole, all unlinked in the morning: 17132 Кшесинскій, 6411 Кузнецова, 818 Горшенковой, 12851 Ѳедорова, 6906 Гельцеръ, 12848 Петрова.
+After the six ruling rows (chain outputs/rebuild_oldcast6_2026-11-28): review_mention 6 person changes (all -> null, scan-verified), 0 other rows outside candidate order; review_assertion, review_dance_performer, review_dance_composer 0; every other table identical. Promoted after backup; alignment 24,949 / 0 shift blocks; sqlite: the six mention_ids have person_id null.
+Scan read: review_1896-97_SP_ballet_p004 (printed p. 234): «Первая постановка балета «Млада» … 2-го декабря 1879 года … гг. Л. Ивановъ, Гельцеръ Леоновъ, Татариновъ, Стуколкинъ 2-й».
+
+## 2026-11-28 — Old-cast guard tested (matcher only; production unchanged)
+
+Matcher with `old_cast_guard()` on a copy of production: "old-cast guard: 152 performer link(s) left unlinked in 53 whole old-cast blocks";
+output compared with outputs/reviews/mentions/review_mention.csv: 0 spans or fields differ (all 152 are covered by ruling rows, applied after).
+With the ruling file emptied (test of the guard alone): the six mentions unlinked earlier today (Кшесинскій, Кузнецова, Горшенковой, Ѳедорова,
+Гельцеръ, Петрова) all come out unlinked by the guard.

@@ -1,0 +1,51 @@
+item,answer,confidence,reason
+L003,a,high,Listed among гг. (men) in SP 1895-96; male dancer Куницкій.
+L007,b,high,"г-жа Преображенская, ballerina in Don Quixote, SP 1908-09."
+L011,NONE,high,"Н. Медвѣдева is a Moscow 1905-06 dancer; the only female candidate is an SP dancer who left in 1900-01."
+L015,a,high,г. П. Гердтъ (Pavel) as the lord of the manor in Javotte.
+L019,a,high,Female (г-жи) peasant in SP 1903-04; Elena Goncharova was in the company.
+L023,e,high,"г. Тихомировъ in Moscow 1893-94 is Vasily Tikhomirov, who joined Moscow that season."
+L027,f,high,Male SP graduate of 1893-94 matches Алексѣй Николаевичъ.
+L031,a,high,"г. Кувакинъ, male Moscow dancer, as Gamache."
+L035,c,high,Male SP ballet artist in 1904-05; the others are a doctor and a musician.
+L039,d,high,"М. И. Петипа, choreographer of Harlequinade."
+L043,c,high,"Н. Легатъ, guest in Moscow 1904-05 (also on the Moscow roster)."
+L047,d,high,"А. А. Горскій, librettist/choreographer in Moscow."
+L051,h,high,Дмитріева 3-я in Moscow; roster ends in 1896-97.
+L055,b,high,Ячменева 2-я in the Moscow roster in 1894-95.
+L059,d,high,"Anna Tokareva joined Moscow in 1897-98; Olga left in 1892-93."
+L063,d,high,Male Чумаковъ in Moscow 1895-96; the only male candidate.
+L067,b,high,"Male dancer Аслинъ in the SP roster in 1895-96 (printed Аслинь)."
+L071,e,high,"Lidia Feoktistova was in Moscow from 1901-02; Alexandra left in 1898-99."
+L075,b,medium,"Anna Ivanovna is attested in Moscow 1902-03; Anna Nikolaevna ends in 1901-02, though the spelling matches her."
+L079,a,high,Female SP dancer Сазонова in 1899-00.
+L083,b,high,"Е. В. Гельцеръ, ballerina, benefit performance."
+L087,d,high,г-жа Виноградова is the female Moscow dancer.
+L091,h,high,"Varvara Pavlova was printed Павлова 1-я in SP in 1899-1907."
+L095,a,high,Female (г-жи) Дьякъ in Moscow 1897-98.
+L099,c,high,SP male dancer Булгаковъ in Swan Lake 1894-95.
+L103,a,medium,"School pupil Соболева in SP 1905-06; Lidia graduated in 1906-07."
+L107,c,high,Male Moscow ballet artist Барановъ in 1900-01.
+L111,b,high,"Composer A. K. Glazunov (music for panaderos)."
+L115,a,high,Female SP dancer Гончарова in 1896-97.
+L119,c,high,М. Кшесинская = Mathilde.
+L123,b,high,"Composer Cesare Pugni (music of Graziella)."
+L127,a,high,Female dancer in the г-жи list.
+L131,NONE,medium,"Article signature А. Левинсонъ in 1912-13 is likely the critic André (Andrei) Levinson, not any dancer candidate (my own knowledge)."
+L135,a,high,Female SP dancer Романова in Giselle 1904-05.
+L139,a,high,"School pupil Нижинская = Bronislava, who graduated later (Nijinsky is male)."
+L143,c,high,Female Moscow dancer Lidia Feoktistova in 1905-06.
+L147,NONE,medium,"Pupil (в-къ) Монаховъ in 1903-04; Alexander Monakhov was already in the company from 1902-03."
+L151,e,high,"С. Легатъ = Sergei Legat."
+L155,b,high,School pupil Bronislava Nijinska (female в-ца).
+L159,a,high,"Покойный С. Г. Легатъ = Sergei Gustavovich."
+L163,e,high,"In SP 1893-94, Тихомировъ 2-й was Sergei Mikhailovich."
+L167,UNSURE:s/c/t,low,"Moscow Иванова 1 in 1901-02; probably Alexandra A. (s/c are likely the same person), but the 1901-02 numbering is unclear."
+L171,d,high,"Academician М. И. Бочаровъ, scene painter (Бочаровъ 1-й in the Декораторы)."
+L175,a,high,Кшесинская 2-я = Mathilde in the SP roster in 1900-01.
+L179,a,high,М. Кшесинская = Mathilde.
+L183,b,high,Ballerina Preobrazhenskaya in Don Quixote.
+L187,c,high,Female SP dancer Вѣра Горская in 1905-06.
+L191,b,high,М. Ф. Кшесинская = Mathilde.
+L195,a,high,Female Эрлеръ 2-я in SP 1904-05.
+L199,c,high,"Dancer Mikhail Obukhov as Zephyr, SP 1906-07."

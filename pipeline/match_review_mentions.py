@@ -424,19 +424,38 @@ def build_lexicon(db: Path, con=None) -> Lexicon:
     # Nothing else in the ranking knew that -- season, gender and ordinal are
     # all identical for the two -- and until 2026-10-12 the Petersburg
     # mentions resolved to the Moscow dancer on an accident of extraction.
-    # School, production and administration lists carry no city, so a person
-    # known only from those has no entry here.
+    # Every list is printed per city (RG, 2026-11-28: the school, graduate,
+    # production and administration lists too, "in the sense that they are
+    # listed by city"). Only BalletArtists and Musicians pages carry the city in
+    # raw.source_pages; research.person_appearance derives it for the other
+    # four from the institution or heading (RG ruling 2026-11-03), so it is read
+    # from there, with 'both' (Directorate staff above the split) counting for
+    # either city. Until 2026-11-28 the raw page city alone was used, so a
+    # pupil or a designer had no city at all. Raw is the fallback for a DB whose
+    # research layer is not built yet.
     city_by_season: dict[tuple[str, str], set[str]] = collections.defaultdict(set)
     cities: dict[str, set[str]] = collections.defaultdict(set)
-    for pid, fam, season, city in con.execute("""
-        select pl.person_id, pe.family_name, sp.season, sp.city
+    try:
+        city_rows = con.execute("""
+            select person_id, season, city from research.person_appearance
+            where city is not null""").fetchall()
+    except duckdb.Error:
+        city_rows = con.execute("""
+            select pl.person_id, sp.season, sp.city
+            from raw.person_entry pe
+            join entities.person_link pl on pl.entry_id = pe.entry_id
+            join raw.source_pages sp on sp.page_id = pe.page_id
+            where sp.city is not null""").fetchall()
+    for pid, season, city in city_rows:
+        for cc in (("SP", "Moscow") if city == "both" else (city,)):
+            cities[str(pid)].add(cc)
+            city_by_season[(str(pid), season)].add(cc)
+    for pid, fam, season in con.execute("""
+        select pl.person_id, pe.family_name, sp.season
         from raw.person_entry pe
         join entities.person_link pl on pl.entry_id = pe.entry_id
         join raw.source_pages sp on sp.page_id = pe.page_id
         where pe.family_name is not null""").fetchall():
-        if city:
-            cities[str(pid)].add(city)
-            city_by_season[(str(pid), season)].add(city)
         m = re.search(r"(\d+)\s*-\s*[ейя]", str(fam))
         if m:
             ordinals[str(pid)].add(m.group(1))
@@ -803,7 +822,82 @@ def season_covers(first: str | None, last: str | None, season: str) -> bool | No
 def rank_candidates(ids: list[str], surface: str, honorific: str, season: str,
                     lex: "Lexicon", initials: str = "",
                     genre: str = "", city: str = "",
-                    music_cue: bool = False) -> tuple[str, int, str]:
+                    music_cue: bool = False, ord_hint: str = "",
+                    context: str = "") -> tuple[str, int, str]:
+    """_rank_core, then one city check on its pick (ranked-link audit
+    2026-11-28, fault 2; docs/eval/ranked_link_audit_2026-11-28/city_fix.md).
+
+    A review is of one city's season. When the pick is NOT on that city's lists
+    this season but a gender-compatible candidate IS, the pick is not safe: a
+    bare Moscow «Кузнецовъ» went to Petersburg's Михаилъ Алексѣевичъ while
+    Moscow's Владиміръ Николаевичъ was in the company. One such candidate
+    takes the link; several leave a tie. Not applied when the pick rests on
+    the print's own evidence (initials, an ordinal, a music credit), which is
+    how guests and designers from the other city are named («г. С. Легатъ»,
+    «художника А. Я. Головина»). A flat city score was tried first and
+    undid 443 correct links by breaking the exact ties the ballet-roster
+    tie-break exists to settle.
+    """
+    pick, margin, why = _rank_core(ids, surface, honorific, season, lex, initials,
+                                   genre, city, music_cue, ord_hint)
+    if not city or margin < 4 or not pick:
+        return pick, margin, why
+    if any(w in why.split("+") for w in ("initials", "ordinal", "music-credit")) \
+            or why.startswith("ordinal is unique"):
+        return pick, margin, why
+    # Staying in one's own city is a pattern, not a rule (RG, 2026-11-28). The
+    # text near the name can say otherwise: the OTHER city's theatres or school,
+    # or a guest appearance. Then the check stands aside and the ranker's pick
+    # stays. (This city's own name is no counter-evidence: «окончившіе курсъ …
+    # Московскаго Театральнаго Училища» in a Moscow review confirms it.)
+    other = OTHER_CITY_CUE.get(city)
+    if context and ((other and other.search(context)) or GUEST_CUE.search(context)):
+        return pick, margin, why
+    here = lambda p: city in (getattr(lex, "city_by_season", {}).get((p, season)) or ())
+    # The pick must be shown to be ELSEWHERE, not merely not shown here: the
+    # school and graduate lists carry no city, so a pupil has none, and on the
+    # first test run «воспитанники … Осиповъ» went to Осиповъ the orchestra
+    # musician. Elsewhere = on another city's list this season, or (no list
+    # this season) a city record that never includes this one.
+    now = getattr(lex, "city_by_season", {}).get((pick, season)) or set()
+    ever = getattr(lex, "cities", {}).get(pick) or set()
+    if city in now or not (now or ever) or (not now and city in ever):
+        return pick, margin, why
+    want_g = surface_gender(surface, honorific) or (
+        canon_gender(SURFACE_ORDINAL.sub("", surface).strip()) if ord_hint or SURFACE_ORDINAL.search(surface) else None)
+    def compatible(p: str) -> bool:
+        meta = lex.person_meta.get(p, {})
+        g = meta.get("gender")
+        if want_g and g and want_g != g:
+            return False
+        surf_g = canon_gender(SURFACE_ORDINAL.sub("", surface).strip())
+        return not (surf_g and g and surf_g != g)
+    rivals = [p for p in ids if p != pick and here(p) and compatible(p)]
+    if len(rivals) > 1 and genre == "Ballet":
+        # Once every list has its city, a Moscow «Никитинъ» has Moscow rivals
+        # from the school and production staff too; in a ballet review the one
+        # in that season's company is meant (the rule the ballet-roster
+        # tie-break in _rank_core already applies).
+        dancers = [p for p in rivals
+                   if (p, season) in getattr(lex, "company_by_season", set())]
+        if len(dancers) == 1:
+            rivals = dancers
+    if len(rivals) == 1:
+        return rivals[0], 99, (why + "+city-switch").lstrip("+")
+    if len(rivals) > 1:
+        return pick, 0, f"tie(city: {len(rivals)} in {city} this season)"
+    return pick, margin, why
+
+
+OTHER_CITY_CUE = {"Moscow": re.compile(r"петербург|с\.\s*-\s*п", re.I),
+                  "SP": re.compile(r"москв|московск", re.I)}
+GUEST_CUE = re.compile(r"гастрол|приглашенн|пріѣзж|пріѣхавш|гостя|гостью|гостья", re.I)
+
+
+def _rank_core(ids: list[str], surface: str, honorific: str, season: str,
+               lex: "Lexicon", initials: str = "",
+               genre: str = "", city: str = "",
+               music_cue: bool = False, ord_hint: str = "") -> tuple[str, int, str]:
     """Best candidate, its margin, and why. NEVER gates: a zero-scoring
     candidate set still returns the full list to the caller untouched.
 
@@ -817,7 +911,19 @@ def rank_candidates(ids: list[str], surface: str, honorific: str, season: str,
     # string match penalised Anna Pavlova on her own mentions. Gender is scored
     # separately and separates `Легатъ 1-й` from `Легатъ 1-я` on its own.
     m = SURFACE_ORDINAL.search(surface)
-    want_ord = m.group(1) if m else None
+    # ord_hint: an ordinal printed just after the mention's span (a bare `3`,
+    # or `2-я` after a bare-pass name, whose span stops at the surname). The
+    # span itself is left alone so that review_mention_links.csv, keyed by
+    # surface, still finds every row.
+    want_ord = m.group(1) if m else (ord_hint or None)
+    # A name followed by an ordinal is a nominative list entry (`Иванова 5,`,
+    # `Соколова 2-я,`), so the surname's own gender can be trusted there even
+    # though `-ова` is otherwise also the masculine genitive (see
+    # surface_gender). Without this, the hint sent `Иванова 5` (Moscow) to
+    # Ивановъ 1-й, Иванъ, once printed `Ивановъ 5-й` in SP (2026-11-28 diff).
+    # Only when the hint supplied the ordinal; every other path is unchanged.
+    if want_g is None and not m and ord_hint:
+        want_g = canon_gender(surface.strip())
 
     # An ordinal is the roster's OWN disambiguator -- it exists precisely to
     # separate same-surname people -- so when the print gives one and exactly
@@ -966,7 +1072,20 @@ def rank_candidates(ids: list[str], surface: str, honorific: str, season: str,
             return dancers[0], 99, why
     # Last, and for the same reason a tie-break and not a score: among
     # candidates nothing else separates, the one in the review's own city.
-    if margin == 0:
+    # Not when the print gives initials that none of the tied candidates has
+    # («Е. А. и А. А. Бѣловы», 1912-13): city would then choose between people
+    # the print has already ruled out (2026-11-28, city_fix.md).
+    tied_ini = [initials_of(lex.person_meta.get(pid, {}).get("display") or "").replace("Ѳ", "Ф")
+                for sc, pid, _ in scored if sc == best[0]]
+    ini = initials.replace("Ѳ", "Ф") if initials else ""
+    # a capitalised honorific reads as an initial («Г. Тихомировъ», «Г. Н.
+    # Легата»), so a leading Г is also tried without it
+    forms = [f for f in {ini, ini[1:] if ini.startswith("Г") else ini} if f]
+    ini_ruled_out = bool(forms) and not any(
+        m and (m.startswith(f) or f.startswith(m)) for m in tied_ini for f in forms)
+    if ini.startswith("Г") and len(ini) == 1:
+        ini_ruled_out = False
+    if margin == 0 and not ini_ruled_out:
         here = only_one_here([pid for sc, pid, _ in scored if sc == best[0]])
         if here:
             return here, 99, (best[2] + "+city").lstrip("+")
@@ -976,6 +1095,23 @@ def rank_candidates(ids: list[str], surface: str, honorific: str, season: str,
 # ------------------------------------------------------------------- matching
 
 ORDINAL = re.compile(r"\s*(\d+-[яйе][яй]?)")
+# A BARE-digit ordinal after a name: `г-жи Ѳедорова 3, Грекова 1, …`, `Симонова 2`,
+# the form several seasons print instead of `3-я`. Ranked-link audit 2026-11-28
+# (docs/eval/ranked_link_audit_2026-11-28/): ORDINAL above never matched it, so (a)
+# the ordinal never reached rank_candidates -- `Иванова 3` in a Moscow review went to
+# an SP Иванова -- and (b) inside an honorific list the digit broke the comma glue
+# and ended the list, sending every later name to the bare pass. One digit only,
+# and only before list punctuation or `и`, so `25 января` or `5 разъ` never match.
+BARE_ORD = re.compile(r"\s+([1-9])(?!\d)(?=\s*(?:[,;.)—–:]|и\s|$))")
+
+
+def ordinal_after(text: str, b: int) -> str:
+    """The ordinal NUMBER printed right after position b, either form, or ''."""
+    m = ORDINAL.match(text, b)
+    if m:
+        return re.match(r"\d+", m.group(1)).group()
+    m = BARE_ORD.match(text, b)
+    return m.group(1) if m else ""
 # tokens that are grammatically capitalised but never a mention
 STOP_CAPS = {"императорскихъ", "императорских", "его", "ея", "величества",
              "петербургъ", "петербург", "москва", "москвѣ", "москве",
@@ -1051,6 +1187,72 @@ MENTION_LINKS = Path("docs/eval/review_mention_links.csv")
 # The same for WORK mentions, keyed by work_id (RG, 2026-10-23: the 1892-93
 # review's «Волшебная флейта или Танцовщики по неволѣ» -> Волшебная флейта).
 WORK_MENTION_LINKS = Path("docs/eval/review_work_mention_links.csv")
+# Blocks RG ruled to describe an EARLIER performance (a quoted old cast). With
+# scope `whole`, no performer in the block is the season's person of that name.
+HISTORICAL_PASSAGES = Path("docs/eval/review_historical_passages.csv")
+CREATOR_CUE = re.compile(
+    r"соч[.и]|сочин|музык|декорац|художник|кисти|балетмейстер|поставлен|постановк|"
+    r"режиссер|либретт|программ|машин|костюм|аксессуар|рисунк|автор|капельмейстер|"
+    r"дирижер|оркестр|композитор", re.I)
+_STOP = re.compile(r"[.;](?=\s+[А-ЯЁѢІѲA-Z«„])")
+
+
+def sentence_tail(window: str) -> str:
+    """The part of `window` after the last sentence end: . or ; before a
+    capital, unless the word before it is a short abbreviation or an initial
+    (соч., г., М., др.), which must not cut «соч. Сень-Жоржа» off its cue."""
+    start = 0
+    for x in _STOP.finditer(window):
+        word = re.search(r"([^\s(]*)$", window[:x.start()]).group(1)
+        if x.group() == ";" or len(word) > 4:
+            start = x.end()
+    return window[start:]
+
+
+def whole_old_cast_blocks(path: Path = HISTORICAL_PASSAGES) -> set[str]:
+    if not path.exists():
+        return set()
+    with open(path, encoding="utf-8") as f:
+        return {r["block_id"] for r in csv.DictReader(f) if r.get("scope") == "whole"}
+
+
+def old_cast_guard(ms: list[dict], text: str, lex: "Lexicon") -> int:
+    """Unlink matcher-made PERFORMER links in a block ruled a quoted old cast.
+
+    2026-11-28 (RG: "Yes, build it"): the old-cast rulings were written as
+    per-mention rows, so a mention that was a TIE at the time got none, and a
+    later matcher change that resolved the tie re-linked an old-cast performer
+    to the season's namesake (six such links, e.g. «Гельцеръ» in the 1879
+    «Млада» cast -> Екатерина, born 1876). This makes the block's ruling hold
+    for every mention, whatever the matcher does. Kept: creators (a creator
+    cue earlier in the same sentence: соч., музыка, декораціи, балетмейстеръ
+    ...), composers, people on no company or graduate list (designers,
+    machinists, props), and anyone whose printed initials match («М. М.
+    Петипа»). review_mention_links.csv rulings are applied afterwards and win,
+    so the right people RG kept in an old cast stay linked.
+    """
+    n = 0
+    for m in ms:
+        pid = m.get("entity_id")
+        if m.get("mention_type") != "person" or not pid:
+            continue
+        meta = lex.person_meta.get(pid, {})
+        if meta.get("composer") or not ({"BalletArtists", "Graduates"} & set(meta.get("sections") or ())):
+            continue
+        a = int(m["char_start"])
+        if CREATOR_CUE.search(sentence_tail(text[max(0, a - 160):a])):
+            continue
+        ini = initials_before(text, a).replace("Ѳ", "Ф")
+        mine = initials_of(meta.get("display") or "").replace("Ѳ", "Ф")
+        forms = [f for f in {ini, ini[1:] if ini.startswith("Г") else ini} if f]
+        if mine and any(mine.startswith(f) or f.startswith(mine) for f in forms):
+            continue
+        m["entity_id"] = ""
+        m["link_method"] = m["link_method"] + "+old-cast-guard"
+        m["link_confidence"] = "unlinked"
+        m["rank_reason"] = "quoted old cast (review_historical_passages.csv, scope whole)"
+        n += 1
+    return n
 
 
 def apply_mention_links(rows: list[dict], path: Path = MENTION_LINKS,
@@ -1142,9 +1344,13 @@ def scan_block(text: str, block_type: str, lex: Lexicon,
                 if not ids:
                     method, conf = method + "+pupil-guard", "unlinked"
         if kind == "person" and len(ids) > 1:
-            pick, margin, why = rank_candidates(ids, text[a:b], evidence, season,
+            surf = text[a:b]
+            hint = "" if re.search(r"\d", surf) else ordinal_after(text, b)
+            pick, margin, why = rank_candidates(ids, surf, evidence, season,
                                                 lex, initials_before(text, a), genre,
-                                                city, music_cue_before(text, a))
+                                                city, music_cue_before(text, a),
+                                                ord_hint=hint,
+                                                context=text[max(0, a - 200):b + 40])
             # a decisive margin resolves; a tie leaves the candidate list standing
             if margin >= 4:
                 eid, method = pick, method + "+ranked"
@@ -1276,6 +1482,9 @@ def scan_block(text: str, block_type: str, lex: Lexicon,
             o = ORDINAL.match(text, b)
             if o:
                 b = o.end()
+            # A bare-digit ordinal (BARE_ORD) still ends the list here: stepping
+            # over it lengthens later spans and orphans 25 review_mention_links.csv
+            # rows (2026-11-28; docs/eval/ranked_link_audit_2026-11-28/ordinal_fix.md).
             key = key_of(t.group())
             if overlaps(a, b):
                 # already matched by the quoted-title or cast-list pass; an
@@ -1396,6 +1605,8 @@ def main() -> None:
     rows: list[dict] = []
     unknowns: list[dict] = []
     n_blocks = n_foreign = 0
+    old_cast = whole_old_cast_blocks()
+    n_guarded = 0
     with open(a.reviews_dir / "review_block.csv", encoding="utf-8") as f:
         for b in csv.DictReader(f):
             page = keep.get(b["page_id"])
@@ -1411,6 +1622,8 @@ def main() -> None:
             n_blocks += 1
             ms, us = scan_block(text, b["block_type"], lex, page["season"],
                                 page["genre"], page["city"])
+            if b["block_id"] in old_cast:
+                n_guarded += old_cast_guard(ms, text, lex)
             ballet_ctx = bool(BALLET_CONTEXT.search(text))
             for m in ms:
                 m.update(page_id=b["page_id"], block_id=b["block_id"],
@@ -1422,6 +1635,8 @@ def main() -> None:
                          ballet_context=ballet_ctx)
                 unknowns.append(u)
 
+    print(f"  old-cast guard: {n_guarded} performer link(s) left unlinked in "
+          f"{len(old_cast)} whole old-cast blocks ({HISTORICAL_PASSAGES})")
     apply_mention_links(rows)
     # RG's decisions and the checked worklist, not scan reads: labelled "curated"
     apply_mention_links(rows, WORK_MENTION_LINKS, "work", "work_id", "curated")

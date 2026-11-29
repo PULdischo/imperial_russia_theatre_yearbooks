@@ -1,0 +1,51 @@
+item,answer,confidence,reason
+L001,b,high,Feminine г-жей Карсавиной in 1908-09 SP is Tamara Karsavina.
+L005,b,high,"Scan shows 'гг. Легатъ 1-й, Кякштъ' (masculine plural) in Raymonda 1897-98; Lidia was still a pupil."
+L009,a,high,Г. Гердтъ as Coppelius in 1905-06; Elizaveta not yet in company and feminine.
+L013,b,high,Male SP corps dancer in 1904-05; others are Moscow or musicians.
+L017,e,high,Feminine SP dancer 1903-04; Elena Polyakova was in SP company.
+L021,a,high,Feminine dancer in corps list; Fedor Niman was a musician.
+L025,i,high,Г-жа Павлова 2-я as Paquita in 1906-07 SP is Anna Pavlova.
+L029,b,high,Г-жи list in SP 1896-97 is Olga Preobrazhenskaya.
+L033,c,high,"In 1897-98 Anna Pavlova was still a pupil (grad. 1898-99), so the adult г-жа Павлова is Varvara."
+L037,a,high,Макарова 1-я in SP 1903-04 roster is Elena Aleksandrovna.
+L041,a,high,"Moscow 1897-98 Джури matches the record attested 1893-94–1899-00 (b looks like same person, later record)."
+L045,e,high,Н. Г. Легатъ initials identify Nikolai Gustavovich.
+L049,b,high,Feminine г-жи list SP 1895-96 is Maria Tatarinova.
+L053,a,high,Пономаревъ 2-й in SP 1903-04 roster is Sergei Ivanovich.
+L057,b,high,Г. Гердтъ partnering in 1904-05 is Pavel; Elizaveta feminine and not yet in company.
+L061,h,high,Александрова 2-я in SP 1901-02 is Antonina Nikolaevna.
+L065,a,high,Feminine г-жи Кякштъ in 1904-05 is Lidia Kyasht.
+L069,a,high,"Celesta soloist г-жа Гантеръ, Moscow ballet pianist Rozalia, attested 1905-06 (b appears a duplicate record)."
+L073,c,high,Fokine as Apollo with Pavlova in Flora's Awakening 1900-01.
+L077,e,high,Николаева 3-я in Moscow 1902-03 is Zinaida Nikolaevna.
+L081,b,high,Feminine г-жи Дьякъ in Moscow 1896-97 is Maria; Ivan was still a pupil.
+L085,b,high,SP 1899-00 Grimaldi matches the SP-attested record.
+L089,a,high,Composer of Konek-Gorbunok is Cesare Pugni.
+L093,a,medium,"Pupil в-ца Люкомъ in 1903-04 is Elena Lukom, best matched by the graduate record (b is her later artist record)."
+L097,a,high,Г. Гердтъ partnering Legnani in 1896-97 is Pavel.
+L101,b,high,Masculine genitive and initials П. А. Гердта identify Pavel as teacher.
+L105,c,high,Instrumental А. А. Горскимъ is choreographer Alexander Gorsky.
+L109,a,high,Чекрыгинъ 2-й in SP 1906-07 is Alexander Ivanovich.
+L113,a,high,Г. Чекетти as grasshopper is Enrico Cecchetti.
+L117,c,high,Feminine dancer in butterflies dance SP 1895-96 is Maria Tatarinova.
+L121,a,high,Moscow 1897-98 Тимоѳеева matches Anna Nikolaevna attested then.
+L125,d,high,Кшесинская 1-я in SP 1893-94 is Yulia.
+L129,b,high,Г-жа Преображенская as Venus is Olga.
+L133,a,high,Легатъ 3-й in SP 1897-98 roster is Sergei.
+L137,b,high,Composer of Esmeralda is Cesare Pugni.
+L141,a,high,Costume designer г. Головинъ is Alexander Golovin.
+L145,b,high,Г. Легатъ 1-й as Phoenix-butterfly is Nikolai.
+L149,a,high,Грачевская 1-я in Moscow 1892-93 is Maria Ivanovna.
+L153,f,high,"Unnumbered Леонова in SP 1893-94 roster is Olga Nikolaevna; Elizaveta last attested 1892-93."
+L157,a,high,Feminine accusative г-жу Карсавину is Tamara.
+L161,b,high,Пѣшковъ 2-й male Moscow 1905-06 matches the review-derived entity exactly.
+L165,g,high,Г. Легатъ 1-й in Raymonda 1897-98 is Nikolai.
+L169,b,high,"Unnumbered Голубева in SP 1904-05 is Antonina; Maria (1-я) left 1902-03."
+L173,w,high,Ѳедорова 3-я in Moscow 1907-08 is Olga Vasilievna.
+L177,b,high,Feminine dancer Бюхнеръ is Evgenia; Ferdinand was a flutist.
+L181,a,high,Unnumbered Бакеркина in SP 1897-98 is Nadezhda; Maria joined 1901-02.
+L185,a,high,Unnumbered Кузьмина in SP 1905-06 is Antonina.
+L189,a,high,Feminine dancer Ермолова in Moscow 1895-96 is Elizaveta.
+L193,a,high,О. Преображенская is Olga.
+L197,b,high,Dancer г. Кусовъ in corps is Ivan; Vladimir was an administrator.

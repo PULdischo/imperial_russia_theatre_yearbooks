@@ -1,0 +1,12 @@
+item,final,notes
+L011,none,"«Н. Медвѣдева», Moscow 1905-06 dancer list; linked to Медвѣдевъ Михаилъ, an SP musician (male). No candidate fits: roster gap or person absent."
+L030,wrong,"Pupils' list 1896-97 Moscow, «Токарева 2-я»: the younger sister Фелисата (pupil until 1898-99), not Анна (graduated 1896-97, later 1-я). Ordinal printed after the name was not read."
+L068,wrong,"Moscow 1904-05 «Иванова 3»: Надежда Михайловна (Moscow Иванова 3-я 1902-08); linked to Ираида Даниловна, an SP dancer. Ordinal after the name not read; city ignored."
+L090,wrong,"1897-98 Moscow: «воспитанницы Новикова, Токарева» — the pupil is Фелисата; Анна is in the company that season and is named earlier in the same list among the г-жи."
+L093,right,"Pupil Люкомъ 1903-04 = Елена Люкомъ; linked to her artist record. Both candidate records are the same woman (graduate record 1908-09 and artist record 1909-12 not merged): person-merge item."
+L100,wrong,"«…Павлова 1-я; Легатъ 1-й, Легатъ 3-й» 1899-00 SP: Сергѣй Легатъ, printed Легатъ 3-й 1897-98–1903-04; linked to Евгенія. The г-жи list was carried past the semicolon into the men."
+L120,wrong,"Moscow 1900-01 «Симонова 2»: Антонина Петровна (Moscow Симонова 2-я 1894-1907); linked to Антонина Александровна, an SP dancer. Ordinal after the name not read; city ignored."
+L131,none,"Signature «А. ЛЕВИНСОНЪ», 1912-13 SP review: the critic Андрей (André) Левинсонъ, not the dancer Анна Левинсонъ 1-я (left 1907-08). Critic not in research.person."
+L147,none,"«в-ки … Монаховъ» 1903-04 SP pupils' list; Александръ Монаховъ was already in the company from 1902-03. A different pupil, or a misplaced name; scan not checked (medium confidence)."
+L167,unsure,"Moscow 1901-02 «Иванова 1»: linked to a one-season record «Иванова» (1901-02); Иванова 1-я that season is unclear among overlapping records (Александра Адріановна / Александра Александровна). Record-level mess, not decidable from the lists."
+L192,wrong,"«Эсмеральда», бал. Ю. Перро: Jules Perrot; linked to the Перро record carrying Charles Perrault's Wikidata."
