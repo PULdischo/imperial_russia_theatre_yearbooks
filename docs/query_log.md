@@ -29911,3 +29911,10 @@ Result: «Легатъ» Евгенія Густавовна (Артистки);
 Two rows appended to review_mention_links.csv; chain outputs/rebuild_legat_2026-11-29 on a copy: 2 person_id changes (mentions 10878, 10879,
 scan-verified), all other differing rows candidate order only. Promoted after backup; alignment 24,949 / 0 shift blocks; sqlite rebuilt
 (mentions 10878, 10879 linked as above).
+
+## 2026-11-29 — Linked person mentions after the Легатъ rulings
+
+```sql
+select count(*), count(person_id) from research.review_mention where mention_type='person';
+```
+Result: 21,931 person mentions, 20,317 linked (20,315 after the link-fault fixes + the two Легатъ rulings). Matches commit ea5d458's message.
