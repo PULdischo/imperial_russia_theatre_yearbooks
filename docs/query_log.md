@@ -30010,3 +30010,25 @@ Tested DB and mention CSVs promoted; alignment 24,949 / 0 shift blocks; matcher 
 review_mention.csv (0 differences). sqlite rebuilt: person mentions 21,986 (linked 20,362); review_dance 928 (was 927): new
 «Танецъ Мерседесь» (review_1906-07_MSK_ballet_p004__b002) with composer «Симона»; five dances gain performers (Valse 17->19,
 Ensemble 48->49, Pas des masques 14->15, Восточная пляска женъ хана 6->7, grand Ballabile 21->22).
+
+## 2026-11-30 — Printed name variants tested on a copy (not applied)
+
+22 rows added to docs/eval/review_person_variants.csv (working tree) and 1 ruling (review_1907-08_SP_ballet_p003__b006 «Андерсена» -> unlinked,
+Hans Christian Andersen). Chain outputs/rebuild_variants_2026-11-30/chain.sh on a copy: 2,862 rulings applied, alignment 24,949 / 0 shift blocks.
+Same-span comparison with production: 0 changed mentions. New person mentions 31 (26 linked, 5 unlinked).
+```sql
+select count(*), count(person_id) from research.review_mention where mention_type='person';  -- copy 22,017 / 20,388; prod 21,986 / 20,362
+select count(*), count(performer_person_id) from research.review_assertion;                     -- copy 2,698 / 2,541; prod 2,695 / 2,539
+select count(*), count(performer_person_id) from research.review_dance_performer;               -- copy 3,150 / 3,045; prod 3,148 / 3,043
+```
+Assertion performer changes: 0; review_dance 928 both; review_credit unchanged; non-review tables differing: none.
+Lookup of roster family names: research.person.canonical_family_name for Бурина, Петипа, Пороховникова, Куршинская, Другашева, Тихоміровъ,
+Поржицкая, Шебергъ, Ѳедорова, Пукирева, Никитина, Чичелева, Кочетовская, Рябцовъ, Васильевъ, Шаломытовъ / Шаломытова, Андерсонъ (2 persons:
+Марія Карловна, SP 1890-91..1893-94; Елизавета Юльевна, Moscow 1905-06..1911-12), Пржебылецкая.
+
+## 2026-11-30 — Printed name variants applied to production: checks
+
+Production checksum = pre-copy; backup outputs/backups/review_name_variants_2026-11-30/; tested copy promoted; alignment 24,949 / 0 shift blocks;
+matcher re-run on production inputs reproduces outputs/reviews/mentions/review_mention.csv (0 differences). sqlite rebuilt (35 tables):
+review_mention 27,585 -> 27,616 rows, person mentions 22,017 (linked 20,388); review_assertion 2,695 -> 2,698; review_dance_performer 3,148 -> 3,150;
+review_dance 928 (the «Русскій» row of review_1901-02_MSK_ballet_p028__b001: n_performers 9 -> 11).

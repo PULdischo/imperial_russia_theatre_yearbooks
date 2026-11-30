@@ -1,4 +1,4 @@
-# Misread names that never became mentions, and the ъ/ь name spellings (2026-11-30; text corrections APPLIED)
+# Misread names that never became mentions, and the ъ/ь name spellings (2026-11-30; text corrections and variants APPLIED)
 
 Item 2 of the review-layer accuracy plan. Nothing in production or the pipeline has changed; this folder holds the
 search, the scan readings and the decisions they call for.
@@ -160,13 +160,51 @@ mention_id) and the 187 corrected passages. Real content changes: person mention
 masques», «Восточная пляска женъ хана», «grand Ballabile"). The test comparison above had counted dance performers but
 not dances. Not republished (Andy).
 
+## Printed variants: tested on a copy, then APPLIED (RG 2026-11-30: "Yes, add and test", "Yes, apply them")
+
+**22 rows for `docs/eval/review_person_variants.csv`** (each "SCAN-CONFIRMED 2026-11-30"): the printer's slips for an
+identifiable company member (Букина → Бурина, Петина → Петипа, Порохникова / Пороховника → Пороховникова, Курминская /
+Кувшинская → Куршинская, Друганова / Драгушева → Другашева, Тихомимировъ → Тихоміровъ, Можицкая → Поржицкая, Шсбергъ →
+Шебергъ, Оедорова → Ѳедорова, Пукарева → Пукирева, Никитана → Никитина, Чичелова → Чичелева, Кочетковская → Кочетовская,
+Рявцевъ → Рябцовъ, Ваильевъ → Васильевъ) and the consistent printed spellings (Шеламытовъ / Шеламытова → Шаломытовъ /
+Шаломытова, Андерсенъ → Андерсонъ, Пршебылецкая → Пржебылецкая). A variant makes every person of that roster family a
+candidate wherever the spelling appears, and the ranker chooses. The text stays as printed. Not added: Калининъ,
+Миленскій, Цѣлибѣева, Барковой, Салинъ, Розановичъ, Молаховъ (probably other people).
+
+**One ruling** for `review_mention_links.csv`: the «Андерсенъ» variant also generated «Андерсена», which caught
+«составлено по сказкѣ «Свинопасъ» Г. Х. Андерсена» (1907-08 SP p003), Hans Christian Andersen. It is left unlinked.
+
+**Full review chain on a copy** (`outputs/rebuild_variants_2026-11-30/`): alignment 24,949 / 0 shift blocks; 2,862 rulings
+applied. **No existing mention or link changes. 31 new mentions: 26 linked, 5 left unlinked** (`variants_diff.csv`):
+- **All 26 links read and right:** both Бурина sisters by ordinal; «М. И. Петина» → Маріусъ Петипа (1904-05 Moscow);
+  «г-жа Андерсенъ въ 1895 г.» (1904-05 SP) → **Андерсонъ, Марія Карловна**, the SP dancer, and the two Moscow 1906-07
+  ones → Елизавета Юльевна; Шаломытовъ, Евгеній ×2; Шаломытова, Антонина ×2; Пороховникова ×2; Куршинская ×2;
+  Другашева ×2; Тихоміровъ 2-й, Алексѣй; Поржицкая; Шебергъ, Ольга; Ѳедорова 3-я, Ольга; Никитина 1-я, Анна; Чичелева;
+  Кочетовская 2-я, Екатерина; Рябцовъ; Васильевъ, Ѳедоръ; Пржебылецкая.
+- **5 unlinked:**
+  - «Г. Х. Андерсена» (the ruling);
+  - «киргизскій воинъ—г. Шеламытовъ» (1893-94 Moscow), inside a block ruled a whole old cast (the old-cast guard);
+  - «г-жа М. Петина» (1903-04 SP), a tie between Petipa women with initial М.;
+  - «Пукарева» (1902-03 Moscow), a tie among three Пукиревы;
+  - «Оёдоровъ 2-й» (1897-98 SP), another Ѳ misread caught by the «Оедорова» variant; a tie, and a transcription error for
+    a later text pass.
+- Downstream: person mentions 21,986 → 22,017 (linked 20,362 → 20,388); review statements +3 (+2 with a performer, no
+  existing statement changes); dance-performer rows +2; dances, credits and every non-review table unchanged.
+
+**Applied 2026-11-30:** production checksum and review text matched the test; backup
+`outputs/backups/review_name_variants_2026-11-30/`; the tested DB and mention CSVs promoted (alignment 24,949 / 0 shift
+blocks); the matcher re-run on the production inputs reproduces the promoted mentions exactly. `research_dataset.sqlite`
+rebuilt: person mentions 22,017 (linked 20,388), review statements 2,698, dance-performer rows 3,150; the dance «Русскій»
+(1901-02 Moscow) counts 11 performers instead of 9. The other differing rows are the positional mention_id renumbering
+(review_mention, review_credit). Not republished (Andy).
+
 ## Decisions for RG
 
 1. **DONE 2026-11-30.** Text corrections for findings 2 and 3: the 55 read misreads, each a scoped find-and-replace with an expected
    count in `review_text_corrections.csv`, plus «Прѣсникова» → «Прѣсниковъ». Then test on a copy and diff.
 2. **DONE 2026-11-30.** The ъ/ь spellings: all 192 now read. Correct the 191 printed with ъ (scoped find-and-replace rules that leave
    the one genuine «Шолларь» on 1905-06 SP p014 alone), and re-key the 10+ rulings on those surfaces in the same change.
-3. **Printed variants (finding 4):** which to add as scan-confirmed variants (the consistent spellings and clear slips
+3. **TESTED 2026-11-30, see above.** Printed variants (finding 4): which to add as scan-confirmed variants (the consistent spellings and clear slips
    in the top rows are the obvious candidates); which to leave unknown (Калининъ and the last row).
 4. **«Прѣсниковъ»:** a variant of Прѣсняковъ, or leave unlinked.
 

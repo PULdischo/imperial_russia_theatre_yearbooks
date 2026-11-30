@@ -160,8 +160,8 @@ own entry.**
   roster spelling in print («Леватъ» ×6 = Легатъ, «Іѳедорова» = Ѳедорова, «Сирышинская» = Спрышинская …); «Прѣсникова» printed
   «Прѣсниковъ»; 42 printed oddities (variants or slips). Text corrections (192 rules, 247 replacements) and
   11 re-keyed rulings APPLIED 2026-11-30 (backup `outputs/backups/review_name_corrections_2026-11-30`): 187 spellings corrected
-  with no link change, 55 new mentions (45 linked), one new dance. Still for RG: the 42 printed oddities (variants?) and
-  «Прѣсниковъ»; follow-up: caption misreads «Ієдоровъ», «1-жа», «65 роли».
+  with no link change, 55 new mentions (45 linked), one new dance. Printed variants: 22 rows + 1 ruling APPLIED 2026-11-30
+  (31 new mentions, 26 linked, no existing link changed; backup `outputs/backups/review_name_variants_2026-11-30`). Still for RG: «Прѣсниковъ»; follow-up: caption misreads «Ієдоровъ», «1-жа», «65 роли».
 - **Review dates in the flat-top-3 face:** every date with a 5 in the 1904-05 and 1905-06 Moscow ballet reviews, compared
   with the Repertoire.
 - **«Щимана»** music credit (1900-01, «Волшебный башмачекъ»): waits on the Шиманъ identity (#133).
@@ -191,7 +191,7 @@ own entry.**
 - `research_dataset.sqlite` was rebuilt locally on 2026-11-26 and matches production, but it is not republished: the
   published copy lacks every change since the last publish (review drift rulings, «g.» fix, 1911-12 and 1912-13
   seasons, review-layer rebuilds, the 2026-11-27 review-name links and masculine-genitive fixes, the 2026-11-28 historical-cast unlinks, the
-  2026-11-27/28 Musicians heading and institution fixes, ~3,385 rows; the 2026-11-28 review ordinal fix, 247 mention links, and city fix, 61; the 2026-11-29 link-fault fixes, 192; the 2026-11-30 name text corrections, 247 replacements and 55 new mentions). Run `pipeline/merge_datasette_metadata.py` (event table sort).
+  2026-11-27/28 Musicians heading and institution fixes, ~3,385 rows; the 2026-11-28 review ordinal fix, 247 mention links, and city fix, 61; the 2026-11-29 link-fault fixes, 192; the 2026-11-30 name text corrections, 247 replacements and 55 new mentions, and 22 printed variants, 31 new mentions). Run `pipeline/merge_datasette_metadata.py` (event table sort).
   `review_credit` credit_ids were renumbered by the «g.» rebuild.
 
 ### 6. Housekeeping
