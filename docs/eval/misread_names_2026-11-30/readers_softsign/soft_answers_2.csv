@@ -1,0 +1,34 @@
+item,printed,confidence,note
+S002,Галатъ,high,"followed by comma; ъ flag clear"
+S007,Легатъ,high,"followed by comma/semicolon (smudged)"
+S012,Легатъ,high,followed by period
+S017,Аслинъ,high,followed by comma
+S022,Легатъ,high,followed by comma
+S027,Легатъ,high,
+S032,Легатъ,high,"Л lightly inked; ъ clear"
+S037,Легатъ,high,"split across line break: Ле- / гатъ"
+S042,Галатъ,high,"caption, small type; followed by period"
+S047,Легатъ,high,followed by period
+S052,Мендесъ,high,followed by semicolon
+S057,Галатъ,high,followed by comma
+S062,Галатъ,high,followed by comma
+S067,Мендесъ,high,"preceded by I.; split context: балет-/мейстеръ I. Мендесъ."
+S072,Легатъ,high,
+S077,Легатъ,high,
+S082,Легатъ,medium,"split across line break: Ле- / гатъ.; bold type, ъ flag merges with preceding т and is hard to separate"
+S087,Легатъ,high,"split across line break: Ле- / гатъ 3-й"
+S092,Галатъ,high,followed by comma
+S097,Галатъ,high,followed by comma
+S102,Галатъ,high,followed by comma
+S107,Шолларъ,high,"followed by comma; Ш (not Щ)"
+S112,Вельсъ,high,"followed by comma; internal ь and final ъ"
+S117,Легатъ,high,followed by period
+S122,Галатъ,high,followed by comma
+S127,Легатъ,high,
+S132,Мендесъ,high,
+S137,Легатъ,high,
+S142,Легатъ,high,
+S147,Легатъ,high,
+S152,Легатъ,medium,"faint/broken print on last letter; flag appears only as a faint stroke, reads as ъ"
+S157,Шолларъ,high,"Ш (not Щ)"
+S162,Легатъ,high,

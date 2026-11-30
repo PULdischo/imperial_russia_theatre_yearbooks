@@ -1,0 +1,34 @@
+item,printed,confidence,note
+S001,Галатъ,high,
+S006,Легатъ,high,caption
+S011,Легатъ,high,"split across line break: Ле-/гатъ"
+S016,Галатъ,high,
+S021,Легатъ,high,
+S026,Гиллертъ,high,
+S031,Галатъ,high,
+S036,Легатъ,high,
+S041,Легатъ,high,
+S046,Легатъ,high,
+S051,Легатъ,high,
+S056,Мендесъ,high,
+S061,Галатъ,high,
+S066,Легатъ,high,
+S071,Аслинъ,high,
+S076,Легатъ,high,"word begins a new line (followed by semicolon)"
+S081,Легатъ,high,
+S086,Шолларъ,high,
+S091,Легатъ,high,
+S096,Легатъ,high,word begins a new line
+S101,Легатъ,high,
+S106,Легатъ,high,
+S111,Легатъ,high,
+S116,Легатъ,high,
+S121,Легатъ,high,word begins a new line
+S126,Легатъ,medium,"small caption type; ъ flag visible but faint"
+S131,Легатъ,high,
+S136,Легатъ,high,
+S141,Легатъ,high,
+S146,Легатъ,high,
+S151,Легатъ,high,
+S156,Легатъ,high,
+S161,Легатъ,high,

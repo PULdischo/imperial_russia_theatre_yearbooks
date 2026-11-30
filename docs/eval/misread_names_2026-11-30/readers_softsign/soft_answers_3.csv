@@ -1,0 +1,34 @@
+item,printed,confidence,note
+S003,Галатъ,high,
+S008,Легатъ,high,
+S013,Мордкинъ,high,split across line break: Морд-/кинъ
+S018,Галатъ,high,
+S023,Легатъ,high,
+S028,Легатъ,high,
+S033,Легатъ,high,split across line break: Ле-/гатъ (preceding 'Легать 1-й' is also printed Легатъ)
+S038,Галатъ,high,
+S043,Легатъ,high,
+S048,Легатъ,high,caption
+S053,Галатъ,high,
+S058,Аслинъ,high,
+S063,Аслинъ,high,
+S068,Легатъ,high,split across line break: Ле-/гатъ
+S073,Галатъ,high,
+S078,Легатъ,high,
+S083,Галатъ,high,
+S088,Легатъ,high,split across line break: Ле-/гатъ
+S093,Галатъ,high,
+S098,Галатъ,high,same spot as S073
+S103,Легатъ,high,split across line break: Ле-/гатъ
+S108,Литавкинъ,high,
+S113,Легатъ,high,
+S118,Легатъ,high,
+S123,Легатъ,high,printed 'Легатъ1-й' with no space before 1-й
+S128,Мендесъ,high,
+S133,Легатъ,high,caption
+S138,Мендесъ,high,
+S143,Легатъ,high,
+S148,Легатъ,high,caption
+S153,Шолларъ,high,
+S158,Легатъ,high,
+S163,Галатъ,high,
