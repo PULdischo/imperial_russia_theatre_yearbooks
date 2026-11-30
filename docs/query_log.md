@@ -29919,6 +29919,31 @@ select count(*), count(person_id) from research.review_mention where mention_typ
 ```
 Result: 21,931 person mentions, 20,317 linked (20,315 after the link-fault fixes + the two Легатъ rulings). Matches commit ea5d458's message.
 
+## 2026-11-30 — Misread names that never became mentions; ъ/ь name spellings (scan-read, nothing applied)
+
+Scripts and outputs in docs/eval/misread_names_2026-11-30/. Sources: outputs/reviews/mentions/review_mention_unknown.csv plus capitalised
+words inside name lists with no mention (Ballet reviews). 171 forms within 1-2 letters of a known name form (25 at distance 0 set aside);
+565 occurrences of the other 146 forms, 226 with a plausible near-match on that city's list that season (83 forms).
+ъ/ь sample drawn from research.review_mention:
+```sql
+with s as (select surface, count(*) n from research.review_mention where mention_type='person' group by 1)
+select m.surface, m.block_id, m.page_id, m.season, m.city, m.char_start, p.printed_folio
+from research.review_mention m join research.review_page p on p.page_id = m.page_id
+join s a on a.surface = m.surface join s b on b.surface = regexp_replace(a.surface, 'ь$', 'ъ')
+where m.mention_type='person' and regexp_matches(m.surface, '[бвгджзклмнпрстфхцчшщ]ь$');
+```
+Blind scan readings (126 items, 99 pages): ъ/ь 28/28 print ъ; suspects 56 transcription errors with the roster spelling in print,
+1 transcription error to an unknown form (Прѣсникова -> printed Прѣсниковъ), 42 printed as transcribed. Text occurrences of the forms
+read as transcription errors (exact word, outputs/reviews/merged_full/review_block.csv): 234, of which 84 read (Легать 91, Галать 33, Аслинь 14 …).
+Rulings in review_mention_links.csv keyed on an ь surface that a correction would change: at least 10 («Легать 3-й», «Легать 2-й», «Литавкинь» …).
+
+## 2026-11-30 — Correction: count of ъ/ь name occurrences
+
+The «234» in the previous entry was the total for ALL forms read as transcription errors (misread names included), not for the ъ/ь
+spellings alone. Recounted over outputs/reviews/merged_full/review_block.csv (text and caption_text, all genres), exact word, the 18 ь forms:
+178 in the raw text, 192 after reflow (14 split across a printed line: Легать 91 -> 102, Валининь 0 -> 1, Гейтень 0 -> 1, Мордкинь 1 -> 2).
+28 read in round 1; 164 in round 2 (worksheet_softsign_1..5.md).
+
 ## 2026-11-30 — Are any of the ballets with uncertain composers (Индія, Флик и Флок, Хрустальный/Волшебный башмачекъ, Кольцо любви, Робертъ и Бертрамъ, Шалости сверчка, Волшебная флейта) Petipa ballets?
 
 ```sql
@@ -29956,3 +29981,32 @@ group by all order by 3;
 ```
 
 Result: role_category counts: music 725, author 668, source 133, libretto 115, staging 34, instrumentation 7. 5 works have no music credit in any season: Послѣ свадьбы (MSK 1891-92, Мендесъ), Балъ-маскарадъ въ Венеціи (MSK 1892-93, Манохинъ), Маркобомба (SP 1899-00, Жанъ Петипа, "музыка разныхъ авторовъ" not parsed as a credit), Танцовщики по неволѣ (MSK 1899-00, "Балетъ въ 1 д." only), Путешествующая танцовщица (SP 1904-05, М. И. Петипа). Music credits with no person / anonymous mark: 1 row, Шалости сверчка MSK 1897-98, name_printed ⁂.
+
+## 2026-11-30 — ъ/ь name spellings: round 2 scan reading complete
+
+164 remaining occurrences (worksheet_softsign_1..5, key answer_key_softsign.csv) read blind: 163 print ъ, 1 prints ь
+(«Шолларь», review_1905-06_SP_ballet_p014, printed page 138; confirmed by Claude at full resolution, crop in scan_crops/).
+With round 1: 191 of 192 occurrences of the 18 ь forms print ъ.
+
+## 2026-11-30 — Name text corrections tested on a copy (not applied)
+
+192 page-scoped rules (docs/eval/misread_names_2026-11-30/proposed_corrections.csv) applied to a copy of outputs/reviews/merged_full with the
+418 existing rules: 418 already applied, 192 ok, 247 replacements. 11 rulings re-keyed (rulings_rekey.diff), 0 lost. Chain
+outputs/rebuild_names_2026-11-30/chain.sh: 2,861 rulings applied, alignment 24,949 / 0 shift blocks. Compared with production
+(positions mapped through the correction): 187 surfaces corrected, 0 link changes, 0 mentions lost, 55 new person mentions (45 linked).
+```sql
+select count(*), count(person_id) from research.review_mention where mention_type='person';   -- copy 21,986 / 20,362; prod 21,931 / 20,317
+select count(*), count(performer_person_id) from research.review_assertion;                      -- copy 2,695 / 2,539; prod 2,691 / 2,535
+select count(*), count(performer_person_id) from research.review_dance_performer;                -- copy 3,148 / 3,043; prod 3,141 / 3,036
+select count(*), count(person_id) from research.review_credit;                                   -- 2,420 / 2,240 both
+```
+Assertion performer changes by assertion_id: 0. Non-review tables differing: none.
+
+## 2026-11-30 — Name text corrections applied to production: checks
+
+DB checksum and outputs/reviews/merged_full/review_block.csv equal to the test's starting state; backup outputs/backups/review_name_corrections_2026-11-30/.
+apply_review_text_corrections.py on production text: 247 replacements, 192 new rules ok, result byte-identical to the tested copy.
+Tested DB and mention CSVs promoted; alignment 24,949 / 0 shift blocks; matcher re-run on production inputs reproduces the promoted
+review_mention.csv (0 differences). sqlite rebuilt: person mentions 21,986 (linked 20,362); review_dance 928 (was 927): new
+«Танецъ Мерседесь» (review_1906-07_MSK_ballet_p004__b002) with composer «Симона»; five dances gain performers (Valse 17->19,
+Ensemble 48->49, Pas des masques 14->15, Восточная пляска женъ хана 6->7, grand Ballabile 21->22).

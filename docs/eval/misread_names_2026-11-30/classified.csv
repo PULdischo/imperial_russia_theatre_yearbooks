@@ -1,0 +1,127 @@
+item,kind,printed,season,city,page_id,block_id,char_start,read,confidence,note,outcome,read_is_known_form
+N001,suspect,Порохникова,1903-04,SP,review_1903-04_SP_ballet_p001,review_1903-04_SP_ballet_p001__b002,539,Порохникова,high,,printed-as-transcribed,False
+N002,suspect,Леватъ,1901-02,SP,review_1901-02_SP_ballet_p007,review_1901-02_SP_ballet_p007__b006,82,Легатъ,high,italic caption,transcription-error,True
+N003,suspect,Стукалкинъ,1900-01,SP,review_1900-01_SP_ballet_p010,review_1900-01_SP_ballet_p010__b004,39,Стуколкинъ,high,italic caption,transcription-error,True
+N004,suspect,Калининъ,1903-04,Moscow,review_1903-04_MSK_ballet_p003,review_1903-04_MSK_ballet_p003__b002,648,Калининъ,high,,printed-as-transcribed,False
+N005,suspect,Іѳедорова,1897-98,Moscow,review_1897-98_MSK_ballet_p017,review_1897-98_MSK_ballet_p017__b009,499,Ѳедорова,high,,transcription-error,True
+N006,soft-sign,Гейтень,1892-93,Moscow,review_1892-93_MSK_ballet_p009,review_1892-93_MSK_ballet_p009__b003,6,Гейтенъ,high,line-break hyphen: Гей-|тенъ,transcription-error,True
+N007,soft-sign,Шолларь,1905-06,SP,review_1905-06_SP_ballet_p013,review_1905-06_SP_ballet_p013__b002,1761,Шолларъ,high,,transcription-error,True
+N008,suspect,Курминская,1900-01,Moscow,review_1900-01_MSK_ballet_p007,review_1900-01_MSK_ballet_p007__b001,2135,Курминская,high,,printed-as-transcribed,False
+N009,suspect,Спрышмнская,1901-02,SP,review_1901-02_SP_ballet_p004,review_1901-02_SP_ballet_p004__b004,46,Спрышинская,high,italic photo caption (lower-left photo); other caption on page reads Конецкая и г. Улановъ,transcription-error,True
+N010,suspect,Салинъ,1905-06,Moscow,review_1905-06_MSK_ballet_p004,review_1905-06_MSK_ballet_p004__b001,1113,Салинъ,high,,printed-as-transcribed,False
+N011,suspect,Аванасьева,1901-02,Moscow,review_1901-02_MSK_ballet_p025,review_1901-02_MSK_ballet_p025__b012,61,Аѳанасьева,high,line-break hyphen: Аѳа-|насьева,transcription-error,True
+N012,suspect,Іѳедоровъ,1893-94,SP,review_1893-94_SP_ballet_p018,review_1893-94_SP_ballet_p018__b001,504,Ѳедоровъ,high,,transcription-error,True
+N013,suspect,Іѳомичевъ,1893-94,SP,review_1893-94_SP_ballet_p011,review_1893-94_SP_ballet_p011__b002,322,Ѳомичевъ,high,,transcription-error,True
+N014,suspect,Іѳедорова,1894-95,SP,review_1894-95_SP_ballet_p007,review_1894-95_SP_ballet_p007__b003,36,Ѳедорова,high,,transcription-error,True
+N015,suspect,Бекефіи,1900-01,SP,review_1900-01_SP_ballet_p013,review_1900-01_SP_ballet_p013__b003,42,Бекефи,high,italic caption,transcription-error,True
+N016,suspect,Шсбергъ,1893-94,SP,review_1893-94_SP_ballet_p013,review_1893-94_SP_ballet_p013__b002,345,Шсбергъ,medium,"line-break hyphen (Шс-/бергъ); 2nd letter prints as с with no crossbar, unlike е elsewhere in line",printed-as-transcribed,False
+N017,soft-sign,Вельсь,1904-05,SP,review_1904-05_SP_ballet_p016,review_1904-05_SP_ballet_p016__b001,1536,Вельсъ,high,,transcription-error,True
+N018,suspect,Лангамера,1897-98,SP,review_1897-98_SP_ballet_p010,review_1897-98_SP_ballet_p010__b001,28,Лангаммера,medium,rotated italic caption,transcription-error,True
+N019,suspect,Цѣлибѣева,1893-94,Moscow,review_1893-94_MSK_ballet_p010,review_1893-94_MSK_ballet_p010__b003,512,Цѣлибѣева,high,,printed-as-transcribed,False
+N020,suspect,Можицкая,1900-01,Moscow,review_1900-01_MSK_ballet_p007,review_1900-01_MSK_ballet_p007__b001,1437,Можицкая,high,,printed-as-transcribed,False
+N021,soft-sign,Борегарь,1905-06,Moscow,review_1905-06_MSK_ballet_p003,review_1905-06_MSK_ballet_p003__b003,811,Борегаръ,high,,transcription-error,True
+N022,suspect,Леватъ,1901-02,SP,review_1901-02_SP_ballet_p002,review_1901-02_SP_ballet_p002__b001,78,Легатъ,high,italic caption,transcription-error,True
+N023,suspect,Поллинскій,1905-06,SP,review_1905-06_SP_ballet_p009,review_1905-06_SP_ballet_p009__b001,722,Полянскій,high,,transcription-error,True
+N024,suspect,Пороховника,1905-06,SP,review_1905-06_SP_ballet_p002,review_1905-06_SP_ballet_p002__b001,391,Пороховника,high,line-break hyphen (Поро-/ховника),printed-as-transcribed,False
+N025,suspect,Іѳедорова,1893-94,SP,review_1893-94_SP_ballet_p024,review_1893-94_SP_ballet_p024__b003,166,Ѳедорова,high,,transcription-error,True
+N026,suspect,Молаховъ,1904-05,SP,review_1904-05_SP_ballet_p016,review_1904-05_SP_ballet_p016__b001,471,Молаховъ,high,,printed-as-transcribed,False
+N027,suspect,Іѳедоровъ,1895-96,SP,review_1895-96_SP_ballet_p015,review_1895-96_SP_ballet_p015__b009,57,Ѳедоровъ,high,,transcription-error,True
+N028,suspect,Осоктистова,1905-06,Moscow,review_1905-06_MSK_ballet_p023,review_1905-06_MSK_ballet_p023__b005,193,Ѳеоктистова,high,line-break hyphen (Ѳеокти-/стова),transcription-error,True
+N029,suspect,Тихомимировъ,1905-06,Moscow,review_1905-06_MSK_ballet_p015,review_1905-06_MSK_ballet_p015__b001,941,Тихомимировъ,medium,"line-break hyphen: printed Тихоми- / мировъ (syllable ми duplicated across break, printer's error)",printed-as-transcribed,False
+N030,suspect,Кувшинская,1906-07,Moscow,review_1906-07_MSK_ballet_p004,review_1906-07_MSK_ballet_p004__b002,36,Кувшинская,high,,printed-as-transcribed,False
+N031,suspect,Тимовеева,1901-02,Moscow,review_1901-02_MSK_ballet_p009,review_1901-02_MSK_ballet_p009__b002,979,Тимоѳеева,high,,transcription-error,True
+N032,suspect,Оедорова,1897-98,Moscow,review_1897-98_MSK_ballet_p010,review_1897-98_MSK_ballet_p010__b004,381,Оедорова,medium,first letter prints as plain О; crossbar of Ѳ absent or extremely faint,printed-as-transcribed,False
+N033,suspect,Іокинымъ,1897-98,SP,review_1897-98_SP_ballet_p039,review_1897-98_SP_ballet_p039__b010,302,Ѳокинымъ,high,,transcription-error,True
+N034,suspect,Ас-1тафьева,1899-00,SP,review_1899-00_SP_ballet_p024,review_1899-00_SP_ballet_p024__b008,73,Астафьева,high,,transcription-error,True
+N035,suspect,Лстафьева,1901-02,SP,review_1901-02_SP_ballet_p032,review_1901-02_SP_ballet_p032__b003,45,Астафьева,high,italic caption,transcription-error,True
+N036,suspect,Іѳедорова,1906-07,Moscow,review_1906-07_MSK_ballet_p004,review_1906-07_MSK_ballet_p004__b002,95,Ѳедорова,high,,transcription-error,True
+N037,soft-sign,Легать,1905-06,SP,review_1905-06_SP_ballet_p001,review_1905-06_SP_ballet_p001__b002,438,Легатъ,high,,transcription-error,True
+N038,suspect,Букина,1901-02,Moscow,review_1901-02_MSK_ballet_p003,review_1901-02_MSK_ballet_p003__b002,1429,Букина,high,,printed-as-transcribed,False
+N039,soft-sign,Рощь,1904-05,SP,review_1904-05_SP_ballet_p014,review_1904-05_SP_ballet_p014__b002,632,Рошъ,high,,transcription-error,True
+N040,soft-sign,Рощь,1903-04,SP,review_1903-04_SP_ballet_p015,review_1903-04_SP_ballet_p015__b002,61,Рошъ,high,,transcription-error,True
+N041,suspect,Іѳедорова,1906-07,Moscow,review_1906-07_MSK_ballet_p004,review_1906-07_MSK_ballet_p004__b002,943,Ѳедорова,high,line-break hyphen: Ѳе- / дорова,transcription-error,True
+N042,suspect,Калининъ,1905-06,Moscow,review_1905-06_MSK_ballet_p019,review_1905-06_MSK_ballet_p019__b003,173,Калининъ,high,,printed-as-transcribed,False
+N043,suspect,Шеламытова,1901-02,Moscow,review_1901-02_MSK_ballet_p026,review_1901-02_MSK_ballet_p026__b001,948,Шеламытова,high,Ш (no descender),printed-as-transcribed,False
+N044,soft-sign,Мендесь,1907-08,Moscow,review_1907-08_MSK_ballet_p003,review_1907-08_MSK_ballet_p003__b001,1844,Мендесъ,high,,transcription-error,True
+N045,suspect,Туцицына,1905-06,SP,review_1905-06_SP_ballet_p006,review_1905-06_SP_ballet_p006__b001,279,Тупицына,high,,transcription-error,True
+N046,suspect,Валиничь,1901-02,Moscow,review_1901-02_MSK_ballet_p002,review_1901-02_MSK_ballet_p002__b002,233,Валининъ,high,,transcription-error,True
+N047,suspect,Шарпантє,1901-02,Moscow,review_1901-02_MSK_ballet_p027,review_1901-02_MSK_ballet_p027__b001,870,Шарпантье,high,,transcription-error,True
+N048,suspect,Летать,1899-00,SP,review_1899-00_SP_ballet_p036,review_1899-00_SP_ballet_p036__b003,44,Легатъ,high,italic caption,transcription-error,True
+N049,soft-sign,Валининь,1901-02,Moscow,review_1901-02_MSK_ballet_p010,review_1901-02_MSK_ballet_p010__b001,264,Валининъ,high,line-break hyphen: Ва- / лининъ,transcription-error,True
+N050,suspect,Сидова,1900-01,SP,review_1900-01_SP_ballet_p017,review_1900-01_SP_ballet_p017__b001,43,Сѣдова,high,italic caption,transcription-error,True
+N051,suspect,Молаховъ,1904-05,SP,review_1904-05_SP_ballet_p016,review_1904-05_SP_ballet_p016__b001,961,Молаховъ,high,,printed-as-transcribed,False
+N052,suspect,Тимовеева,1900-01,Moscow,review_1900-01_MSK_ballet_p005,review_1900-01_MSK_ballet_p005__b001,1279,Тимоѳеева,high,,transcription-error,True
+N053,suspect,Леватъ,1901-02,SP,review_1901-02_SP_ballet_p031,review_1901-02_SP_ballet_p031__b004,84,Легатъ,high,italic photo caption,transcription-error,True
+N054,suspect,Шеламытова,1901-02,Moscow,review_1901-02_MSK_ballet_p028,review_1901-02_MSK_ballet_p028__b001,1682,Шеламытова,high,line-break hyphen: Ше-|ламытова,printed-as-transcribed,False
+N055,soft-sign,Легать,1905-06,SP,review_1905-06_SP_ballet_p006,review_1905-06_SP_ballet_p006__b003,510,Легатъ,high,,transcription-error,True
+N056,soft-sign,Биберь,1905-06,SP,review_1905-06_SP_ballet_p013,review_1905-06_SP_ballet_p013__b002,612,Биберъ,high,,transcription-error,True
+N057,suspect,Сирышшинская,1901-02,SP,review_1901-02_SP_ballet_p023,review_1901-02_SP_ballet_p023__b005,316,Спрышинская,high,,transcription-error,True
+N058,suspect,Пукарева,1902-03,Moscow,review_1902-03_MSK_ballet_p002,review_1902-03_MSK_ballet_p002__b001,65,Пукарева,high,rotated italic caption,printed-as-transcribed,False
+N059,suspect,Леватъ,1901-02,SP,review_1901-02_SP_ballet_p005,review_1901-02_SP_ballet_p005__b001,82,Легатъ,high,italic caption,transcription-error,True
+N060,soft-sign,Мордкинь,1901-02,Moscow,review_1901-02_MSK_ballet_p003,review_1901-02_MSK_ballet_p003__b002,915,Мордкинъ,high,,transcription-error,True
+N061,suspect,Миленскій,1892-93,Moscow,review_1892-93_MSK_ballet_p006,review_1892-93_MSK_ballet_p006__b004,88,Миленскій,high,,printed-as-transcribed,False
+N062,suspect,Прѣсникова,1902-03,SP,review_1902-03_SP_ballet_p009,review_1902-03_SP_ballet_p009__b016,99,Прѣсниковъ,high,,transcription-error,False
+N063,suspect,Іѳедорова,1896-97,Moscow,review_1896-97_MSK_ballet_p001,review_1896-97_MSK_ballet_p001__b003,203,Ѳедорова,high,,transcription-error,True
+N064,suspect,Андерсенъ,1904-05,SP,review_1904-05_SP_ballet_p015,review_1904-05_SP_ballet_p015__b003,587,Андерсенъ,high,,printed-as-transcribed,False
+N065,suspect,Аоянасьева,1896-97,Moscow,review_1896-97_MSK_ballet_p001,review_1896-97_MSK_ballet_p001__b006,265,Аѳанасьева,high,line-break hyphen: Аѳа- / насьева,transcription-error,True
+N066,suspect,Летатъ,1899-00,SP,review_1899-00_SP_ballet_p043,review_1899-00_SP_ballet_p043__b001,62,Легатъ,high,italic caption,transcription-error,True
+N067,suspect,Калининъ,1904-05,SP,review_1904-05_SP_ballet_p011,review_1904-05_SP_ballet_p011__b001,0,Калининъ,high,first word on page,printed-as-transcribed,False
+N068,suspect,Андерсенъ,1906-07,Moscow,review_1906-07_MSK_ballet_p013,review_1906-07_MSK_ballet_p013__b002,241,Андерсенъ,high,,printed-as-transcribed,False
+N069,soft-sign,Николаидесь,1895-96,SP,review_1895-96_SP_ballet_p027,review_1895-96_SP_ballet_p027__b005,136,Николаидесъ,high,,transcription-error,True
+N070,soft-sign,Галать,1901-02,Moscow,review_1901-02_MSK_ballet_p010,review_1901-02_MSK_ballet_p010__b001,108,Галатъ,high,,transcription-error,True
+N071,suspect,Сирышинская,1902-03,SP,review_1902-03_SP_ballet_p009,review_1902-03_SP_ballet_p009__b004,88,Спрышинская,high,first letter С faintly inked,transcription-error,True
+N072,suspect,Шеламытовъ,1905-06,Moscow,review_1905-06_MSK_ballet_p020,review_1905-06_MSK_ballet_p020__b003,612,Шеламытовъ,high,,printed-as-transcribed,False
+N073,suspect,Калининъ,1895-96,SP,review_1895-96_SP_ballet_p006,review_1895-96_SP_ballet_p006__b002,424,Калининъ,high,,printed-as-transcribed,False
+N074,suspect,Армсеймера,1900-01,SP,review_1900-01_SP_ballet_p037,review_1900-01_SP_ballet_p037__b004,45,Армсгеймера,high,italic caption; г in italic form,transcription-error,True
+N075,suspect,Калининъ,1901-02,SP,review_1901-02_SP_ballet_p025,review_1901-02_SP_ballet_p025__b001,34,Калининъ,high,,printed-as-transcribed,False
+N076,suspect,Ваильевъ,1899-00,SP,review_1899-00_SP_ballet_p026,review_1899-00_SP_ballet_p026__b006,148,Ваильевъ,medium,3rd letter not inked (gap with faint specks; space for one letter); rest clear,printed-as-transcribed,False
+N077,soft-sign,Вельсь,1904-05,SP,review_1904-05_SP_ballet_p016,review_1904-05_SP_ballet_p016__b001,1957,Вельсъ,high,,transcription-error,True
+N078,suspect,Барковой,1896-97,Moscow,review_1896-97_MSK_ballet_p007,review_1896-97_MSK_ballet_p007__b001,97,Барковой,high,,printed-as-transcribed,False
+N079,suspect,Левать,1901-02,SP,review_1901-02_SP_ballet_p030,review_1901-02_SP_ballet_p030__b003,84,Легатъ,high,italic caption,transcription-error,True
+N080,suspect,Друганова,1901-02,Moscow,review_1901-02_MSK_ballet_p028,review_1901-02_MSK_ballet_p028__b001,1671,Друганова,high,,printed-as-transcribed,False
+N081,soft-sign,Гиллерть,1900-01,SP,review_1900-01_SP_ballet_p038,review_1900-01_SP_ballet_p038__b003,333,Гиллертъ,high,,transcription-error,True
+N082,suspect,Миленскій,1892-93,Moscow,review_1892-93_MSK_ballet_p002,review_1892-93_MSK_ballet_p002__b003,3,Миленскій,high,,printed-as-transcribed,False
+N083,suspect,Іѳедорова,1893-94,SP,review_1893-94_SP_ballet_p024,review_1893-94_SP_ballet_p024__b002,380,Ѳедорова,high,,transcription-error,True
+N084,suspect,Дріио,1899-00,SP,review_1899-00_SP_ballet_p037,review_1899-00_SP_ballet_p037__b002,22,Дриго,high,italic caption,transcription-error,True
+N085,suspect,Шеламытовъ,1893-94,Moscow,review_1893-94_MSK_ballet_p004,review_1893-94_MSK_ballet_p004__b002,506,Шеламытовъ,high,,printed-as-transcribed,False
+N086,suspect,Оедорова,1895-96,Moscow,review_1895-96_MSK_ballet_p010,review_1895-96_MSK_ballet_p010__b013,91,Ѳедорова,high,,transcription-error,True
+N087,soft-sign,Мендесь,1901-02,Moscow,review_1901-02_MSK_ballet_p002,review_1901-02_MSK_ballet_p002__b002,794,Мендесъ,high,,transcription-error,True
+N088,suspect,Іѳедоровъ,1896-97,SP,review_1896-97_SP_ballet_p007,review_1896-97_SP_ballet_p007__b001,464,Ѳедоровъ,high,,transcription-error,True
+N089,suspect,Валиничь,1902-03,Moscow,review_1902-03_MSK_ballet_p017,review_1902-03_MSK_ballet_p017__b002,1250,Валининъ,high,,transcription-error,True
+N090,suspect,Лёняни,1897-98,SP,review_1897-98_SP_ballet_p031,review_1897-98_SP_ballet_p031__b003,5,Леньяни,high,small mark above е (likely ink speck),transcription-error,True
+N091,soft-sign,Гиллерть,1901-02,SP,review_1901-02_SP_ballet_p009,review_1901-02_SP_ballet_p009__b003,426,Гиллертъ,high,,transcription-error,True
+N092,suspect,Барышштовъ,1901-02,SP,review_1901-02_SP_ballet_p000,review_1901-02_SP_ballet_p000__b002,786,Барышистовъ,high,,transcription-error,True
+N093,soft-sign,Аспергерь,1906-07,Moscow,review_1906-07_MSK_ballet_p006,review_1906-07_MSK_ballet_p006__b001,442,Аспергеръ,high,,transcription-error,True
+N094,suspect,Петина,1904-05,Moscow,review_1904-05_MSK_ballet_p002,review_1904-05_MSK_ballet_p002__b002,95,Петина,high,clearly н not п in last syllable,printed-as-transcribed,False
+N095,suspect,Левате,1901-02,SP,review_1901-02_SP_ballet_p015,review_1901-02_SP_ballet_p015__b002,49,Легатъ,high,italic caption,transcription-error,True
+N096,suspect,Никитана,1903-04,Moscow,review_1903-04_MSK_ballet_p022,review_1903-04_MSK_ballet_p022__b005,348,Никитана,high,printed with а (not и) in 6th position,printed-as-transcribed,False
+N097,suspect,Іѳедоровъ,1893-94,SP,review_1893-94_SP_ballet_p018,review_1893-94_SP_ballet_p018__b001,448,Ѳедоровъ,high,,transcription-error,True
+N098,suspect,Тимовеева,1901-02,Moscow,review_1901-02_MSK_ballet_p009,review_1901-02_MSK_ballet_p009__b002,591,Тимоѳеева,high,,transcription-error,True
+N099,suspect,Валиничь,1896-97,Moscow,review_1896-97_MSK_ballet_p015,review_1896-97_MSK_ballet_p015__b001,37,Валининъ,high,,transcription-error,True
+N100,suspect,Іѳедорова,1893-94,SP,review_1893-94_SP_ballet_p018,review_1893-94_SP_ballet_p018__b001,400,Ѳедорова,high,,transcription-error,True
+N101,suspect,Розановичъ,1900-01,Moscow,review_1900-01_MSK_ballet_p009,review_1900-01_MSK_ballet_p009__b001,1006,Розановичъ,high,,printed-as-transcribed,False
+N102,soft-sign,Аслинь,1903-04,SP,review_1903-04_SP_ballet_p009,review_1903-04_SP_ballet_p009__b003,625,Аслинъ,high,,transcription-error,True
+N103,suspect,Петина,1900-01,SP,review_1900-01_SP_ballet_p023,review_1900-01_SP_ballet_p023__b003,32,Петипа,high,italic caption,transcription-error,True
+N104,suspect,Пршебылецкая,1902-03,SP,review_1902-03_SP_ballet_p009,review_1902-03_SP_ballet_p009__b017,113,Пршебылецкая,high,,printed-as-transcribed,False
+N105,suspect,Леватъ,1901-02,SP,review_1901-02_SP_ballet_p006,review_1901-02_SP_ballet_p006__b002,149,Легатъ,high,italic photo caption,transcription-error,True
+N106,soft-sign,Шолларь,1905-06,SP,review_1905-06_SP_ballet_p013,review_1905-06_SP_ballet_p013__b002,99,Шолларъ,high,,transcription-error,True
+N107,suspect,Андерсенъ,1906-07,Moscow,review_1906-07_MSK_ballet_p000,review_1906-07_MSK_ballet_p000__b002,786,Андерсенъ,high,low-resolution scan but legible,printed-as-transcribed,False
+N108,suspect,Шеламытовъ,1905-06,Moscow,review_1905-06_MSK_ballet_p020,review_1905-06_MSK_ballet_p020__b002,234,Шеламытовъ,high,,printed-as-transcribed,False
+N109,suspect,Іѳедорова,1893-94,SP,review_1893-94_SP_ballet_p024,review_1893-94_SP_ballet_p024__b002,90,Ѳедорова,high,,transcription-error,True
+N110,suspect,Іѳедорова,1896-97,Moscow,review_1896-97_MSK_ballet_p001,review_1896-97_MSK_ballet_p001__b003,243,Ѳедорова,high,,transcription-error,True
+N111,suspect,Петина,1903-04,SP,review_1903-04_SP_ballet_p004,review_1903-04_SP_ballet_p004__b002,1438,Петина,high,"5th letter printed н (mid crossbar), not п; apparent misprint for Петипа",printed-as-transcribed,False
+N112,suspect,Кочетковская,1900-01,Moscow,review_1900-01_MSK_ballet_p007,review_1900-01_MSK_ballet_p007__b001,2166,Кочетковская,high,,printed-as-transcribed,False
+N113,suspect,Сидова,1900-01,SP,review_1900-01_SP_ballet_p014,review_1900-01_SP_ballet_p014__b003,43,Сѣдова,high,italic caption; italic ѣ resembles пъ,transcription-error,True
+N114,soft-sign,Аслинь,1895-96,SP,review_1895-96_SP_ballet_p004,review_1895-96_SP_ballet_p004__b002,908,Аслинъ,high,,transcription-error,True
+N115,suspect,Рявцевъ,1907-08,Moscow,review_1907-08_MSK_ballet_p005,review_1907-08_MSK_ballet_p005__b001,503,Рявцевъ,high,,printed-as-transcribed,False
+N116,suspect,Драгушева,1905-06,Moscow,review_1905-06_MSK_ballet_p001,review_1905-06_MSK_ballet_p001__b001,82,Драгушева,high,,printed-as-transcribed,False
+N117,soft-sign,Кустерерь,1905-06,SP,review_1905-06_SP_ballet_p005,review_1905-06_SP_ballet_p005__b001,1649,Кустереръ,high,,transcription-error,True
+N118,soft-sign,Кустерерь,1893-94,SP,review_1893-94_SP_ballet_p006,review_1893-94_SP_ballet_p006__b003,627,Кустереръ,high,,transcription-error,True
+N119,soft-sign,Литавкинь,1892-93,SP,review_1892-93_SP_ballet_p016,review_1892-93_SP_ballet_p016__b001,431,Литавкинъ,high,"starts new line after ""г."" (no hyphen)",transcription-error,True
+N120,soft-sign,Кякшть,1897-98,SP,review_1897-98_SP_ballet_p015,review_1897-98_SP_ballet_p015__b006,0,Кякштъ,high,first word of column,transcription-error,True
+N121,soft-sign,Кякшть,1903-04,Moscow,review_1903-04_MSK_ballet_p023,review_1903-04_MSK_ballet_p023__b012,33,Кякштъ,high,,transcription-error,True
+N122,suspect,Чичелова,1900-01,Moscow,review_1900-01_MSK_ballet_p007,review_1900-01_MSK_ballet_p007__b001,2047,Чичелова,high,line-break hyphen: Чиче-|лова,printed-as-transcribed,False
+N123,suspect,Гращіенко,1894-95,Moscow,review_1894-95_MSK_ballet_p006,review_1894-95_MSK_ballet_p006__b002,108,Граціенко,high,ці (not щ),transcription-error,True
+N124,soft-sign,Галать,1901-02,Moscow,review_1901-02_MSK_ballet_p026,review_1901-02_MSK_ballet_p026__b001,620,Галатъ,high,,transcription-error,True
+N125,suspect,Букина,1901-02,Moscow,review_1901-02_MSK_ballet_p003,review_1901-02_MSK_ballet_p003__b002,1355,Букина,high,,printed-as-transcribed,False
+N126,suspect,Леватъ,1899-00,SP,review_1899-00_SP_ballet_p002,review_1899-00_SP_ballet_p002__b001,54,Легатъ,high,italic caption,transcription-error,True

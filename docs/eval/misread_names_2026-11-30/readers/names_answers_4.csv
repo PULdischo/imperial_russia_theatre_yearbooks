@@ -1,0 +1,32 @@
+item,printed,confidence,note
+N004,Калининъ,high,
+N008,Курминская,high,
+N012,Ѳедоровъ,high,
+N016,Шсбергъ,medium,"line-break hyphen (Шс-/бергъ); 2nd letter prints as с with no crossbar, unlike е elsewhere in line"
+N020,Можицкая,high,
+N024,Пороховника,high,line-break hyphen (Поро-/ховника)
+N028,Ѳеоктистова,high,line-break hyphen (Ѳеокти-/стова)
+N032,Оедорова,medium,first letter prints as plain О; crossbar of Ѳ absent or extremely faint
+N036,Ѳедорова,high,
+N040,Рошъ,high,
+N044,Мендесъ,high,
+N048,Легатъ,high,italic caption
+N052,Тимоѳеева,high,
+N056,Биберъ,high,
+N060,Мордкинъ,high,
+N064,Андерсенъ,high,
+N068,Андерсенъ,high,
+N072,Шеламытовъ,high,
+N076,Ва ильевъ,medium,3rd letter not inked (gap with faint specks; space for one letter); rest clear
+N080,Друганова,high,
+N084,Дриго,high,italic caption
+N088,Ѳедоровъ,high,
+N092,Барышистовъ,high,
+N096,Никитана,high,printed with а (not и) in 6th position
+N100,Ѳедорова,high,
+N104,Пршебылецкая,high,
+N108,Шеламытовъ,high,
+N112,Кочетковская,high,
+N116,Драгушева,high,
+N120,Кякштъ,high,first word of column
+N124,Галатъ,high,

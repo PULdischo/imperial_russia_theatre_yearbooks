@@ -1,0 +1,33 @@
+item,printed,confidence,note
+S005,Аслинъ,high,final ъ clear
+S010,Легатъ,high,final ъ clear
+S015,Аслинъ,high,final ъ clear
+S020,Легатъ,high,final ъ clear; bold
+S025,Мендесъ,high,final ъ clear; bold
+S030,Легатъ,high,final ъ clear
+S035,Легатъ,high,caption-style line; final ъ clear
+S040,Легатъ,high,"split across line: Ле- / гатъ; ъ clear"
+S045,Галатъ,high,final ъ clear
+S050,Шолларъ,high,final ъ clear; bold
+S055,Легатъ,high,final ъ clear
+S060,Легатъ,high,final ъ clear
+S065,Аслинъ,high,final ъ clear
+S070,Галатъ,high,final ъ clear
+S075,Легатъ,high,final ъ clear
+S080,Легатъ,high,final ъ clear
+S085,Легатъ,high,final ъ clear
+S090,Аслинъ,high,final ъ clear
+S095,Шолларъ,high,final ъ clear
+S100,Легатъ,high,final ъ clear
+S105,Аслинъ,high,final ъ clear
+S110,Легатъ,high,final ъ clear
+S115,Легатъ,high,final ъ clear
+S120,Легатъ,high,final ъ clear
+S125,Легатъ,high,"split across line: Ле- / гатъ; ъ clear"
+S130,Легатъ,high,final ъ clear
+S135,Галатъ,high,final ъ clear; last word before page number
+S140,Легатъ,high,final ъ clear
+S145,Мендесъ,high,final ъ clear
+S150,Аслинъ,high,final ъ clear
+S155,Легатъ,high,final ъ clear
+S160,Галатъ,high,final ъ clear
