@@ -198,6 +198,18 @@ rebuilt: person mentions 22,017 (linked 20,388), review statements 2,698, dance-
 (1901-02 Moscow) counts 11 performers instead of 9. The other differing rows are the positional mention_id renumbering
 (review_mention, review_credit). Not republished (Andy).
 
+## Leftovers, 2026-11-30 (RG: "can we take care of these?")
+
+- **«Ієдоровъ 2-й» (1893-94 SP p011) and «Оёдоровъ 2-й» (1897-98 SP p026):** body text, read by Claude at full resolution
+  (`scan_crops/1893-94_SP_ballet_p011_Fedorov_2.png`, `…1897-98_SP_ballet_p026_Fedorov_2.png`). Both print **«Ѳедоровъ
+  2-й»**. Two page-scoped rules (`proposed_corrections_2.csv`, now in `review_text_corrections.csv`, 612 rows). Tested on a
+  copy (`outputs/rebuild_fedorov_2026-11-30/`), then applied: one new mention and one former tie, both → Ѳедоровъ 2-й,
+  Леонидъ Ивановичъ; nothing else changed. Linked review person mentions 20,390. Backup
+  `outputs/backups/review_fedorov_2026-11-30/`.
+- **«1-жа» (58, for «г-жа») and «65 роли» / «68 роли» (for «въ роли»):** all in **captions**, and left to the captions
+  audit (`docs/eval/captions_audit_2026-11-30/`), which is reading all 897 captions blind and corrects them through its own
+  rules. Changing caption text under it would invalidate its comparisons.
+
 ## Decisions for RG
 
 1. **DONE 2026-11-30.** Text corrections for findings 2 and 3: the 55 read misreads, each a scoped find-and-replace with an expected

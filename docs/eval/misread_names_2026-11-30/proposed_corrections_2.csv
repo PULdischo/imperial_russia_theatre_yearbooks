@@ -1,0 +1,3 @@
+find,replace,scope_page_prefix,expected,evidence
+Ієдоровъ,Ѳедоровъ,review_1893-94_SP_ballet_p011,1,"Scan-read 2026-11-30 by Claude at full resolution (printed page 241, «…Бершадскій, Ѳедоровъ 2-й, Пащенко 2-й, Понома-»): Ѳ misread in the body text. Crop docs/eval/misread_names_2026-11-30/scan_crops/1893-94_SP_ballet_p011_Fedorov_2.png. Left over from the misread-names pass (docs/eval/misread_names_2026-11-30)."
+Оёдоровъ,Ѳедоровъ,review_1897-98_SP_ballet_p026,1,"Scan-read 2026-11-30 by Claude at full resolution (printed page 262, «Печатниковъ, Ѳедоровъ 2-й, Дмитріевъ, Марты-»): Ѳ misread in the body text. Crop docs/eval/misread_names_2026-11-30/scan_crops/1897-98_SP_ballet_p026_Fedorov_2.png. Left over from the misread-names pass (docs/eval/misread_names_2026-11-30)."

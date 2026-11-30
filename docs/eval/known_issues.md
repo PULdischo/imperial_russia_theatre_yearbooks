@@ -162,7 +162,8 @@ own entry.**
   11 re-keyed rulings APPLIED 2026-11-30 (backup `outputs/backups/review_name_corrections_2026-11-30`): 187 spellings corrected
   with no link change, 55 new mentions (45 linked), one new dance. Printed variants: 22 rows + 1 ruling APPLIED 2026-11-30
   (31 new mentions, 26 linked, no existing link changed; backup `outputs/backups/review_name_variants_2026-11-30`). «Прѣсниковъ» → variant of Прѣсняковъ, applied 2026-11-30
-  (a tie between the brothers; which one is open). follow-up: caption misreads «Ієдоровъ», «1-жа», «65 роли».
+  (a tie between the brothers; which one is open). «Ієдоровъ», «Оёдоровъ» (body text) corrected 2026-11-30;
+  «1-жа», «65 роли» are captions, left to the captions audit.
 - **Review dates in the flat-top-3 face:** every date with a 5 in the 1904-05 and 1905-06 Moscow ballet reviews, compared
   with the Repertoire.
 - **«Щимана»** music credit (1900-01, «Волшебный башмачекъ»): waits on the Шиманъ identity (#133).

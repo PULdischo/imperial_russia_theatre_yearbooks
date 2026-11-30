@@ -30054,3 +30054,11 @@ outputs/rebuild_presnyakov_2026-11-30/chain.sh on a copy: 1 new person mention (
 Прѣсняковъ, Валентинъ Ивановичъ and Прѣсняковъ 2-й, Евгеній Ивановичъ); 0 other mention, statement, dance, credit or non-review-table changes.
 Promoted after backup; alignment 24,949 / 0 shift blocks; matcher on production inputs reproduces the promoted mentions; sqlite review_mention
 27,616 -> 27,617 rows.
+
+## 2026-11-30 — Two Ѳ misreads in body text corrected («Ієдоровъ», «Оёдоровъ» -> «Ѳедоровъ»)
+
+Occurrences in outputs/reviews/merged_full/review_block.csv (text and caption_text): «Ієдоровъ» 1 (review_1893-94_SP_ballet_p011), «Оёдоровъ» 1
+(review_1897-98_SP_ballet_p026); both print «Ѳедоровъ 2-й» (scan crops in docs/eval/misread_names_2026-11-30/scan_crops/). «1-жа» (58) and
+«65/68 роли» occur only in caption_text: left to the captions audit. Chain outputs/rebuild_fedorov_2026-11-30 on a copy: 1 surface corrected,
+1 tie -> linked, 1 new linked mention, both Ѳедоровъ 2-й, Леонидъ Ивановичъ; no other table changed. Applied after backup; alignment 24,949 /
+0 shift blocks; matcher on production inputs reproduces the promoted mentions; person mentions 22,019 (linked 20,390).
