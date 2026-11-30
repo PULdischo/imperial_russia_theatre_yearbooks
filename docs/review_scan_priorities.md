@@ -8,11 +8,11 @@ Built 2026-10-09 from the HathiTrust page-reading checks (`docs/eval/review_chec
 | 1 | **1903-04 SP Opera 77-106** | Vol. 14, **Princeton** | 14 of 31 pages: named dancers and balletmasters in at least seven operas; the 3 Apr, 10 Apr, 17 Apr 1904 divertissements resolved (Гельцеръ in «Конекъ-Горбунокъ», Act 4; Преображенская, Павлова 2-я, Трефилова) | on list (TO SCAN, Princeton copy) |
 | 1 | **1903-04 Moscow Opera 149-178** | Vol. 14, **Princeton** | 11 of 27 pages: 18 Oct 1903 benefit with Act 3 «Конекъ-Горбунокъ» + Act 1 «Донъ-Кихотъ» (conflicts with the Repertoire: «Алеко» vs «Моцартъ и Сальери»); Горскій's named dancers in «Добрыня Никитичъ», «Наль и Дамаянти», «Искатели жемчуга» | on list |
 | 2 | **1903-04 SP Drama 3-76** | Vol. 14, **Princeton** | 3 of 64 pages, but one is major: «Калигула», Act 5 «Вакхическій танецъ» by Кшесинская, Чумакова, Борхардтъ, Карсавина, Макарова (folio 65) | on list |
-| 1 | **1901-02 SP Opera 103-165** | Vol. 12, ILL UMich (returned) | 8 of 56 pages: ~40 named dancers in the «Демонъ» revival of 23 Feb 1902; Ширяевъ's dances in two operas; 27 Apr 1902 plain Дивертиссементъ = ballet | on list |
-| 1 | **1901-02 Moscow Opera 265-284** | Vol. 12, ILL UMich | 1 of 18 pages, but it itemizes the 20 Apr 1902 «Балетный дивертиссементъ» with named dancers and numbers (folio 283) | on list |
-| 2 | **1901-02 SP Drama 17-102** | Vol. 12, ILL UMich | 6 of 82 pages: «Сонъ въ лѣтнюю ночь» staged with ballet and Theatre School pupils (22 performances in the Repertoire), named dancers in the drama «Фаустъ» | on list |
-| 1 | **1905-06 Moscow Opera 183-208** | Vol. 16, ILL Yale (returned) | 7 of 26 pages: named dancers in «Панъ-воевода» and «Аида»; the 15 Apr 1906 «Травіата» + divertissement | on list |
-| ? | **1905-06 SP Opera 80-125** | Vol. 16, ILL Yale | **not yet checked** (on the list at RG's request; check on HathiTrust first) | on list |
+| 1 | **1901-02 SP Opera 103-165** | Vol. 12, ILL UMich (returned) | 8 of 56 pages: ~40 named dancers in the «Демонъ» revival of 23 Feb 1902; Ширяевъ's dances in two operas; 27 Apr 1902 plain Дивертиссементъ = ballet | **requested 2026-11-30** |
+| 1 | **1901-02 Moscow Opera 265-284** | Vol. 12, ILL UMich | 1 of 18 pages, but it itemizes the 20 Apr 1902 «Балетный дивертиссементъ» with named dancers and numbers (folio 283) | **requested 2026-11-30** |
+| 2 | **1901-02 SP Drama 17-102** | Vol. 12, ILL UMich | 6 of 82 pages: «Сонъ въ лѣтнюю ночь» staged with ballet and Theatre School pupils (22 performances in the Repertoire), named dancers in the drama «Фаустъ» | **requested 2026-11-30** |
+| 1 | **1905-06 Moscow Opera 183-208** | Vol. 16, ILL Yale (returned) | 7 of 26 pages: named dancers in «Панъ-воевода» and «Аида»; the 15 Apr 1906 «Травіата» + divertissement | **requested 2026-11-30** |
+| ? | **1905-06 SP Opera 80-125** | Vol. 16, ILL Yale | **not yet checked** (on the list at RG's request; check on HathiTrust first) | **requested 2026-11-30** |
 
 ## 2. Checked, no from-volume scan needed (nothing dance-related found)
 - **Moscow Drama:** 1905-06 (1 of 33 pages, only lines of *The Tempest*), 1901-02 (2 of 40, nothing real), 1903-04 (0 of 24). Skip unless something else turns up.
