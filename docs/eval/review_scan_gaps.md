@@ -96,7 +96,8 @@ double-page engraving).
 ## Consequences
 
 **One re-request, not three.** Only **1900-01 (Main vol. 11, ILL —
-UIllinois)** needs re-checking, for pages **176–177**. The UMich requests
+UIllinois)** needs re-checking, for pages **176–177**. **REQUESTED by RG,
+2026-11-30** (ILL, UIllinois); scan pp. 176–177 when the volume arrives. The UMich requests
 for 1896-97 and 1890-91 are both cancelled — in each case the pages are
 present in scans already held.
 
