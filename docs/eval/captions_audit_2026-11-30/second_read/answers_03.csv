@@ -1,0 +1,61 @@
+item,printed,confidence,note
+S0121,Сенъ-Леона).,high,caption ends here; no right context
+S0122,"Сенъ-Леона,",high,
+S0123,"Сенъ-Леона,",high,
+S0124,"Бекъ («Цыганка»,",high,"spot spans line break: Бекъ ends line 2, («Цыганка», opens line 3"
+S0125,ученики,high,
+S0126,Г.,high,caption begins «Г. Тихомировъ—въ роли Людовика»
+S0127,Сенъ-Жоржа).,high,caption ends here; no right context
+S0128,Сенъ-Жоржа).,high,caption ends here; no right context
+S0129,Сенъ-Жоржа).,high,caption ends here; no right context
+S0130,Сенъ-Жоржа).,high,caption ends here; no right context
+S0131,Сенъ-Жоржа).,medium,"caption ends here; hyphen printed short and raised, looks like a middle dot (Сенъ·Жоржа) - worn/misaligned hyphen"
+S0132,Джури—,high,dash printed attached to the name (Джури— въ роли); context shown omits the dash
+S0133,куколъ,high,
+S0134,"куколъ»,",high,
+S0135,"куколъ»,",high,
+S0136,швейцаръ –,high,word is швейцаръ (final ъ clear); followed by a short spaced dash before г. Чудиновъ; context omits dashes
+S0137,паяцъ—,high,dash attached (паяцъ—г. Литавкинъ 2-й); context omits dashes
+S0138,куколъ,high,
+S0139,"куколъ»,",high,
+S0140,Тривчикъ.,high,"bold small type, two-column layout: «Восп. Некрасова и г-жа Тривчикъ.» left, «г-жа Новикова 2-я и г-жа Ячменева 3-я.» right"
+S0141,"куколъ»,",high,
+S0142,стараго,high,
+S0143,∅,high,printed tight «балетъ М.И.Петипа)» with no spaces; nothing between И. and Петипа
+S0144,normande» 1),high,"«Paysannerie normande» on its own line, then «1) Г-жа Дюжикова.»"
+S0145,Кшесинскій 2-й—,high,dash attached at line end; context omits it
+S0146,–,medium,"short spaced dash «Иванова - брилліантъ» (sideways caption, rotated); print blurry, but a dash is clearly there"
+S0147,тканей»—,medium,"sideways caption; middle of the word lost in the gutter fold: «тк» and «ней»» visible, «тканей» fits; dash printed «—·» before декорація"
+S0148,Бекефи.,high,"sideways caption «Pas indien»— / Г. Бекефи. (dash after », context omits it)"
+S0149,художниковъ,high,к in this font has the ornate hooked form; plain к
+S0150,Перминова («Синяя,high,"spans line break: «В. Т. Перминова» is line 2, «(«Синяя борода»» opens line 3"
+S0151,Monaco»,high,
+S0152,—апоѳеозъ,high,dash printed attached between Сатурна» and апоѳеозъ; ѳ clear
+S0153,"«Менуэтъ» («Звѣзды», балетъ К. Ѳ. Вальца и И. Н. Хлюстина).",medium,"no right context given; the row of names ends at «Г. Ермолаевъ.» and is followed by the title «Менуэтъ» and the credit line. If the item asks only for text on the names row itself, the answer is ∅. In the credit, the dot after Н is blotted"
+S0154,"«Группа охотниковъ» («Звѣзды», балетъ К. Ѳ. Вальца и И. Н. Хлюстина).",medium,"no right context given; the third row of names ends at «Восп-ца Токарева.», then title «Группа охотниковъ» and the credit line. If only the names row is meant, the answer is ∅. A stray ink dot sits above the comma after Звѣзды»"
+S0155,∅,high,label printed «Г-жа Крылова 1-я.»; nothing between Крылова and 1-я
+S0156,Ѳедорова,high,initial Ѳ clear
+S0157,Восц-ца,high,"misprint, cleanly printed: ц in place of п (Восц-ца for Восп-ца); the later label on the same row has Восп-ца"
+S0158,О-Іоши,high,caption line 2: «О-Іоши и О-Тама»; capital І clear
+S0159,Труакара.,high,credit line «Рисунокъ художника Труакара.»; 5th letter is к (not в) at 8x
+S0160,(Ake-no-harou),high,on its own line under «Праздникъ весны»
+S0161,(Ake-no-harou),high,on its own line under «Праздникъ весны»
+S0162,"микало»,",medium,"printed glyph looks like л: curved left leg, no д descenders; compare the Левина caption on the same page, which prints микадо with a clear д. Either a misprint (wrong sort) or a д with broken feet; intended word микадо"
+S0163,К.,medium,"sideways credit line «Рисунокъ художника К. М. Иванова.» in heavy bold type; the bold К resembles Б, and the stop after it prints as a comma-like mark (K, M.) - likely a displaced/worn period"
+S0164,"де-Бріена («Раймонда»,",high,"spans line break: «де-Бріена» ends line 2, «(«Раймонда»,» opens the credit"
+S0165,(«Привалъ,high,«уланскаго полковника» ends line 2; credit opens «(«Привалъ кавалеріи»»
+S0166,(г-жа,high,italic small г (looks like a dotless ı with a hook) - normal italic form
+S0167,Г.,medium,"italic capital Г with a heavy left serif, can resemble Р; read as Г (the composer's initial)"
+S0168,(г-жа,high,italic г; note the line above ends «Берліоза.—» with a dash
+S0169,(г-жа,high,italic г
+S0170,Свита,medium,"no punctuation after Берліоза: line 1 ends «Г. Берліоза», line 2 begins «Свита Дидоны»"
+S0171,(г-жа,high,italic г
+S0172,"«Юдиѳъ»,",medium,"italic; final letter shows a small left spur at top, read as ъ; ѳ clear"
+S0173,Сѣрова.,high,italic ѣ clear
+S0174,Сѣровъ.,medium,italic; final letter is the italic в-like ъ form (ending «Сѣровъ.»)
+S0175,"«Юдиѳь»,",medium,"italic; final letter at 8x lacks the left top spur seen on p.197's «Юдиѳъ», so it prints as ь (cf. the right context «Юдиѳь» shown); could be a ъ with a worn spur"
+S0176,Сѣрова.,high,italic ѣ clear
+S0177,«Эгмонтъ».,high,"italic; caption 1 is the top-right one; «Эгмонтъ».» on line 2, no right context"
+S0178,«Эгмонтъ» (Маргарита,high,"italic; caption 2 bottom-left, line 2 «Эгмонтъ» (Маргарита Пармская)."
+S0179,"«Эгмонтъ», траг.",high,sideways italic caption (rotated)
+S0180,2-го,high,italic г looks like ı; «Сцена 2-го дѣйствія.»

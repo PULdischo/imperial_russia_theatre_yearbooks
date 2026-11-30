@@ -1,0 +1,23 @@
+item,printed,confidence,note
+S0361,"Карали,",high,"second а slightly weak/broken (looks like с with faint bowl), but reads Карали; comma attached"
+S0362,Охотникъ.,high,"second line of caption, alone"
+S0363,1.,high,"sideways caption; «Актъ 1, картина 1.» (numeral 1 printed, not І)"
+S0364,∅,high,nothing precedes the opening guillemet; the « is worn and prints as a dot
+S0365,—г.,high,"dash attached; г worn, its top stroke faint so it looks like ı"
+S0366,—г-жа,high,"dash attached to Хита; г worn, looks like ı"
+S0367,Актъ,high,"sideways caption; second line «Актъ II, картина 3-я.»; final ъ prints weak (looks like в/ь) but meant ъ"
+S0368,Бинтъ-Анта,high,second line «Бинтъ-Анта и Хитарисъ.»
+S0369,Бянтъ-Анта—г-жа,medium,"second letter looks like я, not и (misprint or damaged и; the same name is printed Бинтъ on p.225); г worn, looks like ı; first line has «Петипа» at line end and «А Горскаго» with no point after А"
+S0370,—г-жа Ѳедорова,high,"line reads «Эсмеральда—г-жа Ѳедорова 2.»; г worn, looks like ı"
+S0371,"предосторжность»,",high,"genuine misprint, cleanly printed: «предосторжность» (о missing after т); closing » and comma attached"
+S0372,Доберваля.,high,context shown says «предосторожность» but the print has the misprint «предосторжность»
+S0373,Доберваля.,high,
+S0374,—г-жа Ѳедорова.,high,"г worn, looks like ı"
+S0375,Консерваторію).,high,і with dot clearly printed
+S0376,"«Конекъ-Горбунокъ», бал. Ц. Пуни. Иванушка—г. Рябцевъ.",medium,"no context given, so the whole caption is transcribed; two lines: «Конекъ-Горбунокъ», бал. Ц. Пуни. / Иванушка—г. Рябцевъ. ; final ъ letters print like в and г is worn like ı (normal for this face)"
+S0377,—г.,high,"г worn, looks like ı; dash attached to Дезире"
+S0378,п.,medium,"sideways caption; a lowercase italic letter formed of two stems like ıı (shaped like italic п, not the u-shaped и used later in «и Горскаго»); likely a misprint for М.; period attached"
+S0379,п.,medium,"sideways caption; same as p.243: two-stem lowercase letter like ıı (italic п shape), not the u-shaped и; likely a misprint for М.; period attached"
+S0380,Гостиномъ дворѣ.,high,"sideways caption; italic ѣ (looks like ть), period attached; final ъ of Гостиномъ prints like в"
+S0381,Грав: М. Гескій.,low,"not a caption: page 160 has no captioned figure, only a tailpiece vignette with an engraver's signature in script under it; the surname is hard to read in the script (Гескій / Іескій); no context given"
+S0382,А. Лео.,medium,not a caption: artist's signature engraved inside the headpiece illustration above «Балетъ» (lower right of the picture); no context given

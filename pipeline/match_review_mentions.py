@@ -710,7 +710,10 @@ def theater_ok(lex, ids, text: str, end: int) -> bool:
 
 FEM_HON = {"г-жа", "г-жи", "г-жъ", "г-жею", "г-же", "восп-ца", "восп-цы",
            "уч-ца", "уч-цы", "в-ца", "в-цы", "балерина", "танцовщица"}
-MASC_HON = {"г.", "гг.", "г-нъ", "г-да", "в-къ", "уч-къ", "восп-къ"}
+# «г-да» (господа) is NOT masculine: all five in the reviews (1902-03 Moscow «Эсмеральда» captions)
+# head mixed lists («Г-да Гельцеръ, Ѳедорова 2, Домашевъ»), so a «г-да» list takes each name's
+# gender from its form. It stays a list honorific (LIST_HONORIFICS). Captions audit 2026-11-30.
+MASC_HON = {"г.", "гг.", "г-нъ", "в-къ", "уч-къ", "восп-къ"}
 PUPIL_HON = {"восп-ца", "восп-цы", "восп-къ", "уч-ца", "уч-цы", "уч-къ",
              "в-ца", "в-цы", "в-къ", "восп."}
 FEM_CANON = ("ова", "ева", "ина", "ына", "ская", "цкая", "ая", "а")

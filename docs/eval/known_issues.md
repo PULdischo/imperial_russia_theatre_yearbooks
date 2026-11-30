@@ -153,8 +153,16 @@ own entry.**
 - **Review text measured on production, 2026-11-28** (`docs/eval/review_text_measurement_2026-11-28/README.md`): body
   98.3% of words (12 gold pages), captions 93.9% (131 words only). Open from it: names misread ~3x as often as other
   words, and two (Сирышинская, Прѣсникова, 1902-03 SP p009) have no mention row at all; 18 ъ→ь name spellings (137
-  mentions, Легать 51); act/scene markers dropped at list-item ends on 1902-03 SP p009 (corpus count not done); captions never checked
-  corpus-wide (897 figure blocks).
+  mentions, Легать 51); act/scene markers dropped at list-item ends on 1902-03 SP p009 (corpus count not done). Captions:
+  now checked corpus-wide, see the next item.
+- **Captions audit, all 897 figure blocks scan-read 2026-11-30** (`docs/eval/captions_audit_2026-11-30/README.md`): 744 pages
+  read blind (1,008 printed captions), every disagreement read blind a second time. 282 confirmed corrections (278 rules, letters only) APPLIED
+  2026-11-30 with re-keyed rulings (16 person, 9 work, «La Monaco» in two files), one removed ruling and a matcher fix («г-да» is not masculine); gold caption words
+  124/128 → 128/128; backup `outputs/backups/caption_corrections_2026-11-30`. Still for RG: 90 word-level items (§2); structure (§3): review text stored as captions on 5 pages (not in the body: must be moved),
+  repeated words on 4, a caption's last line in the body on 6, the 1907-08 Нижинскій caption under its tissue guard, and
+  caption text on 7 pages that print no caption (design lettering, engraver signatures). Rescans: 1902-03 MSK p018, 1903-04
+  MSK p018 (caption lines off the scan edge). Also seen: 1902-03 MSK p002 «Самойловъ», «Востоковъ» linked to women; the
+  statement builder does not read «Имя—въ роли X» (1901-02 SP p005 Трефилова, С. Легатъ now have no statement).
 - **Misread names and ъ/ь spellings, scan-read 2026-11-30** (`docs/eval/misread_names_2026-11-30/README.md`): 126 blind
   readings. ъ/ь: all 192 occurrences read, 191 print ъ, one genuine «Шолларь» 1905-06 SP p014 ( at least 10 rulings keyed on ь surfaces); 56 misread names with the
   roster spelling in print («Леватъ» ×6 = Легатъ, «Іѳедорова» = Ѳедорова, «Сирышинская» = Спрышинская …); «Прѣсникова» printed

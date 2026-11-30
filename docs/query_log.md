@@ -30011,6 +30011,26 @@ review_mention.csv (0 differences). sqlite rebuilt: person mentions 21,986 (link
 «Танецъ Мерседесь» (review_1906-07_MSK_ballet_p004__b002) with composer «Симона»; five dances gain performers (Valse 17->19,
 Ensemble 48->49, Pas des masques 14->15, Восточная пляска женъ хана 6->7, grand Ballabile 21->22).
 
+## 2026-11-30 — Season Review figure captions: inventory and mechanical triage (captions audit, step 1)
+
+```sql
+select block_type, figure_subtype, count(*) n, count(caption_text) with_cap, count(distinct page_id) pages,
+       sum(length(caption_text)) chars
+from raw.review_block where block_type='figure' group by all;
+select mention_type, count(*) n, count(person_id)+count(work_id) linked, count(distinct block_id) blocks
+from research.review_mention m join raw.review_block b using(block_id) where b.block_type='figure' group by 1;
+select unlinked_reason, count(*) from research.review_mention m join raw.review_block b using(block_id)
+where b.block_type='figure' and person_id is null and work_id is null group by 1;
+```
+Result: 897 figure blocks with captions (plate 622, photograph 274, ornament 1) on 744 pages, 76,943 caption characters,
+seasons 1890-91 to 1907-08. Caption mentions: person 1,393 (1,315 linked, 510 blocks), work 628 (570 linked), dance_number 30,
+theater 14, role 3. Unlinked: 125 with no reason, 47 dance number, 9 unquoted word, 2 quoted non-title.
+Triage (docs/eval/captions_audit_2026-11-30/triage.py, triage.csv): compared with the three independent views
+(outputs/reviews/view_{full,2band,4band}_parsed_new, figures paired by order on the page), 268 captions agree in all three
+views and production, 202/303/124 differ in 1/2/3 views. 62 captions carry an impossible honorific (72 tokens), 64 an unlinked
+person mention; 113 captions (107 pages, 10,901 chars) have one or the other. No Latin-inside-Cyrillic or digit-inside-word
+tokens. Tiers: A 528 (hard flag, or score >= 3), B 122, C 247 (no flag of any kind). Agreement does not clear a caption.
+
 ## 2026-11-30 — Printed name variants tested on a copy (not applied)
 
 22 rows added to docs/eval/review_person_variants.csv (working tree) and 1 ruling (review_1907-08_SP_ballet_p003__b006 «Андерсена» -> unlinked,
@@ -30055,6 +30075,16 @@ outputs/rebuild_presnyakov_2026-11-30/chain.sh on a copy: 1 new person mention (
 Promoted after backup; alignment 24,949 / 0 shift blocks; matcher on production inputs reproduces the promoted mentions; sqlite review_mention
 27,616 -> 27,617 rows.
 
+## 2026-11-30 — Captions audit pilot: blind reading of batch 01 compared with production captions
+
+```sql
+select page_id, block_id, block_index, caption_text from raw.review_block
+where block_type='figure' order by page_id, block_index;
+```
+Result (docs/eval/captions_audit_2026-11-30/compare.py on readings/batch_01.jsonl): 20 pages, 333 production caption words,
+34 disagreements (honorific 12, letters 14, word 3, ъ/ь 2, extra in production 3; 8 more are reorderings only). Gold pages
+(8, 128 caption words, order-insensitive): reader 0 wrong, production 4 wrong (96.9%).
+
 ## 2026-11-30 — Two Ѳ misreads in body text corrected («Ієдоровъ», «Оёдоровъ» -> «Ѳедоровъ»)
 
 Occurrences in outputs/reviews/merged_full/review_block.csv (text and caption_text): «Ієдоровъ» 1 (review_1893-94_SP_ballet_p011), «Оёдоровъ» 1
@@ -30062,3 +30092,43 @@ Occurrences in outputs/reviews/merged_full/review_block.csv (text and caption_te
 «65/68 роли» occur only in caption_text: left to the captions audit. Chain outputs/rebuild_fedorov_2026-11-30 on a copy: 1 surface corrected,
 1 tie -> linked, 1 new linked mention, both Ѳедоровъ 2-й, Леонидъ Ивановичъ; no other table changed. Applied after backup; alignment 24,949 /
 0 shift blocks; matcher on production inputs reproduces the promoted mentions; person mentions 22,019 (linked 20,390).
+
+## 2026-11-30 — Captions audit: all 744 caption pages read blind, compared with production captions
+
+```sql
+select page_id, block_id, block_index, caption_text from raw.review_block
+where block_type='figure' order by page_id, block_index;
+select page_id, string_agg(coalesce(text,''), ' ') from raw.review_block where block_type <> 'figure' group by 1;
+```
+Result (docs/eval/captions_audit_2026-11-30/compare.py on readings/batch_01..30.jsonl): 744 of 744 pages read, 1,008 printed
+captions (970 high confidence, 37 medium, 1 low). 11,148 production caption words; 681 disagreements: letters 180,
+running_text 162 (review text stored as a caption, 9 pages; 117 of the words not in the page's body text), word 91,
+honorific 78, ъ/ь-ѣ/е-і/и-ѳ 55, missing in production 48, misfiled (caption under the neighbouring page) 41, extra in
+production 26; plus 44 reorderings and 3 case-only, not counted. Gold pages unchanged: reader 128/128, production 124/128.
+build_second_read.py: 382 masked items in 7 worksheets; 16 pages for the structural check.
+
+## 2026-11-30 — Captions audit: second reading resolved, corrections tested on a copy (not applied)
+
+No new database query: resolution reads docs/eval/captions_audit_2026-11-30/second_read/ and outputs/reviews/merged_full/review_block.csv
+(checked equal to raw.review_block: 4,729 blocks, 0 caption_text and 0 text differences). 382 items: 328 agreed against
+production, 20 agreed but marked uncertain, 12 readings disagree, 12 deletions, 10 production confirmed. 305 rules (309
+spots) tested on a copy of merged_full: 305 ok, 0 mismatches; compare.py on the copy: letter/word/honorific/ъ-ь
+disagreements 404 → 31; gold caption words 124/128 → 128/128.
+
+## 2026-11-30 — Caption corrections applied to production: checks (captions audit)
+
+```sql
+select count(*), count(person_id) from research.review_mention where mention_type='person';  -- prod before 22,019 / 20,390; after 22,048 / 20,421
+select count(*), count(work_id) from research.review_mention where mention_type='work';      -- 3,741 / 3,091 both
+select count(*), count(performer_person_id) from research.review_assertion;                  -- 2,698 / 2,541 -> 2,699 / 2,542
+select count(*) from research.review_dance;                                                  -- 928 both
+select count(*), count(performer_person_id) from research.review_dance_performer;            -- 3,150 / 3,045 both
+select count(*), count(person_id) from research.review_credit;                               -- 2,420 / 2,240 -> 2,424 / 2,246
+select page_id, block_id, block_index, caption_text from raw.review_block where block_type='figure';
+```
+Result: 278 rules (282 replacements) applied to outputs/reviews/merged_full (byte-identical to the tested copy); tested DB
+and mention CSVs promoted; alignment 24,949 / 0 shift blocks; mention diff (docs/eval/captions_audit_2026-11-30/mention_diff.csv):
+30 new person mentions, 12 link changes, 1 gone, all on corrected or «г-да» blocks. compare.py on production after: gold
+caption words 128/128 (were 124/128); letter/word/honorific/ъ-ь disagreements with the blind reading 404 -> 84.
+research_dataset.sqlite rebuilt: 35 tables; review_mention 27,618 -> 27,647, review_credit 2,420 -> 2,424,
+review_assertion 2,698 -> 2,699; nothing else changes size.

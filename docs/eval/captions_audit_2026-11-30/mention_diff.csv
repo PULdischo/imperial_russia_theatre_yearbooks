@@ -1,0 +1,44 @@
+change,block_id,type,old_surface,new_surface,old,new
+link changed,review_1893-94_SP_ballet_p001__b002,person,Леонова,Леонова,(unlinked),"Леонова 1-я, Ольга Николаевна"
+link changed,review_1897-98_SP_ballet_p023__b001,person,Иванова,Иванова,(unlinked),"Ивановъ, Константинъ Матвѣевичъ"
+gone,review_1899-00_SP_ballet_p024__b010,person,Васильева,,"Васильева, Анна Гордѣевна",
+link changed,review_1900-01_MSK_ballet_p000__b003,person,Макаровъ,Макаровъ,"Макарова 1-я, Елена Александровна",(unlinked)
+link changed,review_1899-00_SP_ballet_p036__b003,person,Легатъ,Легатъ 1-й,(unlinked),"Легатъ 1-й, Николай Густавовичъ"
+link changed,review_1900-01_SP_ballet_p029__b008,person,Легатъ 5-й,Легатъ 3-й,(unlinked),"Легатъ 2-й, Сергѣй Густавовичъ"
+link changed,review_1901-02_MSK_ballet_p008__b004,person,Николаева,Николаева,(unlinked),"Николаева 3-я, Зинаида Николаевна"
+link changed,review_1902-03_MSK_ballet_p002__b001,person,Шеншина,Шеншинъ,Шеншина,"Шеншинъ, Николай Ѳедоровичъ"
+link changed,review_1902-03_MSK_ballet_p002__b001,person,Гельцеръ,Гельцеръ,"Гельцеръ, Екатерина Васильевна",(unlinked)
+link changed,review_1902-03_MSK_ballet_p003__b003,person,Гельцеръ,Гельцеръ,"Гельцеръ, Василій Ѳедоровичъ",(unlinked)
+link changed,review_1902-03_MSK_ballet_p006__b001,person,Хомякова,Хомякова,"Хомяковъ, Василій Васильевичъ","Хомякова, Александра Петровна"
+link changed,review_1901-02_SP_ballet_p036__b002,person,Чекетти,Чекетти,(unlinked),"Чекетти, Жозефина Валентиновна"
+link changed,review_1902-03_MSK_ballet_p002__b001,person,Кузнецова,Кузнецовъ,(unlinked),"Кузнецовъ, Владиміръ Николаевичъ"
+new,review_1893-94_SP_ballet_p008__b001,person,,Шишкова,,"Шишковъ, Матвѣй Андреевичъ"
+new,review_1894-95_SP_ballet_p008__b001,person,,Іогансонъ,,"Іогансонъ, Анна Христіановна"
+new,review_1896-97_MSK_ballet_p006__b005,person,,Сенъ-Жоржа,,Сенъ-Жоржъ
+new,review_1896-97_MSK_ballet_p014__b004,person,,Тривчикъ,,"Тривчикъ, Анна Моисеевна"
+new,review_1896-97_SP_ballet_p018__b008,person,,Бекефи,,"Бекефи, Альфредъ Ѳедоровичъ"
+new,review_1899-00_SP_ballet_p004__b001,person,,Дриго,,"Дриго, Ричардъ Евгеніевичъ"
+new,review_1899-00_SP_ballet_p016__b003,person,,Дриго,,"Дриго, Ричардъ Евгеніевичъ"
+new,review_1899-00_SP_ballet_p017__b004,person,,Легатъ 1-й,,"Легатъ 1-й, Николай Густавовичъ"
+new,review_1899-00_SP_ballet_p026__b005,person,,Дриго,,"Дриго, Ричардъ Евгеніевичъ"
+new,review_1899-00_SP_ballet_p035__b008,person,,Дриго,,"Дриго, Ричардъ Евгеніевичъ"
+new,review_1899-00_SP_ballet_p036__b003,person,,Дриго,,"Дриго, Ричардъ Евгеніевичъ"
+new,review_1900-01_MSK_ballet_p000__b003,person,,Остроградскій,,"Остроградскій, Ѳедоръ Дмитріевичъ"
+new,review_1900-01_SP_ballet_p020__b004,person,,Легатъ 3-й,,"Легатъ 2-й, Сергѣй Густавовичъ"
+new,review_1900-01_SP_ballet_p027__b002,person,,Легатъ 3-й,,"Легатъ 2-й, Сергѣй Густавовичъ"
+new,review_1900-01_SP_ballet_p030__b002,person,,Сенъ-Жоржа,,Сенъ-Жоржъ
+new,review_1900-01_SP_ballet_p035__b003,person,,Легатъ 1-й,,"Легатъ 1-й, Николай Густавовичъ"
+new,review_1901-02_SP_ballet_p003__b003,person,,Гавликовскій,,"Гавликовскій, Николай Людвиговичъ"
+new,review_1901-02_SP_ballet_p008__b003,person,,Пуни,,"Пуни, Ц."
+new,review_1901-02_SP_ballet_p009__b002,person,,Дриго,,"Дриго, Ричардъ Евгеніевичъ"
+new,review_1901-02_SP_ballet_p027__b003,person,,Крозе,,"Крозе, Г."
+new,review_1901-02_SP_ballet_p029__b002,person,,Сенъ-Санса,,"Сенъ-Сансъ, К."
+new,review_1901-02_SP_ballet_p033__b002,person,,Сенъ-Санса,,"Сенъ-Сансъ, К."
+new,review_1902-03_MSK_ballet_p002__b001,person,,Домашевъ,,"Домашевъ, Николай Петровичъ"
+new,review_1902-03_MSK_ballet_p006__b001,person,,Рябцовъ,,"Рябцовъ, Владиміръ Александровичъ"
+new,review_1902-03_MSK_ballet_p006__b001,person,,Ширяевъ,,"Ширяевъ, Сергѣй Яковлевичъ"
+new,review_1902-03_MSK_ballet_p006__b001,person,,Шеншинъ,,"Шеншинъ, Николай Ѳедоровичъ"
+new,review_1902-03_MSK_ballet_p002__b001,person,,Грекова,,(unlinked)
+new,review_1902-03_MSK_ballet_p006__b001,person,,Бакинъ,,(unlinked)
+new,review_1902-03_SP_ballet_p010__b001,person,,Нюитера,,"Нюитеръ, Ш."
+new,review_1905-06_MSK_ballet_p021__b002,person,,Доберваля,,Доберваль

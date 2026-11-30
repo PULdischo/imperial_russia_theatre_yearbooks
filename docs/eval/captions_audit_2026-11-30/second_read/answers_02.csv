@@ -1,0 +1,61 @@
+item,printed,confidence,note
+S0061,-,high,short hyphen with spaces either side (Фигнеръ - въ)
+S0062,Масканьи).,medium,"final и worn/broken: its left stroke is faint, so it looks like ьл or ья; meant to be и (cf. Масканьи on p.206)"
+S0063,передъ,high,
+S0064,Сенъ-Леона).,high,
+S0065,Сенъ-Леона—,high,"dash at line end, then «Конекъ-горбунокъ». on next line"
+S0066,Г-жа,high,Г slightly blotted (looks a bit like Ƒ/F) but is Г
+S0067,(Иласъ).,high,
+S0068,(Амуръ).,high,
+S0069,"Сандрильоны («Сандрильона»,",high,"print has Сандрильоны / «Сандрильона», not Золушка; dash printed Леньяни—въ (context omits it)"
+S0070,Сандрильоны,high,
+S0071,Шишкова,high,"line ends Шишкова, no punctuation; next line («Золушка»"
+S0072,Лидіи,high,
+S0073,Шишкова.,high,bold credit line
+S0074,Польское посольство. Рисунокъ художника Ѳ. С. Козачинскаго.,low,"context empty, so unclear what spot is meant. Fold-out page set sideways, two captions on the top edge. Caption 1 (left when upright): «Польское посольство.» with its credit line almost lost in the binding fold; I read it as the same credit as caption 2. Caption 2: «Московское посольство. Рисунокъ художника Ѳ. С. Козачинскаго.» (clear). The scan also carries body text (cast list) between the drawings"
+S0075,∅,high,credit line reads «Рисунокъ академика М. И. Бочарова.» directly
+S0076,Первухина.,high,
+S0077,"Сенъ-Леона,",high,
+S0078,"Сенъ-Леона,",high,
+S0079,∅,high,credit line reads «Съ фотографіи А. Ренца и Ф. Шрадера.» directly
+S0080,К.,high,
+S0081,Ѳивахъ,high,"initial is Ѳ (crossbar visible), not О; dash follows (Ѳивахъ—декорація)"
+S0084,(Амнерисъ).,high,
+S0085,Пикалуга,high,
+S0086,(Амонасро).,high,
+S0082,Изиды,medium,"word mostly hidden by a binding stitch/hole in the gutter; only the top of И and the ending -ды visible, then dash (Изиды—декорація). Изиды read from the visible ending and the following context"
+S0083,"Бочарова («Аида»,",high,"Б of Бочарова partly lost in the gutter; line ends Бочарова with no punctuation, next line («Аида»,"
+S0087,"Андреева («Аида»,",high,"line ends Андреева with no punctuation; next line («Аида»,"
+S0088,находящимся,high,
+S0089,(Куикли).,high,
+S0090,(Мэгъ Пэджъ).,high,"top bar of П in Пэджъ faint, looks like Il; meant to be П"
+S0091,∅,high,label is «Г-жа Михайлова» over «(Наннетта).»: nothing between
+S0092,Первухина.,high,
+S0093,Первухина.,high,
+S0094,Первухина.,high,
+S0095,Лютке-Майера,high,"line ends here, no punctuation; next line («Черное домино»"
+S0096,картинъ,high,
+S0097,Даніила,high,і in Даніила clear
+S0098,Николая,high,line break after Николая; Редрикова on next line
+S0099,"(«Тушинцы»,",medium,"a small brownish mark under the ш makes it look like щ (Тущинцы); it looks like a paper speck rather than ink, so read as ш"
+S0100,Первухина.,high,
+S0101,Аксэна—,high,printed Аксэна—въ (dash attached)
+S0102,Сенъ-Леона).,high,on its own third line
+S0103,Іогансонъ—,high,"Іогансонъ with initial І; dash attached at line end, Аврора next line"
+S0104,Бочарова («Лебединое,high,"line ends М. И.; Бочарова alone on next line, no punctuation; then («Лебединое озеро»"
+S0105,1-й. 2.,high,printed «г. Кшесинскій 1-й.» then item number «2.» before «Danse Espagnole» (1 in old-style figure)
+S0106,Ширяевъ. 3.,high,item number 3. follows
+S0107,Пантелеевъ. 4.,high,item number 4. follows
+S0108,Бекефи.,high,
+S0109,—свояченица,high,printed Каменская—свояченица (dash attached both sides)
+S0110,Чупрынниковъ—,high,printed Чупрынниковъ—Левко
+S0111,"Ламбина («Дубровскій»,",high,"line ends Ламбина with no punctuation; next line («Дубровскій»,"
+S0112,∅,high,credit line reads «Рисунокъ художника П. Б. Ламбина.» directly
+S0113,"Ламбина («Дубровскій»,",high,"line ends Ламбина with no punctuation; next line («Дубровскій»,"
+S0114,Корякинъ—,high,printed Корякинъ—въ
+S0115,«Контредансъ» г-жа,medium,"context starts at the masked spot, so the spot is the caption opening: centred title line «Контредансъ» then line 2 begins lowercase «г-жа Аистова». If only the line-2 word is meant: г-жа (lowercase г)"
+S0116,"Пантелеевъ («Дубровскій»,",high,"line ends Пантелеевъ with no punctuation; next line («Дубровскій»,"
+S0117,Джури—,high,printed Джури—въ
+S0118,"Вальца («Даита»,",high,"line ends Вальца with no punctuation; next line («Даита»,"
+S0119,Сенъ-Леона,high,"no comma printed after Леона (a wider space only), then 2-я"
+S0120,Сенъ-Леона).,high,on its own third line

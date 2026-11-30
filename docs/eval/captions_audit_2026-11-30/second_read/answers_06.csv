@@ -1,0 +1,61 @@
+item,printed,confidence,note
+S0301,г-жа,high,italic caption; printed «Преображенская—въ роли»
+S0302,"Бардье,",medium,"italic; 4th letter's ascender curls left (д, not б) at 12x: apparent misprint for Барбье (p021 prints Барбье)"
+S0303,"«Жавотта»,",high,"caption opens «Жавотта», бал. Крозе"
+S0304,"Крозе,",high,italic з clear
+S0305,Сенъ-Санса.,high,"final point printed small/low, read as period"
+S0306,Сенъ-Санса.,high,
+S0307,Сенъ-Санса.,high,
+S0308,г-жа,high,
+S0309,"„Эсмеральда“,",high,sideways caption (reads bottom-to-top); opening quote is low „
+S0310,Актъ,high,
+S0311,"Г-да Шеншинъ,",high,"Ш, not Щ"
+S0312,"Домашевъ,",high,
+S0313,"Никитинъ, Кузнецовъ, Тарасовъ, Рябцовъ,",high,four names end line 2; Самойловъ begins line 3
+S0314,"Грекова, Орловъ, Востоковъ,",high,
+S0315,Ѳедорова,high,"Ѳ with horizontal bar through oval, not О"
+S0316,"„Эсмеральда“,",high,sideways caption
+S0317,"Рябцовъ, Орловъ, Ширяевъ,",high,
+S0318,"Бакинъ, Шеншинъ,",high,
+S0319,"„Эсмеральда“, балетъ.",high,whole first line of sideways caption
+S0320,(г-нъ,high,
+S0321,г-жи,high,
+S0322,Ѳедорова,low,"line 2 of the sideways caption is cut by the scan edge: only tops of tall letters show at its start (oval, д, 2), so Ѳ vs О cannot be seen and a lowercase-only word (e.g. г-жи) before it could be hidden; reading inferred"
+S0323,"Другашева,",medium,"lower part of letters cut by scan edge; Д, р-descender and word shape consistent with Другашева"
+S0324,(г-да,high,no closing parenthesis printed: line ends «Павлова.»
+S0325,Сѣрова.,high,italic ѣ (tall ascender with crossbar)
+S0326,Сѣрова.,high,sideways caption; italic ѣ
+S0327,Сѣрова.,high,italic ѣ
+S0328,(г-жа,high,
+S0329,(г-жа,high,
+S0330,"„Ручей“,",high,sideways caption
+S0331,соч. Нюитера,high,
+S0332,Папаянъ.,high,"caption 3 in reading order (Куза, Панина, Папаянъ, Куза и Панина); period printed after the name"
+S0333,"„Сервилія“,",high,caption 3 (after the two Менада captions)
+S0334,Аллегри.,high,sideways caption; line ends here
+S0335,(г-жа,high,
+S0336,гостинница,high,sideways caption; double н as printed
+S0337,(г-нъ,high,caption 2 = lower-left photo
+S0338,(г-нъ,high,caption 1 = upper-right photo
+S0339,(г-нъ,high,caption 2 = lower-right photo
+S0340,(г-нъ,high,caption 1 = upper-left photo
+S0341,(г-нъ,high,
+S0342,(г-нъ,high,
+S0343,(г-нъ,high,
+S0344,(г-жа,high,caption 2 = lower-right photo
+S0345,(г-жа,high,caption 1 = upper-left photo
+S0346,(г-нъ,high,
+S0347,∅,high,"line runs «Актъ I, картина 1-я.»; nothing between Актъ and I"
+S0348,∅,high,line runs «картина 1-я.»
+S0349,Ѳедорова,high,"Ѳ with bar; printed «2 я.» with space, no hyphen visible"
+S0350,и,medium,"printed «Гопакъ—г. Шокоровъ и г-жа» (dash after Гопакъ, not in shown context); bold italic и, could be taken for н at low resolution; hyphen in г-жа printed as a dot"
+S0351,балетъ.,medium,"second letter prints as a closed round o-shape (looks like «болетъ.»); taken as worn/filled-in а, but could be a misprint о"
+S0352,карт.,high,"sideways caption; line «Актъ II, карт. II.»"
+S0353,карт. II.,medium,"sideways caption; numeral after карт. has its first stroke broken/faint (shows as a small mark then I), read as II"
+S0354,—г-жа,high,"printed «Рыбка—г-жа Гельцеръ.» with em dash, no space; г printed like ı (worn)"
+S0355,I.,high,roman upright caption «О. I. Преображенская.»
+S0356,1,high,sideways caption; Arabic 1 before «картины» (act numeral is Roman I)
+S0357,Я.,high,
+S0358,(г-жа,high,г printed like ı (worn)
+S0359,Я.,high,sideways caption
+S0360,(г-жа Галатъ).,high,whole second line after «лучъ»

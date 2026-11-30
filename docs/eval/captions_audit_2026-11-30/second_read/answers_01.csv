@@ -1,0 +1,61 @@
+item,printed,confidence,note
+S0001,"Подводное царство, декорація К. Ѳ. Вальца",medium,left context empty: spot is the whole first caption line (sideways caption); Ѳ printed as Ѳ
+S0002,∅,high,caption ends at «4-я).»; nothing follows
+S0003,Фауста,high,printed «Г-нъ Михайловъ—въ роли Фауста» (dash after name)
+S0004,Ш.,high,
+S0005,Фриде,high,"printed «Г-жа Фриде—въ роли Зибеля»; final е slightly worn (crossbar faint), reads е"
+S0006,(«Ученыя,high,"line break after «Филаминты»; printed «(«Ученыя женщины»», plain е in Ученыя"
+S0007,Гостинная,high,"first word of caption (left context empty); с partly broken (looks like «Го:тинная»), double н clearly printed"
+S0008,"Фамусова,",high,
+S0009,Сѣни,high,first word of caption (left context empty)
+S0010,жмурки («Спящая,high,line break after «жмурки»; second line begins «(«Спящая красавица»»
+S0011,Аврора («Спящая,high,line break after «Аврора»; second line begins «(«Спящая красавица»»
+S0012,Бекефи,high,printed «г. Бекефи—въ роляхъ»
+S0013,Шествіе волшебныхъ сказокъ:,low,"no context shown; fold-out spread (sideways) with heading «Шествіе волшебныхъ сказокъ:» followed by a numbered list of 18 tales (1. Синяя борода и его жена. … 18. Фея Сирени, которую несутъ четыре большихъ генія.); item 10 lost in the gutter. Gave the heading; if the caption is meant to include the list, it runs on as above"
+S0014,Сарабанда («Спящая,high,first word of caption (left context empty); line break after «Сарабанда»
+S0015,Гг.,high,first word of caption (left context empty)
+S0016,"Путивля,",medium,worn type: П lacks its top bar (looks like «II») and т looks like г («IIугивля»); intended Путивля
+S0017,Ярославна («Князь,high,line break after «Ярославна»
+S0018,"(«Ненюфаръ»,",high,line break after «Бочарова»
+S0019,"(«Ненюфаръ»,",high,line break after «Франца»
+S0020,"(«Ненюфаръ»,",high,line break after «ненюфара»
+S0021,Ш.,high,sideways caption
+S0022,Ш.,high,sideways caption
+S0023,"Лѣсъ,",high,first word of caption (left context empty)
+S0024,"(«Калькабрино»,",high,line break after «Бочарова»
+S0025,драма).,high,"caption's last line; «Danemark»,» ends the line before"
+S0026,Легоеза,high,line break after «Легоеза»; next line «(«Le Flibustier»» (b looks broken: «Fliьustier»)
+S0027,Фабіенны,high,і (dotted) printed
+S0028,Жумаръ—,medium,printed «г. Жумаръ—въ роляхъ»; dash attached; give «Жумаръ» if dash is treated separately
+S0029,"(«Thermidcr»,",medium,"line break after «Лабюссьера»; the o of Thermidor is broken/printed like c («Thermidcr»), intended «Thermidor»; i also looks dotless"
+S0030,«L Enfant,high,no apostrophe visible between L and Enfant (just a space); intended «L'Enfant»
+S0031,Аспиччіи,high,line break after it
+S0032,Сенъ-Жоржа,high,
+S0033,Сенъ-Жоржа,medium,"hyphen very faint (only a tiny speck between Сенъ and Жоржа, could read as «Сенъ Жоржа»); first «Дочь» has no opening ( on this caption"
+S0034,"Кандавлъ»,",high,
+S0035,Сенъ-Жоржа,high,
+S0036,"Кандавлъ»,",high,
+S0037,Сень-Жоржа,medium,"worn/blurred type in this line (е and о look broken: «Сєнь-Жэржа»); fourth letter looks like ь (no ъ flag, unlike «балетъ» beside it)"
+S0038,Сенъ-Жоржа,high,
+S0039,Сенъ-Жоржа,high,sideways caption
+S0040,И.,high,
+S0041,де,high,line break after «Феба»; «де Шатопера» on its own line
+S0042,картинъ,medium,worn/broken н: the letter before ъ looks like ь («картиьъ»); intended картинъ
+S0043,фееріи,medium,printed with dotted і before final и (Cyrillic U+0456): «феерія» genitive spelled фееріи
+S0044,Сенъ-Леона).,high,second caption line of the Калмыкова caption; ends the caption
+S0045,Г жа,medium,first word(s) of caption (left context empty); no hyphen visible between Г and жа (space only); intended «Г-жа»
+S0046,—Люсьенъ д’Эрвильи.,high,printed «г. Гердтъ—Люсьенъ д’Эрвильи.» ends the caption; dash attached to Гердтъ
+S0047,"(«Щелкунчикъ»,",high,sideways caption; line break after «Иванова»
+S0048,феи,medium,"second letter looks like с (crossbar of е missing: «фси»); worn type or misprint, intended феи"
+S0049,"(«Млада»,",high,sideways caption; line break after «Бочарова»
+S0050,Маттэ.,high,caption's last word; printed with э (not е)
+S0051,царицы,high,sideways caption
+S0052,Римскаго-Корсакова).,medium,"diagonal caption; hyphen printed raised, looks like a middle dot («Римскаго·Корсакова»); caption ends here"
+S0053,Филиппьевны,high,line break after it
+S0054,Наины—,medium,"sideways caption; printed «Наины—декорація», dash attached; give «Наины» if dash treated separately"
+S0059,"Г. Яковлевъ—въ роли Роберта, герцога Бургундскаго",medium,left context empty; spot is the whole first caption line
+S0060,Эбнъ-Хакіа,high,"line break after it; a small mark above-left of Э (looks like an apostrophe/accent: «'Эбнъ»), probably a speck"
+S0055,"—Ратмиръ,",high,"printed «г-жа Славина—Ратмиръ,»; the shown context drops the dashes between names and roles, so the spot is «Ратмиръ,» plus the dash"
+S0056,"Корякинъ—Свѣтозаръ,",medium,"printed «г. Корякинъ--Свѣтозаръ,» (dash appears as two short hyphens, broken/spaced rule); context drops dashes, so the spot is «Корякинъ Свѣтозаръ,»"
+S0057,Угриновичъ—,high,"printed «г. Угриновичъ—Баянъ,»; context drops the dash"
+S0058,—Наина.,high,printed «г-жа Пильцъ—Наина.»; context drops the dash

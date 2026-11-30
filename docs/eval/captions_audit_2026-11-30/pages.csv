@@ -1,0 +1,745 @@
+page_id,prod_captions,read_captions,words,disagreements,confidence,page_note
+review_1890-91_MSK_ballet_p000,1,1,3,0,high,
+review_1890-91_MSK_ballet_p001,1,1,18,0,high,
+review_1890-91_MSK_ballet_p002,1,1,7,0,high,
+review_1890-91_MSK_ballet_p003,1,1,18,2,high,
+review_1890-91_MSK_ballet_p004,1,0,21,21,,"No caption on this page: the figure (ship in a circle with seaweed) is an uncaptioned vignette set into the text. Two small monograms in the drawing: one like «ЯТ» right of the ship, and a looped mark like «Ф»/«Ѳ» at lower left of the seaweed; neither is caption text."
+review_1890-91_MSK_ballet_p005,2,2,36,0,high,
+review_1890-91_SP_all_p002,2,2,18,1,high,
+review_1890-91_SP_all_p003,1,1,15,0,high,
+review_1890-91_SP_all_p004,1,1,15,1,high,
+review_1890-91_SP_all_p005,1,1,17,0,high,
+review_1890-91_SP_all_p006,2,2,18,1,high,
+review_1890-91_SP_all_p007,1,1,15,0,high,
+review_1890-91_SP_all_p008,1,1,15,0,high,
+review_1890-91_SP_all_p009,1,1,16,0,high,
+review_1890-91_SP_all_p010,2,2,21,1,high,
+review_1890-91_SP_all_p011,1,1,20,2,high,
+review_1890-91_SP_all_p012,1,1,18,1,high,
+review_1890-91_SP_all_p013,1,1,10,0,high,
+review_1890-91_SP_all_p014,1,1,12,1,high,
+review_1890-91_SP_all_p015,1,1,11,0,high,
+review_1890-91_SP_all_p016,1,1,11,0,high,
+review_1890-91_SP_all_p017,1,1,20,0,high,
+review_1890-91_SP_all_p019,1,1,11,0,high,
+review_1890-91_SP_all_p020,1,1,11,1,high,
+review_1890-91_SP_all_p021,1,1,12,0,high,
+review_1890-91_SP_all_p023,1,1,19,0,high,
+review_1890-91_SP_all_p024,2,2,24,0,high,Lower drawing has a small pen monogram at its lower left (looks like an «Л» with a flourish); not legible as a name.
+review_1890-91_SP_all_p025,1,1,19,0,high,"Signature inside the picture is the designer's hand, roughly «М. Шишк…», with a date «18[?]9» below; a separate engraver's monogram sits in the corner."
+review_1890-91_SP_all_p026,1,1,19,1,high,
+review_1890-91_SP_all_p027,1,1,2,1,high,Printed page number not visible on this spread (pp. 146-147). The whole legend is treated as one caption.
+review_1890-91_SP_all_p028,1,1,10,0,high,
+review_1890-91_SP_all_p029,1,1,6,1,high,
+review_1890-91_SP_all_p030,1,1,17,0,high,
+review_1890-91_SP_all_p031,1,1,15,1,high,
+review_1890-91_SP_all_p032,1,1,17,0,high,"A small mark («А»?) in the upper right corner inside the plate, probably an engraver's monogram; not read."
+review_1890-91_SP_all_p033,1,1,17,0,high,Small «А»-like monogram in the upper right corner inside the plate; not read as caption.
+review_1890-91_SP_all_p034,1,1,11,0,high,
+review_1890-91_SP_all_p035,1,1,17,0,high,"Signature number «10» at foot of page right (printer's sheet mark), not caption."
+review_1890-91_SP_all_p036,1,1,8,0,high,A small scribbled signature at the lower left inside the drawing; not legible.
+review_1890-91_SP_all_p037,2,2,19,0,high,
+review_1890-91_SP_all_p038,1,1,18,0,high,
+review_1890-91_SP_all_p039,1,1,11,0,high,
+review_1890-91_SP_all_p040,1,1,18,1,medium,
+review_1890-91_SP_all_p041,1,1,8,1,high,Small monogram at the lower left of the drawing; not read.
+review_1890-91_SP_all_p043,1,1,12,1,high,
+review_1890-91_SP_all_p044,1,1,11,1,high,Small studio/engraver mark at the lower left inside the photograph; not read.
+review_1890-91_SP_all_p045,1,1,11,1,high,
+review_1890-91_SP_all_p046,1,1,11,0,high,
+review_1890-91_SP_all_p047,1,1,11,0,high,Studio monogram at lower right inside the photograph; not read.
+review_1890-91_SP_all_p048,1,1,20,0,high,Studio monogram at lower left inside the photograph; not read.
+review_1890-91_SP_all_p049,1,1,15,0,high,
+review_1890-91_SP_all_p050,2,2,31,0,high,
+review_1890-91_SP_all_p051,1,1,16,0,high,
+review_1890-91_SP_all_p052,1,1,17,0,high,
+review_1890-91_SP_all_p054,1,1,11,0,high,
+review_1890-91_SP_all_p056,1,1,17,0,high,
+review_1890-91_SP_all_p057,2,2,24,0,high,a small handwritten artist's monogram appears in the lower-left corner of the lower drawing (not read)
+review_1890-91_SP_all_p058,1,1,17,0,high,
+review_1890-91_SP_all_p059,1,1,10,0,high,"handwritten monogram «С.» (the С-monogram of Соломко, cf. p071) in the drawing, lower right; not caption text"
+review_1890-91_SP_all_p061,1,1,12,0,high,
+review_1890-91_SP_all_p062,1,1,14,0,high,
+review_1890-91_SP_all_p063,2,2,24,0,high,
+review_1890-91_SP_all_p064,1,1,24,1,high,
+review_1890-91_SP_all_p065,2,2,31,0,high,
+review_1890-91_SP_all_p066,1,1,18,0,high,"handwritten signature inside the drawing, lower left: «Шишковъ 1890-1?» (last characters unclear)"
+review_1890-91_SP_all_p067,1,1,17,0,high,
+review_1890-91_SP_all_p068,1,1,16,1,high,
+review_1890-91_SP_all_p071,1,0,56,56,,"no printed caption on this page: the large drawing (smugglers in a mountain landscape) is set into the running text with no title line. Only text inside the picture: the artist's signature «Соломко 91» with a С-monogram, lower left, and the letters «K.H.D.» on a sign within the scene. Packet expected 1 captioned plate."
+review_1890-91_SP_all_p073,1,1,17,2,high,
+review_1890-91_SP_all_p075,1,1,19,0,high,
+review_1890-91_SP_all_p076,1,1,10,1,high,
+review_1890-91_SP_all_p077,2,2,28,1,high,small photographer's monogram in the lower right corner of the upper photograph (not read)
+review_1890-91_SP_all_p078,2,2,18,1,high,small photographer's monogram in the lower left corner of the upper photograph (not read)
+review_1890-91_SP_all_p079,1,1,12,0,high,"handwritten С-monogram (Соломко) in the drawing, lower left, and a small monogram lower right; not caption text"
+review_1890-91_SP_all_p080,2,2,25,2,"high,medium",small photographer's monogram in the lower right corner of the photograph (not read)
+review_1890-91_SP_all_p081,1,1,5,1,high,Artist's signature inside the drawing at lower left is a scrawled hand signature (crop in work/batch_05/review_1890-91_SP_all_p081__sig2.png); first initial uncertain.
+review_1891-92_MSK_ballet_p000,1,1,9,0,high,
+review_1891-92_MSK_ballet_p001,1,1,15,2,high,
+review_1891-92_MSK_ballet_p002,1,1,16,0,high,
+review_1891-92_MSK_ballet_p003,1,1,11,1,high,
+review_1891-92_MSK_ballet_p004,2,2,27,0,high,
+review_1891-92_MSK_ballet_p005,1,1,9,0,high,
+review_1891-92_SP_ballet_p002,1,1,20,0,high,
+review_1891-92_SP_ballet_p003,1,1,14,1,high,
+review_1891-92_SP_ballet_p004,1,1,14,1,high,
+review_1891-92_SP_ballet_p005,1,1,13,2,medium,
+review_1891-92_SP_ballet_p006,1,1,18,1,high,
+review_1891-92_SP_ballet_p007,1,1,18,2,high,
+review_1891-92_SP_ballet_p009,1,1,22,0,high,Small illegible scrawled signature inside the plate at its lower-left corner (bottom of the page in reading orientation); not read.
+review_1891-92_SP_ballet_p012,1,1,4,0,high,
+review_1891-92_SP_ballet_p013,1,1,13,0,high,
+review_1891-92_SP_ballet_p014,1,1,8,0,high,
+review_1891-92_SP_ballet_p015,1,1,13,0,high,
+review_1891-92_SP_ballet_p016,1,1,9,0,high,A small signature inside the drawing at lower right was not read.
+review_1892-93_MSK_ballet_p001,2,2,23,1,high,Neither plate is sideways.
+review_1892-93_MSK_ballet_p002,2,2,23,0,high,
+review_1892-93_MSK_ballet_p003,1,1,14,2,high,
+review_1892-93_MSK_ballet_p004,1,1,11,0,high,
+review_1892-93_MSK_ballet_p005,2,2,22,0,high,
+review_1892-93_MSK_ballet_p006,1,1,12,0,high,
+review_1892-93_MSK_ballet_p007,2,2,20,1,high,
+review_1892-93_MSK_ballet_p008,1,1,13,0,high,"Small monogram signature at lower left of the plate, not read."
+review_1892-93_MSK_ballet_p009,1,1,44,41,high,
+review_1892-93_MSK_ballet_p010,1,1,8,0,high,"Decorative hand-lettered title «Робертъ и Бертрамъ» drawn inside the picture at top; treated as part of the drawing, not caption."
+review_1892-93_SP_ballet_p001,1,1,17,0,high,
+review_1892-93_SP_ballet_p002,1,1,15,1,high,
+review_1892-93_SP_ballet_p003,1,1,11,0,high,
+review_1892-93_SP_ballet_p004,1,1,15,0,high,
+review_1892-93_SP_ballet_p005,1,1,22,2,medium,Scan is a two-page spread (224-225).
+review_1892-93_SP_ballet_p006,1,1,12,0,high,
+review_1892-93_SP_ballet_p007,1,1,17,1,high,
+review_1892-93_SP_ballet_p008,1,1,9,0,high,
+review_1892-93_SP_ballet_p009,1,1,5,0,high,
+review_1892-93_SP_ballet_p011,1,1,7,0,high,
+review_1892-93_SP_ballet_p012,1,1,15,0,high,
+review_1892-93_SP_ballet_p013,2,2,19,1,high,
+review_1892-93_SP_ballet_p014,1,1,17,0,medium,
+review_1892-93_SP_ballet_p016,1,1,15,0,high,
+review_1892-93_SP_ballet_p017,1,1,9,0,high,
+review_1892-93_SP_ballet_p018,1,1,5,0,high,
+review_1892-93_SP_opera_p001,1,1,9,0,high,
+review_1892-93_SP_opera_p002,1,1,14,0,high,
+review_1892-93_SP_opera_p004,1,1,9,0,high,
+review_1892-93_SP_opera_p005,1,1,9,0,high,
+review_1892-93_SP_opera_p006,1,1,19,0,high,
+review_1892-93_SP_opera_p007,1,1,11,0,high,
+review_1892-93_SP_opera_p008,1,1,11,0,high,
+review_1892-93_SP_opera_p009,1,1,14,0,high,
+review_1892-93_SP_opera_p010,1,1,19,1,high,
+review_1892-93_SP_opera_p011,1,1,19,0,high,
+review_1892-93_SP_opera_p013,1,1,20,1,high,
+review_1892-93_SP_opera_p015,1,1,18,1,high,
+review_1892-93_SP_opera_p016,1,1,12,0,high,
+review_1892-93_SP_opera_p017,1,1,18,0,high,
+review_1892-93_SP_opera_p018,1,1,26,1,high,"caption is diagonal, not sideways at 90°"
+review_1892-93_SP_opera_p019,1,1,11,0,high,
+review_1892-93_SP_opera_p020,1,1,21,0,high,
+review_1892-93_SP_opera_p021,1,1,12,0,high,
+review_1892-93_SP_opera_p022,1,1,19,0,high,small illegible signature at lower left inside the picture
+review_1892-93_SP_opera_p023,1,1,20,1,high,
+review_1892-93_SP_opera_p024,1,1,16,0,high,
+review_1892-93_SP_opera_p025,1,1,17,0,high,
+review_1892-93_SP_opera_p026,1,1,16,0,high,
+review_1892-93_SP_opera_p027,2,2,26,0,high,
+review_1892-93_SP_opera_p028,1,1,15,0,high,"a vertical script signature at lower left inside the picture, not legible at this size"
+review_1892-93_SP_opera_p029,1,1,18,0,medium,small illegible signature at lower left inside the frame
+review_1892-93_SP_opera_p030,1,1,16,0,high,
+review_1892-93_SP_opera_p031,1,1,12,0,high,
+review_1892-93_SP_opera_p032,1,1,12,0,high,
+review_1892-93_SP_opera_p033,1,1,19,1,high,script signature at lower left inside the picture ([?И. Андреевъ]) and a small monogram at lower right; not legible enough to quote
+review_1892-93_SP_opera_p034,1,1,19,0,high,"small signature at lower left inside the picture, not legible"
+review_1892-93_SP_opera_p035,1,1,36,5,high,credit line included as last caption line per coordinator's instruction
+review_1892-93_SP_opera_p037,1,1,17,0,high,
+review_1892-93_SP_opera_p039,1,1,17,0,high,
+review_1892-93_SP_opera_p040,1,1,5,7,high,
+review_1892-93_SP_opera_p041,1,1,15,0,high,
+review_1892-93_SP_opera_p042,1,1,11,0,high,
+review_1892-93_SP_opera_p043,1,1,12,1,high,
+review_1892-93_SP_opera_p045,1,1,11,1,high,
+review_1892-93_SP_opera_p046,1,1,10,0,high,
+review_1892-93_SP_opera_p047,1,1,10,1,high,
+review_1892-93_SP_opera_p048,1,1,10,0,high,
+review_1892-93_SP_opera_p049,1,1,14,0,high,
+review_1892-93_SP_opera_p050,2,2,22,0,high,
+review_1892-93_SP_opera_p051,1,1,9,0,high,
+review_1892-93_SP_opera_p052,1,1,23,0,high,
+review_1892-93_SP_opera_p054,1,1,17,0,high,
+review_1892-93_SP_opera_p055,1,1,15,1,high,
+review_1892-93_SP_opera_p056,1,1,15,0,high,
+review_1893-94_MSK_ballet_p000,1,1,9,0,high,The ornament above «Балетъ» is a headpiece with no caption.
+review_1893-94_MSK_ballet_p001,1,1,10,0,high,
+review_1893-94_MSK_ballet_p002,2,2,21,0,high,
+review_1893-94_MSK_ballet_p003,1,1,8,1,high,
+review_1893-94_MSK_ballet_p004,1,1,13,0,high,
+review_1893-94_MSK_ballet_p005,1,1,12,1,high,
+review_1893-94_MSK_ballet_p006,2,2,18,0,high,
+review_1893-94_MSK_ballet_p007,1,1,12,0,high,
+review_1893-94_MSK_ballet_p008,1,1,10,0,high,"small monogram signature at lower left inside the picture, not legible at overview scale"
+review_1893-94_MSK_ballet_p010,1,1,11,0,high,"small photographer's mark at lower left inside the photograph, illegible"
+review_1893-94_MSK_ballet_p011,1,1,11,0,high,"small signature at lower right inside the picture («Ег...»?), illegible"
+review_1893-94_SP_ballet_p001,1,7,29,3,high,
+review_1893-94_SP_ballet_p002,1,1,21,0,high,
+review_1893-94_SP_ballet_p003,2,2,21,0,high,small illegible signatures at lower corners inside both plates
+review_1893-94_SP_ballet_p004,1,1,14,0,high,small illegible signature at lower right inside the plate
+review_1893-94_SP_ballet_p005,1,1,16,0,high,"vignette of cooks above the caption has an illegible hand signature with date at lower right (""...90""?)"
+review_1893-94_SP_ballet_p006,1,1,16,2,high,small illegible signature at lower right inside the plate
+review_1893-94_SP_ballet_p007,1,1,10,1,high,
+review_1893-94_SP_ballet_p008,2,1,25,3,high,"At the far right edge of this scan the edge of the next leaf (p009) shows two sideways captions, «Московское посольство. / Рисунокъ художника Ѳ. С. Козачинскаго.» and «Польское посольство.»; they belong to the p009 plate and are reported there, not here (edge crops saved as __x_edge_*.png). That may explain a packet count of 2 for this page."
+review_1893-94_SP_ballet_p009,1,2,87,1,"high,medium","The page is a sideways leaf with two drawings (Polish and Moscow embassies) and running text set between them. Hand signatures inside the drawings: top right a flourished signature (looks like «О. Коз...», illegible), bottom left a monogram («ЯП»?). Printed page number not visible."
+review_1893-94_SP_ballet_p010,1,1,10,0,high,small illegible signature at lower right inside the plate
+review_1893-94_SP_ballet_p011,2,2,20,0,high,small illegible signature at lower right inside the left plate
+review_1893-94_SP_ballet_p012,4,4,4,0,high,"four costume vignettes (elements) set into the text, each with a one-word label"
+review_1893-94_SP_ballet_p013,1,1,23,2,high,
+review_1893-94_SP_ballet_p015,1,1,23,1,high,small illegible signature at lower right inside the plate
+review_1893-94_SP_ballet_p017,1,1,15,0,high,
+review_1893-94_SP_ballet_p019,1,1,22,1,high,small illegible signatures at lower left and lower right inside the plate
+review_1893-94_SP_ballet_p020,1,1,17,1,high,"small signatures at lower left and lower right inside the plate (right one a monogram «А»?), illegible"
+review_1893-94_SP_ballet_p021,1,1,16,2,high,small illegible mark at lower right inside the photograph
+review_1893-94_SP_ballet_p022,1,1,14,0,high,
+review_1893-94_SP_ballet_p023,1,1,21,0,high,
+review_1893-94_SP_opera_p001,1,1,29,1,high,small illegible signature at lower left corner inside the plate (in reading orientation)
+review_1893-94_SP_opera_p002,2,2,29,0,high,small illegible signature at lower right inside the tilted photograph
+review_1893-94_SP_opera_p003,1,1,21,1,high,
+review_1893-94_SP_opera_p004,3,8,49,5,"high,medium","Scan is a two-page spread (printed pp. 192-193). Three plates: top centre over the gutter (k1), lower left on p. 192 (k2-k4), lower right on p. 193 (k5-k8). Crops: c1; c2 covers k2-k4; c5 covers k5-k8."
+review_1893-94_SP_opera_p006,1,1,26,1,high,
+review_1893-94_SP_opera_p007,1,1,32,1,high,
+review_1893-94_SP_opera_p009,1,1,11,0,high,
+review_1893-94_SP_opera_p010,1,1,11,0,high,
+review_1893-94_SP_opera_p012,1,1,15,0,high,
+review_1893-94_SP_opera_p014,1,1,9,0,high,
+review_1893-94_SP_opera_p015,1,1,9,0,high,
+review_1893-94_SP_opera_p017,1,1,9,0,high,
+review_1893-94_SP_opera_p018,1,1,11,0,high,
+review_1893-94_SP_opera_p019,1,1,19,0,high,
+review_1893-94_SP_opera_p020,1,1,30,0,high,
+review_1893-94_SP_opera_p021,1,1,9,0,high,
+review_1893-94_SP_opera_p022,1,1,9,0,high,
+review_1893-94_SP_opera_p023,1,1,22,0,high,
+review_1893-94_SP_opera_p024,2,2,21,0,high,
+review_1893-94_SP_opera_p025,1,1,9,0,high,
+review_1893-94_SP_opera_p026,1,1,7,0,high,
+review_1893-94_SP_opera_p027,1,1,26,0,high,
+review_1893-94_SP_opera_p028,1,5,23,4,high,Group photograph of four singers; four individual labels plus a common title line.
+review_1893-94_SP_opera_p029,1,1,22,1,high,
+review_1893-94_SP_opera_p030,1,1,17,0,high,
+review_1893-94_SP_opera_p031,2,2,32,1,high,
+review_1893-94_SP_opera_p033,1,1,14,1,high,
+review_1893-94_SP_opera_p035,1,1,15,1,high,
+review_1893-94_SP_opera_p036,2,2,23,0,high,"The second figure (full-length photo of Баулина) is upright, not sideways."
+review_1893-94_SP_opera_p037,1,1,10,0,high,
+review_1893-94_SP_opera_p038,1,1,12,0,high,
+review_1893-94_SP_opera_p040,1,1,9,0,high,
+review_1894-95_MSK_ballet_p001,1,1,9,0,high,
+review_1894-95_MSK_ballet_p002,1,1,24,1,high,A handwritten artist's signature is inside the drawing at lower left (not read).
+review_1894-95_MSK_ballet_p003,1,1,9,0,high,
+review_1894-95_MSK_ballet_p004,1,1,10,0,high,
+review_1894-95_MSK_ballet_p005,2,2,19,0,high,
+review_1894-95_MSK_ballet_p006,3,3,34,4,high,
+review_1894-95_MSK_ballet_p007,1,1,14,0,high,
+review_1894-95_MSK_ballet_p008,1,1,9,0,high,The figure lower on the page (angel with trumpet) is an uncaptioned tailpiece vignette.
+review_1894-95_MSK_opera_p000,1,1,6,5,high,
+review_1894-95_MSK_opera_p001,1,1,11,0,high,
+review_1894-95_MSK_opera_p002,1,1,12,0,high,A handwritten artist's signature is inside the drawing at lower left (not read).
+review_1894-95_MSK_opera_p003,1,1,12,0,high,A handwritten artist's signature is inside the drawing at lower left (not read).
+review_1894-95_MSK_opera_p004,1,1,10,0,high,
+review_1894-95_MSK_opera_p005,1,1,11,1,high,
+review_1894-95_MSK_opera_p006,1,1,8,0,high,
+review_1894-95_MSK_opera_p007,1,1,13,0,high,A handwritten artist's signature is inside the drawing at lower right (not read).
+review_1894-95_MSK_opera_p008,2,2,22,0,high,
+review_1894-95_MSK_opera_p009,2,2,22,0,high,
+review_1894-95_MSK_opera_p010,1,1,16,0,high,
+review_1894-95_MSK_opera_p011,1,1,15,0,high,
+review_1894-95_MSK_opera_p012,1,1,12,0,high,
+review_1894-95_MSK_opera_p013,1,1,18,0,high,An illegible artist's monogram in the lower-left corner of the plate.
+review_1894-95_MSK_opera_p015,1,1,17,0,high,"Illegible artist's signature inside the plate, lower left."
+review_1894-95_MSK_opera_p016,2,2,22,1,high,
+review_1894-95_MSK_opera_p017,1,1,10,1,high,
+review_1894-95_MSK_opera_p018,1,1,12,0,high,
+review_1894-95_MSK_opera_p019,1,1,12,0,high,
+review_1894-95_MSK_opera_p020,1,1,11,0,high,
+review_1894-95_MSK_opera_p021,1,1,19,0,high,Illegible artist's monograms in the lower corners of the plate.
+review_1894-95_MSK_opera_p022,1,1,19,1,high,Illegible artist's signature in the lower-left corner of the plate.
+review_1894-95_MSK_opera_p023,1,1,11,0,high,"Small illegible mark/monogram inside the photograph, lower right."
+review_1894-95_MSK_opera_p024,1,1,10,0,high,"Small illegible mark inside the photograph, lower right."
+review_1894-95_MSK_opera_p025,2,2,20,0,high,Signature line at foot «Ежегодникъ Имп. Т. 1894—1895 гг.» and sheet number 20 are not captions.
+review_1894-95_MSK_opera_p026,2,2,19,0,high,
+review_1894-95_MSK_opera_p027,1,1,11,0,high,
+review_1894-95_MSK_opera_p028,2,2,22,0,high,Small illegible monograms in the lower-left corners of both plates.
+review_1894-95_MSK_opera_p029,1,1,10,0,high,"Small illegible mark inside the photograph, lower left."
+review_1894-95_MSK_opera_p030,1,1,9,1,high,"Illegible scribbled signature inside the photograph, lower left."
+review_1894-95_MSK_opera_p031,1,1,11,0,high,
+review_1894-95_MSK_opera_p032,2,2,25,0,high,"Small illegible monograms inside the plates (upper plate lower left, lower plate lower right)."
+review_1894-95_SP_ballet_p001,1,1,8,1,high,
+review_1894-95_SP_ballet_p002,2,2,21,0,high,"Small illegible monogram inside the lower photograph, lower right."
+review_1894-95_SP_ballet_p003,2,2,21,4,high,
+review_1894-95_SP_ballet_p005,1,1,15,0,high,"Small illegible mark inside the photograph, lower right."
+review_1894-95_SP_ballet_p006,1,1,22,0,high,
+review_1894-95_SP_ballet_p007,1,1,25,4,high,
+review_1894-95_SP_ballet_p008,1,1,20,1,high,
+review_1894-95_SP_ballet_p009,1,1,22,0,high,
+review_1894-95_SP_ballet_p010,1,6,23,0,high,"One photograph; the caption is a title line, four bold labels under the figures, and a work line, numbered separately."
+review_1894-95_SP_ballet_p011,1,1,8,0,high,
+review_1894-95_SP_ballet_p012,1,1,27,0,high,An artist's signature is engraved at the lower right inside the picture; not read.
+review_1894-95_SP_ballet_p013,1,1,10,0,high,
+review_1894-95_SP_ballet_p014,1,1,9,0,high,
+review_1894-95_SP_ballet_p015,1,1,26,1,high,Engraver's signatures inside the picture (lower left and lower right); not read.
+review_1894-95_SP_ballet_p017,1,1,38,4,high,Group of four photographs keyed by number to one list caption. Small signature at lower right inside photograph 4; not read.
+review_1894-95_SP_ballet_p018,1,1,16,0,high,
+review_1894-95_SP_ballet_p019,2,2,23,0,high,
+review_1894-95_SP_ballet_p020,1,1,15,0,high,
+review_1894-95_SP_opera_p001,1,1,11,0,high,Small signature inside the picture at lower right; not read.
+review_1894-95_SP_opera_p002,1,1,11,0,high,Small signature inside the picture at lower right; not read.
+review_1894-95_SP_opera_p003,1,1,44,0,high,Engraver's signature inside the lower plate at lower left (looks like «Ѳ. Козачинскій 94»); not read closely.
+review_1894-95_SP_opera_p004,1,1,21,1,medium,Plate printed sideways; caption rotated.
+review_1894-95_SP_opera_p005,1,1,25,1,high,
+review_1894-95_SP_opera_p006,1,1,16,0,high,
+review_1894-95_SP_opera_p008,1,1,16,0,high,
+review_1894-95_SP_opera_p009,1,1,28,4,high,
+review_1894-95_SP_opera_p011,1,1,22,1,high,"Artist's signature inside the picture at lower left, roughly «П. Ламбинъ 1895»; not caption text."
+review_1894-95_SP_opera_p012,1,1,11,0,high,
+review_1894-95_SP_opera_p013,2,2,21,1,high,Small signature inside the upper photograph at lower right; not read.
+review_1894-95_SP_opera_p014,1,1,19,0,high,Spread of pp. 180-181; a block of running text is set inside the plate in the middle. Artist signatures inside both halves at lower left; not read.
+review_1894-95_SP_opera_p015,1,1,11,0,high,
+review_1894-95_SP_opera_p016,1,1,14,0,high,
+review_1894-95_SP_opera_p017,2,2,38,0,high,
+review_1894-95_SP_opera_p018,1,1,14,2,high,
+review_1894-95_SP_opera_p020,1,1,11,0,high,
+review_1894-95_SP_opera_p022,1,1,14,4,high,
+review_1894-95_SP_opera_p023,2,2,21,0,high,
+review_1894-95_SP_opera_p024,1,1,15,0,high,
+review_1894-95_SP_opera_p025,1,1,9,0,high,
+review_1894-95_SP_opera_p026,1,1,11,0,high,
+review_1895-96_MSK_ballet_p002,1,1,11,0,high,
+review_1895-96_MSK_ballet_p003,2,2,24,0,high,
+review_1895-96_MSK_ballet_p004,2,2,18,0,high,
+review_1895-96_MSK_ballet_p005,2,2,29,0,high,
+review_1895-96_MSK_ballet_p006,2,2,20,1,high,
+review_1895-96_MSK_ballet_p007,1,1,11,0,high,
+review_1895-96_MSK_ballet_p008,1,1,15,0,high,
+review_1895-96_MSK_ballet_p009,1,14,40,0,high,"One group photograph with a title line, twelve name labels in four staggered rows (small bold face), and a work line. Packet counted 1 figure; given here as 14 items (title, 12 labels, work line). Label crops are saved by row: __rowA_left/__rowA_right (k2-5), __rowB/__rowB_right (k6-7), __rowC_left (k8-9), __rowC_right (k10-11), __rowD (k12-13), __work (k14), __c1 (title)."
+review_1895-96_MSK_ballet_p010,1,1,16,0,high,
+review_1895-96_MSK_ballet_p011,2,2,21,0,high,Packet described both figures as sideways; on this scan both are upright with horizontal captions.
+review_1895-96_MSK_ballet_p012,1,10,35,0,high,"One group photograph: title line, eight name labels in three staggered rows (small bold face), and a work line; given as 10 items (packet counted 1 figure). Crops: __c1 (title), __row1 (k2), __row2_left/__row2_right (k3-7), __row3 (k8-9), __work (k10). Illegible scrawled monogram inside the picture, lower right."
+review_1895-96_MSK_ballet_p013,1,1,11,1,high,
+review_1895-96_SP_ballet_p001,1,1,10,0,high,Packet described the figure as sideways; on this scan it is upright with a horizontal caption.
+review_1895-96_SP_ballet_p002,1,1,11,0,high,
+review_1895-96_SP_ballet_p005,1,1,18,0,high,
+review_1895-96_SP_ballet_p006,1,1,16,0,high,
+review_1895-96_SP_ballet_p007,2,2,23,0,high,
+review_1895-96_SP_ballet_p008,1,1,8,0,high,
+review_1895-96_SP_ballet_p009,1,1,19,1,high,The engraver's monogram/signature at lower left inside the picture is not legible as text.
+review_1895-96_SP_ballet_p010,2,2,17,2,high,
+review_1895-96_SP_ballet_p011,1,1,15,1,high,
+review_1895-96_SP_ballet_p012,1,1,19,1,high,"A signature in the lower left of the drawing (cursive, apparently «П. Ламбинъ» with a date) is not legible enough to transcribe."
+review_1895-96_SP_ballet_p013,1,1,25,0,high,"Each of the eight photographs carries a tiny number in its upper corner (1-8) keyed to the list; these are not separate captions. A small mark at the lower left of photo 8 looks like a monogram, not legible."
+review_1895-96_SP_ballet_p015,1,1,18,3,high,The six photographs carry tiny numbers (15-20) in their corners keyed to the list; not separate captions.
+review_1895-96_SP_ballet_p016,1,1,14,0,high,"Cursive signature at lower left inside the drawing (apparently Ламбинъ), not legible enough to transcribe."
+review_1895-96_SP_ballet_p017,1,1,4,0,high,
+review_1895-96_SP_ballet_p019,1,1,18,0,high,
+review_1895-96_SP_ballet_p020,1,1,20,0,high,
+review_1895-96_SP_ballet_p021,1,1,12,0,high,
+review_1895-96_SP_ballet_p023,1,1,11,0,high,
+review_1895-96_SP_ballet_p024,1,5,29,0,high,Caption block is one title + three couple labels in staggered rows + work line.
+review_1895-96_SP_ballet_p025,1,1,18,0,high,
+review_1896-97_MSK_ballet_p001,1,1,14,1,high,
+review_1896-97_MSK_ballet_p002,1,1,17,1,high,A small mark at lower left inside the photograph (monogram) is not legible.
+review_1896-97_MSK_ballet_p003,2,2,18,1,high,
+review_1896-97_MSK_ballet_p005,1,1,10,1,high,
+review_1896-97_MSK_ballet_p006,1,1,16,1,high,
+review_1896-97_MSK_ballet_p007,2,2,26,0,high,
+review_1896-97_MSK_ballet_p008,3,3,39,3,high,
+review_1896-97_MSK_ballet_p009,1,5,28,0,high,
+review_1896-97_MSK_ballet_p010,1,1,12,3,high,
+review_1896-97_MSK_ballet_p012,1,1,21,1,high,A small mark at lower left inside the photograph (monogram) is not legible.
+review_1896-97_MSK_ballet_p013,1,1,21,2,high,"A small monogram at lower left inside the picture, not read."
+review_1896-97_MSK_ballet_p014,2,2,32,4,high,
+review_1896-97_SP_ballet_p002,1,1,10,0,high,The red classical frieze at the head of the page is a headpiece without caption.
+review_1896-97_SP_ballet_p003,1,1,12,0,high,
+review_1896-97_SP_ballet_p004,1,1,11,1,high,
+review_1896-97_SP_ballet_p005,1,1,7,5,high,
+review_1896-97_SP_ballet_p006,2,2,24,0,high,
+review_1896-97_SP_ballet_p007,1,1,11,0,high,"A small monogram at lower right inside the picture, not legible as letters."
+review_1896-97_SP_ballet_p009,1,1,24,0,high,"Artist's signature lower left in the picture, handwritten: «П. Ламбинъ 1897.» (signature reading medium: the final letter and year digits are cursive)."
+review_1896-97_SP_ballet_p010,1,1,19,0,high,"A small monogram at lower right inside the picture, not legible as letters."
+review_1896-97_SP_ballet_p011,1,1,12,0,high,"A tiny light monogram at lower right inside the photograph, illegible. Signature-mark «Ежегодникъ Имп. Т. 1896-1897 гг.» and sheet number 16 in the foot margin are not caption text."
+review_1896-97_SP_ballet_p012,5,4,70,13,high,Only four captioned photographs on this page; the packet expected five.
+review_1896-97_SP_ballet_p013,2,2,28,2,high,The upper-left photograph has no caption of its own; it is item 1) of the caption under the lower-left photograph.
+review_1896-97_SP_ballet_p014,3,3,44,5,high,
+review_1896-97_SP_ballet_p015,1,1,17,0,high,
+review_1896-97_SP_ballet_p016,2,2,48,0,high,
+review_1896-97_SP_ballet_p017,3,3,47,0,high,"None of the three captions is set sideways on this scan; all are horizontal. Reading order is top-right, left, bottom-right by vertical position."
+review_1896-97_SP_ballet_p018,6,6,74,3,"high,medium","Scan is a two-page spread (printed pp. 248-249). The three small costume cards at left on p. 248 have no captions. A small monogram at lower right of the tilted middle plate, not read."
+review_1896-97_SP_ballet_p019,1,1,12,0,high,
+review_1896-97_SP_ballet_p021,1,1,19,0,high,"A small monogram at lower left inside the plate, not read."
+review_1896-97_SP_ballet_p022,2,2,33,0,high,
+review_1896-97_SP_ballet_p024,1,1,27,2,high,
+review_1896-97_SP_ballet_p025,3,3,35,0,high,
+review_1896-97_SP_ballet_p026,3,3,39,1,high,Signature-mark «Ежегодникъ Имп. Т. 1896-1897 гг.» and sheet number 17 in the foot margin are not caption text.
+review_1896-97_SP_ballet_p027,1,1,17,1,high,"Engraver's/artist's signature at lower left inside the picture, handwritten and hard to read (looks like «[?]. [?]ершовъ» with a monogram); a further small mark at the right edge. Not transcribed with confidence."
+review_1897-98_MSK_ballet_p003,1,7,14,10,high,"One captioned group photograph; packet counted 1 figure. I split the six name labels into separate items per the instructions, so 7 items in all."
+review_1897-98_MSK_ballet_p004,1,14,32,11,high,Labels are a key set in three rows in a small bold roman face under a single group photograph; each name given as its own item.
+review_1897-98_MSK_ballet_p007,1,7,24,0,high,"Six name labels set in two staggered lines of three (three column pairs) under a group photograph of six dancers. Numbered top line left-to-right, then bottom line, per the instructions; which label belongs to which figure is not certain. There is a tiny engraver's mark at the lower-left corner of the photograph, too small/indistinct to read, not transcribed. Packet said 1 captioned figure; that is right if the labels and title count as one figure."
+review_1897-98_MSK_ballet_p008,2,2,34,0,high,
+review_1897-98_MSK_ballet_p009,1,6,24,0,high,"Five name labels in a staggered two-level row (alternating high/low), each under its own figure; numbered left to right."
+review_1897-98_MSK_ballet_p010,1,8,33,0,high,Labels are a staggered key in small bold roman under one group photograph; each name given as its own item.
+review_1897-98_MSK_ballet_p011,2,2,30,0,high,
+review_1897-98_MSK_ballet_p012,1,6,26,3,high,Labels in small bold roman under one group photograph; each name given as its own item.
+review_1897-98_MSK_ballet_p013,1,8,15,11,high,"Labels in small bold roman, staggered rows under one group photograph; each name given as its own item."
+review_1897-98_MSK_ballet_p016,1,9,33,0,high,"Labels in small bold roman, staggered rows under one group photograph; each name given as its own item."
+review_1897-98_MSK_ballet_p017,1,6,25,0,high,Labels in small bold roman under one oval group photograph; each name given as its own item. A small illegible signature mark at the lower right inside the oval.
+review_1897-98_MSK_ballet_p019,1,1,16,0,high,
+review_1897-98_MSK_ballet_p021,1,1,8,0,high,
+review_1897-98_SP_ballet_p003,1,1,20,1,high,
+review_1897-98_SP_ballet_p007,1,1,15,0,high,
+review_1897-98_SP_ballet_p008,1,1,16,1,high,"A hand-lettered banner in the decorative head of the drawing reads roughly «Дочь микадо 2 актъ»; part of the drawing, not set in type, so not given as a caption."
+review_1897-98_SP_ballet_p010,1,1,16,0,high,"A hand-lettered banner inside the drawing (in the decorative frame) is part of the artwork, not caption type."
+review_1897-98_SP_ballet_p012,3,3,46,3,"high,medium",
+review_1897-98_SP_ballet_p013,2,2,32,0,high,
+review_1897-98_SP_ballet_p014,1,1,17,0,high,
+review_1897-98_SP_ballet_p015,3,3,42,28,high,
+review_1897-98_SP_ballet_p016,1,1,13,0,high,
+review_1897-98_SP_ballet_p017,1,1,13,0,high,
+review_1897-98_SP_ballet_p018,1,1,18,0,high,
+review_1897-98_SP_ballet_p019,2,2,27,0,high,
+review_1897-98_SP_ballet_p020,1,1,24,0,high,"Artist's hand signature in the picture, lower right: approximately «П. Ламбинъ 1898 г.» (year figures hard to read)."
+review_1897-98_SP_ballet_p021,1,1,13,0,high,"Volume signature line at the foot of the page («Ежегодникъ имп. т. 1897-1898 гг.» and «17») is a printer's signature mark, not a caption."
+review_1897-98_SP_ballet_p022,3,3,40,0,high,
+review_1897-98_SP_ballet_p023,1,1,21,1,high,"Artist's signature visible in lower corner of the plate, too small/faint to read reliably."
+review_1897-98_SP_ballet_p024,1,1,16,0,high,"Small photographer's/engraver's monogram in lower right of the photo, not legible."
+review_1897-98_SP_ballet_p025,2,2,31,0,high,"Small monograms inside both photographs, not legible."
+review_1897-98_SP_ballet_p026,2,2,31,0,high,"Small monogram in lower right of the second photograph, not legible."
+review_1897-98_SP_ballet_p027,1,1,15,1,high,"Small monogram in lower right of the photograph, not legible."
+review_1897-98_SP_ballet_p028,1,1,22,0,high,Artist's signature in the upper right corner of the plate (when the page is turned): «П. Ламбинъ 1897» (year partly unclear). A tiny monogram also at lower left.
+review_1897-98_SP_ballet_p029,1,1,20,0,high,"Small monogram in lower right of the photograph, not legible."
+review_1897-98_SP_ballet_p030,2,2,24,0,high,
+review_1897-98_SP_ballet_p031,2,2,32,0,high,"Small monograms inside both photographs, not legible."
+review_1897-98_SP_ballet_p032,3,3,42,0,high,
+review_1897-98_SP_ballet_p033,2,2,28,0,high,"Small monograms inside both photographs, not legible."
+review_1897-98_SP_ballet_p034,1,1,20,0,high,"Artist's signature lower left of plate (page upright): «П. Ламбинъ» with a year, read at overview only. A small monogram also at upper right of the scan."
+review_1897-98_SP_ballet_p035,1,1,13,1,high,"Small monogram lower left of the photograph, not legible."
+review_1897-98_SP_ballet_p037,2,2,14,0,high,"Signature mark «18» at the foot of the page is a printer's signature, not caption text. Small monogram inside the lower photograph, not legible."
+review_1897-98_SP_ballet_p039,1,1,11,0,high,
+review_1899-00_MSK_all_p003,1,1,7,0,medium,
+review_1899-00_MSK_all_p005,1,1,9,1,high,
+review_1899-00_MSK_all_p006,1,1,9,2,medium,
+review_1899-00_MSK_all_p007,1,1,9,1,high,
+review_1899-00_MSK_all_p008,1,1,8,0,high,
+review_1899-00_MSK_all_p009,1,1,8,0,high,Printer's signature «25» at the foot of the page is not caption text.
+review_1899-00_MSK_all_p010,1,1,10,2,high,
+review_1899-00_MSK_all_p011,1,1,10,0,high,
+review_1899-00_MSK_all_p012,1,1,8,0,medium,
+review_1899-00_MSK_all_p013,1,1,7,2,medium,
+review_1899-00_MSK_all_p014,1,1,8,1,high,
+review_1899-00_MSK_all_p015,1,1,7,2,high,
+review_1899-00_MSK_all_p016,1,1,7,0,high,
+review_1899-00_MSK_all_p017,2,2,14,3,high,"'26' at bottom left is a gathering signature mark, not caption text. Decorative lettering inside the left drawing is part of the picture."
+review_1899-00_MSK_all_p018,2,2,14,0,high,
+review_1899-00_MSK_all_p019,1,1,7,3,high,
+review_1899-00_MSK_all_p020,1,1,7,4,high,
+review_1899-00_MSK_all_p021,1,1,8,5,high,
+review_1899-00_MSK_all_p022,1,1,8,2,medium,
+review_1899-00_MSK_all_p023,1,1,6,2,high,
+review_1899-00_SP_ballet_p001,1,1,14,1,medium,Left edge of the scan shows the binding/edge of the facing leaf with no text.
+review_1899-00_SP_ballet_p002,1,1,9,0,high,Left edge of the scan shows edges of other leaves with no caption text.
+review_1899-00_SP_ballet_p003,1,1,7,0,high,"'12' at bottom left is a gathering signature mark, not caption text."
+review_1899-00_SP_ballet_p004,1,1,13,2,high,"Right edge of the scan shows the edges of following leaves, no text."
+review_1899-00_SP_ballet_p005,1,1,11,1,high,
+review_1899-00_SP_ballet_p006,1,1,7,2,high,
+review_1899-00_SP_ballet_p007,1,1,11,1,medium,
+review_1899-00_SP_ballet_p008,1,1,11,1,high,
+review_1899-00_SP_ballet_p009,1,1,8,1,high,Full-page plate; no printed page number visible.
+review_1899-00_SP_ballet_p010,1,1,7,1,high,
+review_1899-00_SP_ballet_p011,1,0,2,2,,"Colour title plate (ornamental frame of roses on a trellis) with no caption. The only text is the title lettering drawn inside the frame: «THÉATRE / de / L'HERMITAGE.» (part of the design, not a caption). Artist's signature inside the picture: «К. Сомовъ.» Printer's line at bottom right below the plate: «Лит. И. Кадушина С.П.Б.» (small, partly faint)."
+review_1899-00_SP_ballet_p013,1,1,8,2,high,"'13' at bottom left is a gathering signature mark, not caption text."
+review_1899-00_SP_ballet_p014,1,1,5,0,high,
+review_1899-00_SP_ballet_p015,1,1,17,0,high,
+review_1899-00_SP_ballet_p016,1,1,11,3,medium,
+review_1899-00_SP_ballet_p017,1,1,11,3,high,
+review_1899-00_SP_ballet_p018,1,1,8,1,high,Left edge of the scan shows edges of other leaves with no caption text.
+review_1899-00_SP_ballet_p019,1,1,11,0,high,Faint show-through of text from the other side of the leaf to the right of the plate; not caption text.
+review_1899-00_SP_ballet_p020,1,1,7,2,medium,
+review_1899-00_SP_ballet_p021,1,1,11,3,high,"This scan shows the tissue interleaf with the caption printed on it; the plate (Bakst programme cover, 'Théâtre de l'Hermitage') shows through. The same plate without tissue is p022."
+review_1899-00_SP_ballet_p022,1,0,3,3,,"Colour plate (Bakst programme for the Hermitage Theatre) with no printed caption on this leaf; its caption («Л. Бакстъ. / Программа спектакля въ Императорскомъ Эрмитажномъ театрѣ.») is printed on the tissue guard, scanned as p021. The lettering 'Théâtre de l'Hermitage' is part of the artwork. Signature in the picture, lower left of the lattice: «Л. БАКСТЪ». Left edge shows the tissue guard (no text)."
+review_1899-00_SP_ballet_p024,1,1,8,2,high,"A stray bracket-like mark in the margin left of the caption belongs to the column text, not the caption."
+review_1899-00_SP_ballet_p025,1,1,9,0,high,
+review_1899-00_SP_ballet_p026,1,1,10,2,high,
+review_1899-00_SP_ballet_p027,1,1,13,1,high,
+review_1899-00_SP_ballet_p028,1,1,8,1,high,
+review_1899-00_SP_ballet_p029,1,1,10,2,high,
+review_1899-00_SP_ballet_p030,1,1,6,0,high,
+review_1899-00_SP_ballet_p031,2,2,13,0,high,"Numbered top to bottom: k=1 is the caption under the upper-right Pierrot photograph, k=2 the caption under the lower-left Arlequin photograph."
+review_1899-00_SP_ballet_p035,1,1,14,1,high,
+review_1899-00_SP_ballet_p036,1,1,9,2,high,
+review_1899-00_SP_ballet_p037,1,1,7,0,high,
+review_1899-00_SP_ballet_p038,1,1,7,1,high,
+review_1899-00_SP_ballet_p039,1,1,17,0,medium,
+review_1899-00_SP_ballet_p040,1,1,9,1,high,
+review_1899-00_SP_ballet_p041,1,1,7,0,high,
+review_1899-00_SP_ballet_p042,1,1,14,0,high,
+review_1899-00_SP_ballet_p043,1,1,11,0,high,
+review_1899-00_SP_ballet_p044,1,1,14,0,high,"Tailpiece vignette (cupid between rose bushes) at the foot of the text: no caption, no visible signature."
+review_1900-01_MSK_ballet_p000,1,1,17,3,high,"Caption read in two halves (__c1a, __c1b)."
+review_1900-01_MSK_ballet_p001,1,1,14,1,high,
+review_1900-01_MSK_ballet_p002,1,1,11,0,high,
+review_1900-01_MSK_ballet_p004,1,1,20,3,high,
+review_1900-01_MSK_ballet_p006,1,1,13,0,high,"Caption read in two halves (__c1a, __c1b)."
+review_1900-01_MSK_ballet_p008,1,1,7,0,high,
+review_1900-01_MSK_opera_p001,1,1,8,0,high,
+review_1900-01_MSK_opera_p003,1,1,7,1,high,
+review_1900-01_MSK_opera_p005,1,1,8,4,high,
+review_1900-01_MSK_opera_p007,1,1,7,0,medium,
+review_1900-01_MSK_opera_p009,1,1,8,2,medium,
+review_1900-01_MSK_opera_p011,1,1,7,2,high,
+review_1900-01_MSK_opera_p013,1,1,13,0,medium,Ballet plate (Lebedinoe ozero) inserted in the Moscow opera review.
+review_1900-01_MSK_opera_p014,1,1,12,0,high,
+review_1900-01_MSK_opera_p015,1,1,11,0,high,
+review_1900-01_MSK_opera_p016,1,1,12,0,high,
+review_1900-01_MSK_opera_p017,1,1,14,6,medium,
+review_1900-01_MSK_opera_p018,1,1,15,2,medium,
+review_1900-01_MSK_opera_p019,1,1,12,1,high,
+review_1900-01_MSK_opera_p021,1,1,13,3,high,A ballet photograph (Don Quixote) placed on a page of the Moscow opera review text.
+review_1900-01_MSK_opera_p022,1,1,13,0,high,Ballet plate (Don Kikhot) inserted in the Moscow opera review.
+review_1900-01_MSK_opera_p023,1,1,20,5,high,
+review_1900-01_MSK_opera_p024,1,1,7,0,high,
+review_1900-01_SP_ballet_p000,1,1,11,0,high,The headpiece frieze above «БАЛЕТЪ» has no caption.
+review_1900-01_SP_ballet_p001,1,1,11,1,high,
+review_1900-01_SP_ballet_p002,1,1,17,2,high,
+review_1900-01_SP_ballet_p003,1,1,17,0,high,
+review_1900-01_SP_ballet_p004,1,1,5,0,high,
+review_1900-01_SP_ballet_p005,3,3,22,0,high,
+review_1900-01_SP_ballet_p006,1,1,4,0,high,
+review_1900-01_SP_ballet_p007,1,1,4,0,high,
+review_1900-01_SP_ballet_p008,2,2,19,0,high,
+review_1900-01_SP_ballet_p009,1,1,4,0,high,
+review_1900-01_SP_ballet_p010,2,2,14,0,high,
+review_1900-01_SP_ballet_p011,1,1,6,0,high,
+review_1900-01_SP_ballet_p012,2,2,16,2,"high,medium",
+review_1900-01_SP_ballet_p013,1,1,7,1,medium,
+review_1900-01_SP_ballet_p014,1,1,13,0,high,
+review_1900-01_SP_ballet_p015,1,1,7,0,high,
+review_1900-01_SP_ballet_p016,1,1,7,1,high,Full-page plate printed sideways; page number 22 (signature mark) at foot.
+review_1900-01_SP_ballet_p017,1,1,7,1,high,
+review_1900-01_SP_ballet_p018,1,1,10,1,high,
+review_1900-01_SP_ballet_p019,2,2,20,2,high,
+review_1900-01_SP_ballet_p020,1,1,16,3,high,
+review_1900-01_SP_ballet_p021,2,2,21,2,high,
+review_1900-01_SP_ballet_p022,1,1,10,1,high,
+review_1900-01_SP_ballet_p023,1,1,10,0,high,
+review_1900-01_SP_ballet_p024,1,1,10,0,high,
+review_1900-01_SP_ballet_p025,1,1,9,0,high,"Double-page spread (two facing leaves in one scan, 5657 px wide); one engraving across the gutter with one caption line beneath at left."
+review_1900-01_SP_ballet_p026,2,2,25,3,high,
+review_1900-01_SP_ballet_p027,1,1,16,3,high,
+review_1900-01_SP_ballet_p028,2,2,24,1,high,
+review_1900-01_SP_ballet_p029,2,2,24,2,high,
+review_1900-01_SP_ballet_p030,2,2,19,1,high,
+review_1900-01_SP_ballet_p031,2,2,18,2,"high,medium",
+review_1900-01_SP_ballet_p032,1,1,14,3,high,
+review_1900-01_SP_ballet_p033,1,1,19,0,high,"Separate colour plate (tipped-in, unnumbered). Printer imprint in small capitals at the very foot of the leaf, below the caption: «ФОТОТИПІЯ А. И. ВИЛЬБОРГЪ» (reported as signature, not caption text)."
+review_1900-01_SP_ballet_p034,1,1,9,0,high,
+review_1900-01_SP_ballet_p035,2,2,15,3,high,
+review_1900-01_SP_ballet_p036,1,1,8,1,high,
+review_1900-01_SP_ballet_p037,1,1,11,1,high,
+review_1900-01_SP_ballet_p038,1,1,8,0,high,
+review_1900-01_SP_ballet_p039,1,1,8,2,high,"Ornamental tailpiece at end of text, no caption."
+review_1901-02_MSK_ballet_p002,1,1,10,0,high,
+review_1901-02_MSK_ballet_p004,1,1,10,0,high,
+review_1901-02_MSK_ballet_p005,1,1,7,0,high,
+review_1901-02_MSK_ballet_p006,1,1,11,0,high,
+review_1901-02_MSK_ballet_p007,1,1,7,1,high,
+review_1901-02_MSK_ballet_p008,1,1,5,1,high,
+review_1901-02_MSK_ballet_p010,1,1,11,0,high,
+review_1901-02_MSK_ballet_p012,1,1,24,0,high,
+review_1901-02_MSK_ballet_p014,1,1,7,0,high,
+review_1901-02_MSK_ballet_p016,1,1,18,0,high,
+review_1901-02_MSK_ballet_p018,1,1,9,0,high,
+review_1901-02_MSK_ballet_p020,1,1,6,1,high,
+review_1901-02_MSK_ballet_p022,1,1,6,0,high,
+review_1901-02_MSK_ballet_p024,1,1,19,1,high,
+review_1901-02_MSK_ballet_p026,1,1,6,0,high,
+review_1901-02_MSK_ballet_p030,1,1,4,0,high,"This scan shows the full-page portrait plate with its tissue guard lying over it (creased, semi-transparent); the caption is read through the tissue. Same plate and caption as review_1901-02_MSK_ballet_p031 (tissue lifted). No printed page number."
+review_1901-02_MSK_ballet_p031,1,1,4,0,high,"Full-page portrait plate (unnumbered). The marks at lower right are a perforated (pin-hole) library stamp, roughly «ЦМ»/«UM», not part of the print and not a signature."
+review_1901-02_SP_ballet_p001,1,1,15,0,high,
+review_1901-02_SP_ballet_p002,1,1,16,1,high,Edges of other leaves visible at left (book edge); no captions there.
+review_1901-02_SP_ballet_p003,1,1,10,3,high,
+review_1901-02_SP_ballet_p004,2,2,24,2,high,Edges of other leaves visible at left (book edge); no captions there.
+review_1901-02_SP_ballet_p005,2,2,31,3,high,
+review_1901-02_SP_ballet_p006,1,8,21,0,high,"One group plate (7 figures) with a title line and 7 name labels in two staggered lines (5 upper, 2 lower). Numbered title first, then upper labels left to right, then lower labels. The 'one caption per figure' assignment is by print position only."
+review_1901-02_SP_ballet_p007,1,1,17,2,high,
+review_1901-02_SP_ballet_p008,1,1,7,2,high,
+review_1901-02_SP_ballet_p009,1,1,16,1,high,
+review_1901-02_SP_ballet_p010,1,1,15,0,high,Faint show-through of text from the reverse side; no other captions.
+review_1901-02_SP_ballet_p011,1,1,12,0,high,
+review_1901-02_SP_ballet_p012,2,2,24,1,"high,medium",
+review_1901-02_SP_ballet_p013,1,1,11,1,high,
+review_1901-02_SP_ballet_p014,1,1,12,0,high,
+review_1901-02_SP_ballet_p015,1,1,13,0,high,
+review_1901-02_SP_ballet_p016,1,1,11,2,medium,
+review_1901-02_SP_ballet_p017,1,1,11,0,high,
+review_1901-02_SP_ballet_p018,1,1,15,0,high,
+review_1901-02_SP_ballet_p019,1,1,13,0,high,
+review_1901-02_SP_ballet_p020,1,1,12,1,high,
+review_1901-02_SP_ballet_p021,1,1,18,1,high,
+review_1901-02_SP_ballet_p022,1,1,14,0,high,
+review_1901-02_SP_ballet_p023,2,2,21,0,high,"A pencil mark («2») above the text column is a reader's annotation, not caption text."
+review_1901-02_SP_ballet_p024,2,2,22,1,high,"Footnote at the bottom of the page (¹) Біографическій очеркъ ...) is running-text apparatus, not a caption."
+review_1901-02_SP_ballet_p025,2,2,21,0,high,
+review_1901-02_SP_ballet_p026,1,1,12,0,high,
+review_1901-02_SP_ballet_p027,1,1,15,2,high,
+review_1901-02_SP_ballet_p028,1,1,10,0,high,
+review_1901-02_SP_ballet_p029,1,1,11,1,high,
+review_1901-02_SP_ballet_p030,1,1,17,1,high,
+review_1901-02_SP_ballet_p031,1,1,17,0,high,
+review_1901-02_SP_ballet_p032,2,2,17,0,high,
+review_1901-02_SP_ballet_p033,1,1,15,1,high,
+review_1901-02_SP_ballet_p034,2,2,25,0,high,
+review_1901-02_SP_ballet_p035,1,1,11,0,high,
+review_1901-02_SP_ballet_p036,1,1,9,1,high,
+review_1901-02_SP_ballet_p037,1,1,5,0,medium,
+review_1901-02_SP_ballet_p038,1,1,9,0,high,
+review_1901-02_SP_ballet_p039,1,1,9,0,high,Tailpiece ornament at the end of the text has no caption and no visible signature.
+review_1902-03_MSK_ballet_p000,1,1,8,0,high,
+review_1902-03_MSK_ballet_p001,1,1,6,0,high,
+review_1902-03_MSK_ballet_p002,1,1,30,12,high,Full-page plate turned sideways; no printed page number visible.
+review_1902-03_MSK_ballet_p003,1,1,10,1,high,
+review_1902-03_MSK_ballet_p004,2,2,16,0,high,
+review_1902-03_MSK_ballet_p006,1,1,20,6,high,
+review_1902-03_MSK_ballet_p007,1,1,7,0,high,
+review_1902-03_MSK_ballet_p008,1,1,6,1,high,
+review_1902-03_MSK_ballet_p009,1,1,14,0,high,
+review_1902-03_MSK_ballet_p010,1,1,17,2,high,
+review_1902-03_MSK_ballet_p011,1,1,6,0,high,
+review_1902-03_MSK_ballet_p012,1,1,4,0,high,
+review_1902-03_MSK_ballet_p013,1,1,15,0,high,
+review_1902-03_MSK_ballet_p014,1,1,14,0,high,
+review_1902-03_MSK_ballet_p015,1,1,11,0,high,
+review_1902-03_MSK_ballet_p016,1,1,7,0,high,
+review_1902-03_MSK_ballet_p018,1,1,7,2,low,Second caption line partly cut off by the scan edge; a rescan would be needed for a full reading.
+review_1902-03_MSK_ballet_p019,1,1,8,0,medium,
+review_1902-03_MSK_ballet_p020,1,1,11,1,high,
+review_1902-03_MSK_opera_p000,1,1,8,1,high,
+review_1902-03_MSK_opera_p002,1,1,12,1,high,"Faint text at the upper right margin is show-through, not a caption."
+review_1902-03_MSK_opera_p003,1,1,10,1,high,
+review_1902-03_MSK_opera_p005,1,1,10,0,high,
+review_1902-03_MSK_opera_p006,1,1,10,0,high,
+review_1902-03_MSK_opera_p008,1,1,9,0,high,
+review_1902-03_MSK_opera_p009,1,1,5,0,high,
+review_1902-03_MSK_opera_p010,1,1,6,0,high,
+review_1902-03_MSK_opera_p011,1,1,6,0,high,
+review_1902-03_MSK_opera_p012,1,1,6,0,high,"The «28» at the lower left is a printer's signature mark, not caption text."
+review_1902-03_MSK_opera_p014,1,1,5,0,high,
+review_1902-03_SP_ballet_p004,1,1,6,1,high,
+review_1902-03_SP_ballet_p005,1,1,6,1,high,
+review_1902-03_SP_ballet_p007,1,1,14,0,high,
+review_1902-03_SP_ballet_p010,1,1,14,3,high,
+review_1902-03_SP_ballet_p013,1,1,6,0,high,
+review_1902-03_SP_ballet_p015,1,1,7,0,high,
+review_1902-03_SP_ballet_p016,1,1,6,0,high,
+review_1902-03_SP_ballet_p017,1,1,6,0,high,
+review_1902-03_SP_opera_p000,2,2,23,0,high,
+review_1902-03_SP_opera_p001,2,2,9,0,high,
+review_1902-03_SP_opera_p002,1,1,12,0,high,
+review_1902-03_SP_opera_p003,4,4,13,0,high,
+review_1902-03_SP_opera_p004,1,1,18,0,high,
+review_1902-03_SP_opera_p005,4,4,19,1,high,
+review_1902-03_SP_opera_p006,1,1,13,0,high,
+review_1902-03_SP_opera_p007,3,3,13,1,high,None of the captions are sideways; all horizontal.
+review_1902-03_SP_opera_p008,4,4,11,0,high,
+review_1902-03_SP_opera_p009,2,2,16,0,high,
+review_1902-03_SP_opera_p010,4,4,15,0,high,
+review_1902-03_SP_opera_p012,1,1,16,1,high,Full-page plate printed sideways; no page number.
+review_1902-03_SP_opera_p013,1,1,8,1,high,
+review_1902-03_SP_opera_p014,1,1,8,0,high,
+review_1902-03_SP_opera_p015,1,1,16,0,high,
+review_1902-03_SP_opera_p016,1,1,8,0,high,
+review_1902-03_SP_opera_p017,1,1,17,1,high,"Full-page plate printed sideways; no page number. Caption read in two overlapping pieces (c1a, c1b)."
+review_1902-03_SP_opera_p018,1,1,15,0,high,
+review_1902-03_SP_opera_p019,2,2,14,2,high,A hand holding the page is visible at the left edge; no text obscured.
+review_1902-03_SP_opera_p020,1,1,8,0,high,A dark object at the right edge of the scan (outside the page); no neighbouring captions visible.
+review_1902-03_SP_opera_p021,2,2,14,0,high,
+review_1902-03_SP_opera_p022,2,2,26,0,high,
+review_1902-03_SP_opera_p023,1,1,10,0,high,
+review_1902-03_SP_opera_p024,2,2,14,2,high,
+review_1902-03_SP_opera_p025,3,3,13,0,high,
+review_1902-03_SP_opera_p026,1,1,7,1,high,
+review_1902-03_SP_opera_p027,1,1,7,1,high,
+review_1902-03_SP_opera_p028,1,1,8,0,high,
+review_1902-03_SP_opera_p029,1,1,8,1,high,
+review_1902-03_SP_opera_p030,2,2,16,2,high,
+review_1902-03_SP_opera_p031,2,2,16,0,high,
+review_1902-03_SP_opera_p033,1,1,8,1,high,
+review_1902-03_SP_opera_p034,1,1,8,0,high,
+review_1903-04_MSK_ballet_p001,1,1,9,0,high,
+review_1903-04_MSK_ballet_p002,1,1,21,5,high,
+review_1903-04_MSK_ballet_p003,1,1,7,0,high,
+review_1903-04_MSK_ballet_p004,1,1,7,0,high,
+review_1903-04_MSK_ballet_p005,1,1,9,1,medium,
+review_1903-04_MSK_ballet_p006,1,1,7,1,medium,
+review_1903-04_MSK_ballet_p009,1,1,7,1,high,Page number printed ':88' (188) at lower left.
+review_1903-04_MSK_ballet_p013,1,1,7,0,high,
+review_1903-04_MSK_ballet_p014,1,1,7,0,high,
+review_1903-04_MSK_ballet_p015,1,1,11,0,high,
+review_1903-04_MSK_ballet_p017,1,1,7,0,high,
+review_1903-04_MSK_ballet_p018,1,1,3,0,high,"The caption line ends about 10 px from the right edge of the scan (x 1710-1737 of 1747). The other sideways plates in this ballet carry a second line (Актъ ..., карт. ...) set just to the right of the first; if this plate had one, it falls outside the scan and cannot be read here."
+review_1903-04_MSK_ballet_p021,1,1,7,2,high,Show-through of text from the reverse of the leaf is visible around the plate; it is not caption text.
+review_1903-04_MSK_ballet_p024,1,1,6,1,high,
+review_1903-04_SP_ballet_p003,1,1,6,0,high,"The left strip of the scan shows the edge of the neighbouring leaf (running text in Russian and French); that text belongs to the other page and has no caption. The ornamental frame is signed at lower right «АЛео.» (artist's signature in the drawing, not caption text). A faint photographer's stamp in the lower right corner of the photograph is illegible."
+review_1903-04_SP_ballet_p008,1,1,7,1,high,
+review_1904-05_MSK_ballet_p003,1,1,11,0,high,The sketch is signed in handwriting at its lower right corner (reads roughly «А. Головинъ»). A thumb is visible at the bottom of the scan.
+review_1904-05_MSK_ballet_p004,1,1,13,2,high,
+review_1904-05_MSK_ballet_p006,1,1,5,0,high,
+review_1904-05_MSK_ballet_p008,1,1,12,0,high,
+review_1904-05_MSK_ballet_p009,1,1,12,0,high,Show-through of running text from the reverse is visible in the dark plate and around the caption; not caption text. A thumb is visible at the lower right of the scan.
+review_1904-05_MSK_ballet_p013,1,1,12,0,high,
+review_1904-05_MSK_ballet_p016,1,1,12,0,high,Fingers visible at the bottom of the scan.
+review_1904-05_MSK_ballet_p017,1,1,6,1,high,
+review_1904-05_MSK_ballet_p018,1,1,11,1,high,Faint show-through of text from the facing leaf; no other caption.
+review_1904-05_MSK_ballet_p019,1,1,12,0,high,
+review_1904-05_MSK_ballet_p020,1,1,7,2,high,
+review_1904-05_MSK_ballet_p021,1,1,5,0,high,
+review_1905-06_MSK_ballet_p002,1,1,16,1,medium,
+review_1905-06_MSK_ballet_p003,1,1,16,0,high,
+review_1905-06_MSK_ballet_p004,1,1,9,1,high,
+review_1905-06_MSK_ballet_p005,1,1,12,1,high,Show-through of text from the other side of the leaf; not caption.
+review_1905-06_MSK_ballet_p006,1,1,11,0,high,
+review_1905-06_MSK_ballet_p007,1,1,12,2,high,
+review_1905-06_MSK_ballet_p008,1,1,11,0,high,"Footnote on page says the Бинтъ-Анта in the pictures is г-жа Коралли; that is running text, not caption."
+review_1905-06_MSK_ballet_p009,1,1,12,1,high,
+review_1905-06_MSK_ballet_p010,1,1,12,0,high,
+review_1905-06_MSK_ballet_p011,1,1,11,0,high,
+review_1905-06_MSK_ballet_p012,1,1,12,1,medium,Show-through of text from the other side of the leaf; not caption.
+review_1905-06_MSK_ballet_p013,1,1,11,0,high,
+review_1905-06_MSK_ballet_p014,1,1,12,0,high,Show-through of text from the other side of the leaf; not caption.
+review_1905-06_MSK_ballet_p015,1,1,11,0,high,
+review_1905-06_MSK_ballet_p016,1,1,11,1,high,
+review_1905-06_MSK_ballet_p017,1,1,11,2,high,
+review_1905-06_MSK_ballet_p018,1,1,4,0,high,
+review_1905-06_MSK_ballet_p019,1,1,9,2,high,
+review_1905-06_MSK_ballet_p020,1,1,6,2,high,
+review_1905-06_MSK_ballet_p021,1,1,7,3,high,
+review_1905-06_MSK_ballet_p022,1,1,11,0,high,
+review_1905-06_MSK_ballet_p023,1,1,7,0,high,
+review_1905-06_SP_ballet_p011,1,1,13,0,high,"Left half of a double-page plate (interior of the Bolshoi Theatre, St Petersburg); the caption is split across p011 and p012."
+review_1905-06_SP_ballet_p012,1,1,7,1,high,Right half of a double-page plate; caption split across p011 and p012.
+review_1906-07_MSK_ballet_p001,2,2,14,0,high,
+review_1906-07_MSK_ballet_p004,1,1,7,0,high,
+review_1906-07_MSK_ballet_p005,1,1,6,1,high,
+review_1906-07_MSK_ballet_p008,1,1,12,1,high,
+review_1906-07_MSK_ballet_p009,1,1,12,0,high,"Full-page sideways plate (stage set). A printer's signature number «31» at bottom left, not caption text."
+review_1906-07_MSK_ballet_p011,1,1,12,1,high,Full-page sideways plate (stage set) with printed page number 243.
+review_1906-07_MSK_ballet_p012,1,1,15,1,high,Full-page sideways plate (stage set).
+review_1906-07_SP_ballet_p004,1,1,2,0,high,Faint show-through of text from the reverse of the leaf; not caption text.
+review_1906-07_SP_ballet_p008,1,1,17,2,high,"Full-page sideways plate (Bakst set design). A faint artist's hand signature with the date 1902 in the lower right corner of the picture, read only tentatively."
+review_1907-08_MSK_ballet_p007,1,0,3,3,,"No caption on this page. The only figure is an engraved tailpiece vignette (kneeling woman gathering flowers) with no printed caption; it carries only the engraver's script signature under the ground line: 'Грав: И. Ческій.' (signature, not caption text; crop saved as __sig.png). The footnote on the page explains that the Yearbook gives no illustrations in this section because no new ballets were staged in 1907-1908. The packet's 1 'plate' is presumably this vignette."
+review_1907-08_SP_ballet_p000,1,0,2,2,,"No caption on this page. The figure is an uncaptioned headpiece (landscape with ruined temple) above the section title «Балетъ.»; the heading is running text, not a caption. Artist's signature inside the picture, lower right: «А. Лео.» The packet's 1 captioned plate is not borne out."
+review_1907-08_SP_ballet_p001,1,1,3,0,high,
+review_1907-08_SP_ballet_p002,1,1,3,0,high,
+review_1907-08_SP_ballet_p003,1,1,3,0,high,
+review_1907-08_SP_ballet_p005,1,0,10,10,,"This scan is a tissue guard lying over the Nijinsky plate (the plate of p006). The photograph and its caption show through the tissue in grey, blurred, and are not printed on the guard itself, so they belong to p006, not to this page. Read through the tissue (crops c1a, c1b saved): «Г. Нижинскій—первый танцовщикъ Петербургскаго балета.» / «Съ парижской фотографіи Гершеля.», identical to p006. Nothing is printed on the tissue."
+review_1907-08_SP_ballet_p006,1,1,10,0,high,
+review_1907-08_SP_ballet_p008,1,1,3,0,high,
+review_1907-08_SP_ballet_p009,1,1,2,0,high,
+review_1907-08_SP_ballet_p011,1,1,3,0,high,
+review_1907-08_SP_ballet_p012,1,1,3,0,high,
+review_1907-08_SP_ballet_p013,1,1,3,0,high,

@@ -1,0 +1,26 @@
+item,page_id,folio,production,first_reading,second_reading,note,crops
+S0093,review_1893-94_SP_opera_p031,219,Первушина.,Первухина.,Первухина.,,outputs/reviews/caption_audit/second/S0093.png
+S0038,review_1891-92_SP_ballet_p006,169,Сень-Жоржа,Сенъ-Жоржа,Сенъ-Жоржа,,outputs/reviews/caption_audit/second/S0038.png
+S0081,review_1893-94_SP_opera_p003,191,Фивахъ,Ѳивахъ,Ѳивахъ,"initial is Ѳ (crossbar visible), not О; dash follows (Ѳивахъ—декорація)",outputs/reviews/caption_audit/second/S0081.png
+S0286,review_1901-02_SP_ballet_p003,169,в. Гасиликовскій.,г. Гавликовскій.,г. Гавликовскій.,caption ends «и г. Гавликовскій.»,outputs/reviews/caption_audit/second/S0286.png
+S0175,review_1899-00_MSK_all_p015,199,"„Юдифь“,","«Юдиѳь»,","«Юдиѳь»,","italic; final letter at 8x lacks the left top spur seen on p.197's «Юдиѳъ», so it prints as ь (cf. the right context «Юдиѳь» shown); could be a ъ with a worn spur",outputs/reviews/caption_audit/second/S0175.png
+S0281,review_1901-02_MSK_ballet_p008,293,З.,3.,3.,"caption line 2 ends «Г-жа Николаева 3.» (numeral 3 with period, no -я)",outputs/reviews/caption_audit/second/S0281.png
+S0293,review_1901-02_SP_ballet_p007,173,Джемаріелло.,Дженаріелло.,Дженаріелло.,context omits the dash: print has «Легатъ—въ роли Дженаріелло.»,outputs/reviews/caption_audit/second/S0293.png
+S0349,review_1903-04_MSK_ballet_p002,181,Федорова,Ѳедорова,Ѳедорова,"Ѳ with bar; printed «2 я.» with space, no hyphen visible",outputs/reviews/caption_audit/second/S0349.png
+S0309,review_1902-03_MSK_ballet_p002,,"„Земералда“,","„Эсмеральда“,","„Эсмеральда“,",sideways caption (reads bottom-to-top); opening quote is low „,outputs/reviews/caption_audit/second/S0309.png
+S0149,review_1896-97_SP_ballet_p024,255,художникова,художниковъ,художниковъ,к in this font has the ornate hooked form; plain к,outputs/reviews/caption_audit/second/S0149.png
+S0227,review_1900-01_MSK_ballet_p004,265,н.,гг.,гг.,context «Шакаровъ» matches print,outputs/reviews/caption_audit/second/S0227.png
+S0312,review_1902-03_MSK_ballet_p002,,"Ломакина,","Домашевъ,","Домашевъ,",,outputs/reviews/caption_audit/second/S0312.png
+S0366,review_1905-06_MSK_ballet_p009,218,1-жа,г-жа,—г-жа,"dash attached to Хита; г worn, looks like ı",outputs/reviews/caption_audit/second/S0366.png
+S0298,review_1901-02_SP_ballet_p013,179,Виль,Вилъ,Вилъ,"final letter has ъ hook, compare ь in Сильвіи on same line; misprint for Виль",outputs/reviews/caption_audit/second/S0298.png
+S0120,review_1895-96_SP_ballet_p010,242,Сень-Леона).,Сенъ-Леона).,Сенъ-Леона).,on its own third line,outputs/reviews/caption_audit/second/S0120.png
+S0182,review_1899-00_MSK_all_p020,204,Клерженъ (1-жа,Клерхенъ (г-жа,Клерхенъ (г-жа,caption line 2 begins «Клерхенъ (г-жа Алексѣева).»,outputs/reviews/caption_audit/second/S0182.png
+S0285,review_1901-02_SP_ballet_p003,169,"Сень-Леона,","Сенъ-Леона,","Сенъ-Леона,",,outputs/reviews/caption_audit/second/S0285.png
+S0020,review_1890-91_SP_all_p045,165,"(«Ненюфарь»,","(«Ненюфаръ»,","(«Ненюфаръ»,",line break after «ненюфара»,outputs/reviews/caption_audit/second/S0020.png
+S0078,review_1893-94_SP_ballet_p020,250,"Сень-Леона,","Сенъ-Леона,","Сенъ-Леона,",,outputs/reviews/caption_audit/second/S0078.png
+S0215,review_1899-00_SP_ballet_p029,110,Ширяев).,Ширяевъ).,Ширяевъ).,slight gap between Ши and ряевъ in print,outputs/reviews/caption_audit/second/S0215.png
+S0186,review_1899-00_MSK_all_p022,206,"«Эммонтъ», траґ.","«Эгмонтъ», траг.","«Эгмонтъ», траг.",,outputs/reviews/caption_audit/second/S0186.png
+S0094,review_1893-94_SP_opera_p033,221,Первушина.,Первухина.,Первухина.,,outputs/reviews/caption_audit/second/S0094.png
+S0303,review_1901-02_SP_ballet_p027,193,"«Животная»,","«Жавотта»,","«Жавотта»,","caption opens «Жавотта», бал. Крозе",outputs/reviews/caption_audit/second/S0303.png
+S0080,review_1893-94_SP_opera_p001,189,Б.,К.,К.,,outputs/reviews/caption_audit/second/S0080.png
+S0102,review_1894-95_SP_ballet_p001,195,Сень-Леона).,Сенъ-Леона).,Сенъ-Леона).,on its own third line,outputs/reviews/caption_audit/second/S0102.png

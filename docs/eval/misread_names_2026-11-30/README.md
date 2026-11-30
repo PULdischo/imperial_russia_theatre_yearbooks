@@ -208,7 +208,9 @@ rebuilt: person mentions 22,017 (linked 20,388), review statements 2,698, dance-
   `outputs/backups/review_fedorov_2026-11-30/`.
 - **«1-жа» (58, for «г-жа») and «65 роли» / «68 роли» (for «въ роли»):** all in **captions**, and left to the captions
   audit (`docs/eval/captions_audit_2026-11-30/`), which is reading all 897 captions blind and corrects them through its own
-  rules. Changing caption text under it would invalidate its comparisons.
+  rules. Changing caption text under it would invalidate its comparisons. **Done 2026-11-30** by the captions audit: every «1-жа» / «65 роли» spot was
+  read twice blind and corrected where both readings agree (`docs/eval/captions_audit_2026-11-30/README.md`, "Applied");
+  the few left are in its `WORKSHEET_RG.md` §2.
 
 ## Decisions for RG
 
