@@ -206,7 +206,12 @@ rebuilt: person mentions 22,017 (linked 20,388), review statements 2,698, dance-
    the one genuine «Шолларь» on 1905-06 SP p014 alone), and re-key the 10+ rulings on those surfaces in the same change.
 3. **TESTED 2026-11-30, see above.** Printed variants (finding 4): which to add as scan-confirmed variants (the consistent spellings and clear slips
    in the top rows are the obvious candidates); which to leave unknown (Калининъ and the last row).
-4. **«Прѣсниковъ»:** a variant of Прѣсняковъ, or leave unlinked.
+4. **DONE 2026-11-30 (RG: "it's a variant for the surname Прѣсняковъ"; "add it as a variant and apply").** «Прѣсниковъ»
+   → variant of Прѣсняковъ in `review_person_variants.csv`. It matches only the one word (1902-03 SP p009). The mention is
+   a tie between the brothers Валентинъ (1-й) and Евгеній (2-й), both in the SP company in 1902-03; neither's roster tally
+   names a role in that ballet (query log, 2026-11-30). Tested on a copy (one new mention, nothing else changed), backed up
+   (`outputs/backups/review_variant_presnyakov_2026-11-30/`), promoted, sqlite rebuilt. A ruling can settle the brother if
+   a cast turns up.
 
 A note for whichever is applied: new mentions renumber the positional `mention_id`s after them. No pipeline input keys on
 mention_id (rulings and reasons use block, surface and occurrence); only the ids quoted in older worksheets go stale.

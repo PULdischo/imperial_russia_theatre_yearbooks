@@ -30032,3 +30032,25 @@ Production checksum = pre-copy; backup outputs/backups/review_name_variants_2026
 matcher re-run on production inputs reproduces outputs/reviews/mentions/review_mention.csv (0 differences). sqlite rebuilt (35 tables):
 review_mention 27,585 -> 27,616 rows, person mentions 22,017 (linked 20,388); review_assertion 2,695 -> 2,698; review_dance_performer 3,148 -> 3,150;
 review_dance 928 (the «Русскій» row of review_1901-02_MSK_ballet_p028__b001: n_performers 9 -> 11).
+
+## 2026-11-30 — The Прѣсняковъ brothers on the SP lists, 1901-02 to 1903-04 (for «Прѣсниковъ», 1902-03 SP p009)
+
+```sql
+select a.season, p.display_name, a.printed_family_name, a.heading_path, a.tenure_note_text, a.credit_summary_text, a.scan_page, a.printed_folio
+from research.person_appearance a join research.person p using(person_id)
+where p.canonical_family_name like 'Прѣсняк%' and a.season between '1901-02' and '1903-04' order by p.display_name, a.season;
+```
+Result: both under «Артисты:» every season, no rank or title. Валентинъ Ивановичъ, «Прѣсняковъ 1-й», «(съ 1 іюня 1895 г.)»: 1901-02 17 ballets 52 /
+3 operas 18 (Жизель, оруженосецъ 1); 1902-03 15 ballets 31 / 5 operas 23 / 1 divertissement 1, 55 in all, no named roles; 1903-04 16 ballets 37 /
+1 opera 3 (Дочь Фараона, Жизель, Конекъ-Горбунокъ царевичъ 4, Лебединое озеро, Пахита). Евгеній Ивановичъ, «Прѣсняковъ 2-й», «(съ 1 іюня 1901 г.)»:
+1901-02 23 ballets 64 / 13 operas 58 / 2 dramas 2 (Баядерка кшатрій 6, Камарго); 1902-03 25 ballets 53 / 13 operas 62 / 1 drama / 1 divertissement,
+117 in all (Баядерка кшатрій 3, Раймонда сарацинскій рыцарь 2; the tally prints «Балдерка»); 1903-04 20 ballets 41 / 12 operas 47 (Баядерка,
+Раймонда). Neither 1902-03 entry names a role in the ballet of the p009 scene.
+
+## 2026-11-30 — Variant «Прѣсниковъ» -> Прѣсняковъ applied
+
+Generated forms of «Прѣсниковъ» match one word in the review text (review_1902-03_SP_ballet_p009__b016). Chain
+outputs/rebuild_presnyakov_2026-11-30/chain.sh on a copy: 1 new person mention («Прѣсниковъ», bare+list, evidence «гг.», tie(margin=0) between
+Прѣсняковъ, Валентинъ Ивановичъ and Прѣсняковъ 2-й, Евгеній Ивановичъ); 0 other mention, statement, dance, credit or non-review-table changes.
+Promoted after backup; alignment 24,949 / 0 shift blocks; matcher on production inputs reproduces the promoted mentions; sqlite review_mention
+27,616 -> 27,617 rows.
