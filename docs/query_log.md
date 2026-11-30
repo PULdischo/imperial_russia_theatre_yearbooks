@@ -29944,6 +29944,44 @@ spellings alone. Recounted over outputs/reviews/merged_full/review_block.csv (te
 178 in the raw text, 192 after reflow (14 split across a printed line: Легать 91 -> 102, Валининь 0 -> 1, Гейтень 0 -> 1, Мордкинь 1 -> 2).
 28 read in round 1; 164 in round 2 (worksheet_softsign_1..5.md).
 
+## 2026-11-30 — Are any of the ballets with uncertain composers (Индія, Флик и Флок, Хрустальный/Волшебный башмачекъ, Кольцо любви, Робертъ и Бертрамъ, Шалости сверчка, Волшебная флейта) Petipa ballets?
+
+```sql
+select table_schema, table_name from information_schema.tables
+where table_name ilike '%production%' or table_name ilike '%credit%' or table_name ilike '%creator%' order by 1,2;
+
+-- first attempt failed (DuckDB parser: ILIKE ANY unsupported), rerun as:
+select distinct season, city, title, description_text from raw.production_entry
+where regexp_matches(title, 'Индія|Флика|башмач|Кольцо любви|Бертрам|Шалости сверчка|Волшебная флейта')
+order by title, season, city;
+```
+
+Result: 33 rows; no description_text names Петипа. Authors (соч./программа/либретто/постановка) are: Индія — І. Мендесъ (MSK 1890-92); Приключенія Флика и Флока — Тальони и Мендесъ (MSK 1890-94); Хрустальный башмачекъ — К. В. и А. Н. Богдановъ / программа К. В. / К. Ѳ. Вальцъ (MSK 1890-97); Волшебный башмачекъ — К. Вальцъ, постановка Хлюстина 1901-02 (MSK 1899-1903); Кольцо любви — В. А. Крыловъ (MSK 1892-94); Робертъ и Бертрамъ — Г. Оге (MSK 1892-94); Шалости сверчка — К. Ѳ. Вальцъ (MSK 1897-98); Волшебная флейта — Бернаделли/Бернарделли (SP 1892-98), then Л. Ивановъ (SP 1898-1903), music Р. Дриго throughout (so its open question is the choreographer's spelling, not the composer).
+
+## 2026-11-30 — Which ballets in the production lists have no known composer?
+
+```sql
+describe research.production_credit;
+describe research.production;
+-- first attempt failed: column is role_category, not role
+select role_category, count(*) from research.production_credit group by 1 order by 2 desc;
+
+with p as (
+ select p.*, exists(select 1 from research.production_credit pc
+   where pc.production_id=p.production_id and pc.role_category='music') has_music
+ from research.production p)
+select coalesce(cast(work_id as varchar), list_title) wk, list(distinct list_title) titles, list(distinct city) cities,
+ min(season), max(season), count(*) n, bool_or(has_music) any_music, list(distinct description_text) descs
+from p group by wk having not bool_or(has_music) order by min(season);
+
+select p.list_title, p.city, min(p.season), max(p.season), pc.name_printed, pc.identification_status, count(*)
+from research.production_credit pc join research.production p using(production_id)
+where pc.role_category='music' and (pc.person_id is null or regexp_matches(coalesce(pc.name_printed,''), '⁂|\*|разн|заимств'))
+group by all order by 3;
+```
+
+Result: role_category counts: music 725, author 668, source 133, libretto 115, staging 34, instrumentation 7. 5 works have no music credit in any season: Послѣ свадьбы (MSK 1891-92, Мендесъ), Балъ-маскарадъ въ Венеціи (MSK 1892-93, Манохинъ), Маркобомба (SP 1899-00, Жанъ Петипа, "музыка разныхъ авторовъ" not parsed as a credit), Танцовщики по неволѣ (MSK 1899-00, "Балетъ въ 1 д." only), Путешествующая танцовщица (SP 1904-05, М. И. Петипа). Music credits with no person / anonymous mark: 1 row, Шалости сверчка MSK 1897-98, name_printed ⁂.
+
 ## 2026-11-30 — ъ/ь name spellings: round 2 scan reading complete
 
 164 remaining occurrences (worksheet_softsign_1..5, key answer_key_softsign.csv) read blind: 163 print ъ, 1 prints ь

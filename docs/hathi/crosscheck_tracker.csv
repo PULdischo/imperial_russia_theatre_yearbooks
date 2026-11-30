@@ -1,0 +1,99 @@
+season,issue_year,type,volume,our_copy,our_scan_status,hathi_htid,hathi_label,hathi_library,other_hathi_items,same_copy_as_ours,hathi_ids_confirmed,priority,purpose,downloaded,page_map,page_gap_check,gaps_found,ballet_sweep,ballet_findings,leads_file,rg_decision,decision_date,notes
+1890-91,,Main,1,ILL (UMich),Complete!,uiug.30112118724944,1890-1891,UIllinois,mdp.39015004741602,no,,B,gaps,,,,,,,,,,"Our copy UMich (bound 1+2); the mdp item is labelled 1890-1893, so may be a different binding."
+1891-92,,Main,2,ILL (UMich),Complete!,uiug.30112118724951,1891-1892,UIllinois,mdp.39015004741602,no,,B,gaps,,,,,,,,,,
+1892-93,,Main,3,Princeton,Complete!,uiug.30112118724969,1892-1893,UIllinois,mdp.39015004741602,no,,B,gaps,,,,,,,,,,"Princeton copy is ours; no njp item, so any HathiTrust copy is a different book."
+1893-94,,Main,4,Princeton,Complete!,mdp.39015004760164,1893-1894,UMich,njp.32101060036686; uiug.30112005652828; osu.32435061469557,no,,B,gaps,,,,,,,,,,njp item is probably our own Princeton book: use a non-Princeton copy for leaves missing from the book.
+1893-94,,Supplement,4.1,Princeton,,njp.32101060036678,"1893/94, suppl. no.1",Princeton,,likely,,A,ballet + request?,,,,,,,,,,"Never scanned. Princeton holds it: a campus look is free, so HathiTrust only saves a trip."
+1893-94,,Supplement,4.2,Princeton,,,,,mdp.39015004760164; uiug.30112005652828; osu.32435061469557,,,C,ballet + request?,,,,,,,,,,No separate item; check whether a main-volume item has the supplements bound in.
+1893-94,,Supplement,4.3,Princeton,,,,,mdp.39015004760164; uiug.30112005652828; osu.32435061469557,,,C,ballet + request?,,,,,,,,,,As 4.2.
+1894-95,,Main,5,Princeton,Complete!,mdp.39015008901517,1894-1895,UMich,njp.32101060037031; osu.32435061469508,no,,B,gaps,,,,,,,,,,njp item probably our own book.
+1894-95,,Supplement,5.1,Princeton,,njp.32101060036660,"1894/95, suppl. no.1-3",Princeton,,likely,,A,ballet + request?,,,,,,,,,,One item holds suppl. 1-3.
+1894-95,,Supplement,5.2,Princeton,,njp.32101060036660,"1894/95, suppl. no.1-3",Princeton,,likely,,A,ballet + request?,,,,,,,,,,Same item as 5.1.
+1894-95,,Supplement,5.3,Princeton,,njp.32101060036660,"1894/95, suppl. no.1-3",Princeton,,likely,,A,ballet + request?,,,,,,,,,,Same item as 5.1.
+1895-96,,Main,6,Princeton,Complete!,mdp.39015008862313,1895-1896,UMich,njp.32101060036702; uiug.30112001437547; osu.32435061469458,no,,B,gaps,,,,,,,,,,njp item probably our own book.
+1895-96,,Supplement,6.1,Princeton,,njp.32101060036710,"1895/96, suppl. no.1-3",Princeton,,likely,,A,ballet + request?,,,,,,,,,,One item holds suppl. 1-3.
+1895-96,,Supplement,6.2,Princeton,,njp.32101060036710,"1895/96, suppl. no.1-3",Princeton,,likely,,A,ballet + request?,,,,,,,,,,Same item as 6.1.
+1895-96,,Supplement,6.3,Princeton,,njp.32101060036710,"1895/96, suppl. no.1-3",Princeton,,likely,,A,ballet + request?,,,,,,,,,,Same item as 6.1.
+1896-97,,Main,7,ILL (UMich),Complete!,mdp.39015008904222,1896-1897,UMich,,likely,,B,gaps,,,,,,,,,,"Probably the same UMich book we borrowed (bound 7 + 7.1-7.3): shows our scanning misses, not leaves missing from the book."
+1896-97,,Supplement,7.1,ILL (UMich),,osu.32435061465191,1896-97NO1,OSU,mdp.39015008904222,no,,A,ballet + request?,,,,,,,,,,Borrowed with 7 but not scanned (scan status blank).
+1896-97,,Supplement,7.2,ILL (UMich),,,,,mdp.39015008904222,,,C,ballet + request?,,,,,,,,,,No OSU no.2; look in the mdp item (bound with the main volume).
+1896-97,,Supplement,7.3,ILL (UMich),,osu.32435022259824,1896-97NO3,OSU,mdp.39015008904222,no,,A,ballet + request?,,,,,,,,,,
+1897-98,,Main,8,Princeton,Complete!,mdp.39015008921374,1897-1898,UMich,njp.32101060036728,no,,B,gaps,,,,,,,,,,njp item probably our own book.
+1897-98,,Supplement,8.1,ILL,,,,,mdp.39015008921374,,,C,ballet + request?,,,,,,,,,,No separate item; check the mdp main item.
+1897-98,,Supplement,8.2,ILL,,osu.32435022259816,1897-98NO2-3,OSU,,no,,A,ballet + request?,,,,,,,,,,One item holds no.2-3.
+1897-98,,Supplement,8.3,ILL,,osu.32435022259816,1897-98NO2-3,OSU,,no,,A,ballet + request?,,,,,,,,,,Same item as 8.2.
+1898-99,,Main,9,ILL (NYPL),Complete!,mdp.39015008921382,1898-1899,UMich,,no,,A,gaps + ballet,,,,,,,,,,Our NYPL copy is truncated (repertoire and lists only): see whether the UMich copy has the prose part.
+1899-1900,,Main,10,ILL (UIllinois),Complete!,mdp.39015008909767,1899-1900,UMich,,no,,B,gaps,,,,,,,,,,
+1899-1900,,Supplement,10.1.1,ILL,,,,,mdp.39015008909767,,,C,ballet + request?,,,,,,,,,,No separate item; check the mdp main item.
+1899-1900,,Supplement,10.1.2,ILL,,,,,mdp.39015008909767,,,C,ballet + request?,,,,,,,,,,As 10.1.1.
+1899-1900,,Supplement,10.1.3,ILL,,,,,mdp.39015008909767,,,C,ballet + request?,,,,,,,,,,As 10.1.1.
+1899-1900,,Supplement,10.2,ILL,,,,,mdp.39015008909767,,,C,ballet + request?,,,,,,,,,,As 10.1.1.
+1899-1900,,Supplement,10.3,ILL,,,,,mdp.39015008909767,,,C,ballet + request?,,,,,,,,,,As 10.1.1.
+1900-01,,Main,11,ILL (UIllinois),Missing Pages,mdp.39015008909122,1900-1901,UMich,,no,,A,gaps,,,,,,,,,,Our UIllinois copy lacks pp. 176-177 (already REQUESTED): read them here first as a lead.
+1900-01,,Supplement,11.1,ILL (OSU),,osu.32435061465092,1900-01NO1,OSU,,likely,,A,ballet + request?,,,,,,,,,,Borrowed from OSU (returned 2026-02-23); scan status blank. Probably the same OSU book.
+1900-01,,Supplement,11.2,ILL,,,,,mdp.39015008909122,,,C,ballet + request?,,,,,,,,,,No separate item; check the mdp main item.
+1900-01,,Supplement,11.3,ILL (OSU),,osu.32435061465043,1900-01NO3,OSU,,likely,,A,ballet + request?,,,,,,,,,,As 11.1.
+1901-02,,Main,12,ILL (UMich),Complete!,mdp.39015008920780,1901-1902,UMich,,likely,,B,gaps,,,,,,,,,,Probably the same UMich book we borrowed. Season reviews already read from HathiTrust (docs/eval/review_check_1901-02_*).
+1901-02,,Supplement,12.1,Princeton,,,,,mdp.39015008920780,,,C,ballet + request?,,,,,,,,,,Princeton holds it (bound with 12.3): campus look is free.
+1901-02,,Supplement,12.2,ILL,,,,,mdp.39015008920780,,,C,ballet + request?,,,,,,,,,,No separate item; check the mdp main item.
+1901-02,,Supplement,12.3,Princeton,Complete!,,,,mdp.39015008920780,,,B,gaps,,,,,,,,,,"Scanned (Princeton, bound with 12.1); contains the Ivanov obituary. No separate HathiTrust item. Already scanned (Complete!)."
+1901-02,,Supplement,12.4,ILL,,,,,mdp.39015008920780,,,C,ballet + request?,,,,,,,,,,As 12.2.
+1901-02,,Supplement,12.5,ILL,,,,,mdp.39015008920780,,,C,ballet + request?,,,,,,,,,,As 12.2.
+1901-02,,Supplement,12.6,ILL,Complete!,,,,mdp.39015008920780,,,B,gaps,,,,,,,,,,Scanned; contains the history of early Russian ballet. No separate HathiTrust item. Already scanned (Complete!).
+1902-03,,Main,13,Princeton,Complete!,mdp.39015008919410,1902-1903,UMich,njp.32101060036736,no,,B,gaps,,,,,,,,,,njp item probably our own book.
+1902-03,,Supplement,13.1,Princeton,,,,,mdp.39015008919410; njp.32101060036736,,,C,ballet + request?,,,,,,,,,,Princeton holds 13.1-13.3: campus look is free.
+1902-03,,Supplement,13.2,Princeton,,,,,mdp.39015008919410; njp.32101060036736,,,C,ballet + request?,,,,,,,,,,As 13.1.
+1902-03,,Supplement,13.3,Princeton,,,,,mdp.39015008919410; njp.32101060036736,,,C,ballet + request?,,,,,,,,,,As 13.1.
+1903-04,,Main,14,Princeton,Complete!,mdp.39015008919154,1903-1904,UMich,njp.32101060036769,no,,B,gaps,,,,,,,,,,Season reviews already read from HathiTrust (docs/eval/review_check_1903-04_*).
+1903-04,,Supplement,14.1,Princeton,,njp.32101060036777,1903/04 suppl.,Princeton,,likely,,A,ballet + request?,,,,,,,,,,Princeton holds it: campus look is free.
+1904-05,,Main,15,Princeton,Complete!,mdp.39015069024142,1904-1905,UMich,,no,,-,gaps,,done,done,none (50/50 roster pages; Repertoire 44/44),,,docs/hathi/1904-05_page_map.md,,,DONE 2026-10-31: no page missing (docs/hathi/1904-05_page_map.md).
+1904-05,,Supplement,15.1,Princeton,,mdp.39015069024142,1904-1905,UMich,njp.32101063267783,no,,-,ballet + request?,,done,,,,,docs/hathi/1904-05_page_map.md,,,"Mapped 2026-10-30 (images 1-348): Некрологи pp. 289-322 incl. Кшесинскій Ф. И. p. 314, already on unscanned_worth_getting.md. Decision pending."
+1905-06,,Main,16,ILL (Yale),Complete!,mdp.39015069024134,1905-1906,UMich,,no,,B,gaps,,,,,,,,,,Moscow reviews already read (docs/eval/review_check_1905-06_moscow/).
+1905-06,,Supplement,16.1,ILL,,mdp.39015069024134,1905-1906,UMich,,no,,A,ballet + request?,,,,,,,,,,"Inventory: 'Check this supplement'. Probably bound in the mdp item, as 1904-05 was: confirm."
+1906-07,,Main,17,ILL (Yale),Complete!,,,,,,,-,,,,,,,,,,,No HathiTrust copy on record 008912726. Our Yale scan stands alone; a gap here needs another physical copy.
+1907-08,,Main,18,ILL (Yale),Complete!,,,,,,,-,,,,,,,,,,,No HathiTrust copy on record 008912726. Our Yale scan stands alone; a gap here needs another physical copy.
+1908-09,1909,Issue,I,ILL (Yale),Complete!,mdp.39015066234173,1909 no.1-3,UMich,mdp.39015005592442,no,,B,gaps,,,,,,,,,,
+1908-09,1909,Issue,II,ILL (Yale),Complete!,mdp.39015066234173,1909 no.1-3,UMich,mdp.39015005592442,no,,B,gaps,,,,,,,,,,
+1908-09,1909,Issue,III,ILL (Yale),Complete!,mdp.39015066234173,1909 no.1-3,UMich,mdp.39015005592442,no,,B,gaps,,,,,,,,,,
+1908-09,1909,Issue,IV,ILL (Yale),Complete!,mdp.39015005592442,1909 no.4-7,UMich,mdp.39015066234173,no,,B,gaps,,,,,,,,,,
+1908-09,1909,Issue,V,ILL (Yale),Complete!,mdp.39015005592442,1909 no.4-7,UMich,mdp.39015066234173,no,,B,gaps,,,,,,,,,,
+1908-09,1909,Issue,VI + VII,ILL (Yale),Complete!,mdp.39015005592442,1909 no.4-7,UMich,mdp.39015066234173,no,,B,gaps,,,,,,,,,,
+1909-10,1910,Issue,I,Princeton,,njp.32101063267791,"1910, no.1",Princeton,mdp.39015066234181; njp.32101063267825; njp.32101063267833; mdp.39015066234199,likely,,B,ballet triage (book available),,,,,,,,,,
+1909-10,1910,Issue,II,Princeton,,mdp.39015066234181,1910 no.1-4,UMich,njp.32101063267825; njp.32101063267791; njp.32101063267833; mdp.39015066234199,no,,B,ballet triage (book available),,,,,,,,,,
+1909-10,1910,Issue,III,Princeton,,mdp.39015066234181,1910 no.1-4,UMich,njp.32101063267825; njp.32101063267791; njp.32101063267833; mdp.39015066234199,no,,B,ballet triage (book available),,,,,,,,,,
+1909-10,1910,Issue,IV,Princeton,Up next,mdp.39015066234181,1910 no.1-4,UMich,njp.32101063267825; njp.32101063267791; njp.32101063267833; mdp.39015066234199,no,,B,ballet triage (book available),,,,,,,,,,
+1909-10,1910,Issue,V,Princeton,,njp.32101063267833,"1910, no. 5-6",Princeton,mdp.39015066234199; njp.32101063267791; njp.32101063267825; mdp.39015066234181,likely,,B,ballet triage (book available),,,,,,,,,,
+1909-10,1910,Issue,VI,ILL (UMich),Complete!,njp.32101063267833,"1910, no. 5-6",Princeton,mdp.39015066234199; njp.32101063267791; njp.32101063267825; mdp.39015066234181,no,,B,gaps,,,,,,,,,,
+1909-10,1910,Issue,VII,ILL (UMich),,mdp.39015066234199,1910 no.5-8,UMich,njp.32101063267791; njp.32101063267825; njp.32101063267833; mdp.39015066234181,likely,,B,ballet triage (book available),,,,,,,,,,
+1909-10,1910,Issue,VIII,ILL (UMich),Up next,mdp.39015066234199,1910 no.5-8,UMich,njp.32101063267791; njp.32101063267825; njp.32101063267833; mdp.39015066234181,likely,,B,ballet triage (book available),,,,,,,,,,
+1910-11,1911,Issue,I,ILL,,mdp.39015066234322,1911 no.1-4,UMich,mdp.39015066234330,no,,A,ballet + request?,,,,,,,,,,
+1910-11,1911,Issue,II,ILL (UIllinois),Complete!,mdp.39015066234322,1911 no.1-4,UMich,mdp.39015066234330; uiug.30112052709570,no,,A,gaps,,,,,,,,,,"Our UIllinois copy lacks pp. 97-98 and the back cover (docs/other_copy_checks.md); the uiug item is probably that same book, so use mdp."
+1910-11,1911,Issue,III,ILL (Yale),Complete!,mdp.39015066234322,1911 no.1-4,UMich,mdp.39015066234330,no,,B,gaps,,,,,,,,,,
+1910-11,1911,Issue,IV,ILL (Yale),Complete!,mdp.39015066234322,1911 no.1-4,UMich,mdp.39015066234330,no,,B,gaps,,,,,,,,,,
+1910-11,1911,Issue,V,ILL (Yale),Complete!,mdp.39015066234330,1911 no.5-7,UMich,mdp.39015066234322,no,,B,gaps,,,,,,,,,,
+1910-11,1911,Issue,VI,ILL (Yale),Complete!,mdp.39015066234330,1911 no.5-7,UMich,mdp.39015066234322,no,,B,gaps,,,,,,,,,,
+1910-11,1911,Issue,VII,ILL (Yale),Complete!,mdp.39015066234330,1911 no.5-7,UMich,mdp.39015066234322,no,,B,gaps,,,,,,,,,,
+1911-12,1912,Issue,I,Princeton,,njp.32101063267841,"1912, no. 1-3",Princeton,mdp.39015066234348; njp.32101063267858; njp.32101067477370; mdp.39015066234355,likely,,B,ballet triage (book available),,,,,,,,,,
+1911-12,1912,Issue,II,Princeton,,njp.32101063267841,"1912, no. 1-3",Princeton,mdp.39015066234348; njp.32101063267858; njp.32101067477370; mdp.39015066234355,likely,,B,ballet triage (book available),,,,,,,,,,
+1911-12,1912,Issue,III,Princeton,,njp.32101063267841,"1912, no. 1-3",Princeton,mdp.39015066234348; njp.32101063267858; njp.32101067477370; mdp.39015066234355,likely,,B,ballet triage (book available),,,,,,,,,,
+1911-12,1912,Issue,IV,Princeton,Up next,mdp.39015066234348,1912 no.1-4,UMich,njp.32101063267858; njp.32101063267841; njp.32101067477370; mdp.39015066234355,no,,B,ballet triage (book available),,,,,,,,,,
+1911-12,1912,Issue,Supplement,ILL (UMich),Complete!,mdp.39015066234355,1912 no.5-7,UMich,njp.32101063267858; njp.32101067477370; mdp.39015066234348,likely,,B,gaps,,,,,,,,,,Our UMich book binds it with V-VII; guessed to be in the mdp no.5-7 item: confirm.
+1911-12,1912,Issue,V,Princeton,,njp.32101063267858,"1912, no. 4-5",Princeton,mdp.39015066234355; njp.32101063267841; njp.32101067477370; mdp.39015066234348,likely,,B,ballet triage (book available),,,,,,,,,,
+1911-12,1912,Issue,VI,Princeton,,mdp.39015066234355,1912 no.5-7,UMich,njp.32101067477370; njp.32101063267841; njp.32101063267858; mdp.39015066234348,no,,B,ballet triage (book available),,,,,,,,,,
+1911-12,1912,Issue,VII,Princeton,Up next,mdp.39015066234355,1912 no.5-7,UMich,njp.32101067477370; njp.32101063267841; njp.32101063267858; mdp.39015066234348,no,,B,ballet triage (book available),,,,,,,,,,
+1912-13,1913,Issue,I,ILL (Yale),Complete!,mdp.39015066234363,1913 no.1-4,UMich,mdp.39015066234371,no,,B,gaps,,,,,,,,,,
+1912-13,1913,Issue,II,ILL (Yale),Complete!,mdp.39015066234363,1913 no.1-4,UMich,mdp.39015066234371,no,,B,gaps,,,,,,,,,,
+1912-13,1913,Issue,III,ILL (Yale),Complete!,mdp.39015066234363,1913 no.1-4,UMich,mdp.39015066234371,no,,B,gaps,,,,,,,,,,
+1912-13,1913,Issue,IV,ILL (Yale),Complete!,mdp.39015066234363,1913 no.1-4,UMich,mdp.39015066234371,no,,B,gaps,,,,,,,,,,
+1912-13,1913,Issue,Supplement,ILL (UMich),Priority,mdp.39015066234371,1913 no.5-7,UMich,,likely,,B,ballet triage (book available),,,,,,,,,,Our UMich book binds it with V-VII; guessed to be in the mdp no.5-7 item: confirm.
+1912-13,1913,Issue,V,ILL (UMich),Up next,mdp.39015066234371,1913 no.5-7,UMich,mdp.39015066234363,likely,,B,ballet triage (book available),,,,,,,,,,
+1912-13,1913,Issue,VI,ILL (UMich),,mdp.39015066234371,1913 no.5-7,UMich,mdp.39015066234363,likely,,B,ballet triage (book available),,,,,,,,,,
+1912-13,1913,Issue,VII,ILL (UMich),Up next,mdp.39015066234371,1913 no.5-7,UMich,mdp.39015066234363,likely,,B,ballet triage (book available),,,,,,,,,,
+1913-14,1914,Issue,I,ILL,,mdp.39015066234389,1914 no.1-4,UMich,mdp.39015066234397; coo.31924106263548,no,,A,ballet + request?,,,,,,,,,,
+1913-14,1914,Issue,II,ILL,,mdp.39015066234389,1914 no.1-4,UMich,mdp.39015066234397; coo.31924106263548,no,,A,ballet + request?,,,,,,,,,,
+1913-14,1914,Issue,III,ILL,,mdp.39015066234389,1914 no.1-4,UMich,mdp.39015066234397; coo.31924106263548,no,,A,ballet + request?,,,,,,,,,,
+1913-14,1914,Issue,IV,ILL,,mdp.39015066234389,1914 no.1-4,UMich,mdp.39015066234397; coo.31924106263548,no,,A,ballet + request?,,,,,,,,,,
+1913-14,1914,Issue,V,ILL (UMich),Complete!,coo.31924106263548,1914,Cornell,mdp.39015066234397; mdp.39015066234389,no,,B,gaps,,,,,,,,,,
+1913-14,1914,Issue,VI,ILL (UMich),Complete!,coo.31924106263548,1914,Cornell,mdp.39015066234397; mdp.39015066234389,no,,B,gaps,,,,,,,,,,
+1913-14,1914,Issue,VII,ILL (UMich),Complete!,coo.31924106263548,1914,Cornell,mdp.39015066234397; mdp.39015066234389,no,,B,gaps,,,,,,,,,,
+1914-15,1915,Issue,??,ILL,,mdp.39015051650102,1915,UMich,,no,,A,ballet + request?,,,,,,,,,,Inventory: 'Request to find out what's in this'. HathiTrust answers that without a loan.
