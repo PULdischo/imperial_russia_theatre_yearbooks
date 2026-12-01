@@ -106,10 +106,24 @@ def draft(cap: str, fields: list[str], m: re.Match, reading: str, left: str, pro
     return find, find[: m.start() - s] + new + find[m.end() - s:]
 
 
+def already_applied() -> bool:
+    """True once round 1 is in review_text_corrections.csv: from then on production's text no longer
+    holds the spans this script was written against, and a rerun would overwrite the round-1 record
+    (proposed_corrections.csv, resolved.csv) with almost nothing. Round 2 lives in draft_round2.py."""
+    applied = {(r["find"], r["scope_page_prefix"]) for r in csv.DictReader(
+        open(C.ROOT / "docs/eval/review_text_corrections.csv", encoding="utf-8"))}
+    ours = [(r["find"], r["scope_page_prefix"]) for r in csv.DictReader(
+        open(HERE / "proposed_corrections.csv", encoding="utf-8"))]
+    return bool(ours) and all(k in applied for k in ours)
+
+
 def main() -> None:
+    if already_applied():
+        sys.exit("resolve.py: round 1 is already applied (its rules are in review_text_corrections.csv); "
+                 "not overwriting proposed_corrections.csv / resolved.csv. Round 2: draft_round2.py.")
     sr = HERE / "second_read"
     k = pd.read_csv(sr / "answer_key.csv", dtype=str).fillna("")
-    a = pd.concat([pd.read_csv(f, dtype=str) for f in sorted(sr.glob("answers_*.csv"))]).fillna("")
+    a = pd.concat([pd.read_csv(f, dtype=str) for f in sorted(sr.glob("answers_*.csv")) if " " not in f.name]).fillna("")
     a = a.drop_duplicates("item", keep="last")
     df = k.merge(a, on="item", how="left")
     blocks = pd.read_csv(C.ROOT / "outputs/reviews/merged_full/review_block.csv", dtype=str,
@@ -227,4 +241,6 @@ def fold_repeats() -> None:
 
 
 if __name__ == "__main__" and "--fold" in sys.argv:
+    if already_applied():
+        sys.exit("resolve.py --fold: round 1 is already applied; not rewriting its files.")
     fold_repeats()

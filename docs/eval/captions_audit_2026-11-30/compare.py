@@ -104,7 +104,7 @@ def word_diffs(prod: str, read: str):
 
 def load_readings(d: Path) -> dict[str, dict]:
     out = {}
-    for f in sorted(d.glob("batch_*.jsonl")):
+    for f in sorted(p for p in d.glob("batch_*.jsonl") if " " not in p.name):  # skip sync-conflict copies («batch_01 2.jsonl»)
         for line in f.read_text().splitlines():
             if line.strip():
                 o = json.loads(line)

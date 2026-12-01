@@ -158,11 +158,15 @@ own entry.**
 - **Captions audit, all 897 figure blocks scan-read 2026-11-30** (`docs/eval/captions_audit_2026-11-30/README.md`): 744 pages
   read blind (1,008 printed captions), every disagreement read blind a second time. 282 confirmed corrections (278 rules, letters only) APPLIED
   2026-11-30 with re-keyed rulings (16 person, 9 work, «La Monaco» in two files), one removed ruling and a matcher fix («г-да» is not masculine); gold caption words
-  124/128 → 128/128; backup `outputs/backups/caption_corrections_2026-11-30`. Still for RG: 90 word-level items (§2); structure (§3): review text stored as captions on 5 pages (not in the body: must be moved),
-  repeated words on 4, a caption's last line in the body on 6, the 1907-08 Нижинскій caption under its tissue guard, and
-  caption text on 7 pages that print no caption (design lettering, engraver signatures). Rescans: 1902-03 MSK p018, 1903-04
-  MSK p018 (caption lines off the scan edge). Also seen: 1902-03 MSK p002 «Самойловъ», «Востоковъ» linked to women; the
-  statement builder does not read «Имя—въ роли X» (1901-02 SP p005 Трефилова, С. Легатъ now have no statement).
+  124/128 → 128/128; backup `outputs/backups/caption_corrections_2026-11-30`. Round 2 APPLIED 2026-11-30 (RG "Yes, apply round 2"): 69 rules
+  (third blind reading for disputed spots), the structural moves as block field edits, the four deferred pages (1892-93 MSK
+  p009 body, 1890-91 SP p027 legend, 1893-94 SP p009 rebuilt as 3 blocks, 1899-00 SP p011 lettering), two new applier steps
+  (`review_block_additions.csv`, `review_block_field_edits.csv`); captions now differ from the blind reading in 33 words
+  across 744 pages (681 before round 1); backup `outputs/backups/caption_round2_2026-11-30`. The three last single spots were settled 2026-11-30 (round 3:
+  «…никова.» line break, «Сенъ-Жоржа» hyphen, «и. Петипа» confirmed as printed). Still open: rescans 1902-03 MSK p018 and
+  1903-04 MSK p018; the repetition artefact in BODY lists («Киргизы—г-жа» ×3, «Бедуины»—г-жа ×3), not swept; «Самойловъ»,
+  «Востоковъ» (1902-03 MSK p002) linked to women; the statement builder does not read «Имя—въ роли X» (1901-02 SP p005
+  Трефилова, С. Легатъ have no statement); «Бардье» (kept as printed) is not a mention of Ж. Барбье.
 - **Misread names and ъ/ь spellings, scan-read 2026-11-30** (`docs/eval/misread_names_2026-11-30/README.md`): 126 blind
   readings. ъ/ь: all 192 occurrences read, 191 print ъ, one genuine «Шолларь» 1905-06 SP p014 ( at least 10 rulings keyed on ь surfaces); 56 misread names with the
   roster spelling in print («Леватъ» ×6 = Легатъ, «Іѳедорова» = Ѳедорова, «Сирышинская» = Спрышинская …); «Прѣсникова» printed

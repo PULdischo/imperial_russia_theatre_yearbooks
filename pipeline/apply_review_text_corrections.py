@@ -44,6 +44,8 @@ from review_sections import block_body, is_short_marker  # noqa: E402
 CORRECTIONS = Path("docs/eval/review_text_corrections.csv")
 # Same file parse_reviews.py reads, so a folio is stated in exactly one place.
 FOLIOS = Path("docs/review_folio_corrections.csv")
+BLOCK_ADDITIONS = Path("docs/eval/review_block_additions.csv")
+BLOCK_FIELD_EDITS = Path("docs/eval/review_block_field_edits.csv")
 FIELDS = ("text", "caption_text")
 # THE MARKER RULE (RG 2026-11-25, replacing a six-row hand-repair table):
 # extraction sometimes puts the first words of a printed line in a list
@@ -111,6 +113,8 @@ def main() -> int:
                     help="merged review_page.csv; re-asserts printed_folio")
     ap.add_argument("--corrections", default=CORRECTIONS, type=Path)
     ap.add_argument("--folio-corrections", default=FOLIOS, type=Path)
+    ap.add_argument("--block-additions", default=BLOCK_ADDITIONS, type=Path)
+    ap.add_argument("--block-field-edits", default=BLOCK_FIELD_EDITS, type=Path)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -158,6 +162,61 @@ def main() -> int:
         print("\nCOUNT MISMATCH -- nothing written. Re-check the scan:", file=sys.stderr)
         for find, repl, exp, got in failures:
             print(f"  {find!r} -> {repl!r}: expected {exp}, found {got}", file=sys.stderr)
+        return 1
+
+    # BLOCK ADDITIONS (captions audit 2026-11-30): a page whose extraction put several printed
+    # items into ONE block (1893-94 SP ballet p009: two captions and the running text, all in one
+    # figure caption) cannot be repaired by find/replace. The missing blocks are listed in
+    # docs/eval/review_block_additions.csv with their full text and evidence, and are inserted
+    # after the page's last block. A block_id already present is left alone, so this is a no-op
+    # on a second run; nothing existing is renumbered (mentions and rulings key on block_id).
+    n_added = 0
+    if a.block_additions.exists():
+        have = {r["block_id"] for r in rows}
+        for add in load(a.block_additions):
+            if add["block_id"] in have:
+                continue
+            last = max((i for i, r in enumerate(rows) if r["page_id"] == add["page_id"]), default=None)
+            if last is None:
+                print(f"  WARNING: block addition {add['block_id']}: page not in {a.blocks}", file=sys.stderr)
+                return 1
+            new = {c: add.get(c, "") for c in cols}
+            if not a.dry_run:
+                rows.insert(last + 1, new)
+            n_added += 1
+            print(f"  block added: {add['block_id']} ({add['block_type']})")
+        total += n_added
+    print(f"  block additions: {n_added} added" + ("" if n_added else " (ALREADY APPLIED or none)"))
+
+    # BLOCK FIELD EDITS (captions audit 2026-11-30): changes find/replace cannot express -- a whole
+    # block emptied, a list marker cleared, a block's text replaced by a scan-verified reading of the
+    # page. Each row names the block, the field, the value it must have now and the new value. A row
+    # whose block already holds the new value is skipped (re-runs are no-ops); any other value stops
+    # the run, like a COUNT MISMATCH: the text moved under the edit, so re-check the scan.
+    n_edits, edit_fail = 0, []
+    if a.block_field_edits.exists():
+        by_id = {r["block_id"]: r for r in rows}
+        for e in load(a.block_field_edits):
+            r = by_id.get(e["block_id"])
+            fld = e["field"]
+            if r is None or fld not in cols or fld in ("block_id", "page_id", "block_index"):
+                edit_fail.append((e["block_id"], fld, "no such block or field"))
+                continue
+            cur = r.get(fld) or ""
+            if cur == e["new_value"]:
+                continue
+            if cur != e["old_value"]:
+                edit_fail.append((e["block_id"], fld, "current value is neither old_value nor new_value"))
+                continue
+            if not a.dry_run:
+                r[fld] = e["new_value"]
+            n_edits += 1
+        total += n_edits
+    print(f"  block field edits: {n_edits} applied" + ("" if n_edits else " (ALREADY APPLIED or none)"))
+    if edit_fail:
+        print("\nBLOCK FIELD EDIT MISMATCH -- nothing written. Re-check the scan:", file=sys.stderr)
+        for f_ in edit_fail:
+            print("  ", *f_, file=sys.stderr)
         return 1
 
     n_marker = 0

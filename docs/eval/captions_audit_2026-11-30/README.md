@@ -171,3 +171,99 @@ blind reading 404 → 84, which are the open items in `WORKSHEET_RG.md` §2.
 
 Existing link faults seen here and not caused by this change: 1902-03 MSK p002 «Самойловъ» → Глафира Самойлова and
 «Востоковъ» → Лидія Востокова (masculine forms linked to women).
+
+## Round 2 (2026-11-30, RG: "keep working on the captions", "go ahead with the deferred pages too"): APPLIED
+
+Everything in round 2 rests on blind readings of the scan that agree (two, or two of three), except where noted.
+
+**Word fixes, 57 rules** (`draft_round2.py` → `proposed_corrections_2.csv`): confirmed errors round 1 could not draft.
+- 13 layout-only (lines production glued together, «Ярославна(«Князь Игорь»…»): taken from the reader's transcription
+  only when it equals production character for character once whitespace is ignored;
+- 22 by hand: repeated spans removed («Гиллертъ—въ» ×4, «празднікъ.» ×6), lines in print order (Фальстаф labels,
+  «Подводное царство»), garbled honorifics («(1-я жа», «(1-я—гж.»), printer's slips kept as printed («Восц-ца»,
+  «Бардье», «Г жа», «L Enfant»);
+- 22 from a **third blind reading** (`third_read/`) of the 27 spots where the first two disagreed or a reader marked a
+  letter uncertain: settled where two of three readings agree, none low confidence (25 of 27). Printed slips kept:
+  «микало», «cux», «amoureuxe», «Мадсгавая», «Силъвія», «Лвбединое», «предосторжность», «Матъ». Not drafted: «Сенъ-Жоржа»
+  (S0033, a hairline hyphen the third reader does not see; production unchanged), «…никова.» (S0375, a deletion),
+  S0378 «гг.»/«п.», S0323 (rescan).
+
+**Structural, 12 rules + 29 field edits** (`draft_structural.py` → `proposed_corrections_3.csv`; the moves as field
+edits): repeated words (4 pages); review text moved out of captions into the body block it continues (1890-91 MSK p004,
+1890-91 SP p071, 1892-93 SP opera p018, 1896-97 SP p012, 1897-98 SP p015, where the Легатъ caption also moves out of the
+body into its figure); caption lines moved back from the body or a heading («Менуэтъ», «Группа охотниковъ», «Sérénade»,
+«Г. Яковлевъ—въ роли Роберта…», work lines on 1894-95 MSK opera p000, SP p003, 1896-97 SP p005); one dropped line added
+(1895-96 SP p015); not-captions emptied (signatures «Рис. М. Сескинъ», «А. Лев.», «К. Сомовъ.»; plate lettering «Théâtre
+de l’Hermitage»; the Нижинскій caption seen through the tissue guard p005; the facing leaf's caption on 1893-94 SP p008).
+
+**Deferred pages** (`draft_deferred.py`, blind readers A and B in `deferred/`):
+- 1892-93 MSK p009: readers A and B agree word for word on the whole body; b002 gets the two columns («… ляхъ Фенеллы,
+  Медоры и Аспиччіи, а въ дивертисементѣ исполнила нѣсколько характерныхъ танцевъ.» had been lost) and the paragraph
+  «Л. Н. Гейтенъ выступила…»; the caption becomes «Л. Н. Гейтенъ.».
+- 1890-91 SP p027: the fold-out legend «Шествіе волшебныхъ сказокъ» becomes the plate's caption (two readings agree;
+  item 10 «Красная шапочка и волкъ», missing from production, has no visible number and is given without one); the
+  heading and 17 list items production made of it («Спящая борода», «Бѣляночка, которую несутъ напохулкѣ») are emptied;
+  «Е. Пономаревъ» (the artist's signature) is dropped.
+- 1893-94 SP p009: b001 keeps the Polish embassy caption; new blocks b002 (the running text, unchanged) and b003 (the
+  Moscow embassy caption). The Polish credit's last letters are in the binding fold and are completed from the identical
+  credit under the Moscow drawing (said in the evidence).
+- 1899-00 SP p011: the plate lettering stored as a heading is emptied.
+
+**Pipeline additions** (`apply_review_text_corrections.py`): `docs/eval/review_block_additions.csv` (new blocks after
+the page's last block; nothing renumbered) and `docs/eval/review_block_field_edits.csv` (one field of one block, with the
+exact current value; a different value stops the run). Both are no-ops on a second run. Moves are field edits because as
+find/replace rules they are not idempotent (an insertion keeps its find string; a deletion would find the moved text in
+its new block on a rerun) — the first test caught 22 replacements on a second run; now 0.
+
+**Rulings re-keyed** with the text (`rekey_by_overlap.py`, `rekey_moved.py`): «Павлова 2-я», «Ильина 3-я», the work title
+«Балъмаскарадъ въ Венеціи», «Егорова» (moved to p015 b007), the «Хлюстина» credit overrides ×3, the named-dance and
+unlinked-work rows for «Менуэтъ», «Группа охотниковъ», «Sérénade», «Réception des ambassadeurs» and the «Фликъ…» quote.
+One new work ruling proposed: «Силъвія» (1901-02 SP p012) → «Сильвія».
+
+**Test on a copy** (`outputs/rebuild_captions_r2_2026-11-30/`): 69 rules, 69 field edits, 2 additions, all at their
+counts; a second run changes nothing; review chain: alignment 24,949 / 0 shift blocks, no unmatched ruling. Against
+production: blocks 4,729 → 4,731; person mentions 22,048 (linked 20,421 → 20,422; 37 mentions only moved block; the five
+repeated «Гиллертъ» and two repeated «Трефилова» gone; new links Ѳокинъ → Фокинъ, Гейтенъ 1-я, Дриго, Ваганова, Пуни,
+Рябцовъ, Шишковъ, Сенъ-Леонъ; «Гельцеръ» 1903-04 MSK p024 → Екатерина after «1-жа» → «г-жа»); work mentions 3,741 → 3,744
+(linked 3,091 → 3,093); review statements 2,699 → 2,700 (four now with the corrected wording, plus Иванушка — Рябцевъ);
+the dance «Jeux et danses» (1897-98 SP p015) gains its 12 performers, which had been stuck in a false caption; credits
+2,424 → 2,426 (the same people, plus Сенъ-Леонъ, Пуни). One link lost: «Бардье» (kept as printed) no longer becomes a
+mention of Ж. Барбье, who is not on the rosters, so a printed variant would not reach him; his credit still links.
+
+**Captions after round 2 (copy):** 33 words differ from the blind reading across 744 pages (from 681 before round 1);
+gold caption words 128/128.
+
+**Still open:** S0375 «…никова.», S0378 «гг.»/«п.», S0033 hyphen; rescans 1902-03 MSK p018 and 1903-04 MSK p018; the
+same repetition artefact in body lists («Киргизы—г-жа» ×3, «Бедуины»—г-жа ×3), not swept; «Самойловъ», «Востоковъ»
+(1902-03 MSK p002) linked to women.
+
+### Round 2 applied (2026-11-30, RG: "Yes, apply round 2")
+
+Production DB and review text matched the state the copy was taken from. Backup `outputs/backups/caption_round2_2026-11-30/`
+(DB, sqlite, mention CSVs, merged_full, and the committed versions of review_text_corrections.csv, the five rulings files
+and apply_review_text_corrections.py). Installed: 69 rules appended to `docs/eval/review_text_corrections.csv` (959 rows;
+the same rows as the tested file), `docs/eval/review_block_additions.csv` (2), `docs/eval/review_block_field_edits.csv`
+(69), the re-keyed rulings and the «Силъвія» work ruling. `apply_review_text_corrections.py` on production: 69 rules at
+their count, 2 blocks added, 69 field edits; result byte-identical to the tested copy. Tested DB and mention CSVs promoted
+(checksums equal); alignment 24,949 / 0 shift blocks; the matcher re-run on production inputs reproduces the promoted
+mentions (candidate lists sorted). `research_dataset.sqlite` rebuilt: 35 tables; review_passage 4,729 → 4,731,
+review_mention 27,647 → 27,649, review_assertion 2,699 → 2,700, review_credit 2,424 → 2,426, review_dance_performer
+3,150 → 3,162; nothing else changes size. Production captions after: gold caption words 128/128. Not republished (Andy).
+
+### Round 3: two last spots (2026-11-30, RG: "Yes, fix both"), APPLIED
+
+Checked by Claude on the crops after the three readings:
+- **S0375, 1905-06 SP p012:** not a deletion. The double-page plate p011-p012 carries «Съ акварели Садовникова.» across
+  the binding fold, and p012 prints the tail «…никова.» on a second line; production had glued it to line 1
+  («Консерваторію).никова.»). Fixed with a line break only. (The later readers answered only for the end of line 1.)
+- **S0033, 1891-92 MSK p003:** a faint, starved hyphen at hyphen height: «Сенъ-Жоржа» (readings 2 of 3). Effect: the name
+  now becomes a linked mention of Сенъ-Жоржъ (person mentions 22,048 → 22,049, linked 20,422 → 20,423); the credit keeps
+  the same person under the corrected spelling.
+- **S0378, 1906-07 MSK p011:** closed without change. The letter before «Петипа» is a lowercase italic и with a full stop,
+  much shorter than the capital П beside it: the print has «балетъ и. Петипа» (a printer's slip for М.), which production
+  already has.
+
+`proposed_corrections_4.csv` → `review_text_corrections.csv` (961 rows). Tested on a copy
+(`outputs/rebuild_captions_r3_2026-11-30/`): no ruling or keyed row needed re-keying; the only changes are the two spots.
+Applied: text byte-identical to the copy, DB and mentions promoted, alignment 24,949 / 0 shift blocks, matcher
+reproduces the promoted mentions, sqlite rebuilt. Backup `outputs/backups/caption_round3_2026-11-30/`.

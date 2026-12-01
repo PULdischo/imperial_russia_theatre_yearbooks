@@ -30132,3 +30132,48 @@ and mention CSVs promoted; alignment 24,949 / 0 shift blocks; mention diff (docs
 caption words 128/128 (were 124/128); letter/word/honorific/ъ-ь disagreements with the blind reading 404 -> 84.
 research_dataset.sqlite rebuilt: 35 tables; review_mention 27,618 -> 27,647, review_credit 2,420 -> 2,424,
 review_assertion 2,698 -> 2,699; nothing else changes size.
+
+## 2026-11-30 — Captions audit round 2 applied to production: checks
+
+```sql
+select count(*), count(person_id) from research.review_mention where mention_type='person';  -- 22,048 / 20,421 -> 22,048 / 20,422
+select count(*), count(work_id) from research.review_mention where mention_type='work';      -- 3,741 / 3,091 -> 3,744 / 3,093
+select count(*), count(performer_person_id) from research.review_assertion;                  -- 2,699 / 2,542 -> 2,700 / 2,543
+select count(*), count(performer_person_id) from research.review_dance_performer;            -- 3,150 / 3,045 -> 3,162 / 3,056
+select count(*), count(person_id) from research.review_credit;                               -- 2,424 / 2,246 -> 2,426 / 2,248
+select count(*) from raw.review_block;                                                       -- 4,729 -> 4,731
+select page_id, block_id, block_index, caption_text from raw.review_block where block_type='figure';
+```
+Result: 69 rules, 2 block additions, 69 block field edits applied; production text byte-identical to the tested copy
+(outputs/rebuild_captions_r2_2026-11-30); alignment 24,949 / 0 shift blocks. compare.py on production: 33 caption words
+differ from the blind reading (681 before round 1), gold caption words 128/128. research_dataset.sqlite rebuilt (35
+tables; only review_passage, review_mention, review_assertion, review_credit, review_dance_performer change size).
+
+## 2026-11-30 — Scoping item 4: how many review dates exist and how many are already matched to the Repertoire
+
+```sql
+select count(*), count(date_undate), count(case when date_undate is not null and work_id is not null then 1 end),
+       count(distinct case when date_undate is not null then block_id||date_undate end)
+from research.review_assertion;   -- same for research.review_credit, research.review_solo
+select event_match_note, count(*) from research.review_assertion where date_undate is not null group by 1 order by 2 desc;
+select city, min(season), max(season), count(distinct season) from research.event group by 1;
+select city, genre, count(distinct season), min(season), max(season) from raw.review_page group by 1,2;
+-- plus a Python regex over raw.review_block.text (joined to raw.review_page) counting day+month dates
+```
+
+Result: review_assertion 2,700 rows, 719 dated (641 with a work; 173 distinct block+date); review_credit 2,426 rows,
+1,046 dated (344 distinct block+date); review_solo 6 dated. Assertion event matching: 551 linked to the only event that
+day with the work, 78 no work, 49 no performed event in the city that day, 40 events that day but none with the work,
+1 two events. Repertoire events 1890-91..1912-13 in both cities; reviews 1890-91..1913-14 (SP ballet to 1913-14).
+Regex over the review text: about 1,800 day-month dates (2,436 by a looser count), about 260 of them with an explicit
+year outside the season; the Moscow ballet reviews of 1904-05 and 1905-06 hold 81, of which 6 contain a «5».
+
+## 2026-11-30 — Captions audit round 3 (two spots) applied: checks
+
+```sql
+select count(*), count(person_id) from research.review_mention where mention_type='person';  -- 22,048 / 20,422 -> 22,049 / 20,423
+select count(*), count(person_id) from research.review_credit;                               -- 2,426 / 2,248 both
+```
+Result: 2 rules (S0375 line break 1905-06 SP p012; S0033 «Сенъ-Жоржа» 1891-92 MSK p003). Mention diff: one new person
+mention «Сенъ-Жоржа» -> Сенъ-Жоржъ; credit surface «Сенъ Жоржа» -> «Сенъ-Жоржа», same person. Alignment 24,949 / 0 shift
+blocks; matcher reproduces the promoted mentions; sqlite rebuilt.
