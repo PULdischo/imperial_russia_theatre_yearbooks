@@ -30288,3 +30288,40 @@ SELECT * FROM research.review_credit EXCEPT ALL SELECT * FROM prod.research.revi
 Result: A vs production 0 of 73 tables differ; B vs A and B vs production 1 table, `research.review_credit` 1 row each
 way: credit 1733 1905-04-12 → 1860-04-12 with context_flag `historical?`, same person_id. After promotion: alignment
 24,949 links, 0 shift blocks; sqlite export 35 tables, only review_credit 1 row differs from the previous export.
+
+## 2026-11-30 — Captions: what remains after the audit
+
+```sql
+select block_id, caption_text from raw.review_block where block_type='figure' and caption_text <> '';
+select distinct block_id from research.review_assertion;
+```
+Result: compare.py on production: 27 caption words differ from the first blind reading (most settled against it by later
+readings); gold caption words 128/128. 25 captions still have labels run together with no space or line break. 253
+captions have the form «Имя—въ роли X»; 11 of them carry a review statement.
+
+## 2026-11-30 — Caption casting forms and the statement-builder test (not applied)
+
+```sql
+select b.block_id, p.genre, b.caption_text from raw.review_block b join raw.review_page p using (page_id)
+where b.block_type = 'figure' and b.caption_text <> '';
+select distinct block_id from research.review_assertion;
+-- on the test copy outputs/rebuild_caption_roles_2026-11-30/imperial_theaters.duckdb:
+select assertion_id, block_id, grammar, role_surface, performer_surface, performer_person_id is not null from research.review_assertion;
+select count(*) from research.review_dance; select count(*) from research.review_dance_performer;
+select count(event_id) from research.review_assertion;
+```
+Result: ballet captions «—въ роли» 127 (0 statements), «Role (г-жа …)» 65 (0), «въ роляхъ» 12 (11); opera 74/23/7, All 26/11/7.
+Copy: 2,718 statements kept unchanged, 206 new (203 linked; performer-v-roli 142, role-paren 58, other 6); event-matched
+555 -> 558; dances 927 -> 933; dance performers 3,165 -> 3,171; credits, mentions, solos unchanged.
+
+## 2026-12-01 — Caption casting statements applied to production: checks
+
+```sql
+select count(*), count(performer_person_id) from research.review_assertion;   -- 2,718 / 2,561 -> 2,924 / 2,764
+select count(*) from research.review_dance;                                   -- 927 -> 933
+select count(*) from research.review_dance_performer;                         -- 3,165 -> 3,171
+select role_surface, performer_surface from research.review_assertion where block_id = 'review_1891-92_MSK_ballet_p000__b009';
+```
+Result: tested DB promoted (checksum equal); builder re-run on the backup reproduces review_assertion.csv byte for byte;
+alignment 24,949 / 0 shift blocks; sqlite rebuilt (only review_assertion, review_dance, review_dance_performer change size);
+1891-92 MSK p000 now has «Марцелины» — «Г. Гельцеръ».

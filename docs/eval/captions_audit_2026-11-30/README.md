@@ -276,3 +276,43 @@ linked them to Самойлова, Глафира and Востокова, Лид
 feminine. Two rulings in `review_mention_links.csv` leave both unlinked. Tested on a copy: exactly these two mentions
 change, nothing else; promoted (alignment 24,949 / 0 shift blocks, matcher reproduces), sqlite rebuilt (no table changes
 size). Backup `outputs/backups/unlink_samoilov_vostokov_2026-11-30/`.
+
+## Caption casting into review statements (2026-11-30, RG: "Yes, start on that", "Yes, apply them"): APPLIED
+
+253 captions print who played what, but `build_review_assertions.py` turned 11 of them into statements. On ballet pages
+(the builder reads ballet reviews only) the forms were: «Г. Гельцеръ—въ роли Марцелины («Тщетная предосторожность», …)»
+127 captions, 0 statements; «Квазимодо (г. Бекефи)» 65, 0; «въ роляхъ X и Y» 12, 11. Causes: ROLE_PROSE rejects a role
+half opening «въ роли» (meant for prose); a pair half may not end at «(», so a role followed by the bracketed work never
+matched; and the bracket form had no reader at all.
+
+Changes to `pipeline/build_review_assertions.py`:
+- `performer—въ роли X` → role X (grammar `performer-v-roli`), wherever the other half is a performer;
+- CAPTIONS ONLY: a pair may end before «(» or «« (`PAIR_CAPTION`); body cast lists keep `PAIR` exactly;
+- CAPTIONS ONLY: `Role (г-жа Name)` (`CAPTION_ROLE_PAREN`, grammar `role-paren`); a bracket naming two or more people is
+  skipped (which name goes with which role is not stated); in running text a bracketed name is the alternate cast, so the
+  form is never read there;
+- a new caption role that is «въ …» (a dance in quotes cut at «: «Г-жа Гельцеръ — въ «Pas classique hongrois»») is
+  dropped; «въ роляхъ …» stays as before.
+
+Test on a copy of production (`outputs/rebuild_caption_roles_2026-11-30/`; statements, credits and research rebuilt):
+**206 new statements, 203 linked** (performer-v-roli 142, role-paren 58, other caption pairs 6); all 2,718 existing
+statements unchanged, none gone; statements matched to a dated performance 555 → 558; dances 927 → 933 (bracket captions
+naming a dance: «La gavotte pressée (г. Легатъ 1-й)» ×2, «Ballabile (г. Ширяевъ)», «Polonaise du 2 acte (г-жа Бакеркина)»,
+«Восточный танецъ (г-жа Обухова)»; and «Danse» — Рыхлякова 1-я, whose full name «Danse «Sous le parasol»» is cut at the
+quote, the title landing in the work field); dance performers 3,165 → 3,171; credits, mentions, solos unchanged.
+Alignment 24,949 / 0 shift blocks. Hand check: all 23 non-main-form rows and a random 25 of the rest read against the
+caption; the main forms were right in every sampled row.
+
+Still not read (38 ballet captions): two people in one bracket (about 15), a bracket with no role («(г-жа Павлова 1-я)»),
+dance names in brackets that go to the dances table, «Г-нъ Камарго (г. Аистовъ)» (a character whose name starts like an
+honorific), «Испанка (г-жа Павлова 2)» (a bare-figure ordinal), quoted roles («въ роли «бѣлой кошечки»»). Opera (74 + 23
+captions) and the 1890-91 «All» reviews (26 + 11) have the same forms; the builder does not read those genres.
+
+### Applied (2026-12-01, RG: "Yes, apply them")
+
+Production DB matched the state the copy was taken from. Backup `outputs/backups/caption_roles_2026-12-01/` (DB, sqlite,
+mention CSVs, the committed build_review_assertions.py). The tested DB and `outputs/reviews/mentions/review_assertion.csv`
+promoted (the other mention CSVs were identical); checksums equal; alignment 24,949 / 0 shift blocks; the builder re-run
+on the backed-up DB reproduces the promoted statement file byte for byte. `research_dataset.sqlite` rebuilt: 35 tables;
+review_assertion 2,718 → 2,924, review_dance 927 → 933, review_dance_performer 3,165 → 3,171; nothing else changes size.
+Not republished (Andy).

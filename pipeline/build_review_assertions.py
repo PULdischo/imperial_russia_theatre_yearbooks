@@ -83,6 +83,24 @@ ROLE_VERB = re.compile(r"\b(пѣл\w*|пел\w*|исполнял\w*|исполн
                        r"танцевал\w*|выступал\w*|участвовал\w*|поставил\w*|"
                        r"изображал\w*|приглашен\w*|распредѣлен\w*)\b", re.I)
 ROLE_PROSE = re.compile(r"^(роль|роли|парті\w+|въ\s+роли|составъ)\b", re.I)
+# `performer—въ роли X` (captions audit 2026-11-30): the role is X; see the pair loop.
+V_ROLI = re.compile(r"^въ\s+роли\s+(\S.*)$", re.I)
+# Captions print a role with its performer in brackets: `Квазимодо (г. Бекефи)`, `Одетта (г-жа
+# Пожицкая)` -- 65 ballet captions, none read before 2026-11-30. CAPTIONS ONLY: in running text a
+# bracketed name after a performer is the alternate cast (`Коленъ—г. Гердтъ (г. Литавкинъ)`).
+# Group 1 is the role, group 2 the performer; matched on the masked text like PAIR. A bracket
+# naming two or more people (`Пастушокъ и пастушка (г-жа Рошъ и г-жа Спрышинская)`) is skipped:
+# which name goes with which role is not stated by the punctuation.
+CAPTION_ROLE_PAREN = re.compile(
+    r"([^—–\n;.:()»«]{2,60}?)\s*\(\s*((?:г-жа|г-жи|г-нъ|гг?․|Г-жа|Гг?․|в-ца|в-къ|восп-ца|восп-къ)"
+    r"[^()\n;]{1,50}?)\s*\)")
+PAREN_MANY = re.compile(r",|\s+и\s+|г-жи|гг․")
+# In a caption the role usually runs straight into the work in brackets: `Г. Гельцеръ—въ роли Марцелины
+# («Тщетная предосторожность», …)`. PAIR's halves may not end at «(», so it never matched them. In
+# CAPTIONS ONLY the pair may also end before «(» or «« (body cast lists are left exactly as they were).
+PAIR_CAPTION = re.compile(
+    r"([^—–\n;.:()»«]{2,60}?)\s*[—–]\s*([^—–\n;.:()»«]{2,60}?)"
+    r"(?=[;.,)]|\s*[(«]|\s+и\s|$)")
 # a conjunction fragment or a bare number is a piece of a list, not a role
 ROLE_FRAGMENT = re.compile(r"^(и|а|но|же|съ|также)\s|^\d+\s*$|^и\s*\d", re.I)
 # a music or authorship attribution rides the same dash: `Кякштъ — музыка
@@ -800,7 +818,13 @@ def main() -> None:
                     "work_source": w_source,
                 })
 
-        for pm in PAIR.finditer(mask_periods(body)):
+        masked_body = mask_periods(body)
+        is_caption = bool(caption) and not text
+        pair_iter = [(pm, False) for pm in (PAIR_CAPTION if is_caption else PAIR).finditer(masked_body)]
+        if is_caption:
+            pair_iter += [(pm, True) for pm in CAPTION_ROLE_PAREN.finditer(masked_body)
+                          if not PAREN_MANY.search(pm.group(2))]
+        for pm, is_paren in pair_iter:
             # spans come from the masked text, strings from the real one
             left, right = body[pm.start(1):pm.end(1)], body[pm.start(2):pm.end(2)]
             left_p = performer_name(left, known_surnames)
@@ -820,11 +844,27 @@ def main() -> None:
             else:
                 role_raw, perf_a, perf_b = right, pm.start(1) + l_off, pm.end(1)
                 grammar = "performer-role"
+            if is_paren:
+                if not right_p:
+                    continue
+                grammar = "role-paren"
             perf_side = right if right_p else left
             if CRAFT_SIDE.search(perf_side) or CRAFT_SIDE.search(body[max(0, perf_a - 40):perf_a].split("—")[-1].split("–")[-1]):
                 continue
             role_s = trim_leading_performers(
                 role_raw.strip(" .,;:«»„“"), known_surnames)
+            # `Г-жа Мравина—въ роли Розины`: the commonest caption form (127 ballet captions, none
+            # read before 2026-11-30, because ROLE_PROSE rejects a role opening «въ роли»). With a
+            # performer on the other side of the dash, «въ роли X» is the role X. Singular only:
+            # `въ роляхъ Флоры и Купидона` pairs two roles with two people and is read elsewhere.
+            if grammar == "performer-role":
+                vr = V_ROLI.match(role_s)
+                if vr:
+                    role_s, grammar = vr.group(1).strip(" .,;:«»„“"), "performer-v-roli"
+                elif is_caption and re.match(r"въ(?:\s|$)", role_s) and not re.match(r"въ\s+роляхъ\s", role_s):
+                    # `Г-жа Гельцеръ — въ «Pas classique hongrois»`, `—въ танцѣ «Polka»`: a dance named in
+                    # quotes, which the caption pair cuts at «; not a role. (`въ роляхъ X` is left as before.)
+                    continue
             if not plausible_role(role_s):
                 continue
             # the person mention overlapping the performer half of the pair
@@ -911,7 +951,11 @@ def main() -> None:
                 # the whole name side of the dash, not just the performer half
                 # the pair reader kept: `—г-жа Рославлева или г-жа Джури`,
                 # `Собещанская, Германь и г. Ермоловъ 4-й,—Pas de cinq`
-                if grammar == "role-performer":
+                if grammar == "role-paren":
+                    # the dancers are exactly the bracket
+                    names_a, names_b = pm.start(2), pm.end(2)
+                    role_a, end = pm.start(1), pm.end(0)
+                elif grammar == "role-performer":
                     names_a = pm.start(2)
                     stop = DANCE_STOP.search(masked, names_a)
                     end = stop.start() if stop else len(body)
