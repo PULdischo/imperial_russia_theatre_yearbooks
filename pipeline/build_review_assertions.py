@@ -397,6 +397,10 @@ def resolve_date(day: int, month: int, season: str) -> str | None:
 # print slip (1901-02 SP f. 189 prints «2-го января 1903 года» for 1902; a
 # reader pencilled the 2 into the scanned copy), so the season rule stands.
 YEAR_AFTER = re.compile(r"\s*(1[5-9]\d\d)(?!\d)")
+# The same year printed just BEFORE the date: «въ 1860 году 12-го апрѣля», «Въ 1818 году, 20-го сентября»,
+# «въ 1887 г.—26 января» (review-date sweep, RG 2026-11-30: "Yes, test and apply"; the 1904-05 «Голубая Георгина»
+# credit was dated 1905-04-12 for 1860).
+YEAR_BEFORE = re.compile(r"(?<!\d)(1[5-9]\d\d)\s*(?:г\.|года|году|годъ)?\s*[,—–-]?\s*\(?\s*$")
 
 
 def dates_in(body: str, season: str) -> list[tuple[int, int, int | None, str | None]]:
@@ -407,7 +411,7 @@ def dates_in(body: str, season: str) -> list[tuple[int, int, int | None, str | N
         day, month = int(m.group(1)), month_of(m.group(2))
         iso = None
         if month:
-            y = YEAR_AFTER.match(body, m.end())
+            y = YEAR_AFTER.match(body, m.end()) or YEAR_BEFORE.search(body, max(0, m.start() - 20), m.start())
             if y and yy and int(y.group(1)) < yy[0]:
                 year = int(y.group(1))
                 if 1 <= day <= julian_days_in_month(year, month):
@@ -1224,20 +1228,21 @@ def main() -> None:
     """)
     # The Repertoire event a dated cast statement describes (RG 2026-11-04, research-layer review: "Yes, link them"):
     # linked only when the city and date name exactly one performed event whose bill carries the statement's work (or an
-    # excerpt of it). Otherwise event_id stays NULL and event_match_note says why.
+    # excerpt of it). Otherwise event_id stays NULL and event_match_note says why. The event side is `date`, the scan-verified
+    # day, not `date_undate`, the day as printed (1899-00 Moscow prints «25 Понед.» for 14 Feb 1900; review-date sweep 2026-11-30).
     con.execute("""
         CREATE OR REPLACE TEMP TABLE assertion_event AS
         WITH perf AS (
-            SELECT e.event_id, e.city, e.date_undate, CAST(p.work_id AS VARCHAR) AS wid,
+            SELECT e.event_id, e.city, e.date AS event_date, CAST(p.work_id AS VARCHAR) AS wid,
                    CAST(w.excerpt_of_work_id AS VARCHAR) AS parent
             FROM research.performance p JOIN research.event e USING (event_id) JOIN research.work w USING (work_id)
             WHERE e.event_status = 'performed')
         SELECT a.assertion_id,
-               (SELECT count(*) FROM research.event e WHERE e.city = a.city AND e.date_undate = a.date_undate
+               (SELECT count(*) FROM research.event e WHERE e.city = a.city AND e.date = a.date_undate
                   AND e.event_status = 'performed') AS n_day,
-               (SELECT count(DISTINCT p.event_id) FROM perf p WHERE p.city = a.city AND p.date_undate = a.date_undate
+               (SELECT count(DISTINCT p.event_id) FROM perf p WHERE p.city = a.city AND p.event_date = a.date_undate
                   AND (p.wid = a.work_id OR p.parent = a.work_id)) AS n_work,
-               (SELECT min(p.event_id) FROM perf p WHERE p.city = a.city AND p.date_undate = a.date_undate
+               (SELECT min(p.event_id) FROM perf p WHERE p.city = a.city AND p.event_date = a.date_undate
                   AND (p.wid = a.work_id OR p.parent = a.work_id)) AS ev
         FROM research.review_assertion a WHERE a.date_undate IS NOT NULL""")
     con.execute("""

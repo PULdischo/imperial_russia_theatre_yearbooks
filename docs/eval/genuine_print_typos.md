@@ -1154,3 +1154,17 @@ Not a Yearbook: RGIA Ф. 497 оп. 18 д. 1420, the printed programme for the Б
 - French/German at the Михайловскій: «Ganeffonntaine» (p021, 1 Dec); «Le femme X....» (p025, 23 Dec; «La femme» on 26-27 Dec); «Le bourgois gentilhomme» (p017); «Les Ingrâts» (p017, p019); «Tais-toi mon, coeur» (p031); «Der Mtttwoch», «Der Mittwoeh», «Sehauspiel.» (p047); «Lustsjiul», «Lustschiel.», «Lustspied.» (p049).
 - Receipts: «1133 р. 94 р.» (p015-p020 batch, р. for к.); «1036 р: 14 к.» (colon); commas for periods («3595 р, 05 к.», «4379 р, 40 к.», «1571 р, 45 к.», «1727 р, 65 к.»); a missing period after р. or к. on about a dozen others.
 - Wrong fount: «Kammermusiк, Lustspied.» (p049 Михайловскій, 4 Apr 1913): the last letter of Kammermusik is a Cyrillic-shaped x-height к (3 Apr prints a Latin k). Found by the D3 blind column reads 2026-11-26; RG 2026-11-26: "store cyrillic к in raw, use latin in research" -- raw keeps к (`docs/eval/reconciliation/fix_1912_13_kammermusik.py`), aliased to «Kammermusik».
+
+## Review dates that disagree with the Repertoire, seasons the reconciliation did not cover (added 2026-11-30)
+
+Found by the sweep of every review date (`docs/eval/review_dates_2026-11-30/`): each review date read blind on the review
+scan (printed as transcribed) and the Repertoire read on its own page. Stored as printed (RG: "Yes, test and apply").
+
+- **1893-94 SP ballet review, f. 230:** «Балетный сезонъ открылся 3-го сентября … «Щелкунчикъ»»; the Repertoire prints
+  «Щелкунчикъ» + «Волшебная флейта» on 5 Sep (Sunday); 3 Sep is «Фаустъ», 4 Sep has no row.
+- **1894-95 Moscow ballet review, f. 315:** «6-го февраля, въ бенефисъ г-жи Калмыковой, состоялось возобновленіе балета
+  «Катарина»»; the Repertoire prints the benefit on 5 Feb (Sunday evening, Большой); 6 Feb is «Орлеанская дѣва».
+- **1894-95 Moscow opera review, f. 313:** «1-го апрѣля въ оперѣ «Фаустъ» выступилъ г. Максаковъ»; 1 Apr 1895 fell in Holy
+  Week (the Repertoire runs from 24 Mar to 3 Apr with no performance); «Фаустъ» at the Большой is printed on 6 Apr.
+- **1910-11 SP opera review, f. 132:** «Зигфридъ» «24 марта данъ въ 25 разъ»; every SP theatre is dark on 24 Mar 1911;
+  «Зигфридъ» is printed at the Маріинскій on 23 and 25 Mar.

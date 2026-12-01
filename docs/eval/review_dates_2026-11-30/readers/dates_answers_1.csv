@@ -1,0 +1,51 @@
+item,day_printed,month_printed,confidence,note
+D001,9,апрѣля,high,
+D005,12,декабря,high,
+D009,21,ноября,high,
+D013,26,января,high,day at line end; month on next line
+D017,9,февраля,high,
+D021,10,апрѣля,high,
+D025,25,ноября,high,
+D029,2,декабря,high,
+D033,12,декабря,high,
+D037,27,ноября,high,
+D041,14,января,high,"14-го и 17-го января; month follows 17"
+D045,1,сентября,high,сен-тября hyphenated across lines
+D049,4,ноября,high,day at line end; month on next line
+D053,30,апрѣля,high,
+D057,27,сентября,high,
+D061,1,ноября,high,
+D065,24,января,high,
+D069,20,апрѣля,high,
+D073,13,октября,high,
+D077,29,декабря,high,
+D081,11,января,high,
+D085,11,октября,high,"октября 11, 25"
+D089,24,апрѣля,high,
+D093,3,сентября,medium,"flat-top 3 (looks like 5); same glyph as '31-го августа' on same page"
+D097,17,августа,high,
+D101,27,апрѣля,high,
+D105,5,февраля,high,
+D109,19,ноября,high,
+D113,5,декабря,high,
+D117,15,апрѣля,high,
+D121,10,февраля,high,"февраля 10-го и 23-го"
+D125,8,января,high,
+D129,13,января,high,
+D133,16,января,high,
+D137,17,февраля,high,"17-го и 22-го февраля"
+D141,29,апрѣля,high,
+D145,13,ноября,high,flat-top 3; same glyph as in '32-й' on same line
+D149,28,января,high,
+D153,30,ноября,high,
+D157,9,марта,high,
+D161,29,декабря,high,"декабря 29-го и 31-го (31 printed with flat-top 3)"
+D165,30,сентября,high,
+D169,27,апрѣля,high,"25-го, 27-го и 29-го; month on later line"
+D173,7,апрѣля,high,
+D177,12,апрѣля,high,
+D181,26,апрѣля,high,day at line end; month on next line; ink speck after го
+D185,14,октября,high,
+D189,28,октября,high,
+D193,23,мая,high,
+D197,17,марта,high,

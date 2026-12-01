@@ -180,9 +180,10 @@ own entry.**
   «1-жа», «65 роли» are captions, left to the captions audit.
 - **Review dates in the flat-top-3 face — CHECKED 2026-11-30, widened to every review date** (RG: "Every date in reviews";
   `docs/eval/review_dates_2026-11-30/`): 1,955 dates compared with the Repertoire; 200 read blind on the scans, no misread
-  (every flat-topped 3 is a 3); 31 review slips, 27 already ruled in the reconciliation. Open, waiting on RG: 4 new slips
-  for `genuine_print_typos.md`; `dates_in()` misses a year printed before the date (credit 1733, 1860 → 1905); three joins
-  on `research.event.date_undate` instead of the corrected `date` (latent, nothing affected today).
+  (every flat-topped 3 is a 3); 31 review slips, 27 already ruled in the reconciliation. APPLIED 2026-11-30 (RG: "Yes, test and apply"):
+  4 new slips in `genuine_print_typos.md`; `dates_in()` takes a year printed before the date (credit 1733 → 1860-04-12,
+  `historical?`, the only row changed); three joins on the corrected `research.event.date` (latent; nothing changed).
+  Backup `outputs/backups/review_dates_2026-11-30/`; sqlite rebuilt, not republished.
 - **«Щимана»** music credit (1900-01, «Волшебный башмачекъ»): waits on the Шиманъ identity (#133).
 - **Small, scan-workable:** `category_credit_count_clean` keeps a final period on 135 values *(checked 11-27)*;
   «Джентльменъ» third spelling (20) not read; duplicate «Ночное, лѣтняя сцена» rows in `art_form_by_title.csv`;

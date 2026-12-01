@@ -1,0 +1,51 @@
+item,day_printed,month_printed,confidence,note
+D004,12,декабря,high,
+D008,25,апрѣля,high,
+D012,6,февраля,high,
+D016,28,апрѣля,high,
+D020,3,октября,high,flat-top 3 (same glyph as in «всего 3 раза»)
+D024,18,апрѣля,high,
+D028,18,февраля,high,
+D032,16,декабря,high,
+D036,7,февраля,high,
+D040,6,декабря,high,
+D044,24,апрѣля,high,
+D048,29,декабря,high,
+D052,15,февраля,high,
+D056,28,декабря,high,
+D060,15,декабря,high,5 with flag; distinct from flat-top 3
+D064,30,апрѣля,high,
+D068,14,февраля,high,
+D072,20,сентября,high,day at line end; month on next line
+D076,26,мая,high,
+D080,29,апрѣля,high,narrow column beside illustration
+D084,17,апрѣля,high,month on next line
+D088,5,октября,high,
+D092,13,декабря,high,flat-top 3 in bold face (not 5)
+D096,25,апрѣля,high,narrow column beside illustration
+D100,4,октября,high,
+D104,27,ноября,high,
+D108,7,ноября,high,
+D112,27,декабря,high,
+D116,17,февраля,high,
+D120,6,декабря,high,
+D124,24,февраля,high,
+D128,17,января,high,
+D132,18,февраля,high,
+D136,1,декабря,medium,"1 glyph slightly odd/worn, reads as 1"
+D140,27,апрѣля,high,
+D144,22,февраля,high,
+D148,4,апрѣля,high,
+D152,17,января,high,month on next line
+D156,26,апрѣля,high,
+D160,31,марта,high,month on next line
+D164,26,сентября,high,
+D168,4,февраля,high,
+D172,11,ноября,high,
+D176,23,ноября,high,
+D180,7,марта,high,
+D184,3,октября,high,flat-top 3 in bold face
+D188,13,февраля,high,
+D192,17,апрѣля,high,
+D196,13,октября,high,
+D200,27,января,high,

@@ -1,0 +1,51 @@
+item,day_printed,month_printed,confidence,note
+D003,7,января,high,
+D007,16,августа,high,
+D011,16,декабря,medium,6 slightly broken/thin hook (could be misread as 0)
+D015,12,декабря,high,month split «де-кабря»
+D019,15,сентября,high,
+D023,11,февраля,high,
+D027,28,февраля,high,
+D031,19,сентября,high,
+D035,20,февраля,high,
+D039,19,февраля,high,
+D043,2,октября,high,
+D047,13,января,high,month on next line after 14-го
+D051,3,декабря,high,flat-top 3 with descender
+D055,3,декабря,high,masked number is a count of performances («спектаклей 3:»), not a day
+D059,30,января,high,flat-top 3 with descender
+D063,2,марта,high,
+D067,29,января,high,
+D071,17,января,high,
+D075,12,декабря,high,
+D079,19,февраля,high,month split «фе-враля» across lines
+D083,27,апрѣля,high,
+D087,6,января,high,
+D091,3,сентября,high,
+D095,13,февраля,high,
+D099,23,февраля,high,month given earlier in phrase «февраля 10-го и 23-го»
+D103,25,ноября,high,
+D107,4,января,high,
+D111,1,апрѣля,high,
+D115,25,сентября,high,
+D119,11,января,high,
+D123,3,сентября,high,flat-top 3 with descender
+D127,19,сентября,high,
+D131,12,апрѣля,high,
+D135,6,февраля,high,
+D139,12,октября,high,month on next line
+D143,7,февраля,high,
+D147,23,апрѣля,high,
+D151,14,апрѣля,high,
+D155,28,ноября,high,
+D159,6,апрѣля,high,
+D163,10,января,high,
+D167,8,января,high,
+D171,25,сентября,high,
+D175,12,января,high,stray type/mark before 12
+D179,10,февраля,high,
+D183,30,ноября,high,
+D187,14,февраля,high,
+D191,15,января,high,
+D195,12,февраля,high,
+D199,29,апрѣля,high,

@@ -30276,3 +30276,15 @@ Result: 36,262 events; `date` differs from `date_undate` on 33 (all corrected_ma
 («Голубая Георгина», Петипа, author) dated 1905-04-12, passage «въ 1860 году 12-го апрѣля». 16 Sep 1907 matinee stored
 as the opera «Карменъ» (printed «Карменъ, бал.»; RG ruling 2026-10-28). After switching the comparison to `date`,
 the review dates: 1,955; 742 + 335 match; 145 to triage. Final per-date verdicts in `docs/eval/review_dates_2026-11-30/results.csv`.
+
+## 2026-11-30 — Item 4 fixes applied: test copies compared with production, the changed credit
+
+```sql
+-- outputs/rebuild_review_dates_2026-11-30/diff.py: for every base table, rows in A EXCEPT ALL production and back
+-- (A = committed code, B = fixed code, both rebuilt from production's inputs); then B against A and against production.
+SELECT * FROM research.review_credit EXCEPT ALL SELECT * FROM prod.research.review_credit;  -- and the reverse
+```
+
+Result: A vs production 0 of 73 tables differ; B vs A and B vs production 1 table, `research.review_credit` 1 row each
+way: credit 1733 1905-04-12 → 1860-04-12 with context_flag `historical?`, same person_id. After promotion: alignment
+24,949 links, 0 shift blocks; sqlite export 35 tables, only review_credit 1 row differs from the previous export.

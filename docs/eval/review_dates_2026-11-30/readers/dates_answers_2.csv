@@ -1,0 +1,51 @@
+item,day_printed,month_printed,confidence,note
+D002,23,апрѣля,high,oldstyle 3 with descender
+D006,1,сентября,high,month on next line
+D010,14,октября,high,
+D014,3,декабря,high,oldstyle 3 with descender; month on next line
+D018,17,апрѣля,high,month on next line
+D022,5,ноября,high,
+D026,16,сентября,high,
+D030,11,апрѣля,high,
+D034,25,апрѣля,high,month on next line
+D038,7,января,high,
+D042,6,ноября,high,
+D046,10,февраля,high,
+D050,12,ноября,high,
+D054,25,октября,high,no -го suffix
+D058,14,февраля,high,month hyphenated фев-раля
+D062,14,января,high,
+D066,21,сентября,high,
+D070,31,августа,high,
+D074,11,февраля,high,
+D078,2,октября,high,
+D082,10,апрѣля,high,
+D086,5,ноября,high,
+D090,22,февраля,high,
+D094,25,апрѣля,high,
+D098,12,декабря,high,
+D102,9,марта,high,no -го suffix
+D106,4,октября,high,
+D110,25,ноября,high,
+D114,18,декабря,high,excerpt context differs from OCR guess 15; print reads 18
+D118,12,января,high,
+D122,8,декабря,high,month split де-кабря across lines
+D126,9,сентября,high,
+D130,17,февраля,high,
+D134,6,января,high,
+D138,17,апрѣля,high,month on next line
+D142,23,ноября,high,no -го suffix
+D146,11,января,high,
+D150,24,марта,high,no -го suffix
+D154,22,февраля,high,
+D158,10,января,high,
+D162,11,января,high,
+D166,4,февраля,high,
+D170,9,декабря,high,
+D174,19,декабря,high,
+D178,30,апрѣля,high,no -го suffix
+D182,30,декабря,high,
+D186,31,марта,high,
+D190,8,января,high,month later in line
+D194,24,января,high,
+D198,17,октября,high,

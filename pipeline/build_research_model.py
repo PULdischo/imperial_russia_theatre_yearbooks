@@ -782,8 +782,9 @@ def build_productions(con: duckdb.DuckDBPyConnection) -> None:
     # (RG 2026-11-04, research-layer review: «Дочь Фараона», SP 1904-05, 13 Feb 1905, the corps de ballet benefit).
     aliases = {norm(k): {norm(v) for v in vs} for k, vs in BALLET_LIST_TITLE_ALIASES.items()}
     supplied_day = collections.defaultdict(list)
+    # `e.date` is the scan-verified day; `date_undate` keeps a misprinted day as printed (review-date sweep 2026-11-30)
     for city, d, wid, t, pt, parent in con.execute("""
-            SELECT e.city, e.date_undate, p.work_id::VARCHAR, w.canonical_title, pw.canonical_title,
+            SELECT e.city, e.date, p.work_id::VARCHAR, w.canonical_title, pw.canonical_title,
                    w.excerpt_of_work_id::VARCHAR
             FROM research.performance p JOIN research.event e USING (event_id) JOIN research.work w USING (work_id)
             LEFT JOIN research.work pw ON pw.work_id = w.excerpt_of_work_id
@@ -976,8 +977,9 @@ def build_production_dates(con: duckdb.DuckDBPyConnection) -> None:
     # work's title (a corrected misprint such as «Шоиеніана») or a performance supplied from the list itself.
     from compare_productions_repertoire import norm
     research_day = collections.defaultdict(list)
+    # keyed on `e.date`, the scan-verified day, not the printed `date_undate` (review-date sweep 2026-11-30)
     for city, d, eid, rpid, t, pt in con.execute("""
-            SELECT e.city, e.date_undate, e.event_id, p.performance_id, w.canonical_title, pw.canonical_title
+            SELECT e.city, e.date, e.event_id, p.performance_id, w.canonical_title, pw.canonical_title
             FROM research.performance p JOIN research.event e USING (event_id)
             JOIN research.work w USING (work_id) LEFT JOIN research.work pw ON pw.work_id = w.excerpt_of_work_id""").fetchall():
         research_day[(city, d)].append((eid, rpid, {norm(t), norm(pt or "")} - {""}))
