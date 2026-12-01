@@ -267,3 +267,12 @@ Checked by Claude on the crops after the three readings:
 (`outputs/rebuild_captions_r3_2026-11-30/`): no ruling or keyed row needed re-keying; the only changes are the two spots.
 Applied: text byte-identical to the copy, DB and mentions promoted, alignment 24,949 / 0 shift blocks, matcher
 reproduces the promoted mentions, sqlite rebuilt. Backup `outputs/backups/caption_round3_2026-11-30/`.
+
+### «Самойловъ», «Востоковъ» unlinked (2026-11-30, RG: "Unlink them")
+
+1902-03 MSK p002, the «Эсмеральда» «Г-да» list: the print has the masculine forms (blind readings). The matcher had
+linked them to Самойлова, Глафира and Востокова, Лидія, the only persons of the names in the 1902-03 company (the only male
+Самойловъ is on the rosters to 1893-94; no male Востоковъ exists); every other review mention of the names (about 60) is
+feminine. Two rulings in `review_mention_links.csv` leave both unlinked. Tested on a copy: exactly these two mentions
+change, nothing else; promoted (alignment 24,949 / 0 shift blocks, matcher reproduces), sqlite rebuilt (no table changes
+size). Backup `outputs/backups/unlink_samoilov_vostokov_2026-11-30/`.

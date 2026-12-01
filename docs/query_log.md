@@ -30224,3 +30224,55 @@ select count(*), count(person_id) from research.review_credit;                  
 Result: 68 rules (62 tripled spans, 5 doubles, 3 misreads; 69 replacements), 6 keyed rows removed. 19 new review statements,
 one replaced («рожъ» -> «Бриске, полевой сторожъ»); «Бедуины» dance 3 copies -> 1; new dance «русская пляска»; «японскій танецъ»
 performers Бекъ, Орловъ (was the composer). Alignment 24,949 / 0 shift blocks; matcher reproduces the promoted mentions; sqlite rebuilt.
+
+## 2026-11-30 — «Самойловъ», «Востоковъ» (1902-03 MSK ballet p002 caption): how they are linked
+
+```sql
+select m.surface, p.display_name, m.link_method, m.link_confidence, m.candidates_n, m.candidate_ids
+from research.review_mention m left join research.person p using (person_id)
+where block_id = 'review_1902-03_MSK_ballet_p002__b001' and mention_type = 'person';
+select p.display_name, p.first_attested_season, p.last_attested_season from research.person p
+where p.canonical_family_name like 'Самойлов%' or p.canonical_family_name like 'Востоков%';
+select m.season, m.surface, p.display_name from research.review_mention m left join research.person p using (person_id)
+where m.mention_type = 'person' and (m.surface like 'Самойлов%' or m.surface like 'Востоков%');
+select s.season, e.institution, e.heading_path, e.family_name, e.first_name from raw.person_entry e join raw.source_pages s using (page_id)
+where (e.family_name like 'Востоков%' or e.family_name like 'Самойлов%') and s.season between '1900-01' and '1904-05';
+```
+Result: «Самойловъ» -> Самойлова, Глафира (bare+list+ranked, 2 candidates: Глафира, and Самойловъ, Василій Филипповичъ, on the
+rosters only 1890-91 to 1893-94); «Востоковъ» -> Востокова, Лидія (bare+list, 1 candidate). The only persons of these names:
+those three. Every other review mention of the names (about 60, 1891-92 to 1906-07) is the feminine form; this caption has
+the only masculine forms. Moscow rosters 1900-01 to 1904-05: only the two women, both «Артистки». In the same caption
+«Никитинъ», «Орловъ», «Грекова» link to no one.
+
+## 2026-11-30 — «Самойловъ», «Востоковъ» unlinked: checks
+
+```sql
+select surface, person_id from research.review_mention
+where block_id = 'review_1902-03_MSK_ballet_p002__b001' and surface in ('Самойловъ', 'Востоковъ');
+```
+Result: both person_id NULL (link_method scan-verified) after two rulings; the copy differed from production in these two
+mentions only (statements, credits, dance performers unchanged). research_dataset.sqlite rebuilt: no table changes size.
+
+## 2026-11-30 — Item 4 follow-up: event date columns, moved days, and a credit dated from 1860
+
+```sql
+SELECT count(*), count(date), count(*) FILTER (WHERE date <> date_undate) FROM research.event;
+SELECT date_confidence, count(*), count(*) FILTER (WHERE date <> date_undate) FROM research.event GROUP BY 1;
+SELECT a.assertion_id FROM research.review_assertion a JOIN (
+  SELECT DISTINCT city, date d FROM research.event WHERE date <> date_undate
+  UNION SELECT DISTINCT city, date_undate FROM research.event WHERE date <> date_undate) x
+  ON x.city = a.city AND x.d = a.date_undate;
+SELECT count(*) FROM raw.production_entry_performance p JOIN raw.production_entry e USING (production_entry_id)
+JOIN (...same days...) x ON x.city = e.city AND x.d = strftime(p.date, '%Y-%m-%d');
+SELECT credit_id, date_undate, work_surface, role_category, name_surface FROM research.review_credit
+WHERE block_id LIKE '%1904-05_SP_ballet_p013__b002';
+SELECT ... FROM research.event e ... WHERE e.city = 'Moscow' AND e.date_undate BETWEEN '1900-02-12' AND '1900-02-27';
+SELECT p.verbatim_title, p.verbatim_genre, w.canonical_title FROM research.event e JOIN research.performance p USING (event_id)
+JOIN research.work w USING (work_id) WHERE e.city = 'Moscow' AND e.date = '1907-09-16' AND e.time_of_day = 'morning';
+```
+
+Result: 36,262 events; `date` differs from `date_undate` on 33 (all corrected_manual, 11 days, e.g. 1899-00 Moscow printed
+«25 Понед.»/«26 Вторн.» = 14/15 Feb 1900). No review assertion on those days; 2 list performance dates. Credit 1733
+(«Голубая Георгина», Петипа, author) dated 1905-04-12, passage «въ 1860 году 12-го апрѣля». 16 Sep 1907 matinee stored
+as the opera «Карменъ» (printed «Карменъ, бал.»; RG ruling 2026-10-28). After switching the comparison to `date`,
+the review dates: 1,955; 742 + 335 match; 145 to triage. Final per-date verdicts in `docs/eval/review_dates_2026-11-30/results.csv`.

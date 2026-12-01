@@ -167,7 +167,7 @@ own entry.**
   1903-04 MSK p018; the repetition artefact in body text: swept 2026-11-30 (`docs/eval/repeated_spans_2026-11-30/`, 62 tripled
   spans and 5 doubles collapsed after a blind scan reading, 19 hidden cast statements recovered; doubles elsewhere not searched;
   open: which Конюсъ, Г. Э. or Юлій, composed the «японскій танецъ», 1903-04 MSK p013); «Самойловъ»,
-  «Востоковъ» (1902-03 MSK p002) linked to women; the statement builder does not read «Имя—въ роли X» (1901-02 SP p005
+  «Востоковъ» (1902-03 MSK p002) unlinked 2026-11-30 by ruling (RG "Unlink them"; masculine forms, only women of the names on the rosters); the statement builder does not read «Имя—въ роли X» (1901-02 SP p005
   Трефилова, С. Легатъ have no statement); «Бардье» (kept as printed) is not a mention of Ж. Барбье.
 - **Misread names and ъ/ь spellings, scan-read 2026-11-30** (`docs/eval/misread_names_2026-11-30/README.md`): 126 blind
   readings. ъ/ь: all 192 occurrences read, 191 print ъ, one genuine «Шолларь» 1905-06 SP p014 ( at least 10 rulings keyed on ь surfaces); 56 misread names with the
@@ -178,8 +178,11 @@ own entry.**
   (31 new mentions, 26 linked, no existing link changed; backup `outputs/backups/review_name_variants_2026-11-30`). «Прѣсниковъ» → variant of Прѣсняковъ, applied 2026-11-30
   (a tie between the brothers; which one is open). «Ієдоровъ», «Оёдоровъ» (body text) corrected 2026-11-30;
   «1-жа», «65 роли» are captions, left to the captions audit.
-- **Review dates in the flat-top-3 face:** every date with a 5 in the 1904-05 and 1905-06 Moscow ballet reviews, compared
-  with the Repertoire.
+- **Review dates in the flat-top-3 face — CHECKED 2026-11-30, widened to every review date** (RG: "Every date in reviews";
+  `docs/eval/review_dates_2026-11-30/`): 1,955 dates compared with the Repertoire; 200 read blind on the scans, no misread
+  (every flat-topped 3 is a 3); 31 review slips, 27 already ruled in the reconciliation. Open, waiting on RG: 4 new slips
+  for `genuine_print_typos.md`; `dates_in()` misses a year printed before the date (credit 1733, 1860 → 1905); three joins
+  on `research.event.date_undate` instead of the corrected `date` (latent, nothing affected today).
 - **«Щимана»** music credit (1900-01, «Волшебный башмачекъ»): waits on the Шиманъ identity (#133).
 - **Small, scan-workable:** `category_credit_count_clean` keeps a final period on 135 values *(checked 11-27)*;
   «Джентльменъ» third spelling (20) not read; duplicate «Ночное, лѣтняя сцена» rows in `art_form_by_title.csv`;
