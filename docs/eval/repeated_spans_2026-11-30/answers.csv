@@ -1,0 +1,64 @@
+item,printed,confidence,note
+R001,ними — Турриду,high,line break after «между»; second line starts «ними — Турриду и Леля;». Context otherwise as printed.
+R002,менъ — г-жа,high,"printed «Кар·\nменъ — г-жа Славина,» (line-end hyphen prints as a light raised mark). Context as printed."
+R003,Микаэла—г-жа,high,"printed «левъ, Микаэла—г-жа / Михайлова, Цунига— / г. Фрей, Моралесъ— / г. Климовъ». Context error: «Цунига— Цунига—» is printed once «Цунига—»; «Моралесъ Моралесъ—» is printed once «Моралесъ—»."
+R004,кайро—г.,high,printed «Дан-\nкайро—г. Титовъ Ре-»; no comma after Титовъ. Context error: «Моралесъ Моралесъ—» printed once «Моралесъ—».
+R005,"Стравинскимъ — Фарлафъ,",high,"printed «ной) — Ратмиръ, г. Стравинскимъ — Фарлафъ, г. Корякинымъ (г. Поляко-». Context as printed (Доли-/ной spacing aside)."
+R006,8) «Бедуины» — г-жа,medium,"paragraph printed «8) «Бедуины» — г-жа Даумъ и г. / Воронцовъ.» (line break after «г.»). No left context given, so unsure whether the spot should include the number/title; the words before «Даумъ» on the line are «8) «Бедуины» — г-жа»."
+R007,дочь—г-жа,high,"printed «Лиза, ея дочь—г-жа Гантен-». Context as printed."
+R008,Лизу—г.,high,printed «влюбленный въ Лизу—г. Гердтъ (г. / Литавкинъ);». Context as printed.
+R009,чекъ—г.,high,printed «дура-\nчекъ—г. Горскій (г. Воронковъ 2-й);». Context as printed.
+R010,"ринова,",high,"printed «Тата-\nр и н о в а,» (letterspaced to fill the narrow column). Context error: «г-я» is printed «1-я» (Легатъ 1-я)."
+R011,Мелузина—г-жа,high,"printed «(г. Корсовъ); Мелузина—г-жа Маркова;» at end of line; next line «Алиса, сестра Раймонда—г-жа Николаева;». Context as printed."
+R012,дочь—г-жа,high,"printed «Валентина, его дочь—г-жа Дейша-Сіоницкая; графъ Неверъ—г. Корсовъ;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R013,Неверъ—г.,high,"printed «графъ Неверъ—г. Корсовъ;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R014,де-Нанжи—г.,high,"printed «Рауль де-Нанжи—г. Донской;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R015,солдатъ—г.,high,"printed «Марсель, солдатъ—г. Трезвинскій; Урбанъ,». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once. Also: «Аксёна» is printed «Аксэна»."
+R016,Коссе—г.,high,"printed «Зотова; Коссе—г. Григорьевъ;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R017,Мерю—г.,high,"printed «Мерю—г. Цвѣтковъ; Таваннъ — г. Успен-». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R018,Рецъ—г.,high,"printed «скій; Рецъ—г. Стрѣлецкій;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R019,Торе—г.,high,"printed «Торе—г. Ивановъ;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R020,Мореверъ—г.,high,"printed «Мореверъ—г. Стрижевскій;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R021,солдатъ—г.,high,"printed «Буа-Розе, солдатъ—г. Шаламовъ;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R022,капуцины—г.,high,"printed «капуцины — г. Вельяшевъ, г. Тютюнникъ / и г. *** (asterism);» (ш in Вельяшевъ is broken). Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once. Also «г. **» is printed as an asterism of three stars."
+R023,стражъ—г.,high,"printed «ночной стражъ—г. Быловъ;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once. Also «г. **» is printed as a three-star asterism."
+R024,Невера—г-жа,high,"printed «пажъ графа Невера—г-жа Даниль-\nченко;». Context error: role labels repeated three times («Неверъ—г. Неверъ—г. Неверъ—г.», «дочь—г-жа дочь—г-жа дочь—г-жа», etc.); each is printed only once."
+R025,18) Киргизы — г-жа,medium,"printed «18) Киргизы — г-жа Голу-\nбева 1-я и г. Облаковъ 2-й.» with «Киргизы» in italic (italic г looks like ı). No left context given, so unsure whether number/title belong to the spot."
+R026,20) Самоѣды — г-жа,medium,"printed «20) Самоѣды — г-жа Семе-\nнова 2-я и г. Ѳедоровъ 2-й.», «Самоѣды» in italic; a speck above the 2 of «2-я». No left context given, so unsure whether number/title belong to the spot."
+R027,Францъ — г.,high,printed «Фабигъ — г. Гаринъ; Францъ — г. Красовскій; / Гауффе—г. Музиль; Карльхенъ—мальч. Моисеевъ;». Context errors: «Гауффе—г.» repeated three times (printed once); «Карлхень — малъч.» is printed «Карльхенъ—мальч.».
+R028,Гауффе—г.,high,"printed «Гауффе—г. Музиль; Карльхенъ—мальч. Моисеевъ;». Context errors: «Францъ—г.» repeated three times (printed once, «Францъ — г.»); «Карлхень — малъч.» is printed «Карльхенъ—мальч.»."
+R029,пожарный — г.,high,printed «ровъ; Грунертъ — г. Тарасенковъ; пожарный — г. Соколовъ. Декораціи / г. Лебедева.». Context error: «Грунерть» is printed «Грунертъ».
+R030,Христина—г-жа,high,printed «г. Ѳедотовъ (г. Рябовъ); Христина—г-жа Селиванова; Мици Шлагеръ—». Context as printed.
+R031,Биндеръ—г-жа,high,printed «Катерина Биндеръ—г-жа Полянская; Лина—восп. Че-\nрепанова;». Context as printed.
+R032,Лобгеймеръ—г.,high,printed «Фрицъ Лобгеймеръ—г. Ильинскій (г. Рыжовъ);». Context errors: «Биндеръ—г-жа» repeated twice (printed once); «Лобгеймеръ—г.» repeated in context (printed once).
+R033,господинъ—г.,high,printed «Кай-\nзеръ—г. Яковлевъ; господинъ—г. Айдаровъ.». Context as printed.
+R034,Музыка—А.,high,printed «пере-\nводъ С. А. Юрьева. Музыка—А. Арендсъ.». Context as printed (переводъ split across line).
+R035,Мельпомены—г-жа,high,printed «роль Аполлона — г. / Ильинскій; Мельпомены—г-жа Ермолова; / Таліи — г-жа Яблочкина;». Context as printed.
+R036,Журдень—г.,high,"printed «ролей: Г. / Журдень—г. Падаринъ; Г-жа Журдень— / г-жа Грибунина». Context error: «Г-жа Журденъ Журдень—» is printed once, «Г-жа Журдень—» (no «Журденъ»)."
+R037,Ковьель—г.,high,printed «Николетта — г-жа / Турчанинова; Ковьель—г. Яковлевъ; учи-». Context as printed.
+R038,Дульцинею — г-жа,high,printed «Китри — г-жа Собѣ-\nщанская; Дульцинею — г-жа Карпакова 1-я. Балетъ выдержалъ въ сезонъ». Context as printed (no semicolon after «(г. Эспиноза)» in print either).
+R039,зеркаломъ—г-жа,high,"printed «урокъ передъ / зеркаломъ—г-жа Леньяни, г-нъ Ле-\nгатъ 3-й;». Context as printed (digit read as 3; old-style 3/5 similar)."
+R040,эоль—г-жа,high,"printed «сильфъ — г. Легатъ / 3-й; эоль— г-жа Рыхлякова 1-я; зи-». Context error: role labels repeated three times («эоль—г-жа ×3», «ма—г-жа ×3», «морозъ—г. ×3», «ледъ—г-жа ×3», «снѣгъ—г-жа ×3», «тель—г-жа ×3», «ка—г-жа ×3») and «иней— иней—» twice; each is printed once."
+R041,ма—г-жа,high,"printed «зи-\nма—г-жа Леньяни; морозъ—г. Лукья-». Context error: role labels repeated three times («эоль—г-жа ×3», «ма—г-жа ×3», «морозъ—г. ×3», «ледъ—г-жа ×3», «снѣгъ—г-жа ×3», «тель—г-жа ×3», «ка—г-жа ×3») and «иней— иней—» twice; each is printed once."
+R042,морозъ—г.,high,"printed «Леньяни; морозъ—г. Лукья-\nновъ;». Context error: role labels repeated three times («эоль—г-жа ×3», «ма—г-жа ×3», «морозъ—г. ×3», «ледъ—г-жа ×3», «снѣгъ—г-жа ×3», «тель—г-жа ×3», «ка—г-жа ×3») and «иней— иней—» twice; each is printed once."
+R043,ледъ—г-жа,high,"printed «новъ; ледъ— г-жа Егорова 2-я; иней — / г-жа Сѣдова;». Context error: role labels repeated three times («эоль—г-жа ×3», «ма—г-жа ×3», «морозъ—г. ×3», «ледъ—г-жа ×3», «снѣгъ—г-жа ×3», «тель—г-жа ×3», «ка—г-жа ×3») and «иней— иней—» twice; each is printed once."
+R044,снѣгъ—г-жа,high,"printed «лова; снѣгъ—г-жа Павлова 2-я; ме-». Context error: role labels repeated three times («эоль—г-жа ×3», «ма—г-жа ×3», «морозъ—г. ×3», «ледъ—г-жа ×3», «снѣгъ—г-жа ×3», «тель—г-жа ×3», «ка—г-жа ×3») and «иней— иней—» twice; each is printed once."
+R045,тель—г-жа,high,"printed «ме-\nтель—г-жа Обухова; русская пляс-». Context error: role labels repeated three times («эоль—г-жа ×3», «ма—г-жа ×3», «морозъ—г. ×3», «ледъ—г-жа ×3», «снѣгъ—г-жа ×3», «тель—г-жа ×3», «ка—г-жа ×3») and «иней— иней—» twice; each is printed once."
+R046,ка—г-жа,high,"printed «пляс-\nка—г-жа Леньяни и г. Лукьяновъ.». Context error: role labels repeated three times («эоль—г-жа ×3», «ма—г-жа ×3», «морозъ—г. ×3», «ледъ—г-жа ×3», «снѣгъ—г-жа ×3», «тель—г-жа ×3», «ка—г-жа ×3») and «иней— иней—» twice; each is printed once."
+R047,Нереида—г-жа,high,printed «Въ 5-й картинѣ: Нереида—г-жа / Леньяни; Тритонъ—г. Легатъ 3-й.». Context as printed (last digit of Легатъ looks like 3; old-style 3/5 similar).
+R048,невѣста“.—„Поэтому-то,high,"printed «мать и невѣста“.—„Поэтому-то я и иду на охоту, возражаетъ Францъ:—» (German-style low/high quotes). Context as printed."
+R049,"Грига,—г-жа",high,"printed «5) Танецъ Анитры, муз. Грига,—г-жа Ѳедорова 2.» (line is skewed on the scan). Context as printed."
+R050,Терезы—г-жа,high,printed «Маріи—М. Пе-\nтипа 1-я; Терезы — г-жа Трефилова; старшины — г. Гиллертъ; Пьера— / г. Кякштъ;». Context error: «старшины—г.» repeated three times (printed once).
+R051,старшины—г.,high,printed «Трефилова; старшины — г. Гиллертъ; Пьера—». Context error: «Терезы—г-жа» repeated three times (printed once).
+R052,нереидъ—г-жа,high,printed «повелительницы нереидъ — г-жа Сѣдова; жены хана — г-жа Обухова; рус-». Context as printed.
+R053,"рожъ,—г.",high,"printed «полевой сто-\nрожъ,—г. Лукьяновъ;» (comma before the dash). Context as printed."
+R054,жена—г-жа,high,"printed «его жена—г-жа Уракова; Аннета— / г-жа Астафьева;». Context error: «Пьеръ—г.» repeated three times (printed once, «Пьеръ — г.»)."
+R055,Пьеръ — г.,high,printed «Пьеръ — г. Стукол-\nкинъ;». Context errors: «жена—г-жа» repeated three times and «крестьянка—г-жа» repeated three times; each printed once.
+R056,крестьянка—г-жа,high,printed «кинъ; старая крестьянка—г-жа Яко-\nвлева.». Context error: «Пьеръ—г.» repeated three times (printed once).
+R057,Сванильды—г-жа,high,"printed «Роли въ «Коппеліи» исполняли: Сванильды—г-жа Трефилова, / Франца — г. Кякштъ,». Context as printed."
+R058,Эсмеральда—г-жа,high,"printed «Петипа. Эсмеральда— г-жа М. Кшесинская, Клодъ Фролло—г. Кшесинскій 1,». Context error: «Фролло—г.» repeated three times (printed once)."
+R059,Фролло—г.,high,"printed «Клодъ Фролло—г. Кшесинскій 1, Грен-\nгуаръ—Г. П. Гердтъ,». Context error: «Эсмеральда—г-жа» repeated three times (printed once)."
+R060,"Царь - дѣвица“,",high,"printed «„Конекъ-Гор-\nбунокъ или Царь - дѣвица“, въ которомъ роль Царь-дѣвицы исполняла» (hyphen spaced in this instance only). Context as printed."
+R061,Конюса) — гг.,high,"printed «9) японскій танецъ (муз. соч. Конюса) — гг. Бекъ, Орловъ и / 4 экст. уч-ка». Context as printed."
+R062,Китри — г-жа,high,"printed «г. Гердтъ, солистъ Его Величества; Китри — г-жа Павлова 2-я; пове-
+лительницы Дріадъ—г-жа Кякштъ;» («Гамаша—» ends the previous line). Context as printed."

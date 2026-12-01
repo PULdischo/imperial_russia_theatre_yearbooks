@@ -164,7 +164,9 @@ own entry.**
   (`review_block_additions.csv`, `review_block_field_edits.csv`); captions now differ from the blind reading in 33 words
   across 744 pages (681 before round 1); backup `outputs/backups/caption_round2_2026-11-30`. The three last single spots were settled 2026-11-30 (round 3:
   «…никова.» line break, «Сенъ-Жоржа» hyphen, «и. Петипа» confirmed as printed). Still open: rescans 1902-03 MSK p018 and
-  1903-04 MSK p018; the repetition artefact in BODY lists («Киргизы—г-жа» ×3, «Бедуины»—г-жа ×3), not swept; «Самойловъ»,
+  1903-04 MSK p018; the repetition artefact in body text: swept 2026-11-30 (`docs/eval/repeated_spans_2026-11-30/`, 62 tripled
+  spans and 5 doubles collapsed after a blind scan reading, 19 hidden cast statements recovered; doubles elsewhere not searched;
+  open: which Конюсъ, Г. Э. or Юлій, composed the «японскій танецъ», 1903-04 MSK p013); «Самойловъ»,
   «Востоковъ» (1902-03 MSK p002) linked to women; the statement builder does not read «Имя—въ роли X» (1901-02 SP p005
   Трефилова, С. Легатъ have no statement); «Бардье» (kept as printed) is not a mention of Ж. Барбье.
 - **Misread names and ъ/ь spellings, scan-read 2026-11-30** (`docs/eval/misread_names_2026-11-30/README.md`): 126 blind

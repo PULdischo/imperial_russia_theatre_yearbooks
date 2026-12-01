@@ -30177,3 +30177,50 @@ select count(*), count(person_id) from research.review_credit;                  
 Result: 2 rules (S0375 line break 1905-06 SP p012; S0033 «Сенъ-Жоржа» 1891-92 MSK p003). Mention diff: one new person
 mention «Сенъ-Жоржа» -> Сенъ-Жоржъ; credit surface «Сенъ Жоржа» -> «Сенъ-Жоржа», same person. Alignment 24,949 / 0 shift
 blocks; matcher reproduces the promoted mentions; sqlite rebuilt.
+
+## 2026-11-30 — Repeated-span artefact in review body text: extent (no change made)
+
+Text scan of outputs/reviews/merged_full/review_block.csv (production review text): a span of 1-3 words repeated at least
+three times in a row («Киргизы—г-жа Киргизы—г-жа Киргизы—г-жа»).
+```sql
+select block_id, role_surface, performer_surface, performer_person_id is not null from research.review_assertion
+where block_id in (<the affected blocks>);
+select count(*), count(person_id) from research.review_mention where mention_type='person' and block_id in (<the affected blocks>);
+```
+Result: 62 occurrences on 22 pages, all in body text (58 paragraph, 3 enumerated_list, 1 cast_list); none left in
+captions after the audit. Statement and mention counts on the affected blocks as reported in the session.
+
+## 2026-11-30 — Item 4: every day-month date in the review text compared with the Repertoire
+
+```sql
+-- docs/eval/review_dates_2026-11-30/extract_dates.py (read-only), main queries:
+SELECT b.block_id, b.page_id, b.block_index, b.block_type, coalesce(b.text, b.caption_text) AS text,
+       p.season, p.city, p.genre, p.printed_folio
+FROM raw.review_block b JOIN raw.review_page p USING (page_id) WHERE coalesce(b.text, b.caption_text) IS NOT NULL;
+SELECT block_id, char_start, CAST(work_id AS VARCHAR), surface FROM research.review_mention
+WHERE mention_type = 'work' AND work_id IS NOT NULL;
+SELECT event_id, CAST(work_id AS VARCHAR) FROM research.performance;
+SELECT e.event_id, e.city, e.date_undate, e.event_status, t.canonical_name
+FROM research.event e LEFT JOIN research.theater t USING (theater_id);
+SELECT DISTINCT city, season FROM research.event;
+```
+
+Result: 1,953 dates (text reflowed as the matcher does). 736 match a linked work named nearby; 323 match a title quoted
+nearby; 351 personnel or document dates (tenure «съ 1 октября 1892 г.», reports, June–July); 278 historical (explicit
+year outside the season); 90 in 1913-14 SP (no Repertoire); 175 left to check (157 performances that day, none of the
+nearby works; 7 dark days; 5 no Repertoire row; 5 not captured; 1 no work nearby). 45 of the 175 would match with one
+digit or the neighbouring month changed. Output `docs/eval/review_dates_2026-11-30/dates.csv`.
+
+## 2026-11-30 — Repeated-span sweep applied to production: checks
+
+```sql
+select count(*), count(performer_person_id) from research.review_assertion;                  -- 2,700 / 2,543 -> 2,718 / 2,561
+select count(*) from research.review_dance;                                                  -- 928 -> 927
+select count(*), count(performer_person_id) from research.review_dance_performer;            -- 3,162 / 3,056 -> 3,165 / 3,059
+select count(*), count(person_id) from research.review_mention where mention_type='person';  -- 22,049 / 20,423 -> 22,047 / 20,421
+select count(*), count(work_id) from research.review_mention where mention_type='work';      -- 3,744 / 3,093 -> 3,740 / 3,093
+select count(*), count(person_id) from research.review_credit;                               -- 2,426 / 2,248 both
+```
+Result: 68 rules (62 tripled spans, 5 doubles, 3 misreads; 69 replacements), 6 keyed rows removed. 19 new review statements,
+one replaced («рожъ» -> «Бриске, полевой сторожъ»); «Бедуины» dance 3 copies -> 1; new dance «русская пляска»; «японскій танецъ»
+performers Бекъ, Орловъ (was the composer). Alignment 24,949 / 0 shift blocks; matcher reproduces the promoted mentions; sqlite rebuilt.
