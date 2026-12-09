@@ -77,9 +77,10 @@ own entry.**
   so a dead or absent creator loses (RG: "creators can be named long after death"). Seen on 1906-07 SP p001: «Т. Готье и
   Коралли «Жизель»» → Каралли, Вѣра (should be Jean Coralli); «Леоновой I (Діана)» → Леоновъ, Сергѣй (a man). Worth a
   sweep of creator-wording links for a dead/absent creator among the candidates.
-- **Words doubled across a line break in the review text (found 2026-11-27):** 16 more like the 1905-06 «Иванова» fix
-  (e.g. «Горская,\nГорская» 1899-00 SP p013, «Георгіевская» 1901-02 SP p005, «Костровской» / «Хомякова» 1903-04 Moscow
-  p013, «Либретто» 1905-06 Moscow p024); each needs a scan read (some may be genuine). Regex in docs/query_log.md 2026-11-27.
+- ~~**Words doubled across a line break in the review text (found 2026-11-27)**~~ **FIXED 2026-12-09** (RG: "Yes, apply
+  them"): 49 spots read blind on the scans; 41 printed once (36 a word hyphenated across a line end, written whole on both
+  lines) → 44 rules restore the printed form, plus «Франца» and two context misreads; 8 genuine repeats kept. 10 phantom
+  mentions and 2 double-counted dancers gone; one duplicate «Хомякова» ruling dropped. docs/eval/doubled_words_2026-12-09/README.md.
 - **Event and work structure, to decide together** (#141 and the 2026-10-12 notes): the 7 annotations that name works;
   a "gala" or "mixed" category for whole events; connecting productions without equating them (the two «Млада»,
   «Волшебное зеркало» SP/Moscow; a "canonical work" level under its own name); parent links across languages
@@ -165,10 +166,11 @@ own entry.**
   p009 body, 1890-91 SP p027 legend, 1893-94 SP p009 rebuilt as 3 blocks, 1899-00 SP p011 lettering), two new applier steps
   (`review_block_additions.csv`, `review_block_field_edits.csv`); captions now differ from the blind reading in 33 words
   across 744 pages (681 before round 1); backup `outputs/backups/caption_round2_2026-11-30`. The three last single spots were settled 2026-11-30 (round 3:
-  «…никова.» line break, «Сенъ-Жоржа» hyphen, «и. Петипа» confirmed as printed). Still open: rescans 1902-03 MSK p018 and
-  1903-04 MSK p018; the repetition artefact in body text: swept 2026-11-30 (`docs/eval/repeated_spans_2026-11-30/`, 62 tripled
+  «…никова.» line break, «Сенъ-Жоржа» hyphen, «и. Петипа» confirmed as printed). Small caption spots fixed 2026-12-09 (9 rules: «Thermidor», three repeated
+  fragments, «Кэтти (г-жа М. Петипа)», «Дочь Фараона», «О. І.», «и. Петипа»). Still open: rescans 1902-03 MSK p018 and
+  1903-04 MSK p018 (both Princeton copies; on the scan request list 2026-12-09, `docs/yearbook_volume_requests.md`); the repetition artefact in body text: swept 2026-11-30 (`docs/eval/repeated_spans_2026-11-30/`, 62 tripled
   spans and 5 doubles collapsed after a blind scan reading, 19 hidden cast statements recovered; doubles elsewhere not searched;
-  open: which Конюсъ, Г. Э. or Юлій, composed the «японскій танецъ», 1903-04 MSK p013); «Самойловъ»,
+  «японскій танецъ (муз. соч. Конюса)», 1903-04 MSK p013: ruled Г. Э. Конюсъ 2026-12-09); «Самойловъ»,
   «Востоковъ» (1902-03 MSK p002) unlinked 2026-11-30 by ruling (RG "Unlink them"; masculine forms, only women of the names on the rosters); caption casting: the statement builder now reads «Имя—въ роли X» and «Роль (г-жа Имя)» in ballet captions
   (2026-12-01, +206 statements; opera and 1890-91 «All» captions not read, the builder is ballet-only); «Бардье» (kept as printed) is not a mention of Ж. Барбье.
 - **Misread names and ъ/ь spellings, scan-read 2026-11-30** (`docs/eval/misread_names_2026-11-30/README.md`): 126 blind

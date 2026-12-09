@@ -30374,6 +30374,58 @@ GROUP BY ALL ORDER BY 1,2;
 
 Result: 16 rows. Matches for supplement subjects: Вальцъ К. Ѳ. (Moscow ProductionTeam 1890-91–1911-12, 40 appearances); Галкинъ Н. В. (SP Musicians 1890-91–1906-07, 17); Крушевскій Э. А. (SP Musicians 1894-95–1911-12, 20); Острогорскій В. П. (SP TheaterSchoolStaff 1890-91–1901-02, 12). Манохинъ Ѳедоръ Николаевичъ (Прил. 4 obit) NOT found; a Манохинъ Николай Ѳедоровичъ is Moscow BalletArtists 1890-91–1907-08 (16). Виноградовъ Василій Ивановичъ NOT found (other Виноградовы are unrelated by name). No match at all for Махина, Горбунова/Дмитревская (Татьяна Ивановна), Парадизъ, Лавровъ (Иванъ Ивановичъ), Рыбасовъ, Черневскій, Гранцова. Other rows are namesakes (Виноградова Л. П., Галкина Ю. В., Галкинъ А. Н., Горбуновъ А. Я., Дмитревскій И. П., Крушевскій Л. А.).
 
+## 2026-12-09 — Small caption spots applied: checks
+
+```sql
+select role_surface, performer_surface from research.review_assertion where block_id = 'review_1900-01_SP_ballet_p035__b001';
+select block_id, surface, work_id from research.review_mention where block_id = 'review_1905-06_MSK_ballet_p007__b003' and mention_type = 'work';
+```
+Result: «Кэтти» — «г-жа М. Петипа» (was role «1-я»); new work mention «Дочь Фараона», linked. Test copy vs production: one
+statement role changed, one work mention added, one duplicate person mention removed, nothing else. Alignment 24,949 / 0
+shift blocks; sqlite rebuilt, no table changes size.
+
+## 2026-12-09 — Printed pages of the two caption rescans (1902-03 and 1903-04 MSK ballet p018)
+
+```sql
+select page_id, printed_folio from raw.review_page
+where page_id in ('review_1902-03_MSK_ballet_p017','review_1902-03_MSK_ballet_p018','review_1902-03_MSK_ballet_p019',
+                  'review_1903-04_MSK_ballet_p017','review_1903-04_MSK_ballet_p018','review_1903-04_MSK_ballet_p019');
+```
+Result: 1902-03 MSK p018 has no folio (between p017 = 239 and p019 = 241; the «Эсмеральда» plate, 2nd caption line off the
+scan edge); 1903-04 MSK p018 = folio 197 («Золотая рыбка», sideways caption, a probable second line off the edge). Inventory
+(read only): Vol. 13 (1902-03) and Vol. 14 (1903-04) both held by Princeton.
+
+## 2026-12-09 — «японскій танецъ (муз. соч. Конюса)», 1903-04 MSK: which Конюсъ
+
+```sql
+select display_name, first_attested_season, last_attested_season, person_source, wikidata_qid, wikidata_label
+from research.person where canonical_family_name like 'Конюс%';
+select s.season, e.entity_type, e.heading_path, e.family_name, e.first_name, e.patronymic, e.instrument
+from raw.person_entry e join raw.source_pages s using (page_id) where e.family_name like 'Конюс%';
+select * from research.production_credit where person_id in (select person_id from research.person where canonical_family_name like 'Конюс%');
+select * from research.production where production_id like 'balletproductions_189%-%_MSK_p000__e00%';
+select m.season, m.block_id, m.surface, p.display_name, m.link_method, m.candidates_n
+from research.review_mention m left join research.person p using (person_id) where m.surface like 'Конюс%';
+select d.dance_surface, d.work_surface, dc.* from research.review_dance d join research.review_dance_composer dc using (dance_id)
+where d.dance_surface ilike '%японск%';
+```
+Result: two persons. Конюсъ, Юлій Эдуардовичъ (Q1711788, Julius Conus, violinist and composer): only in the Musicians rosters,
+«Альтъ», 1906-07 to 1910-11 (Moscow orchestra). Конюсъ, Г. Э. (Q706465, Georgi Conus, composer): source the ballet productions
+lists, music for «Даита» (Moscow, 1895-96 premiere 28 Apr, 1896-97, 1897-98; «Волшебный балетъ въ 1 д. и 4 карт., соч.
+К. Ѳ. Вальца, музыка Г. Э. Конюса»; the 1895-96 review: its subject «заимствованное изъ японской сказки»; 18 performances in the
+Repertoire). Review mentions of «Конюса»: 1895-96 MSK p004 (the «Даита» premiere) and 1903-04 MSK p013 (printed p. 192, «9) японскій
+танецъ (муз. соч. Конюса)—гг. Бекъ, Орловъ…» in «Золотая рыбка»), both linked to Г. Э. by the ranker (2 candidates); dance
+composer row for «японскій танецъ» -> Г. Э. (candidates both brothers).
+
+## 2026-12-09 — «Конюса» ruling applied: check
+
+```sql
+select surface, person_id, link_method from research.review_mention
+where block_id = 'review_1903-04_MSK_ballet_p013__b002' and surface = 'Конюса';
+```
+Result: Конюсъ, Г. Э. (3da22953…), link_method scan-verified (was bare-sentence-initial+ranked, same person). The copy
+differed from production in this one field only; sqlite rebuilt, no table changes size.
+
 ## 2026-12-09 — 1912-13 Moscow ballet review vs the 1912-13 Repertoire (D6, issue #165)
 
 ```sql
@@ -30420,6 +30472,34 @@ select count(*) from entities.person_link;
 ```
 Result: review_page 1,084 (5 new), review_block / review_passage 4,796 (65), review_mention 27,803 (175), review_credit
 2,454 (28), review_assertion 2,927 (3); person_link 24,949 (unchanged). Production md5 4809309c = the tested trial copy.
+
+## 2026-12-09 — Doubled words in review text: find + test on a copy
+
+```text
+docs/eval/doubled_words_2026-12-09/find_spots.py over outputs/reviews/merged_full/review_block.csv (text + caption_text):
+word of 4+ letters repeated across a line break or inline
+```
+```sql
+-- production vs outputs/rebuild_doubled_words_2026-12-09/imperial_theaters.duckdb
+select m.block_id, m.mention_type, coalesce(p.display_name, w.canonical_title, '(unlinked) '||m.surface), count(*)
+from research.review_mention m left join research.person p using (person_id) left join research.work w using (work_id) group by all;
+select count(*) from <each research table>;
+select d.dance_id, d.performer_surface, p.display_name from research.review_dance_performer d
+left join research.person p on p.person_id = d.performer_person_id;
+```
+Result: 49 spots on 36 pages; blind reading 41 printed once (36 hyphenated across a line end), 8 twice. Test of 44 rules:
+review_mention 27,803 → 27,793 (10 phantom copies), review_dance_performer 3,171 → 3,169 (Горская, Горячева in 1899-00 SP
+Danse des Truands, now 24 = printed tally); assertions 2,927, credits 2,454, dances 933 unchanged; person_link 24,949, 0 SHIFT.
+
+## 2026-12-09 — Doubled words: applied to production, checks
+
+```sql
+select count(*) from entities.person_link;   -- check_person_link_alignment.py
+-- matcher re-run on production text into outputs/rebuild_doubled_words_2026-12-09/verify_mentions, compared to
+-- outputs/reviews/mentions/review_mention.csv with candidate_ids order ignored
+```
+Result: person_link 24,949, 0 SHIFT; mentions identical except «Павловой» 1912-13 MSK p003 b006 (a parallel session's
+new unlink ruling, not yet built). Sqlite: review_mention 27,793, review_dance_performer 3,169.
 
 ## 2026-12-09 — «г-жей Павловой» (1912-13 Moscow review, 14 Feb 1913): candidates and the unlink check (issue #165)
 
