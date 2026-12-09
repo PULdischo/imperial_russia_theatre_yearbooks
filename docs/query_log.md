@@ -30326,6 +30326,39 @@ Result: tested DB promoted (checksum equal); builder re-run on the backup reprod
 alignment 24,949 / 0 shift blocks; sqlite rebuilt (only review_assertion, review_dance, review_dance_performer change size);
 1891-92 MSK p000 now has «Марцелины» — «Г. Гельцеръ».
 
+## 2026-12-03 — Find Laroche's memorial article on Tchaikovsky (1893) in the Yearbook
+
+```sql
+select entry_id, season, source_file, pdf_page, printed_page, kind, name_verbatim, author, length, left(evidence_english,300), notes from raw.jubilee_obituary_entry where name_verbatim ilike '%Чайковск%' or author ilike '%Ларош%' or author ilike '%Laroche%'
+```
+Result: 9 rows. The Laroche article is entry ae24a744f0: «Памяти П. И. Чайковскаго.», signed «Ларошъ.», 1892-93 Yearbook,
+printed pp. 496-500 (5 pp + portrait plate), source 1892-93_Feature_MemoriesofTchaikovsky.pdf. Others: Bessel memoir (1896-97 Suppl. 1, pp. 19-43), Memorial Fund appeal, memorial-performance notices.
+
+## 2026-12-09 — 1905-06 ballet artist spiski: are dancers credited with drama appearances?
+
+```sql
+SELECT s.source_file, s.printed_page_number, p.list_number, p.family_name, p.first_name, p.rank_or_title, p.tenure_note_text, p.credit_summary_text
+FROM raw.person_entry p JOIN raw.source_pages s USING (page_id)
+WHERE s.season='1905-06' AND s.source_file ILIKE '%BalletArtists%'
+  AND (p.credit_summary_text ILIKE '%драм%' OR p.tenure_note_text ILIKE '%драм%'
+       OR p.credit_summary_text ILIKE '%комед%' OR p.credit_summary_text ILIKE '%Александрин%'
+       OR p.credit_summary_text ILIKE '%Малом%' OR p.credit_summary_text ILIKE '%пьес%'
+       OR p.credit_summary_text ILIKE '%Михайлов%')
+ORDER BY 1,2,3;
+```
+
+Result: 0 rows (412 entries in the two 1905-06 BalletArtists files, 380 with a credit_summary_text).
+
+```sql
+SELECT s.source_file, lower(m) AS category_word, count(*) AS n
+FROM raw.person_entry p JOIN raw.source_pages s USING (page_id),
+     unnest(regexp_extract_all(p.credit_summary_text, '[Вв]ъ \d+ ([а-яѣіъѳ]+)', 1)) AS t(m)
+WHERE s.season='1905-06' AND s.source_file ILIKE '%BalletArtists%'
+GROUP BY ALL ORDER BY 1, 3 DESC;
+```
+
+Result: only ballet / opera / divertissement tallies (SP: балетахъ 199, операхъ 142, оперѣ 30, балетѣ 4; Moscow: балетахъ 159, операхъ 129, оперѣ 17, балетѣ 11, divertissement spellings 63). No drama, comedy or play category in either city.
+
 ## 2026-12-09 — Which names in the 1901-02 supplement contents (Прил. 1, 3, 4, 6) appear in the rosters, and in what role?
 
 ```sql
