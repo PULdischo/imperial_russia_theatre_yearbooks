@@ -1,0 +1,89 @@
+item,printed,times,confidence,note
+D001,Скалозубъ,1,high,printed once: «лонскій); Скалозубъ — Ленскій; Наталья»
+D002,"терзае-
+мый",1,high,"printed once, hyphenated across the line: «войска, терзае-» / «мый мыслями»"
+D003,"обративша-
+гося",1,high,"printed once, hyphenated across the line: «слуги, обративша-» / «гося въ Пасифонта»"
+D004,"согла-
+шается",1,high,"printed once, hyphenated: «та согла-» / «шается и, при помощѣ своей». Context differs: print has «помощѣ» (ѣ), not «помощи»"
+D005,"пред-
+стоящаго",1,high,"printed once, hyphenated: «вѣнки для пред-» / «стоящаго праздника Купалы»"
+D006,"отравлен-
+нымъ",1,high,"printed once, hyphenated: «извели Младу отравлен-» / «нымъ кольцомъ»"
+D007,"Яро-
+мира",1,high,"printed once, hyphenated: «князя Яро-» / «мира, который по прежнему»"
+D008,"жела-
+етъ",1,high,"printed once, hyphenated: «добрая фея жела-» / «етъ наградить»"
+D009,"ко-
+ролевскомъ",1,high,"printed once, hyphenated: «вать на ко-» / «ролевскомъ» / «праздникѣ;» (letter-spaced justification)"
+D010,"Пла-
+тонову",1,high,"printed once, hyphenated: «г-жу Пла-» / «тонову въ партіи Даши»; the line-end hyphen is short and raised, looks like a dot"
+D011,"при-
+нимаютъ",1,high,"printed once, hyphenated: «котораго при-» / «нимаютъ его друзья»"
+D012,горожанинъ,1,high,"printed once: «Никольская; горожанинъ—» at line end, then «г. Толчановъ.» on the next line (the dash is closed up to the word and the line break follows it)"
+D013,Кода,1,high,printed once: «Vivace и Кода—» at line end / «Valse: г-жа Леньяни»; context differs: print «4-я» / «варіація—Vivace» with «4-я» at end of the previous line
+D014,"скорѣе, скорѣе",2,high,"printed twice, deliberate: an exclamation repeated in Izora's speech, «сюда!... скорѣе, скорѣе!» — торопитъ она пажа» (lowercase с both times, comma between)"
+D015,"прости,
+прости",2,high,"printed twice, deliberate: repeated plea, «О, прости,» at line end / «прости меня!...»"
+D016,"испол-
+нены",1,high,"printed once, hyphenated: «были испол-» / «нены, въ первый разъ по»"
+D017,"представле-
+ній",1,high,"printed once, hyphenated: «(1 опера)—5 представле-» / «ній; Н. А. Римскій-Кор-»"
+D018,"Гор-
+ская",1,high,"printed once, hyphenated: «Михайлова, Гор-» / «ская, Галка, Баст-»"
+D019,"Горя-
+чева",1,high,"printed once, hyphenated: «мова, Киль, Горя-» / «чева, Головкина,»"
+D020,"ба-
+летъ",1,high,"printed once, hyphenated: «былъ данъ ба-» / «летъ Мазилье „Корсаръ“»"
+D021,"балетъ-фан-
+тазія",1,high,"printed once: «„Клоринда“, балетъ-фан-» / «тазія въ одномъ дѣйствіи»"
+D022,"Охот-
+ники",1,high,"printed once, hyphenated: «палкой въ рукѣ. Охот-» / «ники спрашиваютъ Франца»"
+D023,Франца. Францъ,2,high,"the name is printed twice in two forms, deliberate: «вьются вокругъ Франца. Францъ» / «хочетъ поймать» -- end of one sentence (genitive) and subject of the next; context shown starts «зовано куста», print reads «зоваго куста»"
+D024,"пока-
+зать",1,high,"printed once, hyphenated: «когда надобно пока-» / «зать какое-нибудь видѣніе»"
+D025,"нарисован-
+ный",1,high,"printed once, hyphenated: «еще болѣе неудачно нарисован-» / «ный бѣлый конь»"
+D026,"труппѣ, труппѣ",2,high,"printed twice, deliberate: rhetorical appositive repetition in the quoted critic's text, «нашей балетной труппѣ, труппѣ, хорошо составлен-» / «ной и имѣющей даровитыхъ»"
+D027,"танцов-
+щики",1,high,"printed once, hyphenated: «и друг. танцов-» / «щики. Въ танцѣ тѣней» (no space before the full stop in print)"
+D028,"Геор-
+гіевская",1,high,"printed once, hyphenated: «Чернявская, Геор-» / «гіевская, Степанова 2-я»"
+D029,"
+Эсмеральда. Эсмеральда
+",2,high,"printed twice, deliberate: end of one sentence and subject of the next. The two names fill a line of their own: «пляшущая» / «Эсмеральда. Эсмеральда» / «скрывается и весь народъ» (line breaks before and after); capital Э is a swash form in this face"
+D030,"Ма-
+лаго",1,high,"printed once, hyphenated: «Кромѣ артистовъ Ма-» / «лаго театра въ спектаклѣ»"
+D031,"Гри-
+мальди",1,high,"printed once, hyphenated: «Танецъ корсара—г-жа Гри-» / «мальди. VIII)»"
+D032,"Никола-
+ева",1,high,"printed once, hyphenated: «(пост. г. Горскимъ)—г-жи Никола-» / «ева 3-я, Пожицкая»"
+D033,Coda,1,high,"printed once: «31) Final. Coda —» at line end, «г-жи О. Преображенская» begins the next line (the dash sits at the end of the line, the break follows it)"
+D034,"ба-
+летныхъ",1,high,"printed once, hyphenated: «было дано 51 ба-» / «летныхъ представленій». (The number 51 is printed twice in the paragraph, once for performances and once for ballets -- not part of the spot.)"
+D035,"ничто, ничто",2,high,"printed twice, deliberate: rhetorical emphasis in Brünnhilde's speech, «обычаевъ, ничто, ничто не принесетъ собою счастья»"
+D036,"Костров-
+ской",1,high,"printed once, hyphenated: «Фроловъ, Костров-» / «ской, Тарасовъ»"
+D037,"Хомя-
+кова",1,high,"printed once, hyphenated: «Станиславская, Хомя-» / «кова, Николаева 3-я»"
+D038,"испол-
+нено",1,high,"printed once, hyphenated: «было испол-» / «нено 34 балетныхъ спектакля»"
+D039,"Петипа, Петипа",2,high,"printed twice, deliberate: two different dancers of one surname, «г-жи М. Кше-» / «синская, М. Петипа, Петипа 2 и г. Гиллертъ» (М. Петипа and Петипа 2)"
+D040,"Бе-
+кефи",1,high,"printed once, hyphenated: «Котъ въ сапогахъ—г. Бе-» / «кефи; Золушка—г-жа М. Петипа»"
+D041,эту-же,1,high,"printed once: «который исполнялъ эту-же роль въ Петербургѣ», hyphen joins эту and же"
+D042,"Ники-
+тина",1,high,"printed once, hyphenated: «Симонова 2-я, Ники-» / «тина 1-я, Буринина 2-я»"
+D043,"Ѳедо-
+рова",1,high,"printed once, hyphenated: «Парикова, Ѳедо-» / «рова 1-я, Висковская» (initial Ѳ)"
+D044,"Гро-
+бовская",1,high,"printed once, hyphenated: «Дмитріева, Гро-» / «бовская, Чичелева»"
+D045,"Либрет-
+то",1,high,"printed once, hyphenated: «Пушкина и Гримма. Либрет-» / «то составлено солистомъ»"
+D046,"Те-
+атровъ",1,high,"printed once, hyphenated, capital Т: «артистомъ Императорскихъ Те-» / «атровъ. Возобновленъ»"
+D047,Rose. Rose,2,high,"printed twice, deliberate: number heading then the variation title, «5) La Rose. Rose de Bengale—г-жа Преображен-» / «ская.» Context differs: print reads «Pierres prècieuses» (grave accent on the first e), not «précieuses»"
+D048,"ба-
+летъ",1,high,"printed once, hyphenated: «была дана «Пахита», ба-» / «летъ въ 3-хъ дѣйствіяхъ». Context differs from print: the print has «Фуше и Ма-» / «зилье, музыка» with Мазилье ONCE, not «Мазилье, Мазилье»"
+D049,"Ма-
+зилье",1,high,"printed once, hyphenated: «соч. Фуше и Ма-» / «зилье, музыка Дельдевеза». Context differs from print: the print has «ба-» / «летъ въ 3-хъ» with балетъ ONCE, not «балетъ балетъ»"

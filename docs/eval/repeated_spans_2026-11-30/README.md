@@ -61,3 +61,13 @@ production inputs reproduces the promoted mentions. `research_dataset.sqlite` re
 2,700 → 2,718, review_dance 928 → 927, review_dance_composer 68 → 69 (Конюсъ now the «японскій танецъ»'s composer, not
 its performer), review_dance_performer 3,162 → 3,165, review_mention 27,650 → 27,628; nothing else changes size. Not
 republished (Andy).
+
+## «Конюса» ruled (2026-12-09, RG: "Yes, record the ruling")
+
+1903-04 MSK p013 (printed p. 192), «9) японскій танецъ (муз. соч. Конюса)»: a ruling in `review_mention_links.csv` fixes the
+mention to Конюсъ, Г. Э. (Georgi Conus), composer of the Moscow ballet «Даита» (productions lists 1895-96 to 1897-98; its
+subject «заимствованное изъ японской сказки», 1895-96 review); Юлій Эдуардовичъ appears in the Yearbooks only as a viola
+player, 1906-07 to 1910-11. That the dance reuses «Даита» is an inference: the page prints only the surname. The link was
+already Г. Э. (ranked); the ruling makes it scan-verified so a rebuild cannot move it. Tested on a copy: only that
+mention's link_method changes. Promoted (alignment 24,949 / 0 shift blocks, matcher reproduces), sqlite rebuilt. Backup
+`outputs/backups/konyus_ruling_2026-12-09/`.

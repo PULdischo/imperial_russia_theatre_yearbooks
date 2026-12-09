@@ -93,7 +93,7 @@ own entry.**
   provisional until RG reads the source; 1912-13 ballet receipts Moscow −999.40 / SP −1.00 and the Moscow opera
   full-house lead (1912-13-06). The 1897-98 Moscow ballet +2,743.80 detail is in the superseded index below.
 
-- **1912-13 Moscow ballet review (#165), 2026-12-09:** promoted; open, one at a time with RG: «г-жей Павловой» linked to a man; Федорова 2, Мосолова 1, Мендесъ unlinked; the «г-жей» honorific gap (160 in production), month-first dates and prose casts not read (pipeline changes, RG to decide).
+- **1912-13 Moscow ballet review (#165), 2026-12-09:** promoted; «Павловой» unlinked (RG, two women); open, one at a time with RG: Федорова 2, Мосолова 1, Мендесъ unlinked; the «г-жей» honorific gap (160 in production), month-first dates and prose casts not read (pipeline changes, RG to decide).
 
 ### 2. Needs new scans or the physical volume
 
@@ -25632,7 +25632,11 @@ other review PDF was rendered or renumbered; page ids `review_1912-13_MSK_ballet
   lists (not stable between runs), and mention_id/credit_id are positional, so later ids shift. Diff:
   `trial/diff_vs_prod.txt`.
 - **What the new rows get wrong (found in the trial):**
-  - «г-жей Павловой» (14 Feb, «артистки Императорскихъ Театровъ», Китри) is linked to Павловъ, Евгеній, a man. For RG.
+  - «г-жей Павловой» (14 Feb, «артистки Императорскихъ Театровъ», Китри) was linked to Павловъ, Евгеній, a man. UNLINKED
+    2026-12-09 (RG: "Unlink, two women"; ruling in `docs/eval/review_mention_links.csv`, entry in
+    `docs/eval/uncertain_person_identities.md`): Анна Матвѣевна or Евгенія Ивановна. Tested on a copy of production (after the
+    doubled-words promote): exactly that one mention row changed; promoted, production md5 59cb475d, backup
+    `outputs/backups/pavlova_unlink_2026-12-09/`.
   - The 3 assertions are all spurious: the closing tally «Балашова—въ 16, Коралли—въ 9 и Мосолова—въ 2» read as
     role—performer (the same shape as the existing 1900-01 MSK «П. И. Чайковскаго—6 разъ» rows).
   - None of the review's cast statements becomes an assertion: they are prose («Роль Медоры исполняла г-жа Гельцеръ»,

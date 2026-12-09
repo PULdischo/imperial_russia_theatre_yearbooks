@@ -316,3 +316,17 @@ promoted (the other mention CSVs were identical); checksums equal; alignment 24,
 on the backed-up DB reproduces the promoted statement file byte for byte. `research_dataset.sqlite` rebuilt: 35 tables;
 review_assertion 2,718 → 2,924, review_dance 927 → 933, review_dance_performer 3,165 → 3,171; nothing else changes size.
 Not republished (Andy).
+
+### Small caption spots (2026-12-09, RG: "fix the small caption spots", "Yes, apply them"): APPLIED
+
+`proposed_corrections_5.csv`, 9 rules: «Thermidcr» → «Thermidor» (1890-91 SP p080, worn type, both readers); repeated
+fragments removed on 1893-94 SP p013 («3-е).Рисунокъ»), 1893-94 SP p021 («Сенъ-Леона).Съ»), 1897-98 MSK p012 («1-я.Г-жа»,
+plus a line break before the title line); «(1-я—г-жа М. Петипа)» → «(г-жа М. Петипа)» (1900-01 SP p035); «• Дочь Фараона»»
+→ ««Дочь Фараона»» (1905-06 MSK p007, a worn « printed as a dot); «О. I.» → «О. І. Преображенская» with a line break (1903-04
+SP p008, Cyrillic І for the Latin I); «балетъ п. Петипа» → «балетъ и. Петипа» (1906-07 MSK p012: readings «гг.» / «п.»
+disagreed, checked by Claude on the crop: an open-topped italic и, the same slip as the sister plate p011).
+Tested on a copy (`outputs/rebuild_caption_spots_2026-12-09/`): no re-keying; the statement on 1900-01 SP p035 now has
+the role «Кэтти» (was «1-я») for М. Петипа; new work mention «Дочь Фараона» (1905-06 MSK p007), linked; one duplicate
+«Сенъ-Леона» mention gone; nothing else changes. Applied: text byte-identical to the copy, DB and mentions promoted
+(checksums equal), alignment 24,949 / 0 shift blocks, matcher reproduces, sqlite rebuilt (no table changes size).
+Backup `outputs/backups/caption_spots_2026-12-09/`. Not republished (Andy).

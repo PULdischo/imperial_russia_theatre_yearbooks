@@ -520,3 +520,15 @@ prints two SP ballet artists of that name every season 1890-91–1899-00: Ген
 and from 1893-94 a school teacher as «Энрико») and Жозефина Валентиновна (query in docs/query_log.md, 2026-11-24). Close read
 (checked by Claude): docs/rgia/close_reads/159_p111.md. RG: leave open, to look at later. Would resolve it: another
 subscriber register or receipt-book stub (кв. № 126) giving an initial, or a deduction order naming the troupe member.
+
+## «г-жей Павловой» as Китри, Moscow 14 Feb 1913 (1912-13 Moscow review, p. 110) — Анна Матвѣевна or Евгенія Ивановна? Unlinked (RG 2026-12-09)
+
+«Февраля 14-го «Донъ-Кихотъ» съ участіемъ артистки Императорскихъ Театровъ г-жей Павловой, которая выступила въ роли Китри»
+(scan-read by Claude). The matcher had linked Павловъ, Евгеній, a man; RG: "Unlink, two women". For Павлова 2-я, Анна Матвѣевна
+(SP; Китри in the BalletArtists lists 1905-06..1909-10): the reviewer gives her employer, as for the 28 Apr SP guest «С. В.
+Федоровой 2», and does so for no Moscow member in this review. For Павлова, Евгенія Ивановна (Moscow troupe 1901-02..1911-12; Китри 1906-07):
+«съ участіемъ» is used for Moscow members too (Гельцеръ, 1906-07), the phrase says «Императорскихъ Театровъ» without
+«Петербургскихъ», and the Repertoire (p. 39, 4010 р. 55 к.) prints no guest note. Mention: review_1912-13_MSK_ballet_p003__b006,
+«Павловой» occurrence 0 (ruling in docs/eval/review_mention_links.csv; its candidate list still carries all 9 Павлов*). Would
+resolve it: the 1912-13 BalletArtists lists (Supplement not scanned; who was still in service, Китри in Moscow), a Moscow press
+notice of a Petersburg guest on 14 Feb 1913. Issue #165.

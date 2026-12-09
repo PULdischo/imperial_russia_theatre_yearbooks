@@ -30420,3 +30420,25 @@ select count(*) from entities.person_link;
 ```
 Result: review_page 1,084 (5 new), review_block / review_passage 4,796 (65), review_mention 27,803 (175), review_credit
 2,454 (28), review_assertion 2,927 (3); person_link 24,949 (unchanged). Production md5 4809309c = the tested trial copy.
+
+## 2026-12-09 — «г-жей Павловой» (1912-13 Moscow review, 14 Feb 1913): candidates and the unlink check (issue #165)
+
+```sql
+select p.display_name, a.city, a.entity_type, a.heading_path, min(a.season), max(a.season), count(*)
+from research.person_appearance a join research.person p using (person_id)
+where p.display_name like 'Павлова%' group by all order by 1, 5;
+select p.display_name, sp.season, c.label, c.role_name from raw.person_entry_credit c join raw.person_entry pe using (entry_id)
+join entities.person_link pl on pl.entry_id = pe.entry_id join research.person p on p.person_id = pl.person_id
+join raw.source_pages sp on sp.page_id = pe.page_id
+where p.display_name like 'Павлова%' and (c.role_name ilike '%Китри%' or c.label ilike '%Донъ%') order by 2;
+select e.date, e.time_of_day, e.receipts_verbatim, e.page_id from research.event e join research.theater t using (theater_id)
+join research.performance p using (event_id)
+where e.season = '1912-13' and t.canonical_name = 'Большой' and p.verbatim_title like 'Донъ%' order by 1;
+-- after the promote
+select surface, person_id, link_method from research.review_mention
+where block_id = 'review_1912-13_MSK_ballet_p003__b006' and surface = 'Павловой';
+```
+Result: three women: Павлова 2-я, Анна Матвѣевна (SP BalletArtists 1899-00..1911-12, one Moscow list entry 1907-08; Китри
+1905-06..1909-10), Павлова, Евгенія Ивановна (Moscow 1901-02..1911-12; Китри 1906-07), Павлова, Варвара Павловна (SP, last
+1907-08, no Китри). Moscow «Донъ-Кихотъ» 1912-13: 30 Sep 3983 р. 45 к., 18 Nov 3297 р. 85 к., 6 Feb 1695 р., 14 Feb
+4010 р. 55 к., 21 Feb morning 1342 р. 05 к. After the promote: person_id NULL, scan-verified (was Павловъ, Евгеній).
