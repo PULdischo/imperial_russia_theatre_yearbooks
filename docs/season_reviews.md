@@ -1003,6 +1003,13 @@ Left open:
   layer (Ballet only), so the six debut names stay unlinked.
 - Not built into the database's review layer (mentions, assertions).
 
+**ADDED 2026-12-09 — 1912-13 Ballet Moscow (5 pp, printed 107-111, Михайловскій), issue #165.** Scans checked first
+(no cut-off, no blur, no plates). Same pipeline in `outputs/review_1912-13_msk_ballet/` (3 views: 35 calls, 204,210
+tokens; 65 blocks; 0 quality flags); 9 scan-checked text fixes in `docs/eval/review_text_corrections.csv`, two of them
+genuine print slips restored («воспитанннковъ», «спекталя»). Built on a copy of production and promoted (RG). Corpus:
+1,084 pages, 4,796 blocks. Not translated yet. Gaps this review exposed (month-first dates, «г-жей» not an honorific,
+prose casting not read) are listed in #165.
+
 **STATUS 2026-09-28 — the corpus is extracted, merged and translated.**
 All 1,024 pages have been read at three views (full page + 2-band + 4-band),
 merged through the selector, and translated. 41 review files in

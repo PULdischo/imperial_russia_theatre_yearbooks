@@ -30410,3 +30410,13 @@ Result: only the review tables, research.source_page and the assertion watermark
 closing tally, spurious). Pre-existing rows identical once candidate-id lists are sorted. «Павловой» (p003 b006) linked to
 Павловъ, Евгеній (9 candidates, bare+ranked); «г-жей» is not in HONORIFIC: 160 occurrences in 15 reviews (text count over
 merged_full).
+
+## 2026-12-09 — 1912-13 Moscow ballet review promoted: check (issue #165)
+
+```sql
+select count(*) from raw.review_page;           -- and raw.review_block, research.review_passage/_mention/_credit/_assertion
+select count(*) from raw.review_page where page_id like 'review_1912-13_MSK%';   -- same filter for each table
+select count(*) from entities.person_link;
+```
+Result: review_page 1,084 (5 new), review_block / review_passage 4,796 (65), review_mention 27,803 (175), review_credit
+2,454 (28), review_assertion 2,927 (3); person_link 24,949 (unchanged). Production md5 4809309c = the tested trial copy.

@@ -93,7 +93,7 @@ own entry.**
   provisional until RG reads the source; 1912-13 ballet receipts Moscow −999.40 / SP −1.00 and the Moscow opera
   full-house lead (1912-13-06). The 1897-98 Moscow ballet +2,743.80 detail is in the superseded index below.
 
-- **1912-13 Moscow ballet review (#165), 2026-12-09:** extracted, scan-checked and trial-built; promote/no-promote with RG, then one at a time: «г-жей Павловой» linked to a man; Федорова 2, Мосолова 1, Мендесъ unlinked; the «г-жей» honorific gap (160 in production), month-first dates and prose casts not read (pipeline changes, RG to decide).
+- **1912-13 Moscow ballet review (#165), 2026-12-09:** promoted; open, one at a time with RG: «г-жей Павловой» linked to a man; Федорова 2, Мосолова 1, Мендесъ unlinked; the «г-жей» honorific gap (160 in production), month-first dates and prose casts not read (pipeline changes, RG to decide).
 
 ### 2. Needs new scans or the physical volume
 
@@ -25601,7 +25601,7 @@ Working files `outputs/d2_1912-13/`. Ballet gaps (Moscow -999.40, SP -1.00) may 
 
 **1900-01 Moscow capellmeister nesting, 2026-11-28 (RG: "Yes, fix it").** musicians_1900-01_MSK_p000 e005 (Герберъ) was stored under «Капельмейстеръ балета / И. об. 2-го капельмейстера балета»; printed p. 119 sets «И. об. 2-го капельмейстера балета.» as its own heading beside «Капельмейстеръ балета:». Now «Оркестръ оперы и балета / И. об. 2-го капельмейстера балета» (`docs/eval/fix_musicians_1900-01_msk_nesting_2026-11-28.py`). Rebuild run in the background; production = tested copy; vs backup `outputs/backups/musicians_1900-01_msk_nesting_2026-11-28/` only that row differs; person_link 24,949; 0 shift blocks; no .wal. This closes the Musicians heading/institution items found by the 2026-11-27 gold refresh (`docs/eval/gold_refresh_2026-11-27.md`). Sqlite not rebuilt.
 
-## Issue #165: 1912-13 Moscow ballet review (Михайловскій, 1913 Vol. V pp. 107-111) -- extracted, scan-checked, TRIAL BUILT, not promoted (2026-12-09)
+## Issue #165: 1912-13 Moscow ballet review (Михайловскій, 1913 Vol. V pp. 107-111) -- extracted, scan-checked, PROMOTED 2026-12-09 (RG: "Yes, promote")
 
 `pdf/Reviews_Season/1912-13_SeasonReview_BalletMoscow.pdf` (5 pages, filed 2026-12-04), the only scanned ballet review not
 yet in `raw.review_page`. Scratch folder `outputs/review_1912-13_msk_ballet/` (this one PDF staged in `pdf_stage/`, so no
@@ -25658,5 +25658,10 @@ other review PDF was rendered or renumbered; page ids `review_1912-13_MSK_ballet
   says nothing. Print disagreement, data unchanged. The review's own closing tally (58 full: Корсаръ 8, Спящая 8, Раймонда 3,
   Донъ-Кихотъ 5, Саламбо 6, Конекъ 9, Жизель 4, Лебединое 9, Коппелія 4, Дочь Фараона 2) matches neither its own day-by-day
   list (53) nor the Repertoire (56 full: Корсаръ 9, Спящая 7, Лебединое 8, Коппелія 3, the rest equal). Left as printed.
-- **Not done:** promotion into `outputs/full_run` + `outputs/reviews/merged_full` (waiting on RG); translation and the
-  bilingual reading file; sqlite (Andy).
+- **PROMOTED 2026-12-09 (RG: "Yes, promote").** Production and `outputs/reviews/merged_full` were unchanged since the
+  trial (md5 and file contents checked), so the tested copy was swapped in: production md5 4809309c = trial; review_page
+  1,084, review_block 4,796, review_mention 27,803, review_credit 2,454, review_assertion 2,927; person_link 24,949; no .wal.
+  `merged_full/` and `mentions/` replaced by the trial's (= production's + the new rows); the 8 correction rules appended to
+  `docs/eval/review_text_corrections.csv` (a re-run applies 0); images, raw JSON (pilot_1, bands2, bands4 incl. stitched),
+  manifests and usage logs filed under `outputs/reviews/`. Backup `outputs/backups/review_1912-13_msk_ballet_2026-12-09/`
+  (DB, merged_full, mentions, manifest). **Not done:** translation and the bilingual reading file; sqlite (Andy).
