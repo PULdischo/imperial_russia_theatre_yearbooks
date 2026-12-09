@@ -11,8 +11,8 @@ Built 2026-10-09 from the HathiTrust page-reading checks (`docs/eval/review_chec
 | 1 | **1901-02 SP Opera 103-165** | Vol. 12, ILL UMich (returned) | 8 of 56 pages: ~40 named dancers in the «Демонъ» revival of 23 Feb 1902; Ширяевъ's dances in two operas; 27 Apr 1902 plain Дивертиссементъ = ballet | **requested 2026-11-30** |
 | 1 | **1901-02 Moscow Opera 265-284** | Vol. 12, ILL UMich | 1 of 18 pages, but it itemizes the 20 Apr 1902 «Балетный дивертиссементъ» with named dancers and numbers (folio 283) | **requested 2026-11-30** |
 | 2 | **1901-02 SP Drama 17-102** | Vol. 12, ILL UMich | 6 of 82 pages: «Сонъ въ лѣтнюю ночь» staged with ballet and Theatre School pupils (22 performances in the Repertoire), named dancers in the drama «Фаустъ» | **requested 2026-11-30** |
-| 1 | **1905-06 Moscow Opera 183-208** | Vol. 16, ILL Yale (returned) | 7 of 26 pages: named dancers in «Панъ-воевода» and «Аида»; the 15 Apr 1906 «Травіата» + divertissement | **requested 2026-11-30** |
-| ? | **1905-06 SP Opera 80-125** | Vol. 16, ILL Yale | **not yet checked** (on the list at RG's request; check on HathiTrust first) | **requested 2026-11-30** |
+| 1 | **1905-06 Moscow Opera 183-208** | Vol. 16, ILL Yale (returned) | 7 of 26 pages: named dancers in «Панъ-воевода» and «Аида»; the 15 Apr 1906 «Травіата» + divertissement | **scanned 2026-12-09** |
+| ? | **1905-06 SP Opera 80-125** | Vol. 16, ILL Yale | **not yet checked** (on the list at RG's request) | **scanned 2026-12-09** (RG's own scan; dance content not yet read) |
 
 ## 2. Checked, no from-volume scan needed (nothing dance-related found)
 - **Moscow Drama:** 1905-06 (1 of 33 pages, only lines of *The Tempest*), 1901-02 (2 of 40, nothing real), 1903-04 (0 of 24). Skip unless something else turns up.
@@ -27,7 +27,7 @@ Season, held-by from the inventory's Main volume (Opera/Drama sections not yet i
 | 1896-97 (both) | Vol. 7 | ILL UMich |
 | 1898-99 (both) | Vol. 9 | ILL NYPL |
 | 1899-00 SP, 1900-01 SP (Opera; Moscow ones already scanned) | Vols. 10, 11 | ILL UIllinois |
-| 1905-06 SP Drama/Opera | Vol. 16 | ILL Yale |
+| 1905-06 SP Drama (Opera scanned 2026-12-09) | Vol. 16 | ILL Yale |
 | 1906-07, 1907-08 (both) | Vols. 17, 18 | ILL Yale |
 | 1908-09, 1909-10, 1910-11 Moscow (issue era, several issues per season) | see `yearbook-issue-structure-from-1908-09` | varies |
 Princeton-held volumes can be checked by RG on the physical copy as well as through the Princeton scan on HathiTrust (`njp.32101060036769` is the 1903-04 volume).

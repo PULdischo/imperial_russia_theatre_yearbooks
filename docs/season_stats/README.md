@@ -12,7 +12,7 @@ free student performances and charity performances. Plan and pilot: RG approved,
 **Coverage:**
 - 19 pages, 1891-92 to 1910-11 (303 lines, 125 footnotes, 10 dated notes).
 - 1890-91 has no such page (the page type starts in 1891-92).
-- No page has been found for 1905-06; that needs the physical volume.
+- 1905-06 prints no such page: RG checked the physical volume (Yale copy) on 2026-12-09. It prints no productions lists either.
 - Format stages (RG's observation, confirmed on the scans):
   - counts only in 1891-92 and 1892-93;
   - counts + receipts + footnotes from 1893-94;
