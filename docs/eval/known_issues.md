@@ -25671,3 +25671,52 @@ other review PDF was rendered or renumbered; page ids `review_1912-13_MSK_ballet
   `docs/eval/review_text_corrections.csv` (a re-run applies 0); images, raw JSON (pilot_1, bands2, bands4 incl. stitched),
   manifests and usage logs filed under `outputs/reviews/`. Backup `outputs/backups/review_1912-13_msk_ballet_2026-12-09/`
   (DB, merged_full, mentions, manifest). **Not done:** translation and the bilingual reading file; sqlite (Andy).
+
+## Issue #166: new season 1912-13 lists (Roster lists + ballet productions lists) -- extracted and scan-read, NOT yet integrated (2026-12-09)
+
+RG: "1912-13 lists", then "Yes, run it" (on ~0.5M tokens) and "Yes, start it" (full read). Source: RG's scans of the 1913
+Supplement (UMich), filed 2026-12-04. Same recipe as #163 (1911-12). Nothing touches `outputs/full_run`.
+
+- *Scan check (A1), before extraction:* all 46 list pages on contact sheets; the 8 pages where a thumb or the page edge came
+  near the text zoomed: nothing cut off or covered. No re-shoots. `TheaterSchoolReport` is 2 pages (pp. 158, 160): p. 159 (SP
+  drama-course graduates) is in the Originals file but not the ForUpload copy -- consistent with the ballet-only Graduates
+  rule (#136, RG "ignore the drama graduates"). readerA later reported p. 138's right edge cut off: wrong, checked by Claude
+  (fully in frame; nos. 62 Щербининъ and 63 Язвинскій match the scan field by field, sums 78 and 142 add up).
+- *Paid passes:* Roster baseline 482,336 tokens (46/46 ok, `outputs/roster_1912-13/`); ballet lists 24,528 (3/3,
+  `outputs/ballet_productions_1912-13/raw_full/`). Total **506,864**.
+- *First parse:* 984 entries, 11 quality flags (6 credit sums, 2 digit-misread candidates, 3 page-top segment order).
+- *Full scan-read (E1), RG "Yes, start it":* brief `outputs/roster_1912-13/fullread/BRIEF.md` (1911-12's plus this season's
+  flags and leaks); 5 readers, every entry zoomed; logs `fullread/reports/reader{A..E}_changes.csv` (492 + 384 + 892 + 522 +
+  333 rows), reports `reader{A..E}.md`; pre-read backup `raw_pre_fullread_backup/`. Every logged final value checked present
+  in the files after the read (the readers' helper scripts collided in the scratchpad; no data lost -- the only "missing"
+  values were superseded by the same reader's later edit).
+  - Removed as other lists (33): MSK ballet p000 nos. 51-58 of the preceding list (p. 129); MSK ballet p009 the 17
+    orchestra entries of the shared p. 138; MSK musicians p000 ballet nos. 60-63 (same page); SP musicians p000 the French
+    troupe's tail (Ферваль, Ферни, де-Фероди, Rymau). None missing anywhere.
+  - Every Moscow credit flag was a misread italic 1 read as 7 (Васильева 74->14, Клементьева 739->139, Жуковъ 87->81, Орловъ
+    67->61, Тихоміровъ 1-й 37->31, Федоровъ 57->51, Чудиновъ 2-й 127->121); Кирхгеймъ (SP) ballet count 33->38 (damaged
+    glyph; 38+40=78). Credit lines copied from the neighbour removed (SP Ивановъ 1-й, Сергѣевъ 1-й: no line printed). 11 SP
+    ordinals restored; SP p005 whole names split; headings rebuilt on every ProductionTeam / Administration /
+    TheaterSchoolStaff entry (1911-12 structure); «Классныя дамы» nos. 4-6 out from under the drama-courses heading;
+    Направникъ's false "left service" (Крушевскій's) removed.
+  - Claude after the read (`reports/reorder_changes.csv`, `claude_followup_changes.csv`): printed order restored on
+    TheaterSchoolStaff p002 (Штехертъ, Клопферъ first), Administration p002 (SP before Moscow; Липскій before the Врачи),
+    ProductionTeam p000 (Семирадзскій before Щеголевъ) -- safe, no person links yet, as #163; Аслинъ's synthetic «Всего»
+    removed (none printed; 1911-12 convention). «Головань» confirmed on the scan. Orchestra root kept as «Оркестръ оперы и
+    балета / X:» (the print has a period; the corpus form since the 2026-11-27 Moscow fix has none).
+- *Re-parse* `outputs/roster_1912-13/parsed_final/`: **951 entries** (BA MSK 172, BA SP 182, musicians 296, ProductionTeam
+  114, TheaterSchoolStaff 108, Administration 71, Graduates 8), 970 service rows, 1,610 credits, 0 validation errors (9
+  logged auto-repairs), **quality flags 11 -> 0**.
+- *Ballet productions lists (E2, checkerA):* `raw_verified/`, `verify_logs/`, `verify_report_checkerA.md`; 30 entries (SP 20,
+  MSK 10), 41 changes (21 misread, 16 structure, 1 missing, 2 genuine print, 1 uncertain); `parse_productions.py` ->
+  `parsed_verified/`: numbering continuous, every date count = Всего, 0 unparsed. No premieres.
+  «Н. Летатъ» (SP #17) confirmed on the scan by Claude.
+- **Uncertain readings for RG** (kept as the reader's best reading): Монаховъ «Михаиловичъ» (breve worn? Фокинъ prints it
+  clearly); «Веего» for Всего (Люкомъ, Литавкинъ, Храписъ; Николаева 1-я, Сидорова) -- stored Всего; Фроманъ «Петрояичъ»
+  (or Петровичъ); Чудиновъ 1-й «вснгерскій»; Жуковъ «Наррі Авасъ»; Ферстратенъ first name «Пьеръ, Іоганнъ» vs patronymic
+  Іоганнъ, date digit read 20; TSS «Михайловскій» (no. 17, or «Михайловекій»); Кулыгинъ list number damaged («2.»);
+  ballet list SP #4 «М: Петипа» (colon or period + speck). Тарасовъ (Moscow inspector): appointed «съ 2 сентября 1913 г.» but
+  «† 14 іюля 1913 г.», the same death date as Черемухинъ's -- probably one misplaced in the print; kept.
+- **Next:** integration build in a scratch dir (production + lists `parsed_final` + ballet lists `parsed_verified`), creators
+  linked (E2), staff-list folios (E3), control vs production diff, D4 (ballet lists vs Repertoire), C6 (dancers in
+  operas/dramas), then RG decides on promotion. Production now includes #165 (promoted 2026-12-09): build from it.

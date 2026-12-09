@@ -1168,3 +1168,16 @@ scan (printed as transcribed) and the Repertoire read on its own page. Stored as
   Week (the Repertoire runs from 24 Mar to 3 Apr with no performance); «Фаустъ» at the Большой is printed on 6 Apr.
 - **1910-11 SP opera review, f. 132:** «Зигфридъ» «24 марта данъ въ 25 разъ»; every SP theatre is dark on 24 Mar 1911;
   «Зигфридъ» is printed at the Маріинскій on 23 and 25 Mar.
+
+## 1912-13 lists, full scan-read 2026-12-09 (issue #166; read by Claude helpers on the scans, zoomed; raw keeps the print; NOT yet seen by RG)
+
+- Ballet productions list SP #17: «Н. Летатъ» for Легатъ, printed beside «С. Легатъ» (zoomed by Claude); SP #11
+  «Фантастическій балатъ».
+- BalletArtists MSK: «бадетахъ», «балетакъ», «ва 13», «Царь-дѣпицы», «операхь», «Жизезь», «чпслѣ», «Ккошка», «Бъ»,
+  «давертиссементѣ», «Дмитріевисъ», «Всего—61. разъ», «Вь 9», «операжъ», «Конехъ-горбунокъ», «Въ тотъ числѣ», «Доиъ-Кихотъ».
+- BalletArtists SP: «(съ съ», «(съ (съ», «Бикторовна», «бабочкм», «Всесо», «дивертиссментѣ», «(сь»; Федорова 3-я with Ф
+  beside Ѳедорова 1-я/2-я.
+- Musicians: «Васильевмчъ», «Аьтоновичъ», «Миханлъ», «сентяббя» (SP).
+- ProductionTeam / Administration: «служоу» (Козловскій), «Педдерь», «(сь», «Завѣды ающій» (heading).
+- TheaterSchoolStaff: «(съ (съ» (Кусовъ), «Музыка—сярипка» (Домбре), «сентябра» (Крейнъ); Тарасовъ appointed after his
+  printed death date.

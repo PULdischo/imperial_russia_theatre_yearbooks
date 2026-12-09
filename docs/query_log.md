@@ -30522,3 +30522,25 @@ Result: three women: Павлова 2-я, Анна Матвѣевна (SP Ballet
 1905-06..1909-10), Павлова, Евгенія Ивановна (Moscow 1901-02..1911-12; Китри 1906-07), Павлова, Варвара Павловна (SP, last
 1907-08, no Китри). Moscow «Донъ-Кихотъ» 1912-13: 30 Sep 3983 р. 45 к., 18 Nov 3297 р. 85 к., 6 Feb 1695 р., 14 Feb
 4010 р. 55 к., 21 Feb morning 1342 р. 05 к. After the promote: person_id NULL, scan-verified (was Павловъ, Евгеній).
+
+## 2026-12-09 — Which scanned Yearbook files have not been through the pipeline (RG: "what Yearbook files need to go through the pipeline?")
+
+```sql
+select season, city, genre, count(*) from raw.review_page group by all order by all;  -- vs page counts of pdf/Reviews_Season/*.pdf
+select season, list(distinct entity_type order by entity_type) from raw.source_pages where season >= '1910-11' group by 1 order by 1;
+select distinct season from raw.production_entry;  -- and raw/research.season_stat_* tables
+```
+Result (before #165/#166): 15 review PDFs not loaded (1900-01 Opera SP; 1901-02 Drama SP, Opera SP, Opera Moscow; 1905-06
+Opera SP, Opera Moscow; 1908-09 Opera SP, Opera Moscow, Music SP autumn 1909; 1912-13 Ballet Moscow, Opera SP, Opera Moscow,
+Opera Moscow Novelties; 1913-14 Opera SP, Opera Moscow) + 1900-01 SP ballet pp. 176-177 pending. 1912-13 has only Repertoire
+in raw.source_pages (no staff lists); ballet lists loaded through 1911-12; season stats through 1912-13.
+
+## 2026-12-09 — Drama-course graduates in the Graduates lists (1912-13 p. 159 check, issue #166)
+
+```sql
+select p.season, count(*), count(*) filter (where heading_path ilike '%драмат%')
+from raw.person_entry e join raw.source_pages p using (page_id)
+where p.entity_type = 'Graduates' and p.season >= '1905-06' group by 1 order by 1;
+```
+Result: 1905-06 27/0, 1906-07 15/0, 1908-09 22/0, 1909-10 21/0, 1910-11 24/0, 1911-12 17/0 -- no drama-course graduates
+stored (#136 rule), so leaving p. 159 out of the 1912-13 file is consistent.

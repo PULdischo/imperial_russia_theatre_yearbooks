@@ -10,7 +10,7 @@ Status columns: done / partial / not done / n.a. Keep the table current when a s
 
 | # | Step | Source of the precedent | 1910-11 | 1911-12 | 1912-13 |
 |---|---|---|---|---|---|
-| A1 | Scans checked for cut-off text and blur on arrival, re-shoot list to RG | RG 2026-11-11 | n.a. | late (found pp. 130/132/134 mid-read; re-shoot pending) | |
+| A1 | Scans checked for cut-off text and blur on arrival, re-shoot list to RG | RG 2026-11-11 | n.a. | late (found pp. 130/132/134 mid-read; re-shoot pending) | lists: done 2026-12-09 before extraction (46 pages, close edges zoomed, no re-shoots; p. 159 = SP drama courses, left out by the ballet-only rule) |
 | A2 | Per-season crop + column calibration, every crop checked for clipping | #93, #119 | done | done (per-page keys) | |
 | A3 | Four paid passes (headers, baseline, row-level, column-wise) + column repair | #119, #135 | done | done | |
 | A4 | Printed page numbers and page headers wired into the parse | CLAUDE.md, #76, #83 | done | done | |
@@ -60,8 +60,8 @@ Status columns: done / partial / not done / n.a. Keep the table current when a s
 
 | # | Step | Precedent | 1911-12 | 1912-13 |
 |---|---|---|---|---|
-| E1 | Full scan-read of every list entry, neighbouring-list leaks removed | #135 follow-up 3 | done (cut-off columns pending re-shoot) | |
-| E2 | Ballet productions lists verified + creators linked | #133 | done | |
+| E1 | Full scan-read of every list entry, neighbouring-list leaks removed | #135 follow-up 3 | done (cut-off columns pending re-shoot) | done 2026-12-09 (#166): 5 readers, 951 entries, 33 leak entries removed, quality flags 11 -> 0 |
+| E2 | Ballet productions lists verified + creators linked | #133 | done | verified 2026-12-09 (#166): 30 entries, 128 dates, 0 mismatches; creators not yet linked (at integration) |
 | E3 | Staff-list folios | 2026-11-03 | done | |
 | E4 | Person merges for the new season | merge batches | partly (A, B applied; C, D, E open) | |
 | E5 | Wikidata for new persons / creators | #133, link_wikidata | **not done** | |
