@@ -93,6 +93,8 @@ own entry.**
   provisional until RG reads the source; 1912-13 ballet receipts Moscow −999.40 / SP −1.00 and the Moscow opera
   full-house lead (1912-13-06). The 1897-98 Moscow ballet +2,743.80 detail is in the superseded index below.
 
+- **1912-13 Moscow ballet review (#165), 2026-12-09:** extracted, scan-checked and trial-built; promote/no-promote with RG, then one at a time: «г-жей Павловой» linked to a man; Федорова 2, Мосолова 1, Мендесъ unlinked; the «г-жей» honorific gap (160 in production), month-first dates and prose casts not read (pipeline changes, RG to decide).
+
 ### 2. Needs new scans or the physical volume
 
 - **1913 UMich book (V+VI+VII+Supplement, due 12/11):** VII annual indexes first; 1912-13 staff lists, ballet lists and
@@ -25598,3 +25600,63 @@ Working files `outputs/d2_1912-13/`. Ballet gaps (Moscow -999.40, SP -1.00) may 
 **Moscow 1890-91 ballet-orchestra Nos. 1-2, 2026-11-28 (RG: "Yes, fix them").** musicians_1890-91_MSK_p002 e040-e041 (Альбрехтъ ×2), printed p. 108 under «Балетный оркестръ.» > «Музыканты:», were stored with a bare «Музыканты»; now «Балетный оркестръ / Музыканты» like the rest of the list (`docs/eval/fix_musicians_1890-91_msk_ballet_heading_2026-11-28.py`). **Incident:** the first `rebuild_after_raw_edit.sh` run was killed by the tool's 10-minute limit during the last steps and left an uncheckpointed `imperial_theaters.duckdb.wal`; read with it replayed, entities.person_link had 19,364 rows (spotted by the parallel audit session before it promoted). Recovery: the half-written file and .wal moved to `outputs/backups/musicians_1890-91_msk_ballet_heading_2026-11-28/interrupted_run/`, production restored from the complete pre-change backup (af0ef313), rebuild re-run in the background. Final production eca3017a = tested copy; vs backup only those 2 rows differ; person_link 24,949; 0 shift blocks; no .wal. **Lesson:** run `rebuild_after_raw_edit.sh` in the background, never inside a time-limited foreground call, and check for a leftover `.wal` after any interrupted build. Still open (Musicians): 1900-01 MSK «Капельмейстеръ балета / И. об. 2-го капельмейстера балета» nesting.
 
 **1900-01 Moscow capellmeister nesting, 2026-11-28 (RG: "Yes, fix it").** musicians_1900-01_MSK_p000 e005 (Герберъ) was stored under «Капельмейстеръ балета / И. об. 2-го капельмейстера балета»; printed p. 119 sets «И. об. 2-го капельмейстера балета.» as its own heading beside «Капельмейстеръ балета:». Now «Оркестръ оперы и балета / И. об. 2-го капельмейстера балета» (`docs/eval/fix_musicians_1900-01_msk_nesting_2026-11-28.py`). Rebuild run in the background; production = tested copy; vs backup `outputs/backups/musicians_1900-01_msk_nesting_2026-11-28/` only that row differs; person_link 24,949; 0 shift blocks; no .wal. This closes the Musicians heading/institution items found by the 2026-11-27 gold refresh (`docs/eval/gold_refresh_2026-11-27.md`). Sqlite not rebuilt.
+
+## Issue #165: 1912-13 Moscow ballet review (Михайловскій, 1913 Vol. V pp. 107-111) -- extracted, scan-checked, TRIAL BUILT, not promoted (2026-12-09)
+
+`pdf/Reviews_Season/1912-13_SeasonReview_BalletMoscow.pdf` (5 pages, filed 2026-12-04), the only scanned ballet review not
+yet in `raw.review_page`. Scratch folder `outputs/review_1912-13_msk_ballet/` (this one PDF staged in `pdf_stage/`, so no
+other review PDF was rendered or renumbered; page ids `review_1912-13_MSK_ballet_p000..p004`).
+
+- **Scans:** all 5 pages checked for cut-off text and blur first: none; folios 107-111 legible; bleed-through only. No
+  plates, so no captions. Opens «БАЛЕТЪ.» / «В. МИХАЙЛОВСКАГО.» (drop-cap «С» left out, the corpus convention); ends with the
+  volume's «Редакторъ Баронъ Н. В. Дризенъ.» (stored as a byline block).
+- **Extraction (RG: "Yes, extract"):** 3 views as for 1913-14 SP: 35 calls, 204,210 tokens, 0 errors; stitched, parsed,
+  merged: 65 blocks, 8 of 991 words changed by the selector, 0 quality flags.
+- **Text, scan-checked by Claude (full-resolution crops), 9 replacements in 8 rules**, staged in
+  `outputs/review_1912-13_msk_ballet/review_text_corrections_new.csv` and applied in the trial; they go into
+  `docs/eval/review_text_corrections.csv` only at promotion (until then the rows would match nothing in
+  `outputs/reviews/merged_full`): «Больщомъ» -> «Большомъ», «Московскій сценѣ» -> «Московской сценѣ», «такъ» -> «такль»
+  (p. 109 l. 1), «участьемъ» -> «участіемъ» ×2, «сборного» -> «сборнаго», «Корсарь» -> «Корсаръ». Two GENUINE PRINT SLIPS the
+  model had normalised away, restored verbatim: «воспитанннковъ» (p. 109) and «спекталя» (p. 110, 17 Feb). Print variation
+  kept as printed: Балашева/Балашова, Каралли/Коралли, «Бинтъ-Анты»/«Бинтъ-Аниты», «г жей», «съ г-жей Гельцеръ въ роли
+  Медоры» for «Лебединое озеро» (3 Feb), the missing closing quote in «Коппелія (4)». Printed line breaks are lost on p. 111
+  and in the first paragraph (the reference view joined them; the search layer rejoins lines anyway).
+- **`copy_artifacts` wrong again:** p004 says "pencilled 'Um' in lower right corner"; it is the UMich PERFORATED stamp
+  («UM»), which also appears on p002 and p003 and is not recorded there. Left as extracted (copy_artifacts is unreliable,
+  see the Season Reviews notes).
+- **Trial build** (`outputs/review_1912-13_msk_ballet/trial/`, `chain.sh`, on a copy of production taken after the 16:42
+  captions promote; production md5 unchanged during the build; 0 shift blocks): new rows only: raw.review_page +5,
+  raw.review_block / research.review_passage +65, research.review_page +5, research.source_page +5, review_mention +175
+  (98 person, 71 work, 4 theater, 2 role), review_credit +28, review_assertion +3 (watermark 3490 -> 3493). Every other row
+  is identical in content; 259 mention rows and a few assertion/dance rows differ only in the ORDER of their candidate-id
+  lists (not stable between runs), and mention_id/credit_id are positional, so later ids shift. Diff:
+  `trial/diff_vs_prod.txt`.
+- **What the new rows get wrong (found in the trial):**
+  - «г-жей Павловой» (14 Feb, «артистки Императорскихъ Театровъ», Китри) is linked to Павловъ, Евгеній, a man. For RG.
+  - The 3 assertions are all spurious: the closing tally «Балашова—въ 16, Коралли—въ 9 и Мосолова—въ 2» read as
+    role—performer (the same shape as the existing 1900-01 MSK «П. И. Чайковскаго—6 разъ» rows).
+  - None of the review's cast statements becomes an assertion: they are prose («Роль Медоры исполняла г-жа Гельцеръ»,
+    «съ г-жей Гельцеръ въ роли Медоры»), and the builder reads only the dash cast-list grammar. Corpus-wide about 149 such
+    prose phrases, 28 of them here.
+  - Dates written month-first («Января 2-го», «Февраля 17-го»; 24 here) are not read by `DATE_RE`
+    (`build_review_assertions.py`), so the Jan-Apr credits (e.g. «Дочь Фараона», 17 Feb) carry no date. Already the case in
+    production for 1905-06 MSK (18) and 1907-08 MSK (23).
+  - «г-жей»/«г-жой» are missing from `HONORIFIC` (`match_review_mentions.py`, which has «г-жею»): 9 «г-жей/г-жой Гельцеръ»
+    stay unlinked as bare 3-candidate mentions (two are men), and the gender cue that would have excluded Павловъ is lost.
+    160 occurrences across 15 reviews already in production.
+  - Unlinked, with printed evidence: «С. В. Федоровой 2» (initials on p. 110, surname on p. 111; Ѳедорова 2-я, Софія
+    Васильевна is the only С. В.); «Мосоловой 1» / «1-й» / «I» (Мосолова 1-я, Вѣра Ильинишна is the only 1-я; Вѣра
+    Владиміровна, unnumbered, last attested 1910-11: possibly the same woman, a merge question); «Мендесъ» (Джульетта or
+    Анжелика, «послѣ многолѣтняго отсутствія»); «М. Петипа» as author of «Дочь Фараона» (linked in review_credit, unlinked as
+    a mention). For RG, one at a time.
+  - «Марта» (4×, the month) taken as an unquoted work word, unlinked (`unquoted word`): noise, harmless.
+- **D6, review vs Repertoire (1912-13 Большой; query in `docs/query_log.md` 2026-12-09):** all 53 dated items match a
+  Repertoire event the same day with the same ballet. The Repertoire has 3 more ballet events the review does not list (21 Oct
+  «Жизель», 18 Nov «Донъ-Кихотъ», 26 Dec «Корсаръ») plus the 28 Dec charity evening with «5-я карт. бал. «Корсаръ»» (the
+  review's «1 частичный», «5-й актъ»). Time of day: 29 Dec «Спящая красавица» is «утренній спектакль» in the review but in the
+  вечеръ row of Repertoire p. 29 (scan-read: утро is «Хованщина»); 31 Dec «Конекъ-Горбунокъ» is in the утро row, the review
+  says nothing. Print disagreement, data unchanged. The review's own closing tally (58 full: Корсаръ 8, Спящая 8, Раймонда 3,
+  Донъ-Кихотъ 5, Саламбо 6, Конекъ 9, Жизель 4, Лебединое 9, Коппелія 4, Дочь Фараона 2) matches neither its own day-by-day
+  list (53) nor the Repertoire (56 full: Корсаръ 9, Спящая 7, Лебединое 8, Коппелія 3, the rest equal). Left as printed.
+- **Not done:** promotion into `outputs/full_run` + `outputs/reviews/merged_full` (waiting on RG); translation and the
+  bilingual reading file; sqlite (Andy).

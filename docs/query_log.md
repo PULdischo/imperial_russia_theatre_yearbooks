@@ -30373,3 +30373,40 @@ GROUP BY ALL ORDER BY 1,2;
 ```
 
 Result: 16 rows. Matches for supplement subjects: Вальцъ К. Ѳ. (Moscow ProductionTeam 1890-91–1911-12, 40 appearances); Галкинъ Н. В. (SP Musicians 1890-91–1906-07, 17); Крушевскій Э. А. (SP Musicians 1894-95–1911-12, 20); Острогорскій В. П. (SP TheaterSchoolStaff 1890-91–1901-02, 12). Манохинъ Ѳедоръ Николаевичъ (Прил. 4 obit) NOT found; a Манохинъ Николай Ѳедоровичъ is Moscow BalletArtists 1890-91–1907-08 (16). Виноградовъ Василій Ивановичъ NOT found (other Виноградовы are unrelated by name). No match at all for Махина, Горбунова/Дмитревская (Татьяна Ивановна), Парадизъ, Лавровъ (Иванъ Ивановичъ), Рыбасовъ, Черневскій, Гранцова. Other rows are namesakes (Виноградова Л. П., Галкина Ю. В., Галкинъ А. Н., Горбуновъ А. Я., Дмитревскій И. П., Крушевскій Л. А.).
+
+## 2026-12-09 — 1912-13 Moscow ballet review vs the 1912-13 Repertoire (D6, issue #165)
+
+```sql
+-- production (outputs/full_run, after the 16:42 captions promote): every Moscow 1912-13 event with a ballet performance
+select e.date, e.time_of_day, t.canonical_name, e.event_status,
+       string_agg(p.verbatim_title||' ['||coalesce(p.discipline,'')||']', ' + ' order by p.performance_order) titles, e.annotation
+from research.event e join research.theater t using (theater_id) left join research.performance p using (event_id)
+where e.season='1912-13' and e.city='Moscow' group by all having bool_or(p.discipline='ballet') order by e.date, e.time_of_day;
+select date, time_of_day, date_verbatim, page_id, printed_page_number from research.event e join research.theater t using (theater_id)
+where season='1912-13' and t.canonical_name='Большой' and date between '1912-12-26' and '1912-12-31';
+select * from research.season_stat_check where season='1912-13' and city='Moscow';
+```
+Result: 57 events at the Большой, all ballet-only except 28 Dec evening («Искатели жемчуга» + «5-я карт. бал. «Корсаръ»»,
+charity). The review's 53 dated items each match one of them (date and ballet). Not in the review: 21 Oct «Жизель или
+Виллисы» + «Дивертиссементъ.», 18 Nov «Донъ-Кихотъ Ламанчскій», 26 Dec «Корсаръ». 29 Dec «Спящая красавица» is stored as
+evening (Repertoire p. 29, вечеръ row, scan-read; the review says «утренній спектакль»); 31 Dec «Конекъ-горбунокъ» stored as
+morning. Full ballet events per title: Корсаръ 9, Спящая красавица 7, Раймонда 3, Донъ-Кихотъ 5, Саламбо 6, Конекъ 9,
+Жизель 4, Лебединое озеро 8, Коппелія 3, Дочь фараона 2 = 56 (review prints 58). season_stat_check is whole-city (476 printed
+vs 479 Repertoire events), not ballet-specific.
+
+## 2026-12-09 — 1912-13 Moscow ballet review: trial build vs production (issue #165)
+
+```sql
+-- per table, in a session attaching production as a and outputs/review_1912-13_msk_ballet/trial/imperial_theaters.duckdb as b
+select count(*) from (select * from a.<t> except all select * from b.<t>);  -- and the reverse; script trial/diff.py
+-- new-page rows
+select mention_type, count(*), count(person_id), count(work_id), count(theater_id) from research.review_mention
+where page_id like 'review_1912-13_MSK_ballet%' group by 1;
+select * from research.review_assertion where page_id like 'review_1912-13_MSK_ballet%';
+select * from research.review_credit where page_id like 'review_1912-13_MSK_ballet%';
+```
+Result: only the review tables, research.source_page and the assertion watermark change. +5 pages, +65 blocks/passages,
++175 mentions (98 person / 81 linked, 71 work / 63 linked, 4 theater / 1 linked, 2 role), +28 credits, +3 assertions (the
+closing tally, spurious). Pre-existing rows identical once candidate-id lists are sorted. «Павловой» (p003 b006) linked to
+Павловъ, Евгеній (9 candidates, bare+ranked); «г-жей» is not in HONORIFIC: 160 occurrences in 15 reviews (text count over
+merged_full).
