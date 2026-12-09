@@ -19,3 +19,21 @@ HathiTrust (Google/Michigan) page images are for **finding things and deciding w
 
 ## Candidates from the HathiTrust checks (not yet requested; RG to decide)
 None at the moment (1901-02 Vol. 12 moved to the request table above on 2026-10-09).
+
+## Coverage gaps by series (file check of `pdf/`, 2026-12-09)
+Seasons 1890-91 to 1912-13 with no PDF in `pdf/`. This checks the files on disk only, not the database.
+- **Complete for every season:** Repertoire; Administration; Production Team; Theatre School Staff; Ballet Artists (Moscow + SP); Orchestra (Moscow + SP).
+- **Graduates (Theatre School Report):** 1907-08 missing. Whether the volume prints it is not yet confirmed.
+- **Ballet productions lists:** 1905-06 and 1906-07 missing. 1905-06 prints none (RG, 2026-12-09); 1906-07 still to confirm.
+- **Season totals (ProductionStats):** 1890-91 and 1905-06 missing; both are recorded as not printed, so nothing to scan.
+- **Opera productions lists:** only 1901-02 and 1910-11 to 1912-13 scanned.
+- **Drama productions lists (Russian + French):** only 1901-02, 1911-12 and 1912-13 scanned. The opera and drama lists were not part of the original scope; so far they are scanned only where they settle count gaps (e.g. ledger 1901-02-05, -09) or an identification («Миранда», the 1909-10 SP opera list).
+- **Season reviews:** none scanned for 1911-12 (ledger 1911-12-13); 1909-10 not yet confirmed as printed; 1898-99 permanent (the issue was truncated).
+- **After 1912-13:** three 1913-14 season reviews are scanned (Ballet SP, Opera SP, Opera Moscow); no 1913-14 Repertoire or staff lists, and nothing for 1914-15.
+
+### Open scanning items, by urgency (2026-12-09)
+1. **1913 UMich book (V+VI+VII+Supplement), due 12/11:** VII annual indexes first; then the 1912-13 staff lists, ballet lists and Theatre School pages, V/VI reviews and features, jubilees and obituaries (`docs/eval/known_issues.md`, "Needs new scans"). The 1912-13 spiski, Repertoire and School Report PDFs are in `pdf/`; check the indexes and the jubilees and obituaries.
+2. **1912 Supplement re-shoots, due 12/22:** pp. 130, 132, 134 (right-hand columns cut off).
+3. **1903-04 Vol. 14, Princeton (no loan):** SP Opera 77-106 and Moscow Opera 149-178 first, then SP Drama 3-76 (row above; `docs/review_scan_priorities.md`).
+4. **New loans:** the 1911-12 season reviews; check the 1909-10 reviews, the 1906-07 ballet productions lists and the 1907-08 Graduates.
+5. **Low priority, check on HathiTrust first:** the unchecked Opera/Drama reviews (`docs/review_scan_priorities.md` §3), the «Батюшкина дочка» drama pages (§5), and the 1909-10 SP opera productions list (§6).
