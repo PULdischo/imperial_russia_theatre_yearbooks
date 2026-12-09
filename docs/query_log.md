@@ -30325,3 +30325,18 @@ select role_surface, performer_surface from research.review_assertion where bloc
 Result: tested DB promoted (checksum equal); builder re-run on the backup reproduces review_assertion.csv byte for byte;
 alignment 24,949 / 0 shift blocks; sqlite rebuilt (only review_assertion, review_dance, review_dance_performer change size);
 1891-92 MSK p000 now has «Марцелины» — «Г. Гельцеръ».
+
+## 2026-12-09 — Which names in the 1901-02 supplement contents (Прил. 1, 3, 4, 6) appear in the rosters, and in what role?
+
+```sql
+SELECT p.canonical_family_name, p.canonical_first_name, p.canonical_patronymic,
+       min(a.season) AS first_season, max(a.season) AS last_season,
+       string_agg(DISTINCT a.city || ':' || a.entity_type, '; ') AS roles,
+       count(*) AS n_appearances
+FROM research.person p JOIN research.person_appearance a USING (person_id)
+WHERE regexp_matches(p.canonical_family_name,
+  '^(Махин|Горбунов|Дмитревск|Парадиз|Лавров|Манохин|Гранцов|Вальц|Галкин|Крушевск|Виноградов|Острогорск|Рыбасов|Черневск)')
+GROUP BY ALL ORDER BY 1,2;
+```
+
+Result: 16 rows. Matches for supplement subjects: Вальцъ К. Ѳ. (Moscow ProductionTeam 1890-91–1911-12, 40 appearances); Галкинъ Н. В. (SP Musicians 1890-91–1906-07, 17); Крушевскій Э. А. (SP Musicians 1894-95–1911-12, 20); Острогорскій В. П. (SP TheaterSchoolStaff 1890-91–1901-02, 12). Манохинъ Ѳедоръ Николаевичъ (Прил. 4 obit) NOT found; a Манохинъ Николай Ѳедоровичъ is Moscow BalletArtists 1890-91–1907-08 (16). Виноградовъ Василій Ивановичъ NOT found (other Виноградовы are unrelated by name). No match at all for Махина, Горбунова/Дмитревская (Татьяна Ивановна), Парадизъ, Лавровъ (Иванъ Ивановичъ), Рыбасовъ, Черневскій, Гранцова. Other rows are namesakes (Виноградова Л. П., Галкина Ю. В., Галкинъ А. Н., Горбуновъ А. Я., Дмитревскій И. П., Крушевскій Л. А.).

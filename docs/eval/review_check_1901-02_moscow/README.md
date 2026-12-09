@@ -12,4 +12,6 @@ Source: Ежегодникъ императорскихъ театровъ, 1901
 - **25 Mar 1902, Большой, concert for the invalids:** the review (folio 282) says the Directorate gave "въ пользу Инвалидовъ, вокально-инструментальный концертъ, при благосклонномъ участіи ... г-жи Хреннивовой и г. Барсукова и г-жи Нѣждановой (ученицы Московской консерваторіи) и хора и оркестра Императорскихъ Московскихъ театровъ подъ управленіемъ капельмейстера г. Авранека". **The Repertoire prints 25 and 26 March 1902 as dark (dashes) for all three Moscow theatres and records no such event**, so this concert is missing from the Repertoire tables (it is not one of the 106 annotation-only events). No dancers named.
 - Benefits named elsewhere in the chronicles are titled performances in the Repertoire (e.g. 19 Feb Жизнь за Царя for the artists' refuge, 16 Apr Русалка for the Red Cross, 27 Apr drama fragments for a school fund).
 
+**Follow-up 2026-12-09 (RG's own scan, UMich copy, printed p. 264, read by Claude):** the 27 Apr 1902 evening at the Малый was given "въ пользу фонда школы имени Щепкина въ Суджѣ" (a provincial school, not the Moscow Theatre School): Prologue of Schiller's «Орлеанская Дѣва» and Gogol's «Утро дѣлового человѣка», «Лакейская», «Отрывокъ», «Тяжба». Drama only; no dancers. Moscow Drama 224-264 was otherwise not scanned (RG 2026-12-09).
+
 Nothing in the database was changed by this check.
