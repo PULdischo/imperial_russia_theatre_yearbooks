@@ -95,6 +95,29 @@ CAPTION_ROLE_PAREN = re.compile(
     r"([^—–\n;.:()»«]{2,60}?)\s*\(\s*((?:г-жа|г-жи|г-нъ|гг?․|Г-жа|Гг?․|в-ца|в-къ|восп-ца|восп-къ)"
     r"[^()\n;]{1,50}?)\s*\)")
 PAREN_MANY = re.compile(r",|\s+и\s+|г-жи|гг․")
+# --- further caption forms (2026-12-10, the 38 captions left unread on 2026-11-30); CAPTIONS ONLY ---
+# Roles and a bracket naming as many people, paired in printed order: `Аполлонъ и Флора (г. Фокинъ и
+# г-жа Павлова 2-я)`, `Фебъ, Фанурдель и Эсмеральда (г-нъ Мордкинъ, г-жи Сидорова и Ѳедорова 2)`,
+# `Louis XV et M-me de Pompadour (…)`. One name on the left and several people in the bracket is a
+# number danced by them: `La Sérénade (г-жа Павлова 2-я и г. Фокинъ)`. `Эсмеральда съ матерью (…)`
+# states no order and is skipped. The comma form `Рыбакъ и старуха, г. Домашевъ и г-жа Ѳедорова 2 я`
+# is read the same way.
+CAPTION_GROUP = re.compile(
+    r"([^—–\n;.:()»«]{2,80}?)\s*\(\s*((?:г-жа|г-жи|г-нъ|гг?․|Г-жа|Г-жи|Г-нъ|Гг?․)[^()\n;]{1,110}?)\s*\)")
+CAPTION_GROUP_COMMA = re.compile(
+    r"([^—–\n;.:()»«,]{2,60}?),\s*((?:г-жа|г-нъ|г․|Г-жа|Г-нъ|Г․)[^()\n;]{1,90}?)\s*(?=\.\s*$|$)")
+ITEM_SPLIT = re.compile(r",\s*|\s+и\s+|\s+et\s+")
+# The name first and the role or dance in the bracket: `Г-жа Вилъ (свита Сильвіи)`, `Г-жа Трефилова
+# (Ману)` (a role), `Г-жа Спрышинская и г. Прѣсняковъ (La Scarpetta)` (two or more people: a dance).
+CAPTION_PERF_PAREN = re.compile(
+    r"((?:Г-жа|Г-жи|Г-нъ|Гг?․|Восп-ца|Восп-къ|В-ца)\s[^—–\n;:.()«»„“]{1,70}?)\s*\.?\s*\(\s*((?!(?:г-жа|г-жи|г-нъ|гг?․|Г-жа|Г-жи|Г-нъ|Гг?․))[^()\n;«»„“][^()\n;«»„“]{1,50}?)\s*\)")
+# `въ роли` with the role in quotes or with no dash: `Г-жа Леонова 1-я—въ роли «Любопытства»`,
+# `Г-жа Леньяни въ роли Раймонды («Раймонда»)`.
+# A plate printed in columns: a row of names, then a row of their roles in brackets in the same order
+# (`Г. Гиллертъ  Г-жа Иванова  Г. Ширяевъ  Г. Булгаковъ / (Панталоне). (Чеккина). (Бригелла). (Скарамушъ).`).
+CAPTION_COLUMN_ROLES = re.compile(r"((?:\(\s*[^()«»„“\n]{2,40}?\s*\)\.?\s*){2,})")
+CAPTION_V_ROLI = re.compile(
+    r"((?:Г-жа|Г-нъ|Г․)\s[^—–\n;:.()«»]{1,40}?)\s*[—–]?\s*въ\s+роли\s+[«„]?([^()«»„“\n;.]{2,40}?)[»“]?\s*(?=[(.]|$)")
 # In a caption the role usually runs straight into the work in brackets: `Г. Гельцеръ—въ роли Марцелины
 # («Тщетная предосторожность», …)`. PAIR's halves may not end at «(», so it never matched them. In
 # CAPTIONS ONLY the pair may also end before «(» or «« (body cast lists are left exactly as they were).
@@ -271,17 +294,20 @@ def performer_tail(masked_side: str, side: str, known: set[str]) -> tuple[str | 
 
 
 ORD_TAIL = re.compile(r"\s*\d+-[яйе][яй]?\s*$")
+# Captions also print a bare figure: `Испанка (г-жа Павлова 2)`, `Эсмеральда—г-жа Ѳедорова 2`.
+ORD_TAIL_BARE = re.compile(r"\s*\d+(?:-[яйе][яй]?)?\s*$")
 
 
-def performer_name(side: str, known: set[str]) -> str | None:
+def performer_name(side: str, known: set[str], bare_ord: bool = False) -> str | None:
     """The surname if this half of the pair is a performer, else None.
 
     A performer half is an optional honorific plus one or two name tokens whose
     last token is a known surname form. Requiring surname membership is what
     lets the role half be lowercase and unconstrained without the pattern
-    drifting into ordinary prose.
+    drifting into ordinary prose. `bare_ord` (captions only) also strips a
+    bare figure after the name.
     """
-    t = ORD_TAIL.sub("", HON_ONLY.sub("", side.strip(" .,")))
+    t = (ORD_TAIL_BARE if bare_ord else ORD_TAIL).sub("", HON_ONLY.sub("", side.strip(" .,")))
     had_hon = bool(HON_ONLY.match(side.strip()))
     toks = [x for x in re.split(r"\s+", t) if x]
     if not toks or len(toks) > 3:
@@ -762,6 +788,15 @@ def main() -> None:
                     if not w_surface:
                         w_surface = pw[1]
             return w_surface, w_id, w_source, inh
+        def caption_work(a: int, b: int):
+            """CAPTIONS: the ballet a caption names (`(«Синяя борода», балетъ …)`, or its head line)
+            governs its whole cast: the first linked work mention outside the statement's own span
+            [a, b) (a role word can be a title too: «Эсмеральда—г-жа Ѳедорова 2» under «Дочь Гудулы»)."""
+            for w in works_here:
+                if w[5] and not (a <= w[2] < b):
+                    return w[4], str(w[5]), "caption"
+            return None
+
         # a date stated in this block governs the pairs that follow it
         dates = dates_in(body, page["season"])
 
@@ -833,11 +868,21 @@ def main() -> None:
         if is_caption:
             pair_iter += [(pm, True) for pm in CAPTION_ROLE_PAREN.finditer(masked_body)
                           if not PAREN_MANY.search(pm.group(2))]
+        taken: set[int] = set()   # person mentions already read as a performer in this block
         for pm, is_paren in pair_iter:
             # spans come from the masked text, strings from the real one
             left, right = body[pm.start(1):pm.end(1)], body[pm.start(2):pm.end(2)]
-            left_p = performer_name(left, known_surnames)
-            right_p = performer_name(right, known_surnames)
+            left_p = performer_name(left, known_surnames, bare_ord=is_caption)
+            right_p = performer_name(right, known_surnames, bare_ord=is_caption)
+            if is_caption and left_p and right_p:
+                # Both halves look like names because a role word is also a surname the corpus
+                # holds (`Принцъ Дезире—г. Мордкинъ`, `Г-нъ Камарго (г. Аистовъ)`). In a caption
+                # the bracket holds the performer; otherwise the half with the honorific does.
+                lh, rh = bool(HON_ONLY.match(left.strip())), bool(HON_ONLY.match(right.strip()))
+                if is_paren or (rh and not lh):
+                    left_p = None
+                elif lh and not rh:
+                    right_p = None
             l_off = r_off = 0
             if not left_p and not right_p:
                 left_p, l_off = performer_tail(pm.group(1), left, known_surnames)
@@ -874,7 +919,10 @@ def main() -> None:
                     # `Г-жа Гельцеръ — въ «Pas classique hongrois»`, `—въ танцѣ «Polka»`: a dance named in
                     # quotes, which the caption pair cuts at «; not a role. (`въ роляхъ X` is left as before.)
                     continue
-            if not plausible_role(role_s):
+            # `Г-нъ Камарго (г. Аистовъ)`: in a bracket caption the left half is the role even
+            # when it opens with an honorific (the character is «Monsieur Camargo»)
+            if not (plausible_role(role_s)
+                    or (is_paren and plausible_role(HON_ONLY.sub("", role_s)))):
                 continue
             # the person mention overlapping the performer half of the pair
             person = next((m for m in ms if m[1] == "person"
@@ -882,12 +930,17 @@ def main() -> None:
             if not person:
                 continue
             n_pairs += 1
+            taken.add(person[2])
             cands = [c for c in (person[7] or "").split("|") if c]
             entity = person[5] or ""
             method = "already-linked" if entity else ""
 
             # governing work: nearest work mention before this pair
             work_surface, work_id, work_source, _inh = govern(perf_a)
+            if is_caption:
+                cw = caption_work(pm.start(1), pm.end(2))
+                if cw:
+                    work_surface, work_id, work_source = cw
             if _inh:
                 inherited += 1
 
@@ -995,6 +1048,135 @@ def main() -> None:
                     "work_surface": work_surface, "work_id": work_id,
                     "work_source": work_source, "dancers": dancers,
                 })
+
+        # Further caption forms (2026-12-10; see CAPTION_GROUP and the patterns after it).
+        if is_caption:
+            def people_in(a: int, b: int) -> list:
+                return [m for m in ms if m[1] == "person" and m[2] >= a and m[3] <= b]
+
+            def add_cast(role_s: str, person, grammar: str, span: tuple = (0, 0)) -> None:
+                """One cast statement from a caption form below, linked as the pair loop links."""
+                role_s = role_s.strip(" .,;:«»„“")
+                if not plausible_role(role_s):
+                    return
+                if person[2] in taken:
+                    return
+                taken.add(person[2])
+                perf_a, perf_b = person[2], person[3]
+                head = body[max(0, perf_a - 6):perf_a]
+                hm = re.search(r"(г-жа|г-жи|г-нъ|гг?\.|Г-жа|Г-жи|Г-нъ|Гг?\.)\s*$", head)
+                want_g = surface_gender(body[perf_a:perf_b], hm.group(1).lower() if hm else "")
+                entity = person[5] or ""
+                method = "already-linked" if entity else ""
+                cands = [c for c in (person[7] or "").split("|") if c]
+                w_surface, w_id, w_source, _inh = govern(perf_a)
+                cw = caption_work(min(span[0], perf_a) if span[1] else perf_a, max(span[1], perf_b))
+                if cw:
+                    w_surface, w_id, w_source = cw
+                if not entity and cands and block_id not in historical_blocks:
+                    cands = [c for c in cands if not want_g or person_g.get(c) in (None, want_g)]
+                    rk = key_of(role_s)
+                    hits = [c for c in cands if (c, rk) in by_role]
+                    exact = [c for c in hits if page["season"] in by_role[(c, rk)]]
+                    pick = exact if len(exact) == 1 else (hits if len(hits) == 1 else [])
+                    if pick:
+                        entity = pick[0]
+                        method = "spiski-credit-role-season" if len(exact) == 1 else "spiski-credit-role"
+                    elif w_surface:
+                        whits = [c for c in cands if (c, key_of(w_surface)) in by_work]
+                        if len(whits) == 1:
+                            entity, method = whits[0], "spiski-credit-work"
+                prior_d = [d for d in dates if d[0] <= perf_a] or dates
+                ord_m = re.match(r"\s*(\d+(?:-[яйе][яй]?|\s[яй])?)", body[perf_b:perf_b + 6])
+                out.append({
+                    "page_id": page_id, "block_id": block_id,
+                    "season": page["season"], "city": page["city"],
+                    "printed_folio": page["folio"] or "",
+                    "date_undate": (prior_d[-1][3] if prior_d else None) or "",
+                    "role_surface": role_s,
+                    "performer_surface": ((hm.group(1) + " ") if hm else "") + person[4]
+                                         + ((" " + ord_m.group(1)) if ord_m else ""),
+                    "performer_person_id": entity,
+                    "performer_candidates_n": person[6],
+                    "performer_candidate_ids": person[7] or "",
+                    "link_method": method or "unresolved",
+                    "grammar": grammar,
+                    "work_surface": w_surface, "work_id": w_id, "work_source": w_source,
+                    "statement_kind": "dance" if is_dance_role(role_s) else "cast",
+                })
+
+            def add_dance(name: str, a: int, b: int, ppl: list) -> None:
+                """A number named in a caption and danced by the people given."""
+                name = name.strip(" .,;:«»„“")
+                if len(name) < 2 or any(x["block_id"] == block_id and x["span"][0] <= a < x["span"][1]
+                                        for x in dances):
+                    return
+                w_surface, w_id, w_source, iso_d, _ = work_and_date(a)
+                dances.append({
+                    "page_id": page_id, "block_id": block_id,
+                    "season": page["season"], "city": page["city"],
+                    "printed_folio": page["folio"] or "", "date_undate": iso_d,
+                    "dance_surface": name, "printed_text": body[a:b].strip(" ,;."),
+                    "source": "cast list", "span": (a, b),
+                    "work_surface": w_surface, "work_id": w_id, "work_source": w_source,
+                    "dancers": [{"surface": m[4], "entity": m[5] or "", "cand_n": m[6],
+                                 "cand_ids": m[7] or "", "alternate": False,
+                                 "lead": body[a:m[2]], "after": body[m[3]:m[3] + 8]} for m in ppl],
+                })
+
+            for pat in (CAPTION_GROUP, CAPTION_GROUP_COMMA):
+                for gm in pat.finditer(masked_body):
+                    if pat is CAPTION_GROUP and not PAREN_MANY.search(gm.group(2)):
+                        continue   # one person in the bracket: CAPTION_ROLE_PAREN above
+                    ppl = people_in(gm.start(2), gm.end(2))
+                    left = body[gm.start(1):gm.end(1)]
+                    if re.search(r"\sсъ\s", left) or len(ppl) < 2:
+                        continue
+                    # the item positions in the left half; leading items that are names (the
+                    # ballet's authors before a comma, `М. Петипа и Л. Иванова, Аполлонъ и Флора`) drop
+                    items, pos = [], gm.start(1)
+                    for sep in list(ITEM_SPLIT.finditer(left)) + [None]:
+                        end = gm.start(1) + sep.start() if sep else gm.end(1)
+                        if body[pos:end].strip(" .,"):
+                            items.append((pos, end))
+                        pos = gm.start(1) + sep.end() if sep else gm.end(1)
+                    while len(items) > len(ppl) and people_in(*items[0]):
+                        items.pop(0)
+                    if len(items) >= 2 and len(items) == len(ppl):
+                        if any(people_in(*it) for it in items):
+                            continue
+                        for (ia, ib), p in zip(items, ppl):
+                            add_cast(body[ia:ib], p, "role-paren-paired", (gm.start(0), gm.end(0)))
+                    elif len(items) == 1 and pat is CAPTION_GROUP and not people_in(*items[0]):
+                        add_dance(body[items[0][0]:items[0][1]], items[0][0], gm.end(0), ppl)
+            for pm in CAPTION_PERF_PAREN.finditer(masked_body):
+                inner = body[pm.start(2):pm.end(2)].strip()
+                if ROLE_ATTRIBUTION.search(inner) or CRAFT_SIDE.search(inner) or people_in(pm.start(2), pm.end(2)):
+                    continue
+                ppl = people_in(pm.start(1), pm.end(1))
+                if len(ppl) == 1 and not is_dance_role(inner):
+                    add_cast(inner, ppl[0], "performer-paren", (pm.start(0), pm.end(0)))
+                elif ppl and re.search(r"\sи\s", body[pm.start(1):pm.end(1)]):
+                    add_dance(inner, pm.start(2), pm.end(2), ppl)
+            for vm in CAPTION_V_ROLI.finditer(masked_body):
+                ppl = people_in(vm.start(1), vm.end(1))
+                if len(ppl) == 1:
+                    add_cast(body[vm.start(2):vm.end(2)], ppl[0], "performer-v-roli", (vm.start(0), vm.end(0)))
+            for cm in CAPTION_COLUMN_ROLES.finditer(masked_body):
+                roles = [(x.start(1) + cm.start(1), x.end(1) + cm.start(1))
+                         for x in re.finditer(r"\(\s*([^()]+?)\s*\)", masked_body[cm.start(1):cm.end(1)])]
+                # the names immediately before: the run of people since the last sentence break
+                run_a = max(masked_body.rfind(".", 0, cm.start(1)) + 1, 0)
+                ppl = people_in(run_a, cm.start(1))
+                # nothing but the names, their honorifics and ordinals may stand before the brackets
+                rest = list(masked_body[run_a:cm.start(1)])
+                for m in ppl:
+                    rest[m[2] - run_a:m[3] - run_a] = " " * (m[3] - m[2])
+                rest = re.sub(r"(?i)г-жа|г-жи|г-нъ|гг?․|восп-ца|восп-къ|экст\S*|уч-къ|\d+(?:-[яйе][яй]?)?",
+                              " ", "".join(rest))
+                if len(ppl) >= 2 and len(ppl) == len(roles) and not rest.strip(" .,\n"):
+                    for (ra, rb), p in zip(roles, ppl):
+                        add_cast(body[ra:rb], p, "caption-columns", (run_a, cm.end(1)))
 
         # Numbers printed `Name (муз. X)—dancers` (see DANCE_MUSIC_BRACKET).
         masked_b = mask_periods(body)

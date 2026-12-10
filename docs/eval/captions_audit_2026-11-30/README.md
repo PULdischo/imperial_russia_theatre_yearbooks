@@ -330,3 +330,40 @@ the role «Кэтти» (was «1-я») for М. Петипа; new work mention «
 «Сенъ-Леона» mention gone; nothing else changes. Applied: text byte-identical to the copy, DB and mentions promoted
 (checksums equal), alignment 24,949 / 0 shift blocks, matcher reproduces, sqlite rebuilt (no table changes size).
 Backup `outputs/backups/caption_spots_2026-12-09/`. Not republished (Andy).
+
+## The unread ballet captions (2026-12-10, RG: "pick up the … ballet captions", "Yes, apply them"): APPLIED
+
+`pipeline/build_review_assertions.py`, captions only (body text untouched):
+- a bare figure after a name is an ordinal (`Испанка (г-жа Павлова 2)`, `Эсмеральда—г-жа Ѳедорова 2`);
+- when both halves look like names (a role word that is also a surname: `Принцъ Дезире—г. Мордкинъ`,
+  `Г-нъ Камарго (г. Аистовъ)`), the bracket, else the half with the honorific, is the performer;
+- `CAPTION_GROUP`: roles and a bracket of as many people, paired in printed order (`Аполлонъ и Флора (г. Фокинъ и
+  г-жа Павлова 2-я)`, `Louis XV et M-me de Pompadour (…)`, the comma form `Рыбакъ и старуха, г. Домашевъ и …`);
+  one name and several people = a dance (`La Sérénade (г-жа Павлова 2-я и г. Фокинъ)`); `X съ Y (…)` skipped;
+- `CAPTION_PERF_PAREN`: name first, role in the bracket (`Г-жа Вилъ (свита Сильвіи)`, `Г-жа Трефилова (Ману)`, pupils
+  included); two or more people joined by «и» = a dance (`… (La Scarpetta)`, `(Pas des rameurs)`);
+- `CAPTION_V_ROLI`: «въ роли» with a quoted role or no dash (`въ роли «Любопытства»`, `Леньяни въ роли Раймонды`);
+- `CAPTION_COLUMN_ROLES`: a plate printed in columns, names above bracketed roles (1894-95 SP p010 scène bouffe);
+- the ballet a caption names governs its statements (`work_source = caption`), the first linked work mention outside
+  the statement itself.
+
+Test on a copy (`outputs/rebuild_caption_forms_2026-12-10/`; statements, credits, research rebuilt; mentions unchanged):
+review_assertion 2,935 → 2,985 (+50, 47 linked; Георгіевская, Бакеркина, Эрлеръ unresolved ties); review_dance 937 → 947
+(+10: La Sérénade, Polonaise, Ballabile, Le rendez-vous des amoureux, Pas de deux, La Scarpetta ×2, Pas des rameurs,
+La pêcheur et la perle ×2); 8 existing caption statements gain or correct their ballet (e.g. «Раймонда» 1896-97 SP p014
+is the role Раймондъ in «Синяя борода», was the ballet «Раймонда»; «Danse» Рыхлякова 1-я now «Дочь микадо»); 222
+existing caption statements relabelled `work_source` block → caption with the same work. No statement or dance lost;
+person_link 25,900 / 0 shift. Every new row read against its caption by Claude.
+
+Still not read: brackets with no role (1900-01 SP p033, p036; 1902-03 SP p004, p005: nothing to state);
+«Эсмеральда съ матерью (г-жи Другашева и Ѳедорова 2)» (order not printed); «Дочь Фараона—г-жа Карали, исполнявшая эту
+роль впослѣдствіи» (the name is not matched to Каралли, Вѣра; and "played it later"); «Г. Миленскій» / «Г-жа Щепкина» in
+«Кольцо любви» (феерія; no person matched); 1899-00 SP p039 «… М. Петипа Louis XV …» (no full stop in the text, so the
+author's name runs into the roles). Role words linked as people in these captions: «Принцъ» (Принцъ, Борисъ), «Дезире»
+(Дезире, Маргарита), «Вилли» (Виль, Елизавета); 30 mentions with these three surfaces corpus-wide, not checked.
+
+Applied 2026-12-10: production matched the state the copy was taken from; backup `outputs/backups/caption_forms_2026-12-10/`
+(DB, sqlite, mention CSVs, the builder at HEAD and as applied). Tested DB and `review_assertion.csv` promoted (the other
+mention CSVs were identical; md5 22ddeb99); person_link 25,900 / 0 shift; the builder re-run on the backed-up DB reproduces
+the promoted statement file byte for byte. Sqlite rebuilt (review_assertion 2,985, review_dance 947, review_dance_performer
+3,202); not republished (Andy).

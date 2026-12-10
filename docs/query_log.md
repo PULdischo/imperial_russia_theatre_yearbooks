@@ -30721,3 +30721,29 @@ Result: Александринскій 9 Feb 1902 «Тетенька + Паці�
 Гурычъ Синичкинъ» (Варламовъ benefit), 17 Feb evening «Воробушки + Деньщикъ подвелъ + Ночное», 21 Feb evening «Ревизоръ», 22 Feb evening «Воробушки +
 Красный цвѣтокъ», 26 Apr Шевченко farewell incl. «Игроки»; 14 Dec 1901 «Комета» only. Большой 1912-13: Русланъ 8, Садко 11, Вертеръ 3; Пиковая дама
 1901-02 6; Маріинскій Ромео 1912-13 5 (12 Oct, 30 Nov, 16 Dec morning, 21 Dec, 16 Apr). Review sides in opera_drama_list_repertoire_disagreements.md.
+
+## 2026-12-10 — Unread ballet captions: list, diagnosis, test of new caption readers
+
+```sql
+-- ballet caption blocks with an honorific and no statement (production)
+select distinct block_id from research.review_assertion;      -- compared with merged_full review_block.csv captions
+select mention_type, surface, entity_id is not null, candidates_n from entities.review_mention where block_id = ?;
+select distinct s.season, s.city, c.role_name, c.label from raw.person_entry_credit c join raw.person_entry pe using (entry_id)
+join raw.source_pages s using (page_id) where c.role_name ilike 'Ману%';
+-- production vs outputs/rebuild_caption_forms_2026-12-10/imperial_theaters.duckdb: research.review_assertion by assertion_id,
+-- research.review_dance + review_dance_performer, every table count (scripts diff.py, diff2.py in that folder)
+```
+Result: 168 ballet caption blocks with a name and no statement, most portraits/décor/dance groups; about 40 print casting.
+«Ману» is a spiski role (Баядерка, SP 1906-07, 1907-08). Test: review_assertion 2,935 → 2,985, review_dance 937 → 947,
+review_dance_performer 3,182 → 3,202; 8 existing statements gain/correct their work, 222 relabelled block → caption;
+nothing lost; person_link 25,900, 0 shift.
+
+## 2026-12-10 — Caption readers applied: checks
+
+```sql
+select count(*) from entities.person_link;   -- check_person_link_alignment.py
+-- build_review_assertions.py re-run on outputs/backups/caption_forms_2026-12-10/imperial_theaters.duckdb, output compared
+-- byte for byte with outputs/reviews/mentions/review_assertion.csv
+```
+Result: person_link 25,900, 0 shift; statement file reproduces. Sqlite: review_assertion 2,985, review_dance 947,
+review_dance_performer 3,202.
