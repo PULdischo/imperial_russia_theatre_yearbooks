@@ -30582,3 +30582,50 @@ Result: backup -> production = control -> trial build plus one pending candidate
 Trial vs production: equal counts in every table; entry-to-person grouping identical (0 groups differ); differences are
 new people's fresh ids and one tie-broken display name (Брунеръ vs Бруннеръ, 1912-13). The SP doctor is three records
 (49e98754 Administration 1904-12, a0e9491a TSS 1908-12, the new 1912-13 one). research.person 2,834; person_link 25,900.
+
+## 2026-12-10 — 1901-02 and 1912-13 opera/drama productions lists: first checks against the Repertoire
+
+```sql
+-- 1912-13 «Избраніе на царство» (both cities)
+select e.city, t.canonical_name, cast(e.date as varchar) d, e.time_of_day, p.verbatim_title, p.verbatim_genre, w.work_id, w.canonical_title, w.art_form
+from research.event e join research.theater t using(theater_id) join research.performance p using(event_id) left join research.work w using(work_id)
+where e.season='1912-13' and (p.verbatim_title ilike '%избран%' or w.canonical_title ilike '%избран%') order by e.city, d;
+-- 1901-02 «Моцартъ и Сальери»
+... same select ... where e.season='1901-02' and p.verbatim_title ilike '%моцарт%' order by e.city, d;
+```
+
+Result: Александринскій 7 performances (work 674428ff) on 21, 22, 22, 23, 23 Feb, 17 and 21 Apr 1913, exactly the SP drama list's no. 10 (p. 65,
+«соч. А. Н. Чаева», «Всего—7»). Малый 7 (work 74e9144e, «1613 годъ—избраніе…», including the 10 Mar supplied item) on 21, 22, 23, 24 Feb, 10 and
+31 Mar, 21 Apr, exactly the Moscow list's no. 11 (p. 72, «соч. Н. А. Чаева», «Всего—7»). «Моцартъ и Сальери» 1901-02: Новый 4 × «оп.» (11, 18, 25
+Nov, 16 Dec) = Moscow opera list no. *17 (Rimsky-Korsakov, «Всего—4»); Александринскій 17 Oct and Михайловскій 22 Oct «сц.» (drama). Lists
+read on the scans by Claude. Scan check of all 27 list pages: clean, no re-shoots.
+
+## 2026-12-10 — 1901-02 and 1912-13 opera/drama productions lists vs the Repertoire (full comparison)
+
+`docs/eval/scan_audit/compare_opera_drama_lists.py <season> docs/eval/scan_audit/<season>_opera_drama_lists.csv outputs/opera_drama_lists_<season>`
+(research.performance x research.event x research.theater x research.work, `where e.season = ?`; matched by folded title within
+the list's company), plus `docs/eval/scan_audit/<season>_scan_reads.csv` for every disputed date, and
+```sql
+select e.receipts_total_kopecks, e.is_charity, e.is_free, e.is_benefit, e.annotation, e.printed_page_number
+from research.event e join research.theater t using(theater_id)
+where e.season=? and e.city=? and cast(e.date as varchar)=? and e.time_of_day=? and t.canonical_name=?;   -- each Repertoire-only event
+select ... from research.event e ... where e.season='1901-02' and e.city='SP' and e.event_status='performed'
+  and p.company='St. Petersburg Russian drama' and e.receipts_total_kopecks is null;                       -- ledger 1901-02-09
+```
+Result: 1912-13 151 entries, 133 agree date for date; 1901-02 267 entries, 246 agree. Disagreements (list side zoomed by Claude)
+in docs/eval/opera_drama_list_repertoire_disagreements.md. 1901-02: of the SP drama charity bills without receipts, the list
+prints only 8 Dec «Лишенный правъ» (ledger 1901-02-09). 1912-13: the list omits exactly two SP Russian-drama events (2 Feb Эрнани,
+15 Apr Обрывъ; ledger 1912-13-02: 289 v. 287); the Moscow opera list omits 7 of the Большой's 8 opera bills of 16-23 Feb 1913.
+
+## 2026-12-10 — «Избраніе на царство…»: what kind of work, where and when (opera/drama lists session)
+- Q (RG): is the «Избраніе на царство…» merge candidate a play?
+- DB: outputs/full_run/imperial_theaters.duckdb (production, md5 887e0bc3…), read-only.
+- research.work: two works, 674428ff (Александринскій form) and 74e9144e (Малый «1613 годъ—…»); both canonical_genre «сказаніе въ лицахъ.» (printed), art_form drama.
+- research.performance ⋈ event: 7 SP (Александринскій: 21 Feb ev, 22 Feb m+ev, 23 Feb m+ev, 17 Apr m, 21 Apr ev 1913; always billed with «Козьма Захарьичъ Мининъ-Сухорукъ») + 7 Moscow (Малый: 21 Feb ev, 22 Feb m, 23 Feb ev, 24 Feb m, 10 Mar m, 31 Mar m, 21 Apr m; always the last of 4 items after scenes from «Борисъ Годуновъ», «Дмитрій Самозванецъ и Василій Шуйскій», «Козьма Захарьичъ Мининъ-Сухорукъ»). 21 Feb annotation «Въ торжественный день 300-лѣтняго юбилея дома Романовыхъ» in both cities. includes_dance null on all 14.
+- Lists (docs/eval/scan_audit/1912-13_opera_drama_lists.csv): SP #10 «Сказаніе въ лицахъ, въ 3 д., соч. А. Н. Чаева.»; Moscow #11 «Сказаніе въ лицахъ, въ 3 карт., соч. Н. А. Чаева.»; both «Всего—7 разъ», dates match the Repertoire.
+
+## 2026-12-10 — «Избраніе» merge promoted: check (opera/drama lists session)
+- outputs/full_run/imperial_theaters.duckdb now md5 ced004a3… (= trial). research.work ⋈ performance ⋈ event, canonical_title ilike '%збраніе на царство%': one work 674428ff, 14 performances, cities Moscow + SP. research_dataset.sqlite work table: one row, same title.
+Round 2 (after the «Избраніе» merge, production ced004a3): trial2 v. control2 identical to round 1 except research.work 3108 (the merge) and
+«Лядовой» unlinked; control2 v. production differs only in rank_reason wording on 16 «Ивановымъ» ties (same person). Promoted: production
+(5d352a00) v. trial2 = no differences in any table.

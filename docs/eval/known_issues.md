@@ -87,8 +87,8 @@ own entry.**
   («4-ter Akt aus der Oper Die Hugenotten», «4-o atto di op. Gli Ugonotti»); concerts as works, kept "for now" and to
   be revisited for all seasons together (1912-13 ruling).
 - **Art forms left open:** «Гибель Фауста» [драм. лег.] (14 performances, art form blank *(checked 11-27)*, waits for a
-  review); «Апоѳеозъ, Кантата.» 19 Feb 1911, one item or two; 1912-13 Александринскій «Избраніе», held separate until the
-  1912-13 drama list is scanned.
+  review); «Апоѳеозъ, Кантата.» 19 Feb 1911, one item or two. (1912-13 «Избраніе на царство…»: SP + Moscow
+  merged into one work 2026-12-10, RG "Yes, one work" / "Yes, promote the merge", after the 1912-13 drama lists.)
 - **Reconciliation:** 17 ledger rows still `open` (1893-94-09, 1896-97-08, 1897-98-09, 1898-99-05, 1901-02-04/06/07/09,
   1902-03-09/10, 1903-04-08, 1906-07-08/14, 1908-09-08/10, 1909-10-13, 1911-12-13); 135 `yearbook_own` rows stay
   provisional until RG reads the source; 1912-13 ballet receipts Moscow −999.40 / SP −1.00 and the Moscow opera
