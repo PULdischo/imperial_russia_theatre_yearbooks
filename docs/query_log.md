@@ -30544,3 +30544,41 @@ where p.entity_type = 'Graduates' and p.season >= '1905-06' group by 1 order by 
 ```
 Result: 1905-06 27/0, 1906-07 15/0, 1908-09 22/0, 1909-10 21/0, 1910-11 24/0, 1911-12 17/0 -- no drama-course graduates
 stored (#136 rule), so leaving p. 159 out of the 1912-13 file is consistent.
+
+## 2026-12-10 — 1912-13 lists trial integration build: diffs, C6, D4 (issue #166)
+
+Databases: `outputs/control_1912-13_lists` (A, production inputs on today's code), `outputs/integration_1912-13_lists`
+(B, + the 1912-13 lists). `outputs/integration_1912-13_lists/compare.py` (every base table: count, A except all B, B except
+all A); then, per changed table, the changed columns by key, e.g.
+
+```sql
+select a.display_name, b.display_name from a.entities.person a join b.entities.person b using (person_id)
+where a.display_name <> b.display_name;
+select l.entry_id, l.person_id from b.entities.person_link l
+where person_id in ('13033d1d-00cb-4c55-990a-85b5611cd46d', '3c37d884-aa48-4b4c-a5eb-83a0ff8911cd');
+select count(*), count(distinct l.person_id), count(distinct l.person_id) filter (where l.person_id in (select person_id from a.entities.person))
+from b.entities.person_link l where entry_id in (select entry_id from b.raw.person_entry where page_id like '%1912-13%');
+select e.date, e.city, t.canonical_name, e.time_of_day, e.page_id, e.printed_page_number from research.event e join research.theater t using (theater_id)
+where e.date in ('1913-01-13', '1912-11-27', '1912-12-27');  -- production DB
+```
+Result: control = production (no table differs). B vs A: additions (951 entries, 970 service rows, 1,610 credits, 46
+pages, 30 productions, 128 dates, 116 credit links, 15 creators); 951 entries -> 904 people, 796 already known; research.person
+2,712 -> 2,834; one merge (Смирновъ, Викторъ Ивановичъ 1911-12 into Смирновъ 2-й); 23 display names change; 53 new pending
+merge candidates; 23 works' art_form_basis; 2 production_entry_credit rows (1911-12 MSK «г.г.»). C6: «Въ томъ числѣ»
+titles in the 1912-13 BalletArtists raw JSON (169 entries) are all ballets. D4 (`compare_productions_repertoire.py` on B):
+SP 74/75, Moscow 49/53; leads in docs/eval/ballet_list_repertoire_disagreements.md (A24, A25, E-1912-13-1, F).
+
+## 2026-12-10 — 1912-13 lists promotion check (issue #166)
+
+`outputs/integration_1912-13_lists/compare.py` on (trial build, new production) and (pre-promotion backup, new
+production); then
+
+```sql
+select display_1, display_2, similarity_score, match_reason, status, tenure_signal from {a,b}.entities.person_candidate;  -- except all, both ways
+select string_agg(entry_id, '|' order by entry_id) from {a,b}.entities.person_link group by person_id;                    -- except all
+select l.entry_id, e.family_name, l.person_id from raw.person_entry e join entities.person_link l using (entry_id) where e.family_name like 'Брун%';
+```
+Result: backup -> production = control -> trial build plus one pending candidate (Брунеръ / Бруннеръ, Леонтій Федоровичъ).
+Trial vs production: equal counts in every table; entry-to-person grouping identical (0 groups differ); differences are
+new people's fresh ids and one tie-broken display name (Брунеръ vs Бруннеръ, 1912-13). The SP doctor is three records
+(49e98754 Administration 1904-12, a0e9491a TSS 1908-12, the new 1912-13 one). research.person 2,834; person_link 25,900.

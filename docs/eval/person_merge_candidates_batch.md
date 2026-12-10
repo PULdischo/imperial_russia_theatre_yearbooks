@@ -368,3 +368,12 @@ Added at RG's request (2026-11-24, jubilee/obituary hand-offs, FOR_MAIN_THREAD.m
 1891-92 no. 16 and 1892-93 no. 14 «Антонъ Фердинандовичъ» (1892-93 p. 73, «† 3 октября 1892 г.»). The 1892-93 obituary
 (p. 506) names him «Дровинъ (Тробинъ), Антонъ-Карлъ», d. 3 Oct 1892. Same surname, patronymic, post and start, consecutive
 seasons: one man with a double first name. Raw stays as printed. Person ids: 6becff4e (Карлъ) and 43b9d18f (Антонъ).
+
+## Added 2026-12-10: Бруннеръ / Брунеръ, Леонтій Федоровичъ -- now three person records (1912-13 lists, #166), for RG, NOT applied
+
+Already a plain case above (Бруннеръ Л. Ѳ.). With the 1912-13 lists in production the SP doctor is three records: 49e98754
+(Administration «Врачебная часть», 1904-05..1911-12, printed Бруннеръ to 1907-08 and Брунеръ from 1908-09, + TSS 1907-08),
+a0e9491a (TSS «Врачъ при Училищѣ» 1908-09..1911-12, Бруннеръ), and a new one for 1912-13 joining both lists
+(administration_1912-13_p002__e006 «Брунеръ», theaterschoolstaff_1912-13_p000__e009 «Бруннеръ»). Same first name,
+patronymic and posts every year. Its display name is a 1-1 tie between the two spellings, so it can come out either way on a
+rebuild (the trial build said Бруннеръ, production says Брунеръ). person_candidate has the 1912-13 pair as pending.

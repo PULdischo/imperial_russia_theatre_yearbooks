@@ -201,3 +201,33 @@ equal its printed «Всего». The Moscow list (p. 69): 58 of 58 dates match.
   performances.
 - **Open (RG 2026-11-12):** "perhaps the season reviews can clarify. Let's look at this when they come in." The 1911-12 SP
   ballet Season Review is not yet scanned.
+
+## Addendum 2026-12-10: 1912-13, both cities (issue #166, trial integration build)
+
+The 1912-13 lists (`balletproductions_1912-13_SP_p000`/`p001`, printed pp. 69-70; `_MSK_p000`, p. 75) were read in full on
+their scans by two readers (#166). `compare_productions_repertoire.py` on the trial build
+(`outputs/integration_1912-13_lists`): SP 74 of 75 list dates match the Repertoire, Moscow 49 of 53. Three of the four
+Moscow leads are Études dates the Repertoire prints as «Дивертиссементъ.» (21 Oct) or «Дивертиссементъ (Etudes).» (25 Nov,
+28 Apr), the same bills, so not disagreements (the matcher does not fold the two titles). The leads left are below.
+Checked by Claude on the scans 2026-12-10; RG has not yet read them.
+
+| # | Season, city | Ballet (list entry) | List prints | Repertoire prints | Evidence in the yearbook |
+|---|---|---|---|---|---|
+| A24 | 1912-13 Moscow | Études, #3 (p. 75) | 1913 г. января 13 | 13 Jan, Большой: УТРО Демонъ, оп., 1058 р. 79 к.; ВЕЧЕРЪ «Жизель или Виллисы, бал.», 2183 р. 95 к., and nothing else in the cell (p030, p. 31, zoomed) | The list's Жизель entry (#4) prints the same four dates as Études; on the other three the Repertoire prints Жизель + the divertissement |
+| A25 | 1912-13 SP | Щелкунчикъ, #19 (p. 70) | 1912 г. — октября 28, 31; ноября 4, 27. Всего—4 раза | 27 Nov, Маріинскій: Искатели жемчуга (p019, p. 20); 27 Dec УТРО: Фея куколъ + Щелкунчикъ (p025, p. 26) | The list's Фея куколъ entry (#17) prints «ноября 4; декабря 6, 27»: the same two bills, with «декабря» before 27. The Щелкунчикъ line likely drops it (zoomed: «ноября 4, 27.») |
+
+### E (continued)
+
+| # | Season, city | Repertoire prints | List | Checked |
+|---|---|---|---|---|
+| E-1912-13-1 | 1912-13 Moscow | Спящая красавица, 7 events at the Большой: 9 Sep (p004), 26 Sep (p008), 4 Nov (p016), 5 and 6 Dec (p022), 29 Dec (p028), 6 Jan 1913 evening (p030, zoomed) | The Moscow list has 10 entries, 1-10 in alphabetical order, ending with #10 Саламбо and an ornament (reader A, #166); no Спящая красавица anywhere on p. 75. The printed season totals (p. 62) give Moscow ballet 56, equal to the Repertoire's 56 ballet events with these 7 included. The BalletArtists list names Спящая красавица 46 times in «Въ томъ числѣ» | Claude 2026-12-10 (list: two readers; Repertoire cells: D3 blind reads) |
+
+### F (continued)
+
+- 15 Apr 1913, Александринскій, SP: «Обрывъ» + «Балетный дивертиссементъ.» (p051, p. 52), the IRTO orphanage matinée
+  (season_stat_gap 1912-13-01). Not in the SP list.
+
+### Observations (not conclusions)
+
+- 28 Dec 1912, Большой: «5-я карт. бал. «Корсаръ».» after «Искатели жемчуга» (charity, p028, p. 29). The Корсаръ entry
+  (#7) gives no 28 Dec date. An excerpt, so the same kind as earlier seasons' excerpt dates; recorded only.

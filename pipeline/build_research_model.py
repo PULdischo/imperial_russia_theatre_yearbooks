@@ -2336,8 +2336,9 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
         ids = [r[0] for r in con.execute("SELECT work_id FROM entities.work WHERE canonical_title = ?", [title]).fetchall()]
         if not ids:
             raise SystemExit(f"PARENT_GENRE_BALLET_TITLES: {title!r} matches no entities.work row")
-        con.executemany("INSERT INTO parent_genre_ballet VALUES (?, ?)",
-                        [(w, note) for w in ids if w not in listed])
+        rows = [(w, note) for w in ids if w not in listed]
+        if rows:  # a title can later be covered by a loaded ballet list (1912-13 Fokine ballets, #166)
+            con.executemany("INSERT INTO parent_genre_ballet VALUES (?, ?)", rows)
     con.execute("CREATE OR REPLACE TEMP TABLE title_correction (verbatim_title VARCHAR, corrected_title VARCHAR, note VARCHAR)")
     con.executemany("INSERT INTO title_correction VALUES (?, ?, ?)",
                     [(verbatim, corrected, note) for verbatim, (corrected, note) in RESEARCH_TITLE_CORRECTIONS.items()])

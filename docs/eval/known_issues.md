@@ -25672,7 +25672,7 @@ other review PDF was rendered or renumbered; page ids `review_1912-13_MSK_ballet
   manifests and usage logs filed under `outputs/reviews/`. Backup `outputs/backups/review_1912-13_msk_ballet_2026-12-09/`
   (DB, merged_full, mentions, manifest). **Not done:** translation and the bilingual reading file; sqlite (Andy).
 
-## Issue #166: new season 1912-13 lists (Roster lists + ballet productions lists) -- extracted and scan-read, NOT yet integrated (2026-12-09)
+## Issue #166: new season 1912-13 lists (Roster lists + ballet productions lists) -- extracted, scan-read, PROMOTED 2026-12-10
 
 RG: "1912-13 lists", then "Yes, run it" (on ~0.5M tokens) and "Yes, start it" (full read). Source: RG's scans of the 1913
 Supplement (UMich), filed 2026-12-04. Same recipe as #163 (1911-12). Nothing touches `outputs/full_run`.
@@ -25720,3 +25720,46 @@ Supplement (UMich), filed 2026-12-04. Same recipe as #163 (1911-12). Nothing tou
 - **Next:** integration build in a scratch dir (production + lists `parsed_final` + ballet lists `parsed_verified`), creators
   linked (E2), staff-list folios (E3), control vs production diff, D4 (ballet lists vs Repertoire), C6 (dancers in
   operas/dramas), then RG decides on promotion. Production now includes #165 (promoted 2026-12-09): build from it.
+- *Trial integration build, 2026-12-10 (RG "Yes, build it"):* `outputs/integration_1912-13_lists/` (`chain.sh`), and a
+  control build of production's own inputs on today's code, `outputs/control_1912-13_lists/`. Both start from a copy of
+  production; `outputs/full_run` untouched (md5 59cb475d... before and after). **Control = production, table for table.**
+  - *E3 folios:* 46 rows appended to `docs/folios/staff_list_folios.csv` from RG's page map (1912-13_page_map.csv).
+  - *E2 creators:* `build_production_credits.py` reads the 1913 wording: new triggers («Возобновленъ по записи
+    режиссеромъ», «Сочиненіе и постановка», «Танцы и сцены поставлены», «Симфоническая поэма», «оркестрованъ/а» ...), stop
+    words («Его Величества», «Императорскихъ ... театровъ», «Восточная», «Дивертиссементъ»), the honorific «г.г.», and
+    OVERRIDES for three descriptions the rules cannot split (MSK Дочь Фараона, MSK Раймонда, SP Эвника). Every 1912-13
+    credit checked against its description. Side effect on production rows: 2, both 1911-12 MSK (e010, e014), where «г.г.»
+    was read as a qualifier and is now the honorific -- a fix. Curation: 18 creators + 29 printed forms added
+    (`pipeline/entity_curation/production_creators.csv`, `_forms.csv`), all `confirmed`; roster links only for «Н. Летатъ»
+    (print typo) -> Легатъ 1-й Николай Густавовичъ, «С. Легатъ» -> Легатъ 2-й Сергѣй Густавовичъ, «Н. (Г.) Сергѣевымъ»
+    режиссеромъ -> Сергѣевъ Николай Григорьевичъ (the SP «Режиссеръ» of 1912-13; not the dancer Николай Георгіевичъ). The
+    11 Карнавалъ orchestrators and the Корсаръ / Исламей / Préludes composers are surname-only or unidentified: kept as
+    their own creators, unlinked (Лядовъ and Соколовъ deliberately apart from lyadov_k / sokolov_sp). Credits 1,682 ->
+    1,798.
+  - *Code fix:* `build_research_model.py` crashed when every work in a `PARENT_GENRE_BALLET_TITLES` entry was already in a
+    ballet list -- the 1912-13 SP list now covers Papillons, Исламей, Préludes, so those three stopgap entries (RG
+    2026-11-25) are redundant; the insert now skips an empty list. 23 works' `art_form_basis` now cite the 1912-13 lists.
+  - *Integration vs control:* additions only, apart from the expected: 951 entries / 970 service rows / 1,610 credits / 46
+    pages / 30 productions / 128 dates; 904 people (796 existing, 108 new; research.person 2,712 -> 2,834 with 15 new
+    creators); `last_attested_season` and tenures extended for ~800 people; one merge from the new evidence -- Смирновъ,
+    Викторъ Ивановичъ (MSK 1911-12, «съ 1 ноября 1911 г.») joined to Смирновъ 2-й (1904-09) because the 1912-13 entry prints
+    both periods, «съ 1 августа 1905 г. по 3 ноября 1908 г. и съ 1 ноября 1911 г.»; 23 display names change by the
+    majority rule (e.g. Ивановъ 4-й -> 2-й, Легатъ 1-й -> Легатъ; the display-name audit is deferred until all seasons are
+    in, RG 2026-11-12); 53 new pending merge candidates (E4, for the batch). person_link alignment 0 shift blocks.
+  - *C6:* nothing to mark. The 169 «Въ томъ числѣ» entries of both 1912-13 BalletArtists lists name only ballets.
+  - *D4:* SP 74/75, Moscow 49/53; leads read on the scans, written up as A24, A25, E-1912-13-1 and an F row in
+    `docs/eval/ballet_list_repertoire_disagreements.md` (Moscow list omits Спящая красавица, 7 events; the season totals
+    count them). Checked by Claude; RG has not read them.
+- **PROMOTED 2026-12-10 (RG: "Yes, promote").** No other pipeline process or open handle on production beforehand. Backup
+  `outputs/full_run_pre_promote_backup_2026-12-10_1912-13_lists/` (duckdb md5 59cb475d..., manifest, quality flags, parsed,
+  sqlite). 46 raw list pages copied into `outputs/full_run/raw`; manifest extended by exactly 46 lines (CRLF kept); ballet
+  lists now load from `outputs/ballet_productions_all_2026-12-10/` (= the 2026-11-12 set, byte-identical, + the 30 1912-13
+  entries / 128 dates). Rebuilt in place from raw (`outputs/integration_1912-13_lists/promote.sh`, hard stops; logs
+  `outputs/full_run/logs/*_1912-13_lists.log`); 0 person_link shift blocks, no .wal left. Pre-promotion vs new production =
+  control vs trial build, table for table, except one extra pending merge candidate. New production vs trial build: same
+  counts in every table, the same grouping of entries into people; the only differences are the fresh ids of new people
+  and the display name of a new 1912-13 record whose two printed spellings tie, Брунеръ / Бруннеръ, Леонтій Федоровичъ (the
+  SP doctor, now three records: added to `docs/eval/person_merge_candidates_batch.md`). `research_dataset.sqlite` rebuilt
+  locally; HF / Cloud Run republish is Andy's.
+- **Still open:** the uncertain readings above (RG, one at a time); D4 leads A24, A25, E-1912-13-1 for RG to read; E4
+  merges (54 pending candidates); E5 Wikidata for the new people and the 15 new creators.
