@@ -87,7 +87,8 @@ from pathlib import Path
 import duckdb
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match_review_mentions import key_of, reflow, surname_forms  # noqa: E402
+from match_review_mentions import key_of, reading_text, reflow, surname_forms  # noqa: E402
+from build_review_assertions import block_continuations  # noqa: E402
 from build_review_assertions import (dates_in, first_page_skip, mask_periods,  # noqa: E402
                                      season_years)
 
@@ -432,11 +433,12 @@ def main() -> None:
             return pool[0], len(cands), cand_ids, "initials"
         return "", len(cands), cand_ids, ("unresolved" if cands else "printed-only")
 
+    conts = block_continuations(con)
     for block_id, page_id, bidx, btype, text, caption in blocks:
         if bidx < skip_before.get(page_id, 0):
             continue
         pg = pages[page_id]
-        body = reflow(caption or text or "")
+        body = reflow(caption) if caption else (reading_text(text, conts.get(block_id, "")) if text else "")
         if not body:
             continue
         masked = mask(body)

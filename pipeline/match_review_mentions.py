@@ -110,6 +110,59 @@ def reflow(text: str) -> str:
     return WS.sub(" ", HYPHEN_BREAK.sub(r"\1", COMPOUND_BREAK.sub(r"\1-", text))).strip()
 
 
+# ------------------------------------------------ words split across blocks
+# reflow() rejoins a word broken at a line end, but only inside one block. A word broken at the foot of a page
+# («Темза — г-жа Фо-» / next page «нарева; Рейнъ…») or around a picture on the same page lost both halves, and a
+# cast pair with them: 210 such breaks in the corpus, ~50 of them names in the ballet reviews (RG 2026-12-10:
+# "Fix all, trial first"). For READING only, a block that ends in a broken word gets the rest of that word (and an
+# ordinal right after it, `2-я`) appended from the next text block of the same review. The stored text is
+# untouched; the fragment stays at the head of the next block, where it is lowercase and matches nothing.
+# Mention offsets are into this reading text, so a mention may end past the block's own reflowed length.
+# Every script that reads mention offsets against a block body must build the body with reading_text().
+CONT_SOURCE_TYPES = {"paragraph", "enumerated_list", "cast_list", "verse", "other", "personnel_news"}
+BROKEN_END = re.compile(r"[^\W\d_]-$")
+CONT_HEAD = re.compile(r"^([а-яёѣіѳѵъьa-zà-ÿ][^\W\d_]*(?:\s+\d+-(?:я|й|ой|ая))?)")
+
+
+def cross_block_continuations(reviews_dir: Path) -> dict[str, tuple[str, str]]:
+    """block_id -> (the continuation of the word its text breaks off, the block it comes from), read from the next text block of the same review
+    (later on the page, past figures and captions, else the first text block of the next page)."""
+    by_page: dict[str, list[dict]] = collections.defaultdict(list)
+    with open(reviews_dir / "review_block.csv", encoding="utf-8") as f:
+        for b in csv.DictReader(f):
+            by_page[b["page_id"]].append(b)
+    foreign = foreign_block_ids(reviews_dir)
+
+    def key(p: str):
+        m = re.match(r"(.*)_p(\d+)$", p)
+        return (m.group(1), int(m.group(2))) if m else (p, 0)
+
+    seq: list[dict] = []
+    for pid in sorted(by_page, key=key):
+        seq += sorted(by_page[pid], key=lambda b: int(b["block_index"]))
+    texts = [b for b in seq if b["block_type"] in CONT_SOURCE_TYPES and (b["text"] or "").strip()
+             and b["block_id"] not in foreign]
+    out: dict[str, tuple[str, str]] = {}
+    for a, b in zip(texts, texts[1:]):
+        (ra, na), (rb, nb) = key(a["page_id"]), key(b["page_id"])
+        if ra != rb or nb - na > 1:
+            continue
+        if not BROKEN_END.search(reflow(a["text"])):
+            continue
+        m = CONT_HEAD.match(reflow(b["text"]))
+        if m:
+            out[a["block_id"]] = (m.group(1), b["block_id"])
+    return out
+
+
+def reading_text(raw: str, continuation: str = "") -> str:
+    """reflow(raw), and if the block breaks off mid-word, the rest of that word from the next block."""
+    body = reflow(raw)
+    if continuation and BROKEN_END.search(body):
+        body = body[:-1] + continuation
+    return body
+
+
 # --------------------------------------------------------- form generation
 
 # Pre-reform masculine adjectival genitive is -аго where modern Russian has
@@ -1745,6 +1798,8 @@ def main() -> None:
     # Tolstoy/Meyerhold column, counted as a 1910-11 Moscow ballet person.
     # One rule now, in pipeline/review_sections.py.
     foreign_blocks = foreign_block_ids(a.reviews_dir)
+    conts = cross_block_continuations(a.reviews_dir)
+    print(f"  words split across blocks: {len(conts)} block(s) read on into the next")
 
     rows: list[dict] = []
     unknowns: list[dict] = []
@@ -1763,7 +1818,7 @@ def main() -> None:
             raw = b["text"] or b["caption_text"] or ""
             if not raw.strip():
                 continue
-            text = reflow(raw)
+            text = reading_text(raw, conts.get(b["block_id"], ("", ""))[0] if b["text"] else "")
             n_blocks += 1
             ms, us = scan_block(text, b["block_type"], lex, page["season"],
                                 page["genre"], page["city"])
@@ -1794,6 +1849,13 @@ def main() -> None:
              "char_start", "char_end", "surface", "normalised", "entity_id",
              "candidates_n", "candidate_ids", "link_method", "link_confidence",
              "evidence", "rank_reason"]
+    # the joins, for build_reviews_duckdb (entities.review_block_continuation), which the assertion and credit
+    # readers use to build the same reading text the offsets point into
+    with open(a.out_dir / "review_block_continuation.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["block_id", "next_block_id", "continuation"])
+        for bid, (cont, nxt) in sorted(conts.items()):
+            w.writerow([bid, nxt, cont])
     with open(a.out_dir / "review_mention.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=mcols)
         w.writeheader()

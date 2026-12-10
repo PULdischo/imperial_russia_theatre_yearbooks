@@ -40,7 +40,7 @@ exactly one number. Every `+1` discontinuity in the corpus is one of these:
 | `review_1893-94_SP_opera_p004` | 192–193 | 192 | yes |
 | `review_1894-95_SP_opera_p014` | 180–181 | 180 | one inset paragraph — double-page engraving, checked |
 | `review_1896-97_SP_ballet_p018` | 248–249 | 248 | yes |
-| `review_1900-01_SP_ballet_p025` | 180–181 | *(blank)* | none — double-page engraving |
+| `review_1900-01_SP_ballet_p027` | 180–181 | *(blank)* | none — double-page engraving |
 
 Both leaves' text is present in every case, so these are **not** content
 gaps. Treat a spread as two folios before calling anything missing.
@@ -56,18 +56,22 @@ and those 222 characters are the whole of it. Both folios (`— 180 —`,
 spread that is mostly illustration, so do not treat a thin spread as a
 capture defect without looking at it.
 
-## Confirmed content gap — 1
+## Confirmed content gap — 1 (FILLED 2026-12-10)
+
+**Filled.** RG scanned pp. 176–177 from the ILL copy (UIllinois) on 2026-12-09. On 2026-12-10 they went into the review as the new `p023` (folio 176) and `p024` (folio 177), and the old `p023`–`p039` were renumbered `p025`–`p041` (RG: "Renumber p023-p039"; promoted to production on RG's "Yes, promote"). The PDF in `pdf/Reviews_Season/` now has 42 pages. Old → new page ids: `docs/eval/review_page_renumber_1900-01_SP_ballet_2026-12-10.csv`; dated audit files written before that date still use the old numbers. Still lost: the cast pair split across the page break «Фо-» / «нарева» (p022 → p023), because words are not joined across pages.
+
+The table and note below are kept as they were written, with page ids updated to the new numbering.
 
 | review | missing printed pages | what is on them | volume | held by |
 |---|---|---|---|---|
 | **1900-01 SP Ballet** | **176–177** (2 pages) | the rest of the «Дочь фараона» *Grand pas des fleuves* cast — p022 stops mid-name on `Темза — г-жа Фо-` — and the opening of the «Камарго» synopsis: its heading, premiere details and the start of scene 1, since the next surviving leaf picks up mid-sentence inside it | Main, vol. 11 | **ILL — UIllinois** |
 
-Revised from "176–178, three pages". `review_1900-01_SP_ballet_p023` **is**
+Revised from "176–178, three pages". `review_1900-01_SP_ballet_p025` **is**
 one of those three leaves and is physically present: it carries the end of
 that synopsis and runs cleanly into folio 179. It is missing from the
 arithmetic only because **the volume misprints its folio as `174`**, a
 number already used by `p021` three leaves earlier — both verified at the
-foot of the scans. Since p023 runs straight into 179, it is folio **178**,
+foot of the scans. Since that leaf (then p023, now p025) runs straight into 179, it is folio **178**,
 leaving **176 and 177** unaccounted.
 
 ## Cleared — not gaps after all

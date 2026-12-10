@@ -202,3 +202,21 @@ Mimodrame en 1 acte de Henry Barény» (Михайловскій, 3 dates + 9 Ma
 («Балетный дивертиссементъ» after «Обрывъ», Александринскій charity 15 Apr 1913).
 
 Nothing here changes the database.
+
+## Season-review check of the date mismatches (2026-12-10, RG: "Yes, read the 8")
+
+The lists are a cross-check only (RG). Of the 33 A/B items in 1901-02, 1911-12 and 1912-13 (all opera or drama), 8 fall where a scanned
+review exists. The reviews (not yet transcribed; text layer unusable) were read page by page by three Claude readers, and every cited
+passage was then zoomed on the scan by Claude. Crops in `docs/eval/scan_audit/1901-02_drama_review_*.png`.
+
+| Item | Review (printed page) | What it prints | Bearing |
+|---|---|---|---|
+| 1901-02 A6 «Воробушки» (list 13, 17, 21 Feb; Repertoire 13, 17, 22 Feb) | SP drama p. 89 | «13-го февраля … въ бенефисъ г. Варламова была возобновлена комедія … „Воробушки“»; no other date. 21 Feb is «Ревизоръ» for the Gogol anniversary (pp. 94-95) | Agrees with the Repertoire on 13 Feb; says nothing of 21/22 Feb, but its 21 Feb is another play |
+| 1901-02 A7 «Игроки» (list 6 Apr; Repertoire 26 Apr) | SP drama p. 97 | «26-го апрѣля … прощальный бенефисъ г. Шевченко», «Игроки» second on the bill, with cast; nothing for 6 Apr (the review jumps from 24 Feb to 17 Apr) | Supports the Repertoire |
+| 1901-02 B1 «Деньщикъ подвелъ» (list 14 Dec; Repertoire that day: «Комета» only) | SP drama p. 84, p. 71 | «9-го февраля тамъ же [Александринскій] … „Денщикъ подвелъ“, комедія въ 1 дѣйствіи И. С. Турбина» (charity, ночлежный домъ); 14 Dec is «Комета»'s first performance, no «Денщикъ» | Supports the Repertoire, which has the play on 9 Feb (charity bill, no receipts) and 17 Feb; the list's 14 Dec is unsupported |
+| 1901-02 A5 «Пиковая дама» (list 10 Dec; Repertoire 11 Dec) | Moscow opera pp. 265-284 | not mentioned (all 20 pages read) | None |
+| 1912-13 A2 «Русланъ и Людмила», A3 «Садко», A4 «Вертеръ» (Moscow) | Moscow opera p. 103 | no dates; counts at the Большой: «Садко» 11, «Русланъ» 8, «Вертеръ» 3 | Counts equal the Repertoire's (11, 8, 3); dates unsettled |
+| 1912-13 A6 «Ромео и Джульетта» (list «февраля 16, 21»; Repertoire 16, 21 Dec 1912) | SP opera p. 129 | «12 октября дана въ 97-й разъ и шла всего 5 разъ» | The Repertoire has exactly 5 (12 Oct, 30 Nov, 16 Dec morning, 21 Dec, 16 Apr), so the review's count includes the December dates: supports reading the list's «февраля» as December |
+
+Incidental: the SP drama review p. 71 prints «Поставленная въ 1-й разъ 14-го декабря 1902 года … „Комета“» in the 1901-02 season
+(the Repertoire has «Комета» 14 Dec 1901); added to genuine_print_typos.md. Nothing changed in the database.

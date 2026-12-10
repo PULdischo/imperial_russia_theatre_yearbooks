@@ -52,7 +52,7 @@ import duckdb
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from match_review_mentions import (HONORIFIC, build_lexicon,  # noqa: E402
-                                   canon_gender, key_of, person_gender, reflow, surname_forms,
+                                   canon_gender, key_of, person_gender, reading_text, reflow, surname_forms,
                                    surface_gender)
 
 # The cast-list grammar, `X—Y`, where ONE side is a role and the other a
@@ -471,6 +471,14 @@ def load_credits(con) -> tuple[dict, dict]:
 SECTION_HEADING = {"балетъ", "опера", "драма"}
 
 
+def block_continuations(con) -> dict[str, str]:
+    """entities.review_block_continuation (build_reviews_duckdb): block_id -> the rest of the word it breaks off."""
+    if not con.execute("""SELECT 1 FROM information_schema.tables WHERE table_schema = 'entities'
+            AND table_name = 'review_block_continuation'""").fetchone():
+        return {}
+    return dict(con.execute("SELECT block_id, continuation FROM entities.review_block_continuation").fetchall())
+
+
 def first_page_skip(blocks: list[tuple]) -> int:
     """`block_index` of the review's own section heading on its first page.
 
@@ -707,6 +715,7 @@ def main() -> None:
         skip_before[pid] = first_page_skip(by_page[pid])
 
     inherited = skipped_foreign = 0
+    conts = block_continuations(con)
     for block_id, page_id, _bidx, _btype, text, caption in blocks:
         if _bidx < skip_before.get(page_id, 0):
             skipped_foreign += 1
@@ -714,7 +723,7 @@ def main() -> None:
         page = pages.get(page_id)
         if not page or (a.genre and page["genre"] != a.genre):
             continue
-        body = reflow(text or caption or "")
+        body = reading_text(text, conts.get(block_id, "")) if text else reflow(caption or "")
         if not body:
             continue
         ms = mentions.get(block_id, [])

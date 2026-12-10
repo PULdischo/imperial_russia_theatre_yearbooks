@@ -210,6 +210,16 @@ def main() -> None:
     """)
     set_unlinked_reasons(con)
 
+    # Words split across blocks (a page break, or a picture): the matcher read each such block on into the next one
+    # (match_review_mentions.reading_text). Kept so the assertion and credit readers build the same reading text.
+    cont_csv = (a.mentions_dir / "review_block_continuation.csv").as_posix()
+    con.execute("DROP TABLE IF EXISTS entities.review_block_continuation")
+    if Path(cont_csv).exists():
+        con.execute(f"""
+            CREATE TABLE entities.review_block_continuation AS
+            SELECT block_id, next_block_id, continuation
+            FROM read_csv('{cont_csv}', header=true, all_varchar=true)""")
+
     # The review text in research (RG 2026-11-04, research-layer review: "Yes, add the text"), so a reader can read the
     # passage every review_* row cites (page_id, block_id, printed_folio). The text is raw.review_block's, after
     # docs/eval/review_text_corrections.csv. copy_artifacts is left out (unreliable; see known_issues.md).

@@ -86,6 +86,8 @@ own entry.**
   «Волшебное зеркало» SP/Moscow; a "canonical work" level under its own name); parent links across languages
   («4-ter Akt aus der Oper Die Hugenotten», «4-o atto di op. Gli Ugonotti»); concerts as works, kept "for now" and to
   be revisited for all seasons together (1912-13 ruling).
+  First related-works row recorded 2026-12-10, not yet built into research: `docs/eval/related_works.csv`, «Боярыня Вѣра Шелога»
+  prologue_to «Псковитянка» (RG: "Keep apart, link them"); add later cases there until the link design is decided.
 - **Art forms left open:** «Гибель Фауста» [драм. лег.] (14 performances, art form blank *(checked 11-27)*, waits for a
   review); «Апоѳеозъ, Кантата.» 19 Feb 1911, one item or two. (1912-13 «Избраніе на царство…»: SP + Moscow
   merged into one work 2026-12-10, RG "Yes, one work" / "Yes, promote the merge", after the 1912-13 drama lists.)
@@ -25763,3 +25765,78 @@ Supplement (UMich), filed 2026-12-04. Same recipe as #163 (1911-12). Nothing tou
   locally; HF / Cloud Run republish is Andy's.
 - **Still open:** the uncertain readings above (RG, one at a time); D4 leads A24, A25, E-1912-13-1 for RG to read; E4
   merges (54 pending candidates); E5 Wikidata for the new people and the 15 new creators.
+
+## Issue #167: 1900-01 SP ballet review, printed pp. 176-177 added; p023-p039 renumbered p025-p041 -- PROMOTED 2026-12-10 (RG: "Renumber p023-p039", "Yes, promote")
+
+**What.** The one confirmed content gap in the review corpus (`docs/eval/review_scan_gaps.md`): Main vol. 11 lacked
+printed pp. 176-177. RG scanned them from the ILL copy (UIllinois) on 2026-12-09 (300 dpi; the rest of the volume is
+600 dpi). They hold the end of the «Дочь фараона» *Grand pas des fleuves* cast and the opening of the «Камарго»
+synopsis, with three plate captions.
+
+**IDs.** The pages went in at their place in the book: `review_1900-01_SP_ballet_p023` (folio 176) and `p024`
+(folio 177). The old `p023`-`p039` became `p025`-`p041` (RG chose this over appending at the end). Old -> new:
+`docs/eval/review_page_renumber_1900-01_SP_ballet_2026-12-10.csv`. Renumbered: every live file in `outputs/reviews/`
+(images, pilot_1, bands2/4, the six view_* dirs, merged_full, mentions, manifests with `source_page_index` +2, and the
+other live CSVs) and every live doc that names these pages (`docs/eval/review_*.csv`, the jubilee/obituary catalogue
+and its build files, `uncertain_person_identities.md`, `unnamed_programmes_itemised.md`, `genuine_print_typos.md`,
+`review_scan_gaps.md`). Dated audit dirs, backups and `docs/query_log.md` still use the old numbers, by design.
+`pdf/Reviews_Season/1900-01_SeasonReview_BalletSP.pdf` is now the 42-page merged file (every image byte-identical
+to its source); the 40-page original is in the backup.
+
+**Stable IDs.** `research.review_assertion` block/page ids were remapped in the DB before the rebuild, so no existing
+assertion_id moved; the 7 new-page assertions are 3495-3501. The jubilee entry «Маріи Петипа» moved p030 -> p032, so
+its entry_id changed `e38f3b716b` -> `06a8b8c805` (updated in `jubilees_obituaries_person_links.csv` and
+`build/person_link_{proposals,decisions}.csv`; any Obsidian note keyed on the old id needs the same change).
+
+**Extraction and corrections.** Three views (full, 2 bands, 4 bands), merged; 8 blocks, 0 quality flags. Six text
+corrections, each read on the scan by Claude (`docs/eval/review_text_corrections.csv`): Визръ->Вихрь, crotalès->crotales,
+скрипачъ->скрипачѣ, объщалъ->обѣщалъ, «Анто (1-ая Спрышицкая)» -> «Лѣто (г-жа Спрышинская)», «восп. Лопухова» -> «восп.
+Лопуховъ». The existing Камарю->Камарго rule now expects 3 (two new captions misread the same way).
+
+**Links.** Four «М. Петипа» mentions on the new pages linked to Петипа, Маріусъ Ивановичъ under RG's 2026-11-07 R5
+creator-wording rule (`review_mention_links.csv`, RG 2026-12-10 "Yes, promote"). Кшесинская and Ширяевъ stay unlinked,
+as on this review's other pages.
+
+**Check.** Trial on a copy against a control built from the same production without the new pages: additions only,
+all on the new pages (review_page +2, block +8, mention +37, credit +9, dance +1, assertion +7, source_page +2).
+Production after promotion equals the trial (`check_person_link_alignment.py`: 0 shift blocks; no .wal).
+Backup: `outputs/backups/review_1900-01_pp176-177_2026-12-10/`.
+
+**Side effect, not from these pages.** This was the first review-layer rebuild since the 1912-13 lists (#166) were
+promoted, so review mentions were re-matched against the new 1912-13 people: about 74 existing person links and 1,862
+candidate counts changed elsewhere in the reviews, and 47 more mentions were detected (review_mention 27,793 before -> 27,840 in the
+control -> 27,877 with the new pages). Seen in the trial-vs-production diff, absent in trial-vs-control; not yet read one by one.
+
+**Still open.** The cast pair split across the page break «Фо-» / «нарева» (p022 -> p023) is lost: words are not
+joined across pages. No translation/bilingual text yet for the new pages. `research_dataset.sqlite` not rebuilt;
+republish is Andy's.
+
+## Issue #168: words split across a page break or around a picture were lost to name matching -- FIXED, PROMOTED 2026-12-10 (RG: "Fix all, trial first", "Yes, promote")
+
+**What.** `reflow()` rejoins a word broken at a line end only inside one block. A word broken at the foot of a page
+(«Темза — г-жа Фо-» / next page «нарева; Рейнъ…», found while adding 1900-01 pp. 176-177, #167) or around a picture
+lost both halves, and the cast pair or list entry with it. Count on `outputs/reviews/merged_full`: 166 page-break and 44
+picture splits; 93 start with a capital letter, 68 of those in ballet reviews, about 50 of them names.
+
+**Fix.** `match_review_mentions.cross_block_continuations()` finds every text block (paragraph, list, cast list, verse,
+other, personnel news) whose reflowed text ends `<letter>-` and whose next text block of the same review (past figures
+and captions on the page, else the next page's first) begins lowercase; `reading_text()` appends the rest of the word,
+plus an ordinal right after it (`2-я`), for READING only. The stored text is unchanged. The joins (244 blocks) are
+written to `outputs/reviews/mentions/review_block_continuation.csv` and loaded as `entities.review_block_continuation`,
+which `build_review_assertions.py` and `build_review_credits.py` use to build the same reading text the mention offsets
+point into. A mention at a join can therefore end past its block's own reflowed length. Any other script that reads
+mention offsets against block text (e.g. `find_unrostered_review_people.py`) must use `reading_text()` too.
+
+**Effect (trial v. control on production ced004a3, then promoted).** review_mention +56 (no mention lost, no existing link
+changed); review_assertion +8 new (3504-3511, including Темза — Фонарева in «Камарго») and one repaired: assertion 93,
+role «трактир-», is now 3503 «трактирщикъ» (id 93 retired); review_credit -1 (a staging credit whose «name» was the
+fragment «Импе»); review_dance +2, and 7 dances gain their last dancer (dance_performer +9). Performances, events,
+persons, works and person_link unchanged; 0 shift blocks.
+
+**Rulings carried.** `review_credit_overrides.csv`: the 2026-10-26 «Раймонда» П. Пашковой row was keyed on the fragment
+«Паш»; now «Пашковой» (same person, Пашкова, Лидія). `review_mention_links.csv`: «г-жѣ Лядовой» (1895-96 SP p008 b001)
+left unlinked; the matcher picked Лядовъ, К., a man; no female Лядова in the rosters (RG 2026-12-10).
+
+**Still open.** Only the broken word is joined. A cast list or dance that runs on for more names on the next page still
+keeps those names apart from the role or dance on the page before. `research_dataset.sqlite`: rebuilt locally only;
+republish is Andy's. Backup: `outputs/backups/crossblock_join_2026-12-10/`.

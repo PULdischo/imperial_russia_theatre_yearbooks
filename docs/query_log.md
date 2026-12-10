@@ -30583,6 +30583,20 @@ Trial vs production: equal counts in every table; entry-to-person grouping ident
 new people's fresh ids and one tie-broken display name (Брунеръ vs Бруннеръ, 1912-13). The SP doctor is three records
 (49e98754 Administration 1904-12, a0e9491a TSS 1908-12, the new 1912-13 one). research.person 2,834; person_link 25,900.
 
+## 2026-12-10 — Which new scans still need processing? (RG, after the #166 promotion)
+
+```sql
+select season, city, genre, count(*) from raw.review_page group by all order by all;  -- vs pdf/Reviews_Season/*.pdf names
+select season, count(*) from raw.production_entry group by 1 order by 1 desc;
+```
+plus `find pdf -newer outputs/full_run_pre_promote_backup_2026-11-12_1911-12`. Result: every 1912-13 list, Repertoire,
+season-stats and ballet-review PDF is loaded. Review PDFs not in raw.review_page (14): 1900-01 Opera SP; 1901-02 Drama SP,
+Opera SP, Opera Moscow; 1905-06 Opera SP, Opera Moscow; 1908-09 Opera SP, Opera Moscow, Music SP autumn 1909; 1912-13 Opera
+SP, Opera Moscow, Opera Moscow Novelties; 1913-14 Opera SP, Opera Moscow. Plus pdf/Reviews_Season_pending/1900-01 BalletSP
+pp. 176-177. Loaded non-ballet reviews: 1890-91 SP All, 1892-93/1893-94 SP Opera, 1894-95 both Opera, 1899-00 Moscow All,
+1900-01 Moscow Opera, 1902-03 both Opera, 1910-11 SP Opera. New since 11-12 but outside the pipeline by design: 1901-02 and
+1912-13 opera/drama productions lists (cross-check source), 4 RGIA дела PDFs.
+
 ## 2026-12-10 — 1901-02 and 1912-13 opera/drama productions lists: first checks against the Repertoire
 
 ```sql
@@ -30617,6 +30631,34 @@ in docs/eval/opera_drama_list_repertoire_disagreements.md. 1901-02: of the SP dr
 prints only 8 Dec «Лишенный правъ» (ledger 1901-02-09). 1912-13: the list omits exactly two SP Russian-drama events (2 Feb Эрнани,
 15 Apr Обрывъ; ledger 1912-13-02: 289 v. 287); the Moscow opera list omits 7 of the Большой's 8 opera bills of 16-23 Feb 1913.
 
+## 2026-12-10 — 1900-01 SP ballet review pp. 176-177: trial v. control, then production v. trial (#167)
+
+`outputs/review_1900-01_sp_pp176-177/trial/diff.py <A> <B>` (every table in raw/entities/research; A's page ids mapped old -> new,
+mention_id/credit_id dropped as positional, candidate lists sorted) on control v. trial, then `diff_noremap.py` on trial v. production
+after promotion; plus
+```sql
+select count(*) from research.{performance,event,work,person,review_assertion,review_mention,review_credit,jubilee_obituary,source_page};  -- backup v. production
+select * from research.review_mention where block_id in (<p023 b002, p024 b001-b003>) and surface like '%Петип%';
+select count(*), min(assertion_id), max(assertion_id) from research.review_assertion where page_id in ('review_1900-01_SP_ballet_p023','review_1900-01_SP_ballet_p024');
+select entry_id, source_file from research.jubilee_obituary where entry_id in ('06a8b8c805','e38f3b716b');
+```
+Result: trial v. control = additions only, all on the new pages (review_page +2, review_block +8, review_mention +37, review_credit +9,
+review_dance +1, review_assertion +7 = ids 3495-3501, source_page +2); 4 «Петипа» mentions -> e0434497 (Петипа, Маріусъ Ивановичъ).
+Production after promotion = trial, except the jubilee entry «Маріи Петипа» (new id 06a8b8c805, source p032; the trial never reloaded
+jubilees). Backup v. production: performance 33448, event 36262, work 3109, person 2834 unchanged; review_mention 27793 -> 27877.
+
+## 2026-12-10 — words split across a page break or a picture: count, then trial v. control (RG: "Fix all, trial first")
+
+Count: `outputs/reviews/merged_full/review_block.csv`, text blocks whose reflowed text ends `<letter>-` and whose next text block of the
+same review (past figures, or the next page's first) begins lowercase. Then production (887e0bc3) copied to
+`outputs/crossblock_join_2026-12-10/{control,trial}`, review chain run in each (trial with `match_review_mentions.reading_text`),
+compared by `outputs/crossblock_join_2026-12-10/compare.py` (research.review_mention / review_assertion / review_credit / review_dance(+_performer)
+keyed on block, type, offset, surface; role, performer, grammar), plus `select * from research.person where person_id in (<Лядовой candidates>)`.
+Result: 166 page-break + 44 picture splits (210); the matcher reads 244 blocks on into the next (it also counts lists and verse). Trial v. control:
+review_mention +56 (no mention lost, no existing link changed), review_assertion +8 new (3503-3511) and 1 replaced (93 «трактир-» -> 3503
+«трактирщикъ»), review_credit -1 (a junk staging credit on the fragment «Импе»), review_dance +2 and 7 dances with their last dancer added
+(dance_performer +9); performance/event/person/work/person_link unchanged. One wrong link: «г-жѣ Лядовой» (1895-96 SP p008 b001) -> Лядовъ, К. (male).
+
 ## 2026-12-10 — «Избраніе на царство…»: what kind of work, where and when (opera/drama lists session)
 - Q (RG): is the «Избраніе на царство…» merge candidate a play?
 - DB: outputs/full_run/imperial_theaters.duckdb (production, md5 887e0bc3…), read-only.
@@ -30629,3 +30671,53 @@ prints only 8 Dec «Лишенный правъ» (ledger 1901-02-09). 1912-13: 
 Round 2 (after the «Избраніе» merge, production ced004a3): trial2 v. control2 identical to round 1 except research.work 3108 (the merge) and
 «Лядовой» unlinked; control2 v. production differs only in rank_reason wording on 16 «Ивановымъ» ties (same person). Promoted: production
 (5d352a00) v. trial2 = no differences in any table.
+
+## 2026-12-10 — «Боярыня Вѣра Шелога» and «Псковитянка»: works and the bills they share (handed-over question 1)
+
+```sql
+select work_id, canonical_title, canonical_genre, art_form, appearance_count, excerpt_of_work_id from research.work
+where canonical_title ilike '%Шелог%' or canonical_title ilike '%Псковитянк%';
+select e.season, e.city, t.canonical_name, e.date, string_agg(w.canonical_title, ' + ' order by p.performance_id)
+from research.event e join research.theater t using(theater_id) join research.performance p using(event_id) join research.work w using(work_id)
+where e.event_id in (<events with either work>) group by all;
+```
+Result: opera «Псковитянка» 071a1ffc (38 appearances); «Боярыня Вѣра Шелога» 5ba50862 (genre «прологъ», opera, 28). Шелога is never
+billed alone: all 28 of its events also have «Псковитянка» (Moscow 1901-02 12, 1902-03 4, 1904-05 2, 1906-07 3; SP 1903-04 7).
+«Псковитянка» without the prologue: Moscow 1906-07 1, Moscow 1911-12 9. (Drama «Псковитянка» 01d80ff3 and its act excerpts are Мей's play, separate.)
+
+## 2026-12-10 — «Les jurons de Cadillac» 1901-02 and 1912-13 (handed-over question 2)
+
+```sql
+select e.season, e.city, e.date, t.canonical_name, p.verbatim_title, e.printed_page_number, w.canonical_title
+from research.performance p join research.event e using(event_id) join research.theater t using(theater_id) join research.work w using(work_id)
+where p.verbatim_title ilike '%jurons%';
+```
+Result: 7 performances, Михайловскій: 1901-02 21 and 23 Oct «Cadillac», 25 Oct «CadiIlac» (its own work record); 1912-13 27, 28, 30 Oct,
+1 Nov «Cadillac». Scan (ForUpload_1901-02_Repertoire.pdf, printed p. 10, full-resolution embedded image, zoomed by Claude): 25 Oct prints
+«CadiIlac» (a capital I where the first l should be); 21 and 23 Oct print «Cadillac». Crops: docs/eval/scan_audit/1901-02_cadillac_{25oct,23oct}_p10.png.
+Alias trial (outputs/cadillac_alias_2026-12-10/trial, chain from build_entities on production 5d352a00) v. production, every table compared
+(`diff_noremap.py`) plus `select work_id, canonical_title, appearance_count from research.work where canonical_title ilike '%jurons%'`:
+only change is work c6370843 «Les jurons de CadiIlac» (1) folded into f6951005 «Les jurons de Cadillac» (6 -> 7), with one crosswalk row added.
+
+## 2026-12-10 — which list/Repertoire date mismatches (A/B) have a season review to check against (handed-over question 4)
+
+`select season, city, genre, count(*) from raw.review_page where season in ('1901-02','1911-12','1912-13') group by all` plus the
+section A/B tables of docs/eval/opera_drama_list_repertoire_disagreements.md and `ls pdf/Reviews_Season`.
+Result: 33 A/B items (1911-12 A6+B8; 1912-13 A7+B4; 1901-02 A7+B1), all opera or drama works. Only ballet reviews are extracted for
+these seasons (1901-02 Moscow 32 / SP 40 pages; 1912-13 Moscow 5 / SP 4). Scanned, not extracted: 1901-02 Drama SP (86 pp.), Opera SP (64),
+Opera Moscow (20); 1912-13 Opera Moscow (5) + Novelties (24), Opera SP (21). No 1911-12 opera/drama reviews, no Moscow drama reviews.
+Items a scanned review could speak to: 8 (1901-02 SP drama A6, A7, B1; 1901-02 Moscow opera A5; 1912-13 Moscow opera A2, A3, A4; 1912-13 SP opera A6).
+
+## 2026-12-10 — Repertoire side of the 8 review-checked mismatches
+
+```sql
+select e.date, t.canonical_name, e.time_of_day, e.receipts_total_kopecks, e.printed_page_number, string_agg(p.verbatim_title,' + '), e.annotation
+from research.event e join research.theater t using(theater_id) left join research.performance p using(event_id)
+where e.season='1901-02' and e.city='SP' and e.date in ('1901-12-14','1902-02-09','1902-02-13','1902-02-17','1902-02-21','1902-02-22','1902-04-26') group by all;
+select count(*), string_agg(e.date) ... where w.canonical_title in ('Русланъ и Людмила','Садко','Вертеръ') (Moscow Большой 1912-13),
+  'Пиковая дама' (Moscow Большой 1901-02), 'Ромео и Джульетта' (SP Маріинскій 1912-13);
+```
+Result: Александринскій 9 Feb 1902 «Тетенька + Паціентка + Деньщикъ подвелъ + Дивертиссементъ» (charity, no receipts), 13 Feb «Воробушки + Левъ
+Гурычъ Синичкинъ» (Варламовъ benefit), 17 Feb evening «Воробушки + Деньщикъ подвелъ + Ночное», 21 Feb evening «Ревизоръ», 22 Feb evening «Воробушки +
+Красный цвѣтокъ», 26 Apr Шевченко farewell incl. «Игроки»; 14 Dec 1901 «Комета» only. Большой 1912-13: Русланъ 8, Садко 11, Вертеръ 3; Пиковая дама
+1901-02 6; Маріинскій Ромео 1912-13 5 (12 Oct, 30 Nov, 16 Dec morning, 21 Dec, 16 Apr). Review sides in opera_drama_list_repertoire_disagreements.md.

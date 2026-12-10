@@ -511,7 +511,7 @@ two «Корнетъ» players (Адамовъ, Михаилъ; Решке, Бо
 - «[Маркитантка] въ Петербургѣ … былъ данъ, на сценѣ Большого театра, въ первый разъ, 15 декабря 1855 года, въ бенефисъ М. Петипа.
   Поставленъ онъ былъ балетмейстеромъ Перро.» In 1855 two Petipas carried «М.»: Marius (then a dancer) and his wife Марія Сергѣевна
   Суровщикова-Петипа; other reviews print «М. С. Петипа» for her benefits (1859, 1860, 1865). No honorific here. Historical (pre-Yearbook);
-  left unlinked, low priority (RG: Yearbook-period people first). Mention 12826, review_1900-01_SP_ballet_p031.
+  left unlinked, low priority (RG: Yearbook-period people first). Mention 12826, review_1900-01_SP_ballet_p033.
 
 ## «Чекетти» (RGIA Д. 159 p. 111, Feb. 1895 register of the 4th issue) — Генрихъ or Жозефина? Open (RG 2026-11-24)
 
