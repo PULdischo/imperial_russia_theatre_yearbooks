@@ -41,7 +41,7 @@ this way.
 
 | Code | Rows | Meaning |
 |---|---|---|
-| **A** | 24 | Answers an open decision: supplements never scanned that HathiTrust has as their own item; issues we don't hold (1911 I, 1914 I-IV, 1915); known gaps (1900-01 pp. 176-177, 1911 II pp. 97-98 and back cover); 1898-99, whose NYPL copy lacks the prose part. |
+| **A** | 24 | Answers an open decision: supplements never scanned that HathiTrust has as their own item; issues we don't hold (1911 I, 1914 I-IV, 1915); known gaps (1900-01 pp. 176-177, 1911 II pp. 97-98 and back cover). (1898-99 closed 2026-12-11: the issue printed no prose part; lead Морозовъ 1915, to confirm on RG's copy.) |
 | **B** | 53 | Page-gap check of a scanned volume, or ballet triage of an issue we hold or have on loan (it can be scanned anyway, so HathiTrust only helps decide what to scan first). |
 | **C** | 17 | Supplement with no separate HathiTrust item: look inside the main-volume item first (the 1904-05 supplement turned out to be bound into the Michigan volume). |
 | **-** | 4 | Done (1904-05), or no HathiTrust copy (1906-07, 1907-08). |

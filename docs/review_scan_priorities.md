@@ -25,11 +25,13 @@ Season, held-by from the inventory's Main volume (Opera/Drama sections not yet i
 | 1895-96 (both), 1897-98 (both), 1904-05 (both) | Vols. 6, 8, 15 | **Princeton** |
 | 1891-92 (both) | Vol. 2 | ILL UMich |
 | 1896-97 (both) | Vol. 7 | ILL UMich |
-| 1898-99 (both) | Vol. 9 | ILL NYPL |
 | 1899-00 SP, 1900-01 SP (Opera; Moscow ones already scanned) | Vols. 10, 11 | ILL UIllinois |
 | 1905-06 SP Drama (Opera scanned 2026-12-09) | Vol. 16 | ILL Yale |
 | 1906-07, 1907-08 (both) | Vols. 17, 18 | ILL Yale |
-| 1908-09, 1909-10, 1910-11 Moscow (issue era, several issues per season) | see `yearbook-issue-structure-from-1908-09` | varies |
+| 1909-10, 1910-11 Moscow (issue era, several issues per season; 1908-09 Opera both cities scanned in 1909 III, Drama left out on purpose, RG, checked 2026-12-11) | see `yearbook-issue-structure-from-1908-09` | varies |
+
+**Closed 2026-12-11 (RG): 1898-99.** All scans for the season are done; no reviews were printed that season. Lead: П. О. Морозовъ's history of the Yearbook in the 1915 volume says the 1898-99 issue was a short one (repertoire, list of plays, staff lists) — read on HathiTrust by Claude as a finding aid, to confirm on RG's own copy.
+
 Princeton-held volumes can be checked by RG on the physical copy as well as through the Princeton scan on HathiTrust (`njp.32101060036769` is the 1903-04 volume).
 
 ## 4. Already scanned and in the database (dance words can be mined at no cost)
