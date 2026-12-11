@@ -25165,6 +25165,11 @@ neighbouring-list entries, each logged as ENTRY_ADDED/ENTRY_REMOVED). 5 readers,
   plus the extraction; patronymics/dates at the cut edge unverified. readerD also listed p. 144 as cut -- it is NOT (the
   whole page is in frame, checked by Claude 2026-11-11); its readings there (Врачебная часть, Moscow right column) still
   need checking from the existing scan.
+  **RESOLVED 2026-12-11:** RG re-shot pp. 130-135 (filed into the Supplement list files). Right columns read by Claude
+  against production: all 42 entries match except p. 134 no. 88 Ромашковъ 1-й, «Ударныя» -> «Ударные инструменты»
+  (instrument + tenure_note_text, musicians_1911-12_MSK_p003 raw JSON). Fixed on RG's go-ahead; production rebuilt,
+  diff vs backup = that one row in raw/analysis.person_entry and research.person_appearance; sqlite rebuilt locally.
+  p. 130 no. 56 «принцъ Зигфридъ» may be printed «иринцъ» (broken letter?) -- for RG's eye, stored as «принцъ».
 - **Open, for the morning:** Мяздриковъ «(по сценѣ Петровъ)» stage name (put at the start of tenure_note_text; no
   field); Обуховъ (TSS p003) rank and class split across rank_or_title/service_class (1910-11 keeps both in
   rank_or_title); a «Дежурные врачи» row (administration p002) whose family_name is the heading -- compare 1910-11;
