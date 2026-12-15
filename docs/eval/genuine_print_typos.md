@@ -1186,3 +1186,10 @@ scan (printed as transcribed) and the Repertoire read on its own page. Stored as
 
 - «Les jurons de CadiIlac, com.» (p. 10, Михайловскій, 25 Oct 1901): a capital I for the first l; 21 and 23 Oct on the same page print «Cadillac». Zoomed by Claude 2026-12-10 (docs/eval/scan_audit/1901-02_cadillac_25oct_p10.png); RG 2026-12-10: stored as printed, aliased to «Les jurons de Cadillac» for matching.
 - Season Review 1901-02, SP Russian drama, p. 71: «Поставленная въ 1-й разъ 14-го декабря 1902 года въ Александринскомъ театрѣ „Комета“» -- 1902 for 1901 (the review covers 1901-02; the Repertoire, p. 18, has «Комета» 14 Dec 1901). Zoomed by Claude 2026-12-10 (docs/eval/scan_audit/1901-02_drama_review_p71_kometa_1902.png). Review not yet transcribed; nothing stored.
+
+## Season Reviews, ballet 1909-10 and 1911-12 (found 2026-12-15 in the scan check of the new extraction; checked by Claude on the scans)
+
+- 1909-10 SP ballet (Свѣтловъ), p. 131: «danse espagnole» (Щелкунчикъ»), a closing guillemet with no opening one.
+- 1911-12 Moscow ballet (Ликіардопуло), p. 153: «Волшебное зеркало»»., the closing guillemet doubled.
+- 1911-12 Moscow ballet, p. 159: «Подводя общіе итоги сезону» (dative for genitive).
+- 1911-12 Moscow ballet, p. 160: receipts «149.973 р. 70 к.» for 1911-12 «противъ … 195.294 р. 11 к. въ 1909—10 г.г.», then «возросли за два года почти на 50%». The 1909-10 figure cannot be right as printed (the 1909-10 Moscow review itself gives «113 т. рублей»). A misprint is likely, but this has not been checked against the Repertoire.

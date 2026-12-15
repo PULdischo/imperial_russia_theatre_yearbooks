@@ -42,6 +42,13 @@ OWN_HEADING = {"Ballet": "балетъ", "Opera": "опера"}
 #: above the ballet review's own last paragraphs.
 FOREIGN_HEADING_PREFIXES = ("французскій театръ", "михайловскій театръ",
                             "спектакли французской труппы")
+#: headings that open the GERMAN-TROUPE review run on after a review's last
+#: page (RG 2026-12-15: drop it, as the French tails). Unlike the French ones
+#: this exact text is ALSO the page's running head (1911-12 SP Ballet p. 102
+#: prints «НѢМЕЦКІЕ СПЕКТАКЛИ.» at the top, above the ballet's last paragraphs,
+#: and again as the German section's title), so it counts only once a
+#: paragraph has come before it on the page.
+RUN_ON_HEADING_PREFIXES = ("нѣмецкіе спектакли",)
 
 
 def _heading_word(block: dict) -> str | None:
@@ -51,11 +58,17 @@ def _heading_word(block: dict) -> str | None:
 
 
 def section_heading_index(blocks: list[dict]) -> int | None:
-    """Index of the review's own section heading, if present."""
+    """Index of the review's own section heading, if present.
+
+    The LAST such heading on the page: a page shared with the previous review
+    can carry a section word as its running head above that review's tail
+    (1911-12 Moscow Ballet p. 150 prints «БАЛЕТЪ.» over the end of Энгель's
+    opera review, then «БАЛЕТЪ.» again as the ballet's own title)."""
+    found = None
     for i, b in enumerate(blocks):
         if _heading_word(b) in SECTION_HEADING:
-            return i
-    return None
+            found = i
+    return found
 
 
 def foreign_heading_index(blocks: list[dict], own: str | None) -> int | None:
@@ -67,6 +80,9 @@ def foreign_heading_index(blocks: list[dict], own: str | None) -> int | None:
         if t in SECTION_HEADING and t != own:
             return i
         if t and t.startswith(FOREIGN_HEADING_PREFIXES):
+            return i
+        if (t and t.startswith(RUN_ON_HEADING_PREFIXES)
+                and any(x.get("block_type") == "paragraph" for x in blocks[:i])):
             return i
     return None
 
