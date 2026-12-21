@@ -30747,3 +30747,20 @@ select count(*) from entities.person_link;   -- check_person_link_alignment.py
 ```
 Result: person_link 25,900, 0 shift; statement file reproduces. Sqlite: review_assertion 2,985, review_dance 947,
 review_dance_performer 3,202.
+
+## 2026-12-21 — role words linked as people in reviews (captions audit follow-up)
+
+Candidates: bare-linked person mentions in outputs/reviews/mentions/review_mention.csv whose surface also occurs as a role in raw spiski roles or research review statement roles (pandas over the CSVs + `SELECT DISTINCT role FROM research.review_assertion`). Result: 32 groups; 7 surfaces wrong (Графъ 28, Графа 1, Принцъ 15, Принца 4, Дезире 10, Вилли 4, Бриліантовъ 1 = 63 mentions); list in docs/eval/role_words_as_people_2026-12-21/candidates.csv.
+
+Test copy diff (outputs/rebuild_role_words_2026-12-21 vs outputs/full_run):
+```sql
+SELECT * FROM research.review_dance_performer  -- full-row compare keyed on (row 0, col 1)
+```
+Result: 63 mentions linked→unlinked, 0 added/removed; review_assertion/credit/solo 0 changed; review_dance_performer 13 rows differ only in performer_candidate_ids order.
+
+Applied 2026-12-21 (RG "Yes, apply them"). Reproduce check: match_review_mentions.py on production into scratch; review_mention.csv equal to the promoted file with `|` lists sorted (27,933 rows). Sqlite check:
+```sql
+SELECT count(*) FROM review_mention
+WHERE surface IN ('Графъ','Графа','Принцъ','Принца','Дезире','Вилли','Бриліантовъ') AND person_id IS NOT NULL;
+```
+Result: 0. Table row counts before/after: no table changes size (35 tables).

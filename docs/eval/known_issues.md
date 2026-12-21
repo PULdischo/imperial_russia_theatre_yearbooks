@@ -174,7 +174,7 @@ own entry.**
   spans and 5 doubles collapsed after a blind scan reading, 19 hidden cast statements recovered; doubles elsewhere not searched;
   «японскій танецъ (муз. соч. Конюса)», 1903-04 MSK p013: ruled Г. Э. Конюсъ 2026-12-09); «Самойловъ»,
   «Востоковъ» (1902-03 MSK p002) unlinked 2026-11-30 by ruling (RG "Unlink them"; masculine forms, only women of the names on the rosters); caption casting: the statement builder now reads «Имя—въ роли X» and «Роль (г-жа Имя)» in ballet captions
-  (2026-12-01, +206 statements; opera and 1890-91 «All» captions not read, the builder is ballet-only); «Бардье» (kept as printed) is not a mention of Ж. Барбье.
+  (2026-12-01, +206 statements; opera and 1890-91 «All» captions not read, the builder is ballet-only); «Бардье» (kept as printed) is not a mention of Ж. Барбье. Role words linked as people: 63 mentions of character names unlinked 2026-12-21 (RG "Yes, apply them"; «Графъ»/«Графа» 29 → Граффъ, «Принцъ»/«Принца» 19 → Принцъ, «Дезире» 10, «Вилли» 4 → Виль, «Бриліантовъ» 1 → Брилліантова; «Готье», «Гюго», «Антоніо» kept; `docs/eval/role_words_as_people_2026-12-21/`).
 - **Misread names and ъ/ь spellings, scan-read 2026-11-30** (`docs/eval/misread_names_2026-11-30/README.md`): 126 blind
   readings. ъ/ь: all 192 occurrences read, 191 print ъ, one genuine «Шолларь» 1905-06 SP p014 ( at least 10 rulings keyed on ь surfaces); 56 misread names with the
   roster spelling in print («Леватъ» ×6 = Легатъ, «Іѳедорова» = Ѳедорова, «Сирышинская» = Спрышинская …); «Прѣсникова» printed

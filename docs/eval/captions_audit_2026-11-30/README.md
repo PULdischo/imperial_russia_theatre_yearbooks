@@ -367,3 +367,10 @@ Applied 2026-12-10: production matched the state the copy was taken from; backup
 mention CSVs were identical; md5 22ddeb99); person_link 25,900 / 0 shift; the builder re-run on the backed-up DB reproduces
 the promoted statement file byte for byte. Sqlite rebuilt (review_assertion 2,985, review_dance 947, review_dance_performer
 3,202); not republished (Andy).
+
+## Role words linked as people (2026-12-21, RG: "Yes, start there", "Yes, apply them"): APPLIED
+
+63 bare-linked mentions of character names or titles unlinked by ruling: «Графъ»/«Графа» (29, were Граффъ),
+«Принцъ»/«Принца» (19, were Принцъ Б. В.), «Дезире» (10), «Вилли» (4, were Виль), «Бриліантовъ» (1, were Брилліантова).
+Nothing else changes. Details, evidence and the apply record: `docs/eval/role_words_as_people_2026-12-21/README.md`.
+Backup `outputs/backups/unlink_role_words_2026-12-21/`. Not republished (Andy).
