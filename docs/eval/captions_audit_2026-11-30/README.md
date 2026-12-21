@@ -411,3 +411,24 @@ builder re-run on a copy of production reproduces the statement file; sqlite reb
 Карали» (scan: one л). review_mention 27,932 → 27,934, both → Каралли, Вѣра Алексѣевна; statements, credits, solos
 unchanged; person_link 0 shift; matcher and builder re-run on a copy of production reproduce the promoted files; sqlite
 rebuilt. Backup `outputs/backups/karali_variant_2026-12-21/`. Not republished (Andy). This closes the small batch.
+
+## Lost line breaks, and the thread closed (2026-12-21, RG: "let's finish out work on the captions", "Yes, apply them"): APPLIED
+
+- 76 printed line breaks in 44 captions that the stored text had lost (one line ran into the next with no whitespace,
+  e.g. «бал. Ц. Пуни.Эсмеральда (…)»): placed by aligning each stored caption, character by character with whitespace
+  ignored, against the 2026-11-30 blind scan reading, which kept the printed lines; a break is inserted only where the
+  reading starts a new line and the stored text has no whitespace. Block field edits, letters unchanged. Spaces the
+  readers put beside dashes were left alone (printed spacing there is not certain).
+- 1901-02 MSK p. 293: the print opens with a reversed guillemet (kept, a print slip) and closes normally:
+  «»Конекъ-Горбунокъ»»; the stored closing «« was a misreading (scan and blind reading agree).
+- Effect (tested on `outputs/rebuild_caption_linebreaks_2026-12-21/`, production = tested copy, text byte-identical): no
+  table changes size; mentions, statements, dances, solos identical; 6 credit printed phrases no longer run into the next
+  line (same people and works); person_link 25,900 / 0 shift; matcher and builder re-run on a copy of production
+  reproduce the promoted files. Backup `outputs/backups/caption_linebreaks_2026-12-21/`. Sqlite rebuilt; not republished
+  (Andy).
+- «Г. Миленскій» / «Г-жа Щепкина» (1892-93 MSK p002, «Кольцо любви», феерія): Малый drama actors (body cast with
+  Яблочкина 2-я, Рыжевъ, Ермолова-Кречетова); drama rosters are out of scope, so unlinked is correct. No change.
+- «Бардье»: ruled kept as printed 2026-11-30; Ж. Барбье's credit still links. No change.
+
+**Captions thread: CLOSED** except the two rescans (1902-03 MSK p018 «Эсмеральда» plate, 1903-04 MSK p018 / p. 197),
+which wait on the books (`docs/yearbook_volume_requests.md`).

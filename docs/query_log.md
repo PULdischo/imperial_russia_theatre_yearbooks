@@ -30938,3 +30938,10 @@ Result: printed «Балетныхъ» 1909-10 49, 110,363 р. 31 к.; 1910-11 5
 
 Applied 2026-12-21 (RG "Yes, apply it"): tested DB and the changed mention files promoted (md5 f92727fa); person_link 25,900 / 0 shift; matcher and builder re-run on a scratch copy of production reproduce review_mention.csv and review_assertion.csv (candidate lists sorted). Sqlite: review_mention 27,932 -> 27,934, nothing else changes size; `SELECT count(*) FROM review_mention WHERE surface='Карали' AND person_id IS NOT NULL` = 2.
 
+## 2026-12-21 — captions: lost line breaks restored from the blind readings; last open items (RG: "let's finish out work on the captions")
+
+Stored captions (outputs/reviews/merged_full/review_block.csv, figure blocks) aligned character by character (whitespace ignored) with the 2026-11-30 blind scan readings (docs/eval/captions_audit_2026-11-30/readings/*.jsonl): 76 places in 44 captions where the reading starts a new line and the stored text has no whitespace at all. «Миленскій», «Щепкина» (1892-93 MSK p002): drama actors in the феерія «Кольцо любви» (body cast p. 006-007 with Яблочкина 2-я, Рыжевъ, Ермолова-Кречетова); `SELECT display_name FROM research.person WHERE display_name ILIKE 'Миленск%' OR display_name ILIKE 'Щепкин%'` = 0 rows (drama rosters out of scope).
+
+Test copy (outputs/rebuild_caption_linebreaks_2026-12-21) vs production, full review chain: no table changes size; mentions, statements, dances, solos identical (multiset compare); review_credit: 6 printed_phrase values lose the next line's words («бал. Ц. Пуни.Эсмеральда» -> «бал. Ц. Пуни.»), same people and works; person_link 25,900 / 0 shift.
+
+Applied 2026-12-21 (RG "Yes, apply them"): text byte-identical to the copy; DB and changed mention files promoted (md5 44910c98); person_link 25,900 / 0 shift; matcher and builder re-run on a scratch copy of production reproduce review_mention.csv and review_assertion.csv; sqlite rebuilt, no table changes size.
