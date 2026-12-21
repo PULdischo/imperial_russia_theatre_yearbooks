@@ -30848,3 +30848,15 @@ SELECT count(*) FROM review_mention
 WHERE surface IN ('Графъ','Графа','Принцъ','Принца','Дезире','Вилли','Бриліантовъ') AND person_id IS NOT NULL;
 ```
 Result: 0. Table row counts before/after: no table changes size (35 tables).
+
+## 2026-12-21 — Counts for the refreshed open-items index (known_issues.md status index)
+
+```sql
+select status, count(*) from entities.person_candidate group by 1;
+select first_attested_season, count(*) n, count(wikidata_qid) q
+from research.person where first_attested_season >= '1907-08' group by 1 order by 1;
+select count(*), count(wikidata_qid) from research.person;
+```
+
+Result (outputs/full_run, read-only): person_candidate pending 36, rejected 10. Newcomers with a QID: 1907-08 47 (9),
+1908-09 178 (4), 1909-10 55 (3), 1910-11 43 (1), 1911-12 99 (0), 1912-13 123 (0). research.person 2,834, 174 with a QID.
