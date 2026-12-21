@@ -30949,3 +30949,195 @@ Applied 2026-12-21 (RG "Yes, apply them"): text byte-identical to the copy; DB a
 ## 2026-12-21 — captions: final completeness check, and which seasons have captions (RG: "double check that everything else captions-wise is done. And what seasons does this cover?")
 
 Figure blocks with caption_text in outputs/reviews/merged_full/review_block.csv (892 of 901) compared with the 744 pages of blind readings (docs/eval/captions_audit_2026-11-30/readings). Every captioned page was read, but 1900-01 SP p025-p041 now sit two numbers higher than in the readings (pp. 176-177 inserted as p023/p024 on 2026-12-10); with that shift every one of those captions equals its reading letter for letter, and the two new leaves were scan-read on 2026-12-10. All 328 «production_wrong» verdicts in resolved.csv: letters applied in every case; 5 keep production's punctuation (Крозе; / „Эсмеральда“. / карт / „Юдиѳь“ quotes / «Звѣзды»*) because the audit corrected letters only (README §"applied set"). Punctuation-only disagreements between captions and readings, dash spacing excluded: 44 on 38 pages, never verified; scan check by Claude of two: 1897-98 SP p016 and 1893-94 SP p011 print «(«Раймонда», балетъ … )» with no bracket after the title (production «(«Раймонда»), балетъ…)», the same extra «)» in 12 captions); 1897-98 MSK p004 «Звѣзды»* is an ink speck. Sections with review pages but no captioned figures: 1904-05 SP, 1907-08 MSK (1 figure, no caption), 1908-09 SP/MSK, 1910-11 SP/MSK/opera, 1912-13 SP/MSK, 1913-14 SP; no review pages for 1898-99, 1909-10, 1911-12 in merged_full (the last two extracted, not promoted).
+
+## 2026-12-21 — Монаховъ / Фокинъ patronymic as printed, all seasons (1912-13 uncertain reading «Михаиловичъ», #166)
+
+```sql
+select p.family_name, p.first_name, p.patronymic, string_agg(distinct s.season, ', ' order by s.season), count(*)
+from raw.person_entry p join raw.source_pages s using (page_id)
+where p.family_name in ('Монаховъ','Фокинъ') and p.first_name in ('Александръ','Михаилъ') group by all;
+select patronymic, count(*) from raw.person_entry
+where patronymic in ('Михаиловичъ','Михайловичъ','Михаиловна','Михайловна') group by 1;
+```
+
+Result (outputs/full_run): Монаховъ, Александръ: Михайловичъ 15 rows 1902-03..1912-13, Михаиловичъ 1 (1912-13), null 1 (1901-02).
+Фокинъ, Михаилъ: Михайловичъ 28 rows 1898-99..1912-13, Михаиловичъ 2 (1907-08, 1912-13). Corpus: Михайловичъ 818,
+Михаиловичъ 30, Михайловна 325, Михаиловна 5.
+
+## 2026-12-21 — Фроманъ entries by season (1912-13 uncertain reading «Петрояичъ», #166)
+
+```sql
+select p.first_name, p.patronymic, s.city, string_agg(distinct s.season, ', ' order by s.season), count(*)
+from raw.person_entry p join raw.source_pages s using (page_id) where p.family_name like 'Фроман%' group by all;
+```
+
+Result (outputs/full_run): Максимиліанъ Петровичъ, Moscow, 1908-09..1911-12 (4 rows); Максимиліанъ Петрояичъ 1912-13 (1);
+Маргарита Петровна 1909-10..1912-13 (4) + Маргарита (null) 1908-09; Петръ-Іоганнъ/Іоганъ 1890-91..1905-06 (16).
+
+## 2026-12-21 — Ферстратенъ rows and person records (1912-13 uncertain reading, #166)
+
+```sql
+select s.season, p.family_name, p.first_name, p.patronymic, p.tenure_note_text
+from raw.person_entry p join raw.source_pages s using (page_id) where p.family_name ilike '%страт%' order by 1;
+select person_id, display_name, canonical_first_name, canonical_patronymic, first_attested_season, last_attested_season
+from research.person where canonical_family_name ilike '%страт%';
+```
+
+Result (outputs/full_run): 1908-09 «Пьеръ-Іоганнъ» / null; 1911-12 «Пьеръ» / «Іоганъ»; 1912-13 «Пьеръ, Іоганнъ» / null; all
+«съ 20 августа 1908 г.». Two research.person records: 7d407b96 «Ферстратенъ, Пьеръ-Іоганнъ» (1908-09 only) and 1dbdec9e
+«Ферстратенъ, Пьеръ Іоганъ» (1911-12..1912-13). No rows 1909-10 or 1910-11 under this surname.
+
+## 2026-12-21 — Михайловскій rows by season (1912-13 uncertain reading 7, TSS p004 no. 17, #166)
+
+```sql
+select s.season, s.city, p.entity_type, p.first_name, p.patronymic, p.heading_path, p.tenure_note_text
+from raw.person_entry p join raw.source_pages s using (page_id) where p.family_name = 'Михайловскій' order by 1;
+```
+
+Result (outputs/full_run): Владиміръ Александровичъ, Moscow Theatre School, every season 1890-91..1912-13 (inspector's
+assistant / senior supervisor from 1888, history teacher 1888-98 and from Feb 1909); printed «Михайловскій» in every row.
+Side finds, not chased: 1912-13 inspector row stores «(съ 1 сентября 1883 г.)» where every earlier season has 1888;
+1907-08 «Владимиръ», 1908-09 «ВладимІръ» (first-name spellings). Also Александръ Александровичъ (Moscow ballet
+1900-01..1908-09) and Иванъ Дмитріевичъ (SP orchestra 1899-00..1912-13).
+
+## 2026-12-21 — Credits on the 1912-13 SP ballet list entry 4 («Дочь Фараона», «М: Петипа»; uncertain reading 9, #166)
+
+```sql
+select pc.credit_order, pc.role_category, pc.role_text, pc.name_printed, pc.qualifier_printed, pc.person_id
+from research.production_credit pc join research.production p using (production_id)
+where p.season = '1912-13' and p.city = 'SP' and p.list_number in ('4', '4.');
+```
+
+Result (outputs/full_run): 4 credits: author «С. Жоржа»; author «М. Петипа» (e0434497); staging «Поставленъ балетмейстеромъ»
+name_printed «Петипа», qualifier_printed «М:» (same person e0434497); music «Пуни». The colon keeps «М:» out of the name.
+
+## 2026-12-21 — Тарасовъ / Черемухинъ, Moscow Theatre School 1912-13 (uncertain reading 10, #166)
+
+```sql
+select s.season, p.family_name, p.first_name, p.patronymic, p.heading_path, p.tenure_note_text
+from raw.person_entry p join raw.source_pages s using (page_id)
+where (p.family_name like 'Тарасов%' or p.family_name like 'Черемухин%')
+  and p.entity_type in ('TheaterSchoolStaff','Administrators') and s.season >= '1909-10';
+select person_id, display_name, first_attested_season, last_attested_season from research.person where canonical_family_name = 'Тарасовъ';
+select sp.* from research.service_period sp join research.person p using (person_id)
+where p.canonical_family_name in ('Тарасовъ','Черемухинъ') and (sp.end_type = 'died' or sp.start_year >= 1912 or sp.end_year >= 1912);
+```
+
+Result (outputs/full_run): Черемухинъ, Михаилъ Никифоровичъ, Moscow school Инспекторъ «съ 6 сентября 1887 г.» 1909-10..1911-12;
+in 1912-13 only as a teacher, «Оставилъ преподаваніе 1 сентября 1912 г. † 14 іюля 1913 г.». 1912-13 Инспекторъ = Тарасовъ,
+Николай Григорьевичъ, «ст. сов. (съ 2 сентября 1913 г.). † 14 іюля 1913 г.» (person 1e9b572f, 1912-13 only). research.service_period
+for him: start 1913-09-02, end 1913-07-14, end_type 'died'. Six Тарасовъ person records, incl. two more «Николай Григорьевичъ»:
+a7f1c261 (SP administration 1890-91..1892-93, died 20 Feb 1893) and 7799a37a (1904-05..1907-08).
+
+## 2026-12-21 — Do 1912-13 list print slips reach the research layer uncorrected? (role names)
+
+```sql
+select season, role_name, count(*) from research.person_performance_tally
+where role_name ilike '%нгерск%' or role_name ilike 'Нарр%' group by all order by 2;
+```
+
+Result (outputs/full_run): role_name is carried verbatim: 1912-13 «король вснгерскій, Андрей II» (1) next to «Андрей II, король
+венгерскій» 1910-11..1912-13; «Нарр'Авасъ» 1909-10..1911-12 and 1912-13 «Наррі Авасъ» (before RG's «Нарр! Авасъ» ruling).
+No research-layer correction exists for role names (pipeline/research_corrections/ has receipts_print_typos.csv for receipts only).
+research.person_appearance printed_* and credit_summary_text are verbatim by design.
+
+## 2026-12-21 — How earlier confirmed print slips appear in the research layer (precedent check)
+
+```sql
+select season, label, role_name from research.person_performance_tally
+where role_name ilike '%фся%' or label ilike '%красавмца%' or label ilike '%Флика%';
+select display_name, canonical_family_name from research.person where person_id in (
+  select person_id from research.person_appearance
+  where printed_family_name in ('Кщесинскій 2-й','Кщесинскій','Тимомировъ 1-й','Тимомировъ','Трекова 2-я','Трекова'));
+```
+
+Result (outputs/full_run): tally rows keep slips verbatim (1904-05 label «Спящая красавмца», role «фся канарескъ»; 1892-93
+«Приключевія Флика и Флока»). Misprinted surnames (Кщесинскій, Тимомировъ, Трекова) sit on person records named Кшесинскій,
+Тихоміровъ, Грекова. Curation files carrying slips: work_title_aliases.csv (56 rows mention typo/slip/misprint),
+production_creator_forms.csv (4), service_period_date_corrections.csv (2), person_start_date_slips.csv (1), plus
+receipts_print_typos.csv.
+
+## 2026-12-21 — How much do role names vary across the dancers' lists? (role matching question)
+
+```sql
+select label, role_name, season, city from research.person_performance_tally
+where tally_kind = 'role' and role_name is not null;
+```
+Folded in Python (script: scratchpad role_var.py) with `match_review_mentions.key_of` (ъ dropped, ѣ->е, і->и, ѳ->ф, final ь->ъ,
+lowercase), then punctuation stripped and words sorted; near misses = same folded work label, role keys with
+difflib ratio >= 0.85 and length within 2.
+
+Result (outputs/full_run): 12,266 role tally rows; 2,718 distinct role strings -> 2,413 after the orthography fold -> 2,304 after
+punctuation/word order. Distinct (work label, role): 3,675 as printed -> 3,148 folded -> 2,989 fold+order, under 330 folded work
+labels. 995 near-miss role pairs within the same work label (e.g. Коппелія «подруга Сванильды» 191 / «Сваннильды» 16 /
+«Сванльды» 2; Эсмеральда «Клопень/Клопенъ Трульфу» 5/5; Спящая красавица «Аврора, королевна» 6 / «королева» 7). The
+near-miss list mixes spelling variants with genuinely different roles; not reviewed.
+
+## 2026-12-21 — Do the dancers' list work titles match a work record? (role matching plan)
+
+```sql
+select p.performance_title, wl.work_id from raw.event_entry_performance p
+join entities.work_link wl on wl.raw_performance_id = p.performance_id where p.performance_title is not null;
+select canonical_title, work_id from research.work;
+select label, count(*) from research.person_performance_tally where tally_kind = 'role' group by 1;
+select count(*), count(work_id), count(distinct role_surface) from research.review_assertion;
+```
+Keyed in Python with build_entities `_match_key(_title_key(_strip_genre_suffix(t)))` (script: scratchpad label_to_work.py).
+
+Result (outputs/full_run): 378 distinct list work titles on role rows: 129 match exactly one work (10,841 role rows), 14 match
+several (857), 235 match none (579). Unmatched are mostly variant/misread spellings: «Балдерка» 45, «Копекъ-горбунокъ» 20,
+«Фіамметта» 17, «Капрязы бабочки» 15, «Шелкунчикъ» 14, «Донъ фараона» 12, «Байдерка» 11, «Валдерка» 10. Side find, not chased:
+whether «Балдерка»/«Валдерка»/«Байдерка» are printed or transcription slips (55+ rows). Review cast statements: 2,990, 2,186 with
+a work, 2,109 distinct role surfaces.
+
+## 2026-12-21 — Double-check of the role-matching plan: ids, and list titles vs works with aliases
+
+```sql
+select tally_id, appearance_id, tally_order from research.person_performance_tally where tally_kind = 'role' limit 3;
+select assertion_id from research.review_assertion limit 3;
+select count(*) from entities.work_id_crosswalk;
+select count(*) from research.person_performance_tally where tally_kind = 'role';
+```
+plus the list-title match re-run with `work_title_aliases.csv` applied (script: scratchpad label_to_work2.py).
+
+Result (outputs/full_run): tally_id = the list entry id + «__cr<order>» (e.g. balletartists_1909-10_MSK_p008__e003__cr4), and the
+entry id is the entry's position on its page, so tally_id is NOT stable under a raw edit (issue #131). assertion_id is an integer
+kept stable by build_review_assertions (same block/role/performer/grammar keeps its id; watermark). work_id = uuid5 of the
+canonical title key, reusing a predecessor's id; entities.work_id_crosswalk 900 rows. Role tally rows 12,277 (12,266 with a role
+name). With aliases: 125 titles match one work (10,644 rows), 17 match several (1,067), 236 none (566). The several-work titles
+are mostly a ballet and an opera of one name: «Донъ-Кихотъ» 448 + «Донъ-Кихотъ Ламанчскій» 208 + «Донъ Кихотъ» 44 (+3 one-offs),
+«Волшебная флейта» 125 (+6), «Млада» 54, «Фаустъ» 34 (ballet/drama/opera), «Цыганка» 15; «Времена года» 88 matches two ballets;
+«Карнавалъ» 36 two ballets + a concert.
+
+## 2026-12-21 — 1912-13 list rulings: trial build checked against production
+
+Question: do the 11 rulings (docs/eval/scan_audit/1912-13_lists_uncertain_readings_rulings.md) change only what they should?
+
+Method: outputs/rulings_1912-13_lists_2026-12-21/: control = production raw + manifest + ballet_productions_all_2026-12-10 on
+today's code; trial = the five raw edits (apply_rulings.py, each old value asserted) + the Тарасовъ row in
+service_period_date_corrections.csv. Both rebuilt from a copy of production (chain.sh), then every table compared by row count
+and order-free hash (diff_dbs.py), with the differing rows listed:
+```sql
+select count(*), sum(hash(t::varchar)) from <db>.<schema>.<table> t;   -- every table, both files
+select * from A.<s>.<t> except all select * from B.<s>.<t>;              -- each differing table, both ways
+select c.name_printed, c.qualifier_printed, count(*), min(p.season), max(p.season)
+from research.production_credit c join research.production p on p.production_id = c.production_id
+where c.person_id = 'e0434497-c14f-49dd-a670-bcbbe102a127' group by all order by 3 desc;          -- Петипа's credits, trial
+```
+
+Result: control = production, 0 of 74 tables differ. Trial vs control: 12 tables differ, row counts equal except
+research.person_death 325 -> 324 (Тарасовъ's 14 Jul 1913 death gone). Changed rows: 8 person entries (5 «Веего» tallies,
+Фроманъ «Петровичъ», Жуковъ text, «Михайловекій») in raw/analysis.person_entry and research.person_appearance; the Жуковъ
+role «Нарр! Авасъ» in raw/analysis.person_entry_credit and research.person_performance_tally; «Дочь Фараона» SP #4 in
+raw.production_entry, research.production, and the credit now «М. Петипа», qualifier null (was «Петипа» + «М:»), as in his
+28 other «М. Петипа» credits; Тарасовъ's service period keeps its printed end text, end date/type null, with the correction note.
+No person_id changed (Михайловекій stays c7aa9d5f); research.person unchanged; person_link alignment 0 shift blocks.
+
+## 2026-12-21 — 1912-13 list rulings promoted to production (RG "Promote them")
+
+outputs/rulings_1912-13_lists_2026-12-21/promote.sh: production md5 44910c98 guarded; backups in
+outputs/backups/rulings_1912-13_lists_2026-12-21 (duckdb, sqlite, 8 raw JSON, 2 parsed CSVs, ballet-list files); the same edits
+applied to outputs/full_run/raw (byte-identical to the trial raw afterwards), full_run/parsed person_entry*.csv from the trial,
+ballet_productions_all_2026-12-10/production_entry.csv, ballet_productions_1912-13/raw_verified and parsed_verified; trial
+DB swapped in. Check: diff_dbs.py trial vs production 0 of 74 tables differ; production md5 810ba951; no .wal. sqlite rebuilt
+locally (person_death 324; Жуковъ «Нарр! Авасъ»; Тарасовъ end date/type empty), NOT republished (Andy).

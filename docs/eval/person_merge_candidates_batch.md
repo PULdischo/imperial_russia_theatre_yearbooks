@@ -377,3 +377,19 @@ a0e9491a (TSS «Врачъ при Училищѣ» 1908-09..1911-12, Брунн�
 (administration_1912-13_p002__e006 «Брунеръ», theaterschoolstaff_1912-13_p000__e009 «Бруннеръ»). Same first name,
 patronymic and posts every year. Its display name is a 1-1 tie between the two spellings, so it can come out either way on a
 rebuild (the trial build said Бруннеръ, production says Брунеръ). person_candidate has the 1912-13 pair as pending.
+
+## Added 2026-12-21: Ферстратенъ, Пьеръ-Іоганнъ -- two person records (Moscow orchestra), for RG, NOT applied
+
+Moscow «Оркестръ оперы и балета», «съ 20 августа 1908 г.» every year. 7d407b96 «Ферстратенъ, Пьеръ-Іоганнъ» (1908-09 only,
+first name «Пьеръ-Іоганнъ») and 1dbdec9e «Ферстратенъ, Пьеръ Іоганъ» (1911-12..1912-13; 1911-12 stored «Пьеръ» / patronymic
+«Іоганъ», 1912-13 «Пьеръ, Іоганнъ» / none). RG 2026-12-21 (1912-13 uncertain reading 6): «Іоганнъ» is a second given name,
+both names stay in the first name; so the 1911-12 row's patronymic «Іоганъ» is also a field-split question (raw keeps the
+print's «Іоганъ» spelling either way). Same surname, post and start date: one man. Side find, not chased: no rows under this
+surname in 1909-10 or 1910-11.
+
+## Added 2026-12-21: Тарасовъ, Николай Григорьевичъ -- 1904-05..1907-08 and 1912-13 (Moscow school inspector), for RG, NOT applied
+
+7799a37a (1904-05..1907-08) and 1e9b572f (1912-13 only, Moscow Theatre School Инспекторъ «ст. сов. (съ 2 сентября 1913 г.)»).
+Not checked on the scans yet: compare posts, rank and dates before asking. Not a candidate: a7f1c261, the SP administration
+clerk of the same name who died 20 Feb 1893 (1892-93 obituary). Found while ruling the 1912-13 «†» line (RG 2026-12-21: the
+«† 14 іюля 1913 г.» under Тарасовъ is Черемухинъ's death).

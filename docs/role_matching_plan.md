@@ -1,0 +1,133 @@
+# Matching roles across the database — plan (DRAFT for RG, 2026-12-21; revised same day: lighter entities layering; double-checked same day, corrections marked "Corrected 2026-12-21")
+
+Nothing here is built. This is a proposal to read, change or reject. Counts are from `outputs/full_run`, queried
+2026-12-21 (`docs/query_log.md`, three entries that day: role variation, list titles vs works, and the precedent check).
+
+## Why
+
+A role ("part") is not a unit in the database. Each printing keeps its role as text, so the database cannot answer
+"who danced Мирта, 1890–1913?" or "how often was Сванильда's friend danced?" without a person collecting spellings by
+hand. Print slips in role names (RG 2026-12-21: «вснгерскій», «Нарр! Авасъ»; earlier «фся канарескъ») can only be
+corrected in the research layer once roles exist there.
+
+## Rules this plan keeps
+
+- **Raw stays as printed.** No role text is changed in raw or analysis; corrections live only in the research layer
+  (the «q» marker ruling; `genuine_print_typos.md`).
+- **Connect without equating.** A role record groups printings; every printing keeps its own text, and every grouping is
+  recorded in a file where it can be revised (identity decisions are revisable).
+- **A role belongs to one work.** «принцъ» in «Лебединое озеро» and «принцъ» in «Спящая красавица» are different roles.
+  Roles in excerpts follow the work's excerpt link; no role crosses works by name alone.
+- **Never assume spelling consistency, never infer a norm.** A role's display name is its most common printing (as for
+  works and people), not a modernised or "correct" form.
+- **RG rules the doubtful cases one at a time, with the scan.** Automatic steps only fold what the corpus already folds
+  for names and titles.
+
+## Layering (revised 2026-12-21, RG: "revise the plan with the lighter version")
+
+Roles follow the people/works pattern — working state in `entities` (pipeline-internal, not published), a simplified
+table with the ids baked in in `research` — in a lighter form:
+
+| Layer | People (today) | Works (today) | Roles (planned) |
+|---|---|---|---|
+| Working record | `entities.person` | `entities.work` | `entities.role` (role_id, work_id, display_name, first/last season) |
+| Link from each printing | `entities.person_link` (keyed by position in the page's entries — the issue #131 trap) | `entities.work_link` (raw_performance_id) | `entities.role_link`, one row per **distinct printed form** (work_id, printed role, folded key → role_id), keyed on text, not on rows. Every tally row and review statement finds its role by joining on its own work and text in each build. Nothing role-related is stored against a row id |
+| Doubtful cases | `entities.person_candidate` (pending / rejected) | title aliases ruled by RG | `entities.role_candidate` (pair, work, counts, seasons, status pending / accepted / rejected), so a pair ruled "different parts" is not proposed again on the next rebuild |
+| Record of rulings | `entities.person_merge_log` + merge scripts | `work_title_aliases.csv` | `pipeline/entity_curation/role_aliases.csv` only — no separate merge-log table; each row carries the date, basis and RG's words |
+| Published | `research.person` | `research.work` | `research.role`, plus `work_id` and `role_id` on `research.person_performance_tally` (and later the review tables) |
+
+**Corrected 2026-12-21: no row ids.** The first revision keyed `role_link` on `tally_id`. That is the issue #131 trap
+again: `tally_id` is the list entry's id plus the credit's order (`balletartists_1909-10_MSK_p008__e003__cr4`), and the
+entry id is the entry's position on its page, so a raw edit that inserts or removes an entry renumbers every later tally
+on the page. (`review_assertion.assertion_id` is kept stable on purpose, but keying on text makes that unnecessary too.)
+Everything that has to survive a rebuild — the rulings in `role_aliases.csv`, the status of each proposal in
+`entities.role_candidate`, and the role ids — is keyed on the work and the printed or folded role text.
+
+**Stable ids.** `role_id` is derived from the work_id and the role group's folded key (a uuid5, as `work_id` is derived from
+the canonical title key). If a merge, a work's own id change (`entities.work_id_crosswalk`) or a change of display form
+would change a role id, the old id goes to an append-only `entities.role_id_crosswalk`, as works do, so a cited role id can
+still be followed.
+
+**Its own script.** Built by a new `pipeline/build_roles.py`, run after `build_entities.py` and before
+`build_research_model.py` (which then copies the finished role ids into `research`). Kept out of `build_entities.py`, which
+parallel sessions edit often. Additive and safe to re-run, like the other entity stages.
+
+## Where things stand
+
+| Source | Rows with a role | Work known? |
+|---|---|---|
+| Dancers' lists (`research.person_performance_tally`, `tally_kind='role'`) | 12,277 (12,266 with a role name) | No work_id. With today's title rules and `work_title_aliases.csv` (corrected 2026-12-21; the first count left the aliases out), the printed title matches exactly one work for 10,644 rows, several works for 1,067, none for 566 |
+| Review cast statements (`research.review_assertion`) | 2,990 | work_id on 2,186 |
+| Review mentions (`research.review_mention.role_name`) | not counted yet | work_id where linked |
+
+Spelling variation in the lists: 2,718 distinct role strings; 2,413 after the orthography fold the review matcher already
+uses (`key_of`: ъ dropped, ѣ→е, і→и, ѳ→ф, final ь→ъ, lower case); 2,304 when punctuation and word order are also ignored
+(«король венгерскій, Андрей II» = «Андрей II, король венгерскій»). Within the same work, 995 pairs of roles still differ by a
+letter or two: real variants («подруга Сванильды» 191 / «Сваннильды» 16 / «Сванльды» 2) mixed with genuinely different
+parts.
+
+## Stages
+
+Each stage ends with a short report and RG's go-ahead before the next. Stages 1–2 change nothing in production.
+
+### 1. Link each list title to its work (no rulings expected for most)
+Reuse the work-title rules (`build_entities._match_key`, `work_title_aliases.csv`). The 236 titles that match nothing are
+mostly variant or misread spellings («Копекъ-горбунокъ», «Шелкунчикъ», «Донъ фараона»): propose aliases in batches, each
+checked against the scan where the spelling is unusual; RG rules the doubtful ones.
+**Corrected 2026-12-21:** the 17 titles that match several works (1,067 rows) cannot be settled by "ballet lists name
+ballets" — the dancers' lists also name operas and dramas with dances. Most are a ballet and an opera of one name:
+«Донъ-Кихотъ» in four spellings (≈700 rows), «Волшебная флейта» (131), «Млада» (54), «Фаустъ» (34: ballet, drama, opera),
+«Цыганка» (15); «Времена года» (88) and «Карнавалъ» (36) each match two ballets (and «Карнавалъ» a concert). Settle each by
+season and city: which of the same-named works the Repertoire shows that season in that city, and whether the role belongs
+to it (the opera «Фаустъ»'s Walpurgis-night dances vs the ballet). Where both were given, RG rules.
+**Check first:** «Балдерка» (45 rows), «Валдерка» (10), «Байдерка» (11) for «Баядерка» — printed slips or transcription
+slips? A scan check before any alias, because a transcription slip is fixed in raw, not aliased.
+
+### 2. Fold automatically and propose groups (Claude, no production change)
+Built as `pipeline/build_roles.py` run on a copy of production, filling `entities.role`, `entities.role_link` and
+`entities.role_candidate`.
+**Corrected 2026-12-21:** only the orthography fold and punctuation are applied automatically. Word order goes to the
+proposals, because reordered words can be a different part («королева-мать» is not «мать королевы»).
+Within each work: group role printings whose folded key (orthography + punctuation) is identical — these are
+the same text and need no ruling. Then list near-spellings (the 995 pairs) as proposed merges, each with counts, seasons and
+cities, sorted largest first. Output a worksheet in `docs/eval/role_matching/`.
+
+### 3. RG rules the proposed groups
+One at a time where the evidence is mixed; in batches where it is plain (a single-letter variant of a name used every
+season). Typical calls: spelling variant vs different part («Аврора, королевна» / «Аврора, королева»); a role printed with
+and without its descriptor («Мирта» / «Мирта, повелительница виллисъ»); print slips («вснгерскій»). Rulings go into a new
+curation file, `pipeline/entity_curation/role_aliases.csv` (work, printed role → role group, basis, RG's words, date). The
+build fails if a row stops matching. Proposals and their status live in `entities.role_candidate`; a pair RG rules
+"different parts" is marked rejected there and in `role_aliases.csv`, and is not proposed again.
+
+### 4. Build `research.role` and link the lists
+`build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
+`research.role` (role_id, work_id, display_name = most common printing, printings, first/last season) and adds `work_id` and
+`role_id` to `person_performance_tally`; its printed `label` and `role_name` stay as they are. Trial build on a copy, diff
+against production, RG's OK to promote. `docs/schema.md` and `docs/pipeline.md` get the new tables and the run order.
+
+### 5. Link the reviews (separate go-ahead)
+Reviews inflect roles («въ роли Одетты», «Мирту»), so matching needs a stem rule on top of the aliases, limited to the
+work the statement is about; a review role that names no work stays unlinked. Measure on the gold review pages first.
+`entities.role_link` gains the review's printed forms (work, inflected role → role_id), keyed on text like the list forms
+(corrected 2026-12-21: not on `assertion_id`); `review_assertion` and `review_mention` gain `role_id` in research. This also gives the review matcher a recorded role list instead of its private fold.
+
+## What RG decides along the way
+
+1. ~~Whether roles should be an entity~~ — RG 2026-12-21: yes, "so that we can track roles across years as different dancers perform them"; a role sits under its work (agreed). Still open: when to start, and whether reviews (stage 5) are in scope.
+2. Stage 1: aliases for list titles that are doubtful.
+3. Stage 3: the role groups that are not plain spelling folds.
+4. Display names where two printings tie (as for people: leave to the display-name audit, or decide per role).
+5. Promotion of each build.
+
+## Cost and risk
+
+No paid model calls: everything is SQL, Python and scan reading. The risk is false merges of different parts with similar
+names; the guard is the per-work rule, the near-spelling list being a proposal only, and every merge being a revisable row.
+`entities` gains three tables (not published); `research` gains one table and two columns; nothing existing is renamed or
+removed. One more step in the rebuild order (`build_roles.py`), to be added to CLAUDE.md's pipeline list when built.
+
+## Not in this plan
+
+Matching characters across different works (e.g. the same fairy-tale figure in two ballets), roles in opera/drama casts,
+and the old casts quoted in reviews (unlinked by RG's rule).

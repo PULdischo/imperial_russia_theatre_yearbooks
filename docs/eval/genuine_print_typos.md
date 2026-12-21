@@ -1198,3 +1198,20 @@ scan (printed as transcribed) and the Repertoire read on its own page. Stored as
 
 - p. 133 (`review_1905-06_SP_ballet_p007`), «Талисманъ» divertissement, item 6): «Pierres prècieuses» with a grave
   accent for précieuses. Our transcription had normalised it to «précieuses»; restored as printed 2026-12-21.
+
+## 1912-13 lists, the 11 uncertain readings ruled by RG 2026-12-21 (zoomed by Claude; rulings in docs/eval/scan_audit/1912-13_lists_uncertain_readings_rulings.md)
+
+- BalletArtists, five tally lines print «Веего» for «Всего»: SP Люкомъ, Литавкинъ, Храписъ; Moscow Николаева 1-я,
+  Сидорова. Stored as printed (they had been read as «Всего»).
+- BalletArtists Moscow, Фроманъ: «Петрояичъ», a turned «в» (it reads as «я» upside down). RG: store «Петровичъ».
+- BalletArtists Moscow, Чудиновъ 1-й: «вснгерскій» for «венгерскій». Stored as printed.
+- BalletArtists Moscow, Жуковъ: «Нарр! Авасъ» (Саламбо), an exclamation mark for the «і» of «Наррі». Stored as printed (had
+  been read as «Наррі»).
+- TheaterSchoolStaff, Moscow teacher Михайловскій (p004, no. 17): «Михайловекій», «е» for «с». RG: stored as printed, a typo;
+  he stays one person.
+- TheaterSchoolStaff, Moscow inspector Тарасовъ: the «† 14 іюля 1913 г.» line belongs to Черемухинъ, the old inspector
+  (same date under his own teacher entry); it was left standing when Тарасовъ («съ 2 сентября 1913 г.») replaced him. Raw
+  keeps the print; research gives Тарасовъ no end and no death (service_period_date_corrections.csv).
+- Ballet productions list SP #4: «М: Петипа», a colon for the stop. RG: store «М. Петипа».
+- BalletArtists SP 1911-12, p. 130, Тихоміровъ 1-й: the «п» of «принцъ Зигфридъ» is set upside down (RG spotted it; Claude
+  turned the glyph 180° to confirm). Stored «принцъ».
