@@ -30764,3 +30764,87 @@ SELECT count(*) FROM review_mention
 WHERE surface IN ('Графъ','Графа','Принцъ','Принца','Дезире','Вилли','Бриліантовъ') AND person_id IS NOT NULL;
 ```
 Result: 0. Table row counts before/after: no table changes size (35 tables).
+## 2026-12-21 — 1911-12 ledger rows 1911-12-13 (SP list dates) and 1911-12-06 (Moscow 53) against the new ballet reviews
+
+Mariinsky events on the disputed dates:
+```sql
+SELECT e.city, t.canonical_name AS theater, e.date, e.time_of_day, e.event_status, e.receipts_verbatim, e.companies,
+       string_agg(p.verbatim_title || coalesce(' ['||p.company||']',''), ' | ' ORDER BY p.performance_order) AS works, e.page_id
+FROM research.event e JOIN research.theater t USING (theater_id)
+LEFT JOIN research.performance p USING (event_id)
+WHERE e.season='1911-12' AND e.city='SP' AND t.canonical_name LIKE 'Маріинск%'
+  AND e.date IN ('1911-12-26','1911-12-27','1911-12-28','1911-12-29','1912-01-01','1912-01-28','1912-02-19','1912-02-02','1912-02-03','1912-02-04','1912-02-05','1911-12-11','1911-11-14','1911-12-06')
+GROUP BY ALL ORDER BY e.date, e.time_of_day;
+```
+Result: 26/27/28/29 Dec opera only (Золото Рейна 3592.50, Дубровскій 4251.40, Жизнь за Царя 2622.78, Лакмэ 4361.90), no session label; 1 Jan no_performance; 28 Jan Маскарадъ-монстръ | Каскадъ-веселья, no receipts; 19 Feb Валкирія 2661.78, no session label; 2-5 Feb matinée ballets as the review lists them; 11 Dec benefit Привалъ | Фея куколъ | Шопеніана 12206.53 (review: «около 12 тысячъ»).
+
+SP ballet works, Repertoire dates:
+```sql
+SELECT p.verbatim_title, count(DISTINCT e.event_id) AS n,
+       string_agg(DISTINCT e.date || CASE WHEN e.time_of_day='morning' THEN ' утро' ELSE '' END, ', ' ORDER BY e.date || CASE WHEN e.time_of_day='morning' THEN ' утро' ELSE '' END) AS dates
+FROM research.event e JOIN research.theater t USING (theater_id) JOIN research.performance p USING (event_id)
+WHERE e.season='1911-12' AND e.city='SP' AND p.company='St. Petersburg ballet'
+GROUP BY 1 ORDER BY 1;
+```
+Result: Талисманъ 3 (8, 13 Jan, 5 Feb), Эсмеральда 3, Шопеніана 4, Карнавалъ 2 and Эвника 2 (7, 11 Mar), Лебединое озеро 3 (+ an excerpt 25 Apr), Щелкунчикъ 4, Привалъ 3, Спящая 4, Испытаніе Дамиса 3 (no matinée).
+
+```sql
+SELECT t.canonical_name, count(DISTINCT e.event_id) AS ballet_events,
+       count(DISTINCT e.event_id) FILTER (WHERE e.time_of_day='morning') AS morning
+FROM research.event e JOIN research.theater t USING (theater_id) JOIN research.performance p USING (event_id)
+WHERE e.season='1911-12' AND e.city='SP' AND p.company='St. Petersburg ballet' GROUP BY 1;
+```
+Result: Маріинскій 42 ballet events, 5 of them matinées. (Review p. 100: 45, 5 matinées.)
+
+Ballet-list dates with no Repertoire event:
+```sql
+SELECT pr.list_title, pr.printed_total, pr.n_dates, d.date, d.day_printed, d.month_printed, d.event_id IS NOT NULL AS matched, d.note
+FROM research.production pr JOIN research.production_date d USING (production_id)
+WHERE pr.season='1911-12' AND pr.city='SP' AND d.event_id IS NULL
+ORDER BY d.date;
+```
+Result: 12 rows: Пробужденіе Флоры 2, 5 Dec (list misprint, ledger); Привалъ + Щелкунчикъ 26 and 29 Dec; Спящая 27 Dec; Лебединое 28 Dec; Талисманъ 1 Jan; Карнавалъ + Шопеніана + Эвника 19 Feb.
+
+```sql
+SELECT pr.list_title, pr.printed_total, pr.n_dates FROM research.production pr
+WHERE pr.season='1911-12' AND pr.city='SP' ORDER BY pr.list_number;
+```
+Result: printed list totals, e.g. Талисманъ 4, Эсмеральда 3, Шопеніана 5, Карнавалъ 3, Эвника 3, Лебединое 5, Щелкунчикъ 6, Привалъ 5, Спящая 5.
+
+Moscow ballet events in mixed bills or with no receipts:
+```sql
+SELECT e.date, e.time_of_day, e.receipts_verbatim, e.is_charity, e.is_free, e.n_works,
+       string_agg(p.verbatim_title || ' [' || coalesce(p.company,'') || ']', ' | ' ORDER BY p.performance_order) AS works
+FROM research.event e JOIN research.theater t USING (theater_id) JOIN research.performance p USING (event_id)
+WHERE e.season='1911-12' AND e.city='Moscow' AND t.canonical_name='Большой'
+  AND e.event_id IN (SELECT event_id FROM research.performance WHERE company='Moscow ballet')
+GROUP BY ALL HAVING count(*) FILTER (WHERE p.company<>'Moscow ballet' OR p.company IS NULL) > 0
+   OR bool_or(e.receipts_verbatim IS NULL)
+ORDER BY e.date;
+```
+Result: 7 rows: 28 Sep (Риголетто + Конекъ act 5, charity), 14 Nov and 6 Dec free matinées, 10 Dec (concert + Спящая act 3, charity), 28 Dec (Травіата + Фея куколъ, charity), 20 Jan (opera acts + Конекъ act 5, 3888.10), 27 Mar (Корсаръ, charity).
+
+```sql
+SELECT count(DISTINCT e.event_id) FROM research.event e JOIN research.theater t USING (theater_id) JOIN research.performance p USING (event_id)
+WHERE e.season='1911-12' AND e.city='Moscow' AND t.canonical_name='Большой' AND p.company='Moscow ballet';
+```
+Result: 57 Большой events with Moscow ballet (review p. 158: 53 full + 4 partial = 57).
+
+Also read (no new query): docs/eval/scan_audit/1911-12_scan_reads.csv, Маріинскій 2661 р. 78 к. on 20 Nov, 15 Jan, 29 Jan, 5 Feb (all labelled matinées) and 19 Feb (no label); 2622 р. 78 к. on 28 Dec (no label).
+
+## 2026-12-21 — 1911-12 Moscow ballet: Repertoire counts per ballet v. the review's list (p. 158-159)
+```sql
+SELECT p.verbatim_title, count(DISTINCT e.event_id) AS n,
+       string_agg(DISTINCT strftime(CAST(e.date AS DATE), '%d.%m') || CASE WHEN e.time_of_day='morning' THEN 'у' ELSE '' END, ', ') AS dates
+FROM research.event e JOIN research.theater t USING (theater_id) JOIN research.performance p USING (event_id)
+WHERE e.season='1911-12' AND e.city='Moscow' AND t.canonical_name='Большой' AND p.company='Moscow ballet'
+GROUP BY 1 ORDER BY n DESC, 1;
+```
+Result: every count equals the review's: Корсаръ 16, Конекъ 5+3=8, Саламбо 5, Спящая 5, Волшебное зеркало 4, Жизель 3+1=4, Дивертиссементъ (Etudes) 3, Донъ-Кихотъ 2, Золотая рыбка 2, Коппелія 2, Баядерка 2, Фея куколъ 2 (28 Dec, 2 Feb matinée), Лебединое 1, Дочь фараона 1, Аленькій цвѣточекъ 1; acts: Конекъ act 5 x2 (28 Sep, 20 Jan), Спящая act 3 x1 (10 Dec). So 57 events = 54 with a whole ballet + 3 with one act; review and p. 56 say 53 full + 4 partial.
+
+Applied 2026-12-21 (RG "Yes, apply them"). Reproduce check: match_review_mentions.py on production into scratch; review_mention.csv equal to the promoted file with `|` lists sorted (27,933 rows). Sqlite check:
+```sql
+SELECT count(*) FROM review_mention
+WHERE surface IN ('Графъ','Графа','Принцъ','Принца','Дезире','Вилли','Бриліантовъ') AND person_id IS NOT NULL;
+```
+Result: 0. Table row counts before/after: no table changes size (35 tables).
