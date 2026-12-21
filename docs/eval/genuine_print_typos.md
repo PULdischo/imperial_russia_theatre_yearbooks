@@ -1192,7 +1192,7 @@ scan (printed as transcribed) and the Repertoire read on its own page. Stored as
 - 1909-10 SP ballet (Свѣтловъ), p. 131: «danse espagnole» (Щелкунчикъ»), a closing guillemet with no opening one.
 - 1911-12 Moscow ballet (Ликіардопуло), p. 153: «Волшебное зеркало»»., the closing guillemet doubled.
 - 1911-12 Moscow ballet, p. 159: «Подводя общіе итоги сезону» (dative for genitive).
-- 1911-12 Moscow ballet, p. 160: receipts «149.973 р. 70 к.» for 1911-12 «противъ … 195.294 р. 11 к. въ 1909—10 г.г.», then «возросли за два года почти на 50%». The 1909-10 figure cannot be right as printed (the 1909-10 Moscow review itself gives «113 т. рублей»). A misprint is likely, but this has not been checked against the Repertoire.
+- 1911-12 Moscow ballet, p. 160: receipts «149.973 р. 70 к.» for 1911-12 «противъ … 195.294 р. 11 к. въ 1909—10 г.г.», then «возросли за два года почти на 50%». Almost certainly «195» for «105» (checked against the database 2026-12-21, docs/query_log.md): the review's net figures (without the advance-sale surcharge) are 95.6% (1911-12) and 95.4% (1910-11) of the printed season totals, which equal the Repertoire to the kopeck (1909-10 110,363 р. 31 к.); 105.294 р. 11 к. would be 95.4% for 1909-10 and makes the «почти на 50%» rise +42%. Stored as printed.
 
 ## Season Review 1905-06, SP ballet (found 2026-12-21 in the small caption batch; checked by Claude on the scan, zoomed)
 

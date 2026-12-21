@@ -30911,3 +30911,30 @@ Result: «Каралли» 28 mentions 1906-07..1912-13; 1905-06 Moscow Graduate
 Test copy (outputs/rebuild_karali_2026-12-21; variant row in docs/eval/review_person_variants.csv + exclude row in docs/eval/review_assertion_overrides.csv) vs production: review_mention 27,932 -> 27,934, +«Карали» 1905-06 MSK p002 (p. 211 caption) and +«Карали» 1912-13 SP p001 (p. 141: «балерины Московскаго балета г-жи Карали», scan read by Claude, one л), both -> Каралли, Вѣра Алексѣевна; review_assertion unchanged (the caption's «Дочь Фараона — г-жа Карали» excluded); credits, solos unchanged; person_link 25,900 / 0 shift.
 
 Applied 2026-12-21 (RG "Yes, apply it"): tested DB and the changed mention files promoted (md5 f92727fa); person_link 25,900 / 0 shift; matcher and builder re-run on a scratch copy of production reproduce review_mention.csv and review_assertion.csv (candidate lists sorted). Sqlite: review_mention 27,932 -> 27,934, nothing else changes size; `SELECT count(*) FROM review_mention WHERE surface='Карали' AND person_id IS NOT NULL` = 2.
+## 2026-12-21 — p. 160 lead: Moscow ballet receipts 1909-10..1911-12, Repertoire v. printed totals v. the 1911-12 Moscow review
+```sql
+WITH ev AS (
+  SELECT e.event_id, e.season, e.receipts_total_kopecks AS k,
+         bool_and(p.company = 'Moscow ballet' OR p.is_ceremonial) AS ballet_only
+  FROM research.event e JOIN research.theater t USING (theater_id) JOIN research.performance p USING (event_id)
+  WHERE e.city='Moscow' AND t.canonical_name='Большой' AND e.season IN ('1909-10','1910-11','1911-12')
+    AND e.event_id IN (SELECT event_id FROM research.performance WHERE company='Moscow ballet')
+  GROUP BY 1,2,3)
+SELECT season, count(*) AS events, count(k) AS with_receipts,
+       round(sum(k)/100.0, 2) AS rub_all_with_ballet,
+       round(sum(k) FILTER (WHERE ballet_only)/100.0, 2) AS rub_ballet_only,
+       count(*) FILTER (WHERE ballet_only) AS ballet_only_events
+FROM ev GROUP BY 1 ORDER BY 1;
+```
+Result: ballet-only events (all works Moscow ballet or ceremonial): 1909-10 49 events, 110,363.31; 1910-11 52, 126,983.90; 1911-12 54, 156,853.75. All events with any ballet: 120,336.46 / 126,983.90 / 160,741.85.
+
+```sql
+SELECT season, category_verbatim, venue_verbatim, count, receipts_verbatim
+FROM research.season_stat_line
+WHERE city='Moscow' AND season IN ('1909-10','1910-11','1911-12') AND lower(category_verbatim) LIKE '%балет%'
+ORDER BY season, line_no;
+```
+Result: printed «Балетныхъ» 1909-10 49, 110,363 р. 31 к.; 1910-11 51, 126,983 р. 90 к.; 1911-12 53, 156,853 р. 75 к. (= the ballet-only Repertoire sums to the kopeck). Review p. 160 («не считая приплаты за предв. продажу»): 149,973.70 (1911-12) and 121,088.98 (1910-11) are 95.6% and 95.4% of the printed totals; its 1909-10 «195.294 р. 11 к.» is 177%, while 105,294.11 would be 95.4% and gives the «почти на 50%» rise as +42%. Likely misprint 195 for 105.
+
+Applied 2026-12-21 (RG "Yes, apply it"): tested DB and the changed mention files promoted (md5 f92727fa); person_link 25,900 / 0 shift; matcher and builder re-run on a scratch copy of production reproduce review_mention.csv and review_assertion.csv (candidate lists sorted). Sqlite: review_mention 27,932 -> 27,934, nothing else changes size; `SELECT count(*) FROM review_mention WHERE surface='Карали' AND person_id IS NOT NULL` = 2.
+
