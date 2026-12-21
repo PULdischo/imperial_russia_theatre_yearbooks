@@ -432,3 +432,39 @@ rebuilt. Backup `outputs/backups/karali_variant_2026-12-21/`. Not republished (A
 
 **Captions thread: CLOSED** except the two rescans (1902-03 MSK p018 «Эсмеральда» plate, 1903-04 MSK p018 / p. 197),
 which wait on the books (`docs/yearbook_volume_requests.md`).
+
+## PAUSED 2026-12-21 (RG: "pause caption work here … once we're done with processing all the season reviews, we'll return to finish up work on the captions")
+
+Final check (checked by Claude, query in docs/query_log.md 2026-12-21): all 892 captions now in the review text were read
+on the scans; every 1900-01 SP caption from p025 on matches its reading once the 12-10 renumbering (+2) is allowed for;
+all 328 «production wrong» verdicts have their letters applied.
+
+### Sections with review text but no captions (nothing to do)
+
+1904-05 SP ballet (no figures); 1907-08 Moscow ballet (one figure, no caption); 1908-09 SP + Moscow ballet; 1910-11 SP
+ballet, Moscow ballet, SP opera; 1912-13 SP + Moscow ballet; 1913-14 SP ballet. No review at all in the Yearbook for
+1898-99 (truncated issue, no prose).
+
+### Scanned reviews NOT yet processed (captions unchecked; files in pdf/Reviews_Season/)
+
+| season | not in the review text yet |
+|---|---|
+| 1900-01 | Opera SP |
+| 1901-02 | Drama SP, Opera Moscow, Opera SP |
+| 1903-04 | Drama SP (p. 65 only), Opera Moscow, Opera SP |
+| 1905-06 | Opera Moscow, Opera SP |
+| 1908-09 | Opera Moscow, Opera SP, Music SP (autumn 1909) |
+| 1909-10 | Ballet Moscow, Ballet SP (both extracted 2026-12-15, not promoted), Opera Moscow, Opera SP, Opera SP (autumn 1910), Music Moscow |
+| 1911-12 | Ballet Moscow, Ballet SP (both extracted 2026-12-15, not promoted), Opera Moscow, Opera Moscow (premieres), Opera SP |
+| 1912-13 | Opera Moscow, Opera Moscow (novelties), Opera SP |
+| 1913-14 | Opera Moscow, Opera SP |
+
+### To do when caption work resumes
+
+1. Read every caption in the newly processed reviews blind on the scans, the same method as 2026-11-30 (READER_INSTRUCTIONS.md),
+   and apply letter fixes, lost line breaks and caption readers as before.
+2. **Punctuation pass** (never done; the audit corrected letters only): 44 punctuation-only disagreements with the blind
+   readings on 38 pages, dash spacing excluded. Known real ones: an extra «)» after the title in 12 captions («(«Раймонда»),
+   балетъ … )» where the print has «(«Раймонда», балетъ … )»); «Крозе;» (print «,»), «„Эсмеральда“.» (print «,»), «карт»
+   (print «карт.»), «Звѣзды»* (an ink speck, no asterisk), «„Юдиѳь“» quote marks (readers saw «»).
+3. Rescans: 1902-03 MSK p018 «Эсмеральда» plate; 1903-04 MSK p018 (p. 197).
