@@ -30860,3 +30860,15 @@ select count(*), count(wikidata_qid) from research.person;
 
 Result (outputs/full_run, read-only): person_candidate pending 36, rejected 10. Newcomers with a QID: 1907-08 47 (9),
 1908-09 178 (4), 1909-10 55 (3), 1910-11 43 (1), 1911-12 99 (0), 1912-13 123 (0). research.person 2,834, 174 with a QID.
+
+## 2026-12-21 — Last season with Repertoire tables and staff lists in the database
+
+```sql
+select max(season), min(season), count(distinct season) from raw.event_entry;
+select max(s.season), min(s.season), count(distinct s.season)
+from raw.person_entry p join raw.source_pages s using (page_id);
+```
+
+Result (outputs/full_run, read-only): Repertoire 1890-91..1912-13, 23 seasons; staff lists 1890-91..1912-13, 23 seasons.
+
+Applied 2026-12-21 (RG "Yes, apply them"). Reproduce checks on production: match_review_mentions.py and build_review_assertions.py into scratch; both files equal the promoted ones with `|` lists sorted (the builder run wrote into the production DB, so the tested DB was copied back: md5 f4efd227). Sqlite row counts before/after: review_assertion 2,985 -> 2,988, review_mention 27,933 -> 27,932, nothing else changes size (35 tables).
