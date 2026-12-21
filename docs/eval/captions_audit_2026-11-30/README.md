@@ -404,6 +404,10 @@ the build). +3565 Эсмеральда — Ѳедорова 2-я, Софія В�
 builder re-run on a copy of production reproduces the statement file; sqlite rebuilt (review_assertion 2,990). Backup
 `outputs/backups/caption_pairing_2026-12-21/`. Not republished (Andy).
 
-Still open (question for RG): «Дочь
-Фараона—г-жа Карали, исполнявшая эту роль впослѣдствіи», 1905-06 MSK p. 211 (one л in print; Каралли, Вѣра on the
-Moscow rosters from 1905-06; "played it later").
+«Дочь Фараона—г-жа Карали, исполнявшая эту роль впослѣдствіи», 1905-06 MSK p. 211: RULED and APPLIED 2026-12-21 (RG:
+"Link Карали to Каралли, no statement"). «Карали» added to `docs/eval/review_person_variants.csv` (→ Каралли); the caption's
+«Дочь Фараона — г-жа Карали» excluded in `docs/eval/review_assertion_overrides.csv` (she played the role later: a pupil in
+1905-06, in the company from 1 Aug 1906). The variant also links 1912-13 SP p. 141 «балерины Московскаго балета г-жи
+Карали» (scan: one л). review_mention 27,932 → 27,934, both → Каралли, Вѣра Алексѣевна; statements, credits, solos
+unchanged; person_link 0 shift; matcher and builder re-run on a copy of production reproduce the promoted files; sqlite
+rebuilt. Backup `outputs/backups/karali_variant_2026-12-21/`. Not republished (Andy). This closes the small batch.

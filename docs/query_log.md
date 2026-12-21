@@ -30899,3 +30899,15 @@ FROM research.review_assertion;  -- set difference, both DBs
 Result: review_assertion 2,988 -> 2,990; +3565 Эсмеральда — Ѳедорова 2 (Ѳедорова 2-я, Софія Васильевна), +3566 мать Эсмеральды (Гудула) — г-жи Другашева (Другашева, Марія Алексѣевна), both work Эсмеральда (caption), undated; nothing else changes (only review_assertion.csv differs among the mention files); person_link 25,900 / 0 shift.
 
 Applied 2026-12-21 (RG "Yes, apply them"): tested DB and review_assertion.csv promoted (md5 11a52b77); person_link 25,900 / 0 shift; builder re-run on a scratch copy of production reproduces the statement file (candidate lists sorted). Sqlite: review_assertion 2,988 -> 2,990, nothing else changes size.
+
+## 2026-12-21 — «Карали» linked to Каралли, no statement (RG: "Link Карали to Каралли, no statement")
+
+```sql
+SELECT surface, count(*), min(season), max(season) FROM research.review_mention WHERE surface ILIKE 'Карал%' GROUP BY 1;
+SELECT * FROM research.person_appearance WHERE person_id = '6f5ece8b-f28f-457d-8ec1-a59c0bb89494' ORDER BY season LIMIT 2;
+```
+Result: «Каралли» 28 mentions 1906-07..1912-13; 1905-06 Moscow Graduates «Каралли, Вѣра» (pupil) and BalletArtists «Коралли, Вѣра Алексѣевна (съ 1 августа 1906 г.)».
+
+Test copy (outputs/rebuild_karali_2026-12-21; variant row in docs/eval/review_person_variants.csv + exclude row in docs/eval/review_assertion_overrides.csv) vs production: review_mention 27,932 -> 27,934, +«Карали» 1905-06 MSK p002 (p. 211 caption) and +«Карали» 1912-13 SP p001 (p. 141: «балерины Московскаго балета г-жи Карали», scan read by Claude, one л), both -> Каралли, Вѣра Алексѣевна; review_assertion unchanged (the caption's «Дочь Фараона — г-жа Карали» excluded); credits, solos unchanged; person_link 25,900 / 0 shift.
+
+Applied 2026-12-21 (RG "Yes, apply it"): tested DB and the changed mention files promoted (md5 f92727fa); person_link 25,900 / 0 shift; matcher and builder re-run on a scratch copy of production reproduce review_mention.csv and review_assertion.csv (candidate lists sorted). Sqlite: review_mention 27,932 -> 27,934, nothing else changes size; `SELECT count(*) FROM review_mention WHERE surface='Карали' AND person_id IS NOT NULL` = 2.
