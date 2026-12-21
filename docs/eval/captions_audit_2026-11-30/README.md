@@ -374,3 +374,29 @@ the promoted statement file byte for byte. Sqlite rebuilt (review_assertion 2,98
 «Принцъ»/«Принца» (19, were Принцъ Б. В.), «Дезире» (10), «Вилли» (4, were Виль), «Бриліантовъ» (1, were Брилліантова).
 Nothing else changes. Details, evidence and the apply record: `docs/eval/role_words_as_people_2026-12-21/README.md`.
 Backup `outputs/backups/unlink_role_words_2026-12-21/`. Not republished (Andy).
+
+## Small caption batch (2026-12-21, RG: "start the small caption batch", "Yes, apply them"): APPLIED
+
+Scan-read by Claude:
+- 1899-00 SP p. 117 (p039) «Ученики Дюпрэ» plate: line 1 ends «бал. М. Петипа» with NO full stop, line 2 «Louis XV et
+  M-me de Pompadour (г. Гердтъ и г-жа Петипа 1-я).» The stored caption had lost the line break; restored (block field
+  edit, letters unchanged). The same plate on p. 99 (p015) had «Петипа.Louis»; line break restored there too.
+  `build_review_assertions.py`: in a paired caption, an author's name (with initials) opening the first role is dropped
+  from it (captions are reflowed onto one line, so the missing full stop ran the name into the role).
+- 1905-06 SP p. 133: the print sets «Pierres prècieuses» (grave accent); restored (D047 note). Print slip, in
+  docs/eval/genuine_print_typos.md.
+- 1902-03 MSK p. 233 cast list: «мать Эсмеральды,— / г-жа Другашева»; the stored text repeated «г-жа Эсмеральды,—»
+  across the line break, hiding the statement; removed. «Шантесфлери» → «Шантефлери» as printed.
+
+Effect (tested on `outputs/rebuild_caption_smallbatch_2026-12-21/`, production = tested copy, text byte-identical):
+review_assertion 2,985 → 2,988 (Louis XV — Гердтъ, M-me de Pompadour — Петипа 1-я, мать Эсмеральды — Другашева; the
+last keeps only «мать Эсмеральды» as its role, the bracket cuts «Гудула, затворница»); review_mention 27,933 → 27,932
+(the false role «Эсмеральды»); one credit phrase gains a space; dances unchanged; person_link 25,900 / 0 shift; matcher
+and statement builder re-run on production reproduce the promoted files (candidate lists sorted). Backup
+`outputs/backups/caption_smallbatch_2026-12-21/` (DB, sqlite, mentions, merged text, builder at HEAD and as applied).
+Sqlite rebuilt; not republished (Andy).
+
+Still open from this batch (questions for RG): «Эсмеральда съ матерью (г-жи Другашева и Ѳедорова 2)», 1902-03 MSK p014
+(body: Ѳедорова 2-я = Эсмеральда, Другашева = Гудула, so the bracket's order is the reverse of the roles); «Дочь
+Фараона—г-жа Карали, исполнявшая эту роль впослѣдствіи», 1905-06 MSK p. 211 (one л in print; Каралли, Вѣра on the
+Moscow rosters from 1905-06; "played it later").

@@ -30871,4 +30871,20 @@ from raw.person_entry p join raw.source_pages s using (page_id);
 
 Result (outputs/full_run, read-only): Repertoire 1890-91..1912-13, 23 seasons; staff lists 1890-91..1912-13, 23 seasons.
 
+## 2026-12-21 — small caption batch: four spots (captions audit follow-up)
+
+Stored text: outputs/reviews/merged_full/review_block.csv, caption_text of review_1899-00_SP_ballet_p039__b002 and p015__b001, review_1902-03_MSK_ballet_p014__b003, review_1905-06_MSK_ballet_p002__b003; text of review_1902-03_MSK_ballet_p011__b003 and review_1905-06_SP_ballet_p007__b002. All checked against the scans by Claude.
+```sql
+SELECT person_id, display_name FROM research.person
+WHERE display_name ILIKE 'Карал%' OR display_name ILIKE 'Другашев%' OR display_name ILIKE 'Ѳедорова 2%';
+SELECT person_id, min(season), max(season), count(*) FROM research.person_appearance WHERE person_id IN (...) GROUP BY 1;
+SELECT block_id, role_surface, performer_surface, work_surface FROM research.review_assertion
+WHERE season='1902-03' AND city='Moscow' AND (role_surface ILIKE '%Эсмеральд%' OR performer_surface ILIKE '%Другашев%' OR performer_surface ILIKE '%Ѳедоров%');
+SELECT block_id, role_surface, performer_surface, season, city FROM research.review_assertion
+WHERE performer_surface ILIKE '%Карал%' OR role_surface ILIKE 'Аспичі%' ORDER BY season;
+```
+Result: Каралли, Вѣра Алексѣевна on rosters 1905-06..1912-13 (9 seasons); Другашева, Марія Алексѣевна 1895-96..1912-13; Ѳедорова 2-я, Софія Васильевна 1898-99..1912-13. 1902-03 MSK body: Эсмеральда = Ѳедорова 2 (p010, p021) and Гримальди (p011); Каралли has review roles only from 1906-07; no Аспичія statement for her.
+
+Test copy diff (outputs/rebuild_caption_smallbatch_2026-12-21 vs production): research.review_assertion 2,985 -> 2,988 (+Louis XV — г. Гердтъ, +M-me de Pompadour — г-жа Петипа 1-я, 1899-00 SP p. 117; +мать Эсмеральды — г-жа Другашева, 1902-03 MSK p. 233), none lost; review_mention 27,933 -> 27,932 (the false role «Эсмеральды» from the repeated words); review_credit: one printed_phrase gains a space; review_dance / review_dance_performer unchanged; person_link 25,900 / 0 shift.
+
 Applied 2026-12-21 (RG "Yes, apply them"). Reproduce checks on production: match_review_mentions.py and build_review_assertions.py into scratch; both files equal the promoted ones with `|` lists sorted (the builder run wrote into the production DB, so the tested DB was copied back: md5 f4efd227). Sqlite row counts before/after: review_assertion 2,985 -> 2,988, review_mention 27,933 -> 27,932, nothing else changes size (35 tables).

@@ -1193,3 +1193,8 @@ scan (printed as transcribed) and the Repertoire read on its own page. Stored as
 - 1911-12 Moscow ballet (Ликіардопуло), p. 153: «Волшебное зеркало»»., the closing guillemet doubled.
 - 1911-12 Moscow ballet, p. 159: «Подводя общіе итоги сезону» (dative for genitive).
 - 1911-12 Moscow ballet, p. 160: receipts «149.973 р. 70 к.» for 1911-12 «противъ … 195.294 р. 11 к. въ 1909—10 г.г.», then «возросли за два года почти на 50%». The 1909-10 figure cannot be right as printed (the 1909-10 Moscow review itself gives «113 т. рублей»). A misprint is likely, but this has not been checked against the Repertoire.
+
+## Season Review 1905-06, SP ballet (found 2026-12-21 in the small caption batch; checked by Claude on the scan, zoomed)
+
+- p. 133 (`review_1905-06_SP_ballet_p007`), «Талисманъ» divertissement, item 6): «Pierres prècieuses» with a grave
+  accent for précieuses. Our transcription had normalised it to «précieuses»; restored as printed 2026-12-21.

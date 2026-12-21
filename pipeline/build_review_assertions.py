@@ -1142,6 +1142,17 @@ def main() -> None:
                         pos = gm.start(1) + sep.end() if sep else gm.end(1)
                     while len(items) > len(ppl) and people_in(*items[0]):
                         items.pop(0)
+                    # the author's name ending the line above, with no full stop, runs into the first role:
+                    # `бал. М. Петипа` / `Louis XV et M-me de Pompadour (…)` (1899-00 SP p. 117; captions are
+                    # reflowed onto one line). A name (with its initials) at the very start of the first item
+                    # is dropped from it.
+                    if items:
+                        lead = people_in(*items[0])
+                        if len(lead) == 1 \
+                                and not re.sub(r"(?:\b[^\W\d_][.\u2024]\s*)+", "",
+                                               masked_body[items[0][0]:lead[0][2]]).strip() \
+                                and body[lead[0][3]:items[0][1]].strip(" .,"):
+                            items[0] = (lead[0][3], items[0][1])
                     if len(items) >= 2 and len(items) == len(ppl):
                         if any(people_in(*it) for it in items):
                             continue
