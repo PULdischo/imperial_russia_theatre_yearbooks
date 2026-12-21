@@ -31141,3 +31141,84 @@ applied to outputs/full_run/raw (byte-identical to the trial raw afterwards), fu
 ballet_productions_all_2026-12-10/production_entry.csv, ballet_productions_1912-13/raw_verified and parsed_verified; trial
 DB swapped in. Check: diff_dbs.py trial vs production 0 of 74 tables differ; production md5 810ba951; no .wal. sqlite rebuilt
 locally (person_death 324; Жуковъ «Нарр! Авасъ»; Тарасовъ end date/type empty), NOT republished (Andy).
+
+## 2026-12-21 — Role matching stage 1: dancers' list titles that match no work, and are they printed or misread?
+
+Question: which list titles (research.person_performance_tally, tally_kind='role') match no work, and are their odd spellings
+in the print or in our transcription?
+
+Method: the title match from the plan (build_entities._match_key(_title_key(_strip_genre_suffix(alias)))) against every
+Repertoire performance title linked to a work and every research.work canonical title, on a copy of production (md5 810ba951):
+```sql
+select label, count(*), min(season), max(season), string_agg(distinct city, '/'), count(distinct person_id)
+from research.person_performance_tally where tally_kind = 'role' group by 1;
+```
+Nearest work key by difflib for each unmatched title. Output: docs/eval/role_matching/list_titles_without_work_2026-12-21.csv.
+Scan check: 5 titles on outputs/roster_images_full/images, line located by tesseract (rus) and zoomed by Claude.
+
+Result: 236 titles, 566 rows. Nearest work at similarity >= .85 for 386 rows, .70-.85 for 122, < .70 for 58. Scan check, 5 of
+5 are transcription misreadings, the print is correct: «Балдерка» (balletartists_1900-01_SP_p005, Аистовъ) prints «Баядер…»;
+«Капрязы бабочки» (1890-91_SP_p008, Лукьяновъ) prints «Капризы бабочки»; «Донъ фараона» (1892-93_MSK_p006, Сампелевъ)
+prints «Дочь фараона»; «Царь Кандавъ» (1892-93_SP_p006, Облаковъ 1-й) prints «Царь Кандавлъ»; «Шелкунчикъ»
+(1892-93_SP_p002, Кшесинская 2-я) prints «Щелкунчикъ». «Конекъ-горбунокъ» alone has ~30 garbled forms. Other groups: genre
+prefix not stripped («оп. Фаустъ», «оп. Тангейзеръ»); role caught inside the title in 1908-09 SP («Раймонда (Беранже)»); a
+combined label «ком. Батюшкина дочка—въ бал. Своенравная жена» (28 rows); parse leftovers («1 оперѣ», «С.-Петербургъ»).
+
+## 2026-12-21 — Role matching: blind-read pilot of two dancers' list pages (titles + roles together, RG)
+
+Question: how often does our transcription of the «Въ томъ числѣ» sections (titles, roles, counts) differ from the print?
+
+Method: one Claude helper transcribed blind (no access to our text) the «Въ томъ числѣ» part of every entry with one on
+balletartists_1903-04_SP_p007 (15) and balletartists_1901-02_MSK_p007 (11), from outputs/roster_images_full/images (2672×3254,
+the PDFs' own resolution). outputs/role_scan_read_2026-12-21/compare.py diffs it word by word against
+outputs/full_run/raw credit_summary_text (dash/space normalised). Claude zoomed 4 entries to adjudicate.
+
+Result: 9 of 26 entries identical; 57 word differences in 17. Adjudicated on the scan, the blind reading was right every
+time: Поливановъ «грезы (морозъ—3)» (ours «грязы», 9), «Вольфгангъ» (ours «Вольфрангъ»); Тихоміровъ 1-й «Базиль» (ours
+«Вацалъ»), «Коппелія» (ours «Копекъ»), «Дезирэ»; Легатъ 1-й «Мутча — 4» (ours «Мутя — 3»); Кусовъ «Синяя борода» (ours
+«Спящая»). Worn type: Кусовъ's «Ко?екъ-Горбунокъ» and «Спняя» show н worn to a п shape (n/p question for RG, not settled).
+Errors include counts and whole role names, so the 4.6% unmatched-title rate understates the error. Pilot cost: ~127k helper
+tokens for 2 pages. Output: outputs/role_scan_read_2026-12-21/pilot/ (blind_read.json, diff.csv).
+
+## 2026-12-21 — Role matching: full blind read of the dancers' lists compared with our raw
+
+**Question:** Across every BalletArtists/TheaterSchoolStaff page with role tallies, how often does an independent blind read of the scan disagree with our stored `credit_summary_text`?
+**Method:** 47 batches (432 pages, 1890-91..1912-13) read blind from the full-resolution images per `outputs/role_scan_read_2026-12-21/BRIEF.md`; `compare_all2.py outputs/full_run/raw diff_all2.csv` compares the «Въ томъ числѣ» part (dash spacing normalised) and, for role lists printed without that phrase (1908-09 lists, guests), `role_list_text` against our whole text.
+**Result:** «Въ томъ числѣ» part identical 1,936 / differs 1,388; role lists without the phrase identical 87 / differ 90; no tally either side 5,922. 2,669 word-difference rows: 1,861 letter-level (1,119 entries), 614 ъ/ь only (e.g. «куколь»→«куколъ» ×180, «Корсарь» ×152), 96 punctuation, 65 spacing/hyphen, 33 case. Of 1,835 letter replacements, 695 are 117 recurring pairs (seen ≥3 times: «Балдерка»→«Баядерка» ×44, «Копекъ»→«Конекъ» ×38, «Стеригольдта» ×20, «Капрязы» ×15 …). Heaviest seasons 1899-00..1905-06 (96–236 rows each); 1910-11 and 1912-13 nearly clean (6, 2). 10 entries carry role credits in our raw with none in the blind read: 2 invented (theaterschoolstaff_1905-06_p004 Айдаровъ, Каменевъ), 1 to check (1900-01 SP p007 Ивановъ 1-й), 7 where the reader's «Въ томъ числѣ» text is empty or misprinted («чиелѣ») — reader gaps to re-read. 26 unmatched entries (staff rows without numbers; surname misreads Добролюбобова, Галать, Горсткинъ). 53 early-batch role lists sit in reader notes, compared by hand later.
+**Not yet adjudicated:** a blind disagreement is not yet proof our raw is wrong; second read pending.
+
+## 2026-12-21 — Role matching: tiered second read of the blind-read disagreements (RG: "Tiered second read")
+
+**Question:** At each place where the blind read and our raw `credit_summary_text` disagree, which one does the page print?
+**Method:** `outputs/role_scan_read_2026-12-21/second_read/build.py` split the 2,709 differences into tiers: one sample per recurring letter pair (117 pairs, ≥3 instances each, verdict to apply to all 695 instances); 30 random samples of the 614 ъ/ь-only differences; every other difference (1,360); 10 whole-passage rereads. 1,517 items, 27 batches, read against the scans by readers shown both readings in random order without knowing which was ours (hidden key `key/variant_key.json`). `tally.py` scores answers against the key.
+**Result:** one-off differences: blind reading printed 1,161, ours 164, neither 35. Pair samples: blind 113, ours 4 (Оанса/Озиса, Джіаннина/Джіанина, Байдерка/Баядерка, and the curly apostrophe in д’Эрвильи). ъ/ь samples: 30 of 30 blind. Rereads: theaterschoolstaff_1905-06_p004 Айдаровъ, Каменевъ and 1900-01 SP p007 Ивановъ 1-й print no roles (our credits invented); 1905-06 SP Эрлеръ 2-я / Яковлева 2-я and 1911-12 SP p001/p007 role lists were shifted to the neighbouring entry in the BLIND read, not in ours. 91 answers marked unsure. Service notes («Оставилъ службу …» etc.) printed on their own line after the tally account for a run of differences that are scope, not misreadings. Scan defects: 1911-12 MSK p007 right column cut off; 1904-05 SP p010 image is a bottom crop (full page extracted from the PDF for the tie-break).
+**Next:** third reader on the 91 unsure + 13 remaining pair instances (`second_read/third/`), then a settled table; nothing applied yet.
+
+## 2026-12-21 — Role matching: tie-break read and settled table
+
+**Method:** third reader (`second_read/third/`, hidden key `key/variant_key3.json`) on the 91 unsure second-read answers + the 13 remaining instances of the 3 pairs whose sample went to our raw; `settle.py` combines all reads into `docs/eval/role_matching/role_tally_settled_2026-12-21.csv` (copy of `second_read/settled.csv`).
+**Result (2,679 differences):** blind reading printed 2,453; our raw printed 109; page prints something else 35; service-note/heading text outside the tally 57 (no tally fix); open 25 (second and third readers disagree — nearly all worn/broken/turned type, raised dots, line-end hyphens). Pair instances: all 9 further «Байдерка» are «Баядерка»; «Оанса» is «Озиса». Worn а on 1891-93 MSK pages reads like ъ/э. Nothing applied to raw yet.
+
+## 2026-12-21 — Where else is the role «Авенанъ» (Спящая красавица) printed?
+
+**Question (RG):** does the role in Іосафовъ's 1904-05 SP entry («Авенанъ» or «Авепапъ») show up elsewhere?
+**Method:** regex `Аве[нпи][аa][нпи]\w*|Авен\w*` over `credit_summary_text` in outputs/full_run/raw BalletArtists/TheaterSchoolStaff JSON and over the blind reads (outputs/role_scan_read_2026-12-21/reads/); second-read item i01779.
+**Result:** 17 entries carry the role, 1890-91..1912-13, all in Спящая красавица. Blind reads give «Авенанъ» in every one except the 1904-05 pair. In 1904-05 MSK p008 (Федоровъ 1-й) the second reader found the page prints «Авенапъ» (п for the final н; our raw has «Авенантъ»). Іосафовъ's own entries in 1905-06, 1906-07, 1907-08 and 1909-10 SP read «Авенанъ». Our raw also has garbled «Авеньнь» ×3 and «Авенианъ» ×1, «Авеншъ» ×1.
+
+## 2026-12-21 — Role matching: open differences closed (RG rulings + precedent)
+
+**Method:** RG ruled 8 worn-or-misprint cases one by one on zooms (`outputs/role_scan_read_2026-12-21/rg_questions/`), the line-end-hyphen convention (keep when the word prints hyphenated mid-line elsewhere: Царь-дѣвица ~78×, де-Лисъ 71× in the blind reads vs 1 joined each), and turned letters follow her 1912-13 precedent (intended letter). `settle.py` + `adjudication.csv`.
+**Result:** 2,679 differences — blind reading printed 2,467; our raw printed 117; page prints something else 38; service-note scope 57; open 0. Nothing applied to raw yet.
+
+## 2026-12-21 — Role tallies: last checks before the trial apply (RG: "Yes, go ahead")
+
+- **53 role lists the first blind reader put in notes** (`outputs/role_scan_read_2026-12-21/notes_diff.py`): 15 identical, 33 entries with 62 word differences; 5 without a quoted list (Кувакина, Чернявская: list identical but for «Рамизы»; Лащилина identical; Большакова 1-я + Бурмистрова 1911-12 SP p001: blind reader slipped an entry — checked by Claude on the scan, both print a «Въ томъ числѣ» list and our raw is right). 62 items + Кувакина «Рамизы/Рамизъ» went to a blind second read (batch s28, `second_read/build_notes.py`, key `key/variant_key_notes.json`): 61 blind, 1 ours-unsure (Татариновъ 1894-95 MSK «Фаліопъ/Фаліонъ», worn glyph → RG; kept as «Фаліопъ» provisionally). Settled in `second_read/settled_notes.csv`.
+- **26 unmatched entries:** 22 unnumbered heads/duplicates with no roles; Тихоміровъ 1910-11 SP and Павлова 1912-13 MSK role passages identical to raw; surname misreads to raise separately: Горсткинь, Галать, Добролюбобова, Тихомировъ.
+- **Invented credits, confirmed on the scan by Claude:** theaterschoolstaff_1905-06_p004 Айдаровъ (drama teacher) and Каменевъ (church history) print no tallies — all four credits on each are invented; balletartists_1900-01_SP_p007 Ивановъ 1-й prints totals only — 4 named_work credits invented. No other staff entry carries credits.
+- **Подруцкая:** the 1900-01 MSK extra works (Корсарь, Спящая красавица, Фея куколъ, Царевна-лягушка) are in our raw, not in print; settled blind already. 1899-00 MSK list (runs over to p004) missing from our raw; settled to be added.
+- **Васильевъ 1899-00 SP no. 12:** checked by Claude — our raw carried no. 9's list (Корсаръ, Эсмеральда…); printed list begins «Испы-/таніе Дамиса (гость графини—1); Коппелія (владѣтельный графъ—3)…».
+- **Легатъ 3-й 1899-00 SP (i00963):** reader saw «графини· 1»; a dash that failed to print → kept as the dash (worn-type ruling).
+- Settled after these: blind 2,467 + 61, ours 118 + 1, printed 37, scope 57.
+- **Trial apply** (`outputs/role_fixes_2026-12-21/apply_role_fixes.py`): 1,392 entries on 348 pages change credit_summary_text; named_work credits rebuilt from the corrected text for 1,300 (where `rolepass.parse()` reproduces the old credits exactly), word-substituted for 92 (12 of these rebuilt from the parse after a one-by-one check). Log: `apply_log_trial.txt`.
+- **Trial vs control** (`outputs/role_fixes_2026-12-21/diff_trial_vs_control.txt`, chain.sh on copies of production; nothing written to full_run): 6 of 74 tables differ — raw/analysis person_entry (credit_summary_text, 1,387 rows), raw/analysis person_entry_credit and research.person_performance_tally (39,265 → 39,391 rows), research.person_appearance (credit_summary_text only). Entities layer unchanged; person_link alignment 0 shift blocks; parse validation failures 274 pages in both (pre-existing). research.person_performance_tally role rows 12,277 → 12,409; distinct work labels 378 → 217; distinct work|role pairs 3,684 → 2,653; role rows whose work label equals a research.work canonical_title exactly 10,440/12,277 (85.0%) → 11,353/12,409 (91.5%), distinct unmatched labels 282 → 120. Category rows −4 and totals −2 = the invented Айдаровъ/Каменевъ tallies. Not promoted.
+- **Promoted** (RG 2026-12-21 "Promote it", `outputs/role_fixes_2026-12-21/promote.sh`): production DB md5 a guard-checked swap to the trial (now f7d757a7…, identical to the trial); 348 raw pages and parsed person_entry/person_entry_credit copied; backups in outputs/backups/role_fixes_2026-12-21/. Checked after: research.person_performance_tally role 12,409 / category 18,575 / total 8,407; Васильевъ 1899-00 SP carries his printed list; local research_dataset.sqlite rebuilt (role 12,409). Not republished (Andy).

@@ -1,0 +1,28 @@
+item_id,winner,printed,basis
+i00327,ours,,RG ruling 12-21 (worn type -> intended): one dot of ё failed to print; Флёръ
+i02030,ours,,RG ruling 12-21: worn е (no bar) in Лебединое
+i02133,blind,,RG ruling 12-21: broken д lost its descenders; Вантадуръ
+i02588,ours,,RG ruling 12-21: «кр» and «(» did not ink; gap widths fit «Спящая красавица (фея»
+i02122,ours,,RG ruling 12-21: full stop on a loose sort riding high
+i02150,ours,,RG ruling 12-21: full stop on a loose sort riding high
+i01691,blind,,brief convention: word broken at line end joins (no hyphen printed): Плумпетемеръ
+i01837,blind,,third read: no dash at line break; arc over а is show-through, not print
+i02466,blind,,raw lacks the passage; only difference within it is justification space around a hyphen
+i00156,printed,Флика,Claude zoom 4x (checked by Claude): final letter has no stem or bar of ъ; worn а (bowl lost), as on other 1891-93 MSK pages
+i00513,blind,,Claude zoom 4x (checked by Claude): lower mark after «числѣ» has a tail: «;»
+i01974,printed,Па перепутьп,Claude zoom 4x on full page from PDF (checked by Claude): top bars on П and final п are clear: wrong sorts
+i02042,blind,,Claude zoom 4x (checked by Claude): sixth letter has a closed bowl: «красаваца» misprint
+i02166,blind,,Claude zoom 4x (checked by Claude): plain space between «Донъ» and «Кихотъ», no hyphen
+i01913,blind,,"RG 2026-12-21 on the 4x zoom: «Авенанъ» (two worn н); role is «Авенанъ» in all other years"
+i00710,ours,,"RG 2026-12-21 on the 4x zoom: «Сванильды» (worn и; third reader measured the stem gap: и profile)"
+i01756,blind,,"RG 2026-12-21 on the 4x zoom: «Дезирэ» (worn з and и)"
+i01859,blind,,"RG 2026-12-21 on the 4x zoom: «Ганнхенъ» (worn а)"
+i01975,blind,,"RG 2026-12-21 on the 4x zoom (full page from PDF): «Дезирэ» (worn type)"
+i01983,blind,,"RG 2026-12-21 on the 4x zoom (full page from PDF): «Дамиса» (worn и)"
+i02050,blind,,"RG 2026-12-21 on the 4x zoom: «ослиная» (worn и)"
+i01838,printed,Пепита,"RG 2026-12-21 on the 3x zoom: «Пепи-|та» -> «Пепита» (worn и; line-break hyphen)"
+i00135,ours,,"RG 2026-12-21 convention: line-end hyphen kept when the word prints hyphenated mid-line elsewhere (Царь-дѣвица ~78x)"
+i01711,ours,,"RG 2026-12-21 convention: line-end hyphen kept when the word prints hyphenated mid-line elsewhere (де-Лисъ 71x)"
+i02046,blind,,"RG precedent (genuine_print_typos.md, 1912-13 lists: turned в in «Петровичъ», turned п in «принцъ» stored as the intended letter): turned п -> «Испытаніе»"
+i01779,blind,,"RG 2026-12-21 on the 4x zoom: «Авенанъ» (worn н); second reader had «Авенапъ»"
+i00963,ours,,"Claude 2026-12-21, per RG worn-type ruling: second reader saw a raised dot «графини· 1» where a dash failed to print; stored as the intended dash"

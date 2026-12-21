@@ -1,0 +1,63 @@
+item_id,page_id,list_number,family_name,tier,op,ours,blind,winner,printed,basis,reader_notes
+n000,balletartists_1890-91_SP_p003,,Легатъ 1-я,notes,,Смить,Смитъ,blind,,second read (sure),
+n001,balletartists_1890-91_SP_p003,,Никитина,notes,,Ненофарь,Ненюфаръ,blind,,second read (sure),Broken at line end: «Не-/нюфаръ»; joined word Ненюфаръ.
+n002,balletartists_1890-91_SP_p003,,Никитина,notes,,Ненофарь,Ненюфаръ,blind,,second read (sure),
+n003,balletartists_1890-91_SP_p003,,Никитина,notes,,лѣсь,лѣсъ,blind,,second read (sure),
+n004,balletartists_1890-91_SP_p009,,Стуколкинъ,notes,,Лансонъ,Іансонъ,blind,,second read (sure),
+n005,balletartists_1890-91_SP_p009,,Стуколкинъ,notes,,Ненофарь,Ненюфаръ,blind,,second read (sure),
+n006,balletartists_1890-91_SP_p009,,Стуколкинъ,notes,,чубдарь,чубдаръ,blind,,second read (sure),
+n007,balletartists_1890-91_SP_p009,,Чекетти,notes,,Робень,Робенъ,blind,,second read (sure),
+n008,balletartists_1891-92_SP_p001,,Бріанца,notes,,Драгиніациа,Драгиніацца,blind,,second read (sure),
+n009,balletartists_1891-92_SP_p004,,Чекетти,notes,,Рубень,Рубенъ,blind,,second read (sure),
+n010,balletartists_1891-92_SP_p004,,Чекетти,notes,,Кандавль,Кандавлъ,blind,,second read (sure),
+n011,balletartists_1891-92_SP_p004,,Аистовъ,notes,,Хаадай,Хаздай,blind,,second read (sure),
+n012,balletartists_1891-92_SP_p004,,Аистовъ,notes,,Соттиноэзъ,Соттинозъ,blind,,second read (sure),
+n013,balletartists_1891-92_SP_p004,,Аистовъ,notes,,Кандавль,Кандавлъ,blind,,second read (sure),Broken at line end: «Кан-/давлъ».
+n014,balletartists_1891-92_SP_p006,,Стуколкинъ,notes,,тюльпанъ,тюльпапъ,blind,,second read (sure),Misprint: «тюльпапъ» (п for н) as printed.
+n015,balletartists_1891-92_SP_p006,,Стуколкинъ,notes,,Зорая,Зорайя,blind,,second read (sure),
+n016,balletartists_1891-92_SP_p006,,Стуколкинъ,notes,,Шерь,Пьеръ,blind,,second read (sure),
+n017,balletartists_1892-93_MSK_p002,,Нелидова,notes,,Асниччія,Аспиччія,blind,,second read (sure),
+n018,balletartists_1892-93_MSK_p002,,Нелидова,notes,,Тметная,Тщетная,blind,,second read (sure),
+n019,balletartists_1892-93_MSK_p005,,Поливановъ,notes,,Оаиса,Озиса,blind,,second read (sure),
+n020,balletartists_1892-93_MSK_p005,,Поливановъ,notes,,Лукічъ,Лукичъ,blind,,second read (sure),
+n021,balletartists_1892-93_MSK_p005,,Поливановъ,notes,,Димонъ,Дюмонъ,blind,,second read (sure),
+n022,balletartists_1892-93_MSK_p005,,Поливановъ,notes,,;,",",blind,,second read (sure),"Comma after «—2)», not semicolon."
+n023,balletartists_1892-93_MSK_p005,,Поливановъ,notes,,Никазъ,Никэзъ,blind,,second read (sure),Broken at line end: «Ни-/кэзъ»; э clearly printed.
+n024,balletartists_1892-93_SP_p004,,Чекетти,notes,,Кандавль,Кандавлъ,blind,,second read (sure),Broken at line end: «Кан-/давлъ».
+n025,balletartists_1892-93_SP_p004,,Чекетти,notes,,Пивія,Пиѳія,blind,,second read (sure),
+n026,balletartists_1892-93_SP_p005,,Аистовъ,notes,,ирецъ,жрецъ,blind,,second read (sure),
+n027,balletartists_1892-93_SP_p007,,Стуколкинъ,notes,,Шерь,Пьеръ,blind,,second read (sure),
+n028,balletartists_1893-94_SP_p002,,Леньяни,notes,,Сандрільона,Сандрильона,blind,,second read (sure),
+n029,balletartists_1893-94_SP_p005,,Чекетти,notes,,Кандалыъ,Кандавлъ,blind,,second read (sure),
+n030,balletartists_1893-94_SP_p005,,Чекетти,notes,,Пивія,Пиѳія,blind,,second read (sure),
+n031,balletartists_1893-94_SP_p005,,Аистовъ,notes,,коммиссарь,коммиссаръ,blind,,second read (sure),
+n032,balletartists_1893-94_SP_p005,,Аистовъ,notes,,Кандалыъ,Кандавлъ,blind,,second read (sure),Broken at line end: «Кан-/давлъ».
+n033,balletartists_1893-94_SP_p007,,Стуколкинъ,notes,,Инсонъ,Янсонъ,blind,,second read (sure),
+n034,balletartists_1893-94_SP_p007,,Стуколкинъ,notes,,Каталаботъ,Каталабютъ,blind,,second read (sure),
+n035,balletartists_1893-94_SP_p007,,Стуколкинъ,notes,,87,въ 7,blind,,second read (sure),Printed «Всего—въ 7 ба-/летахъ».
+n036,balletartists_1894-95_MSK_p002,,Джури,notes,,Живель,Жизель,blind,,second read (sure),
+n037,balletartists_1894-95_MSK_p002,,Джури,notes,,Живель,Жизель,blind,,second read (sure),
+n038,balletartists_1894-95_MSK_p006,,Поливановъ,notes,,Оанса,Озиса,blind,,second read (sure),
+n039,balletartists_1894-95_MSK_p006,,Поливановъ,notes,,Конпелія,Коппелія,blind,,second read (sure),
+n040,balletartists_1894-95_MSK_p006,,Поливановъ,notes,,Ланкелемъ,Ланкедемъ,blind,,second read (sure),
+n041,balletartists_1894-95_MSK_p007,,Татариновъ,notes,,Фараона,фараона,blind,,second read (sure),
+n042,balletartists_1894-95_MSK_p007,,Татариновъ,notes,,Фаліопъ,Фаліонъ,ours,,second read (unsure),"Worn bold type at the 6th letter: top bar suggests п rather than н, but the glyph is blurred."
+n043,balletartists_1894-95_SP_p002,,Кшесинская 2-я,notes,,Кальябрино,Калькабрино,blind,,second read (sure),
+n044,balletartists_1894-95_SP_p002,,Кшесинская 2-я,notes,,Конпелія,Коппелія,blind,,second read (sure),
+n045,balletartists_1894-95_SP_p002,,Кшесинская 2-я,notes,,Сванцельда,Сванильда,blind,,second read (sure),Broken at line end: «Сваниль-/да».
+n046,balletartists_1894-95_SP_p002,,Леньяни,notes,,Сандрільона,Сандрильона,blind,,second read (sure),
+n047,balletartists_1894-95_SP_p003,,Оголейтъ 1-я,notes,,флѣйта,флейта,blind,,second read (sure),
+n048,balletartists_1894-95_SP_p005,,Чекетти,notes,,Гепріетта,Генріетта,blind,,second read (sure),"Third letter slightly worn but has a mid crossbar and no top bar: н, not п."
+n049,balletartists_1895-96_MSK_p001,,Джури,notes,,Куайонъ,Куанонъ,blind,,second read (sure),
+n050,balletartists_1895-96_SP_p003,,Кшесинская 2-я,notes,,Анись,Ацисъ,blind,,second read (sure),
+n051,balletartists_1895-96_SP_p003,,Кшесинская 2-я,notes,,Предестная,Прелестная,blind,,second read (sure),
+n052,balletartists_1895-96_SP_p003,,Леньяни,notes,,Предестная,Прелестная,blind,,second read (sure),
+n053,balletartists_1895-96_SP_p005,,Чекетти,notes,,64,въ 4,blind,,second read (sure),Printed «Всего—въ 4 / балетахъ—17».
+n054,balletartists_1895-96_SP_p006,,Аистовъ,notes,,Мендова,Мендоза,blind,,second read (sure),
+n055,balletartists_1895-96_SP_p006,,Аистовъ,notes,,Зильберграусъ,Зильбергаусъ,blind,,second read (sure),
+n056,balletartists_1896-97_SP_p002,,Леньяни,notes,,Копекъ,Конекъ,blind,,second read (sure),
+n057,balletartists_1896-97_SP_p004,,Чекетти,notes,,пнвія,пиѳія,blind,,second read (sure),
+n058,balletartists_1896-97_SP_p005,,Аистовъ,notes,,Апись,Ацисъ,blind,,second read (sure),
+n059,balletartists_1896-97_SP_p005,,Аистовъ,notes,,Шелкунчикъ,Щелкунчикъ,blind,,second read (sure),
+n060,balletartists_1896-97_SP_p005,,Аистовъ,notes,,67,въ 7,blind,,second read (sure),Printed «Всего—въ 7 балетахъ—31 разъ».
+n061,balletartists_1895-96_MSK_p002,,Кувакина,notes,,Рамизы,Рамизъ,blind,,second read (sure),"Same passage prints «Въ томъ чисгѣ:» (misprint for числѣ), as printed."
