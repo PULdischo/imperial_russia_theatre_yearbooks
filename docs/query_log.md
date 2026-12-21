@@ -30888,3 +30888,14 @@ Result: Каралли, Вѣра Алексѣевна on rosters 1905-06..1912-1
 Test copy diff (outputs/rebuild_caption_smallbatch_2026-12-21 vs production): research.review_assertion 2,985 -> 2,988 (+Louis XV — г. Гердтъ, +M-me de Pompadour — г-жа Петипа 1-я, 1899-00 SP p. 117; +мать Эсмеральды — г-жа Другашева, 1902-03 MSK p. 233), none lost; review_mention 27,933 -> 27,932 (the false role «Эсмеральды» from the repeated words); review_credit: one printed_phrase gains a space; review_dance / review_dance_performer unchanged; person_link 25,900 / 0 shift.
 
 Applied 2026-12-21 (RG "Yes, apply them"). Reproduce checks on production: match_review_mentions.py and build_review_assertions.py into scratch; both files equal the promoted ones with `|` lists sorted (the builder run wrote into the production DB, so the tested DB was copied back: md5 f4efd227). Sqlite row counts before/after: review_assertion 2,985 -> 2,988, review_mention 27,933 -> 27,932, nothing else changes size (35 tables).
+
+## 2026-12-21 — «Эсмеральда съ матерью» caption paired from the body cast (RG: "Record both, paired from the body cast")
+
+New docs/eval/review_caption_pairings.csv (2 rows) read by build_review_assertions.py. Test copy outputs/rebuild_caption_pairing_2026-12-21 vs production:
+```sql
+SELECT assertion_id, block_id, role_surface, performer_surface, performer_person_id, link_method, grammar, work_surface, work_source
+FROM research.review_assertion;  -- set difference, both DBs
+```
+Result: review_assertion 2,988 -> 2,990; +3565 Эсмеральда — Ѳедорова 2 (Ѳедорова 2-я, Софія Васильевна), +3566 мать Эсмеральды (Гудула) — г-жи Другашева (Другашева, Марія Алексѣевна), both work Эсмеральда (caption), undated; nothing else changes (only review_assertion.csv differs among the mention files); person_link 25,900 / 0 shift.
+
+Applied 2026-12-21 (RG "Yes, apply them"): tested DB and review_assertion.csv promoted (md5 11a52b77); person_link 25,900 / 0 shift; builder re-run on a scratch copy of production reproduces the statement file (candidate lists sorted). Sqlite: review_assertion 2,988 -> 2,990, nothing else changes size.

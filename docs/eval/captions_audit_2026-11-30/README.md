@@ -396,7 +396,14 @@ and statement builder re-run on production reproduce the promoted files (candida
 `outputs/backups/caption_smallbatch_2026-12-21/` (DB, sqlite, mentions, merged text, builder at HEAD and as applied).
 Sqlite rebuilt; not republished (Andy).
 
-Still open from this batch (questions for RG): «Эсмеральда съ матерью (г-жи Другашева и Ѳедорова 2)», 1902-03 MSK p014
-(body: Ѳедорова 2-я = Эсмеральда, Другашева = Гудула, so the bracket's order is the reverse of the roles); «Дочь
+«Эсмеральда съ матерью (г-жи Другашева и Ѳедорова 2)», 1902-03 MSK p014: RULED and APPLIED 2026-12-21 (RG: "Record
+both, paired from the body cast"): new `docs/eval/review_caption_pairings.csv` (block, role, the caption's person mention,
+ruling, evidence), read by the caption reader (grammar `caption-paired-from-cast`; a row that makes no statement stops
+the build). +3565 Эсмеральда — Ѳедорова 2-я, Софія Васильевна (body pp. 237, 241); +3566 мать Эсмеральды (Гудула) —
+Другашева, Марія Алексѣевна (cast p. 233); both work «Эсмеральда», undated. Nothing else changes; person_link 0 shift;
+builder re-run on a copy of production reproduces the statement file; sqlite rebuilt (review_assertion 2,990). Backup
+`outputs/backups/caption_pairing_2026-12-21/`. Not republished (Andy).
+
+Still open (question for RG): «Дочь
 Фараона—г-жа Карали, исполнявшая эту роль впослѣдствіи», 1905-06 MSK p. 211 (one л in print; Каралли, Вѣра on the
 Moscow rosters from 1905-06; "played it later").

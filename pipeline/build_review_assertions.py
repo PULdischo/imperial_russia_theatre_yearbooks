@@ -703,6 +703,16 @@ def main() -> None:
         for r in csv.DictReader(open(nd_path, encoding="utf-8")):
             named_dance[(r["block_id"], r["surface"], int(r["occurrence"]))] = (
                 r["parent_work_id"], r["parent_title"])
+    # Caption pairings ruled by RG (docs/eval/review_caption_pairings.csv): a caption that names roles and people
+    # without saying who is who (`Эсмеральда съ матерью (г-жи Другашева и Ѳедорова 2)`) is paired from the review's
+    # own cast list. One row per statement: block, role, the person mention's surface in the caption. Every row
+    # must produce its statement.
+    caption_pairings: dict[str, list[dict]] = collections.defaultdict(list)
+    cp_path = Path("docs/eval/review_caption_pairings.csv")
+    if cp_path.exists():
+        for r in csv.DictReader(open(cp_path, encoding="utf-8")):
+            caption_pairings[r["block_id"]].append(r)
+    cp_done: set[tuple[str, str]] = set()
     dances: list[dict] = []
     # Blocks quoting an earlier year's cast (docs/eval/review_historical_passages.csv, read again below for the
     # dates): their performers are not resolved through the spiski credits, which are the review season's (RG
@@ -1188,6 +1198,13 @@ def main() -> None:
                 if len(ppl) >= 2 and len(ppl) == len(roles) and not rest.strip(" .,\n"):
                     for (ra, rb), p in zip(roles, ppl):
                         add_cast(body[ra:rb], p, "caption-columns", (run_a, cm.end(1)))
+            for cp in caption_pairings.get(block_id, []):
+                hits = [m for m in people_in(0, len(body)) if m[4] == cp["performer_surface"]]
+                if len(hits) == 1:
+                    n_before = len(out)
+                    add_cast(cp["role_surface"], hits[0], "caption-paired-from-cast")
+                    if len(out) > n_before:
+                        cp_done.add((block_id, cp["role_surface"]))
 
         # Numbers printed `Name (муз. X)—dancers` (see DANCE_MUSIC_BRACKET).
         masked_b = mask_periods(body)
@@ -1331,6 +1348,13 @@ def main() -> None:
         if x["block_id"] in historical:
             x["date_undate"] = historical[x["block_id"]]; x["historical"] = True; seen_hist.add(x["block_id"])
     print(f"historical passages: {len(historical)} listed, {len(seen_hist)} with rows here")
+
+    cp_missing = [(b, r["role_surface"]) for b, rs in caption_pairings.items() for r in rs
+                  if (b, r["role_surface"]) not in cp_done]
+    if cp_missing:
+        raise SystemExit(f"{cp_path}: {len(cp_missing)} pairing(s) made no statement: {cp_missing[:5]}")
+    if caption_pairings:
+        print(f"caption pairings: {len(cp_done)} statements")
 
     # Row-level fixes (RG 2026-11-03, old-cast sweep follow-ups): docs/eval/review_assertion_overrides.csv, keyed by block,
     # role_surface and performer_surface ('*' = any). action set_date: the row takes `value` as its date (a block holding two
