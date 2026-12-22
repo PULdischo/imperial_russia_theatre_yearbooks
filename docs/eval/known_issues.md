@@ -116,8 +116,9 @@ own entry.**
   `uncertain_person_identities.md`), promoted db10e524; the 1906-07 «Донъ-Кихотъ» wig credit and mention likewise unlinked (RG
   "Unlink both, like 1905-06"), promoted fe5706b1. Explorer ready check (RG: leave historical credits out) = 4 at fe5706b1:
   Афанасьева 1905-06, Аѳанасьева 1906-07, Пироне ×2, all by RG's decisions. All 12 stored «новыя костюмы» were
-  our misreadings of «новые» and are fixed (scan-checked by Claude; last 7 promoted e943de42). Not yet audited: non-design credits with a
-  page-guessed or missing ballet (about 115 page-guessed and 61 with no ballet, all roles minus design). Held: Пироне
+  our misreadings of «новые» and are fixed (scan-checked by Claude; last 7 promoted e943de42). Non-design audit STARTED 2026-12-22
+  (`docs/eval/nondesign_ballet_audit_2026-12-22/`): 220 credits read on the scans, sorted in findings.md; group A (16 outside
+  composers/authors) created as review-only persons, promoted d7dc7ad1; the rest awaits RG one by one. Held: Пироне
   (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь» (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw
   «3-го»), 1904-05 MSK p010; «Оивахъ» for «Ѳивахъ», 1891-92 MSK p003/p006. Lead, not chased: three cast-list mentions of a
   dancer or pupil «Пономаревъ» (1903-04 SP p017 c. 516, 1904-05 SP p016 c. 1086, 1905-06 SP p010 c. 810) are linked to
@@ -25968,6 +25969,18 @@ page-guessed ballet (57), no ballet (12) or an unresolved person (6) — 74 cred
   opera f. 209, 1894-95 SP opera f. 188, 1897-98 SP ballet ff. 250 and 269, 1902-03 SP opera f. 127, 1910-11 SP opera f. 119 all
   print «новые»; seven `review_text_corrections.csv` rows. Text only, no credit/mention change. Production fe5706b1 → e943de42;
   backup `outputs/full_run_pre_promote_backup_2026-12-22_novye`.
+- *Non-design audit, outside composers and authors, PROMOTED 2026-12-22 (RG "Identifiable ones only", "Yes, create all 16",
+  "Yes, promote"):* 220 non-design credits with a page-guessed or missing ballet or an unresolved person (production
+  e943de42) read on the zoomed scans by Claude helpers; findings in `docs/eval/nondesign_ballet_audit_2026-12-22/findings.md`.
+  First ruling: outside figures with no person record get one only when print and work identify them. Group A, 16 people
+  (Мендельсонъ, Глинка М., Шубертъ Францъ, Гуно, Массенэ, Берліозъ, Вьетанъ, Понкіелли, Цибулька А., Бюргмюллеръ, Сѣровъ,
+  Полонскій Я. П., Овидій, Торквато Тассо, Андерсенъ Г. Х., Ламартинъ): 16 `review_person_approved.csv` rows (text patterns),
+  26 `review_credit_overrides.csv` set rows, 3 `review_mention_links.csv` rows (Андерсена linked; «г. Шубертъ», xylophone
+  soloist 1907-08 MSK, and «знаменитый Вьетанъ», violinist in the quoted 1851 «Наяда», unlinked). Two assertions that read
+  «Франца Шуберта» / «Ф. Шуберта» as a role danced by г-жа Пожицкая drop out. Production e943de42 → d7dc7ad1; review-only
+  persons 27 → 43; credits 2,522; person_link 0 shift; backup `outputs/full_run_pre_promote_backup_2026-12-22_outside16`.
+  Open, for RG one by one: group B (13 probable), group C stays printed-only, ballet fixes batch, «Кольцо любви», person
+  identities; explorer session's proposal to link 7 pre-1890 credits of Шеньянъ, Шангинъ, Кукановъ to their records.
 
 **Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
 1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10

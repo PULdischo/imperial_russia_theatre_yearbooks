@@ -32244,3 +32244,75 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 ## 2026-12-22 — Role matching stage 3: 4 parts in two wordings = one part each (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages, label ilike Талисман%/Хрустальн%/Спящая%/Золотая%, role_name in the two wordings, by season, city, dancer.
 - Result: Булгаковъ «старшій чубдаръ» 1895-96 / «старый» 1905-06; Калмыкова 2-я «повелительница жучковъ» 1890-91, 1894-95 / «жуковъ» 1892-94; Тистрова «Фея Сафира» 1890-91 / «Сафировъ» 1891-92; Домашевъ «старикъ-рыбакъ» 1903-05 / «старый рыбакъ» 1905-06.
+
+## 2026-12-22 — Non-design review-credit audit (#169): scope of guessed/missing ballets and unresolved people
+
+```sql
+-- production e943de42; design set = scenery, costume_design, machinery, costume_making, props, costumes, wigs, footwear, headwear
+select role_category, work_source, count(*) from research.review_credit
+where role_category not in (<design set>) group by all;
+-- gaps: g_work = 'no_ballet' when work_id is null, 'guessed_ballet' when work_source in ('page','page-earlier','previous-page');
+--       g_person = 'unresolved_person' when person_id is null and not is_anonymous and context_flag <> 'historical'
+-- (full query: worksheet builder, docs/eval/nondesign_ballet_audit_2026-12-22/README.md)
+```
+
+Result: 2,147 non-design credits. work_source: block 943, clause 636, after-names 168, cue 77, page 75, curated 64,
+caption-after 53, none 40, clause-after 31, page-earlier 25, divertissement 17, previous-page 14, unidentified title 3,
+several works 1. Gaps: 220 credits in 128 blocks / 106 pages (guessed ballet only 82; no ballet only 48; unresolved person
+only 45; guessed + unresolved 32; none + unresolved 13). By role: music 128, staging 30, author 19, source 18,
+staging-revival 7, choreography 6, ballet_by 6, instrumentation 4, libretto 2. 8 of the 220 carry «historical?».
+Written to docs/eval/nondesign_ballet_audit_2026-12-22/worksheet.csv.
+
+## 2026-12-22 — Non-design audit (#169): how divertissement numbers and outside composers are held now
+
+```sql
+select r.credit_id, r.season, r.city, r.name_surface, w.canonical_title from research.review_credit r
+left join research.work w on w.work_id::varchar = r.work_id where r.work_source = 'divertissement';
+select canonical_title, art_form, entry_kind, work_id from research.work
+where canonical_title ilike any (['%tude%','Фантазія%','Привалъ%','Робертъ%','Парижскій рынокъ%','Сонъ въ%','Шалости%','Пери%','Корсаръ%','Кольцо%']);
+-- for each of 62 surname stems of the scan-read "outside figures":
+select display_name, person_source from research.person where display_name ilike '%<stem>%';
+select person_source, count(*) from research.person group by 1;
+select display_name from research.person where person_source = 'review';
+select role_category, count(*), count(person_id) from research.review_credit where role_category in ('music','source','author') group by 1;
+```
+
+Result: 17 credits carry work_source 'divertissement', all with no work (632, 1090-1094, 1304-1308, 2308-2316), so
+unnamed divertissement numbers are already held with a blank work. «Дивертиссементъ (Etudes)» exists as a programme item;
+«Кольцо любви» is a work with art_form ballet; «Фантазія», «Шалости сверчка», «Привалъ кавалеріи», «Робертъ и Бертрамъ»,
+«Парижскій рынокъ», «Сонъ въ лѣтнюю ночь» (ballet and drama rows) exist. Persons: roster 2,720, production_list 101,
+review 27 (designers, craftspeople, a few dancers). Of the scan-read outside figures, records already exist for
+Даль-Аржине К., Асрейтеръ, Сенъ-Жоржъ, Байеръ Іосифъ, Коппини Ахиллъ (roster), Перро / Перро Ж., Делибъ Лео,
+Де-Лазари Иванъ Константиновичъ (roster); none for Мендельсонъ, Глинка, Шубертъ, Гуно, Массенэ, Берліозъ, Цибулька,
+Понкіелли, Вьетанъ, Фильдъ and about 30 more. Music credits 584 (525 linked), author 280 (277), source 73 (61).
+
+## 2026-12-22 — Trial: 16 outside composers/authors as review-only persons (RG "Yes, create all 16"), outputs/trial_outside16_2026-12-22 vs production e943de42
+
+```sql
+-- every table: EXCEPT ALL both ways (alldiff); then keyed compares with candidate lists sorted:
+select block_id, char_start, surface, entity_id, list_sort(string_split(coalesce(candidate_ids,''),'|'))
+from entities.review_mention where mention_type = 'person';            -- trial EXCEPT ALL production, and back
+select page_id, block_id, char_start, role_category, name_surface, person_id, work_id, work_source, context_flag
+from research.review_credit;                                            -- both ways
+select * from research.review_assertion / review_dance_composer / review_solo / review_dance_performer;  -- both ways
+select assertion_id, role_surface, performer_surface from research.review_assertion
+where block_id in ('review_1901-02_MSK_ballet_p005__b001','review_1905-06_MSK_ballet_p024__b001');
+select count(*) from research.review_dance_performer where performer_surface ilike '%Пожицк%';
+```
+
+Result: research.person +16 (review-only 27 -> 43). review_credit 2,522 both sides; 26 credits change, every one to its new
+person (Андерсена, Берліоза, Бюргмюллера, Вьетана, Глинки, Гуно, Ламартина, Массенэ, Мендельсона, Овидія, Полонскаго,
+Понкіелли, Сѣрова, Торквато-Тассо, Франца Шуберта / Шуберта, Цибульки / Цыбульки). Person mentions: 23 change, 19 new
+links to the new persons, «Андерсенъ» dancers ×3 gain a candidate only (links unchanged); first run also linked
+«г. Шубертъ» (xylophone soloist, 1907-08 MSK) and «знаменитый Вьетанъ» (violinist in the quoted 1851 «Наяда»), both
+unlinked by two rows in review_mention_links.csv and confirmed unlinked on the rerun. Extra pattern hits, real
+printings of the same men: «Глинки «Жизнь за Царя»» (1904-05 MSK), «Ромео и Джульетта» Гуно (1910-11 SP), «А. Сѣрова»
+«Юдифь» (1904-05 MSK). review_assertion: 2 rows gone, both misreads with role «Франца Шуберта» / «Ф. Шуберта» performed
+by г-жа Пожицкая; her 10 review_dance_performer rows unchanged. review_dance_composer: 5 rows gain a candidate
+(Мендельсонъ ×2, Понкіелли ×2, Сѣровъ). review_solo 37: performer surface «знаменитый Вьетанъ» -> «Вьетанъ», unlinked.
+person_link 25,900 / 0 shift; no .wal.
+
+Applied 2026-12-22 (RG "Yes, promote"): trial copy promoted, production e943de42 -> d7dc7ad1 (backup
+outputs/full_run_pre_promote_backup_2026-12-22_outside16); changed mention files review_assertion, review_credit,
+review_mention, review_mention_unknown, review_solo copied. Check: `select count(*) from research.review_credit` = 2,522;
+`select count(*) from research.person where person_source='review'` = 43; person_link 25,900 / 0 shift; no .wal.

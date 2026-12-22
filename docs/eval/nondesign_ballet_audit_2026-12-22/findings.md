@@ -1,0 +1,66 @@
+# Findings, sorted (2026-12-22; credit ids = production e943de42)
+
+Readings in `scan_readings.csv` (Claude helpers, every ballet change quoting the sentence that names the ballet; checked
+by Claude against the stored text). Nothing applied yet.
+
+## Fixes (clear from the print; Claude proposes, RG approves promotion)
+
+- **Ballet confirmed, no change** (guessed from the page, and right): the remaining guessed_ballet credits.
+- **Ballet wrong -> corrected** (32): 478 Брама; 643-644 Шалости сверчка; 801-802 Эсмеральда; 954 Щелкунчикъ;
+  962 Конекъ-Горбунокъ; 1014 Дочь Фараона; 1054 Маркитантка; 1262, 1270 Донъ-Кихотъ; 1563 Фея куколъ; 1748 Корсаръ;
+  1804-1805 Парижскій рынокъ; 1917-1918 Тщетная предосторожность; 1935-1936, 1939, 1941-1946 Робертъ и Бертрамъ;
+  2059-2060 Сонъ въ лѣтнюю ночь (ballet); 2412 Принцъ-садовникъ (role ballet_by, not staging).
+  Most wrong guesses came from a photo caption or an opera named in another number.
+- **No ballet -> filled** (about 40): 647-648 Фантазія; 864 Донъ-Кихотъ; 1433-1438 Фея куколъ; 1472 Золотая рыбка;
+  1512-1513 Привалъ кавалеріи; 1570 Наяда и рыбакъ; 1625 Конекъ-Горбунокъ; 1684 Корсаръ; 1723-1727 Жизель;
+  1752 На перепутьѣ; 1755 Брама; 1947-1951 Робертъ и Бертрамъ; 1967-1968 Дочь Фараона; 2092-2093 Конекъ-Горбунокъ;
+  2322 Золотая рыбка; 2333 Баядерка; 2352-2354 Робертъ и Бертрамъ.
+- **Divertissement numbers on a wrong work -> blank, as the 2026-11-25 rule does** (12): 633-636 (12 Feb 1898
+  divertissement, not Звѣзды); 1074-1075, 1181 (not the operas); 1098 («Фантазія» is a Glinka waltz); 1184-1185 (not
+  Граціелла); 1810, 1812 (not Голубая георгина). Needs a small builder change: an override that blanks a work.
+- **Not a credit -> drop** (10): 476 «Арджино» (second half of «Даль’Арджино», one composer, kept on 475); 553 «Артура»
+  and 906 «Базиль», 1314 «Пьера Гренгуара» (characters); 1111 «Иванушка-Дурачокъ»; 1444 «Бѣлой» (role Бѣлая кошка);
+  2388 «Францію»; 262 «Ваземъ» (named as ballerina of an earlier revival, not a stager); 963 Листъ as stager (the print
+  names him only for the music); 2422 Ибсенъ as composer (drama, not ballet).
+- **Historical (pre-1890 stagings, quoted)**: 75, 125, 211, 297, 1108-1110, 1113, 1469, 1569, 1570.
+- **Link to an existing record** (spelling variants of known creators): 475 Даль-Аржине К.; 1553 Сенъ-Жоржъ;
+  1563 Байеръ Іосифъ; 2151 Делибъ Лео; 1690-1691 Коппини Ахиллъ (stored «Копшини», print «Коппини»);
+  880 «Арфейтора» -> Асрейтеръ; 1982 «Пьерро» -> Perrault (check which «Перро» record).
+- **Stored-text misreads**: about 30, listed per credit in scan_readings.csv (stored_text_error); each to be zoomed by
+  Claude before a correction row is written.
+
+## Questions for RG, one at a time
+
+1. Outside composers and authors with no person record (about 55 credits, about 40 names: Мендельсонъ, Глинка,
+   Шубертъ, Гуно ... and about 10 that cannot be identified from a bare surname): create review-only persons, or keep
+   the printed name only?
+2. «Кольцо любви» (1892-93 Moscow): a волшебная сказка by В. А. Крыловъ with dances by Мендесъ, held as a ballet;
+   its four «source» names are composers whose music was borrowed.
+3. 1935 Равецкій: «Робертъ и Бертрамъ», first Moscow staging by г. Кшесинскій, no year printed: historical?
+4. Person identities (each with its own evidence): П. П. Золотаренко (194, 196); «г. Герберъ» / «А. Гербера» (309, 634,
+   648); «г. Домашевъ» (181, 497, 633, 636); «г. Ширяевъ» (1447); «Конюса» (1475); «Лядова» -> К. or А. К. (485, 1436,
+   1532); «Глазунова» without initial (1531); «Симонова» (1125); «г. Готшалкъ» (1435); «Н. С. Легата» (2223),
+   «балетмейстеромъ Легатъ» (2452), «Легатомъ» (2513); «Свѣтловъ» В. В. / В. Я. (2068, 2412); «А. Н. Михайлова»
+   (2213); «Перро» link on 549 (Perrault vs Perrot); «де-Лазари» (1095); two Арендсъ records (Ѳ/Ф).
+
+## Logged, not chased
+
+- «Дочь Фараона» Libyan dance and Pas d'action printed twice (1905-06 Moscow ff. 219, 220): possible double count.
+- 1906-07 Moscow f. 233 «Сенъ-Леона и Минкуса» vs f. 234 «Сенъ-Леона и Пуни» for «Конекъ Горбунокъ».
+- Possible genuine print typos: «Импреаторскаго» (1901-02 MSK p028), «Эго представленіе» (1897-98 SP), «Н. С. Легата».
+
+## Q1 ruled (RG 2026-12-22): "Identifiable ones only"
+
+Proposed grouping (Claude), each group put to RG in turn:
+
+- **A. Certain** (print + the work exclude anyone else): Мендельсонъ (90, 1890, 1896, 2054); Глинка (1098, 1181 «Жизнь за
+  Царя», 2058 «М. Глинки»); Шубертъ (1097 «Франца», 1948 «Ф.»); Гуно (1944); Массенэ (1483); Берліозъ (93); Вьетанъ (1480);
+  Понкіелли (644, 1075); Цибулька (779 «А. Цибульки», 1074, 1917 «Цыбульки», 1947); Бюргмюллеръ (631, composer of «Пери»);
+  Сѣровъ (1472); Полонскій (773 «Я. П.»); Овидій (456); Торквато Тассо (1198); Андерсенъ (2389 «Г. Х.»); Ламартинъ (2507).
+- **B. Probable** (the work points to one person, the print gives a surname only): Тома (91), Пуньо (92), Гиро (1477, 2154,
+  2310), Блейхманъ / «Блехмана» (1479, 1898, 1907), Фильдъ (1941, Nocturne), Гольтерманъ (1949, Cantilena), Эйленбергъ
+  (1951), Бильзе (1804), Блонъ (1810, Blumengeflüster), Мюльдорферъ (891), Матернъ (643 «Э.»), Гаузеръ (1939), Маренго (8).
+- **C. Printed name only** (cannot be narrowed): Штраусъ (1812), Лакомбъ (1918), Венявскій (1094), Контскій (770),
+  Равецкій (771, 1935), Гольдштейнъ (1093), Бускето (1478), Шенбургъ (1484), Морлей (1942), Филиповскій (1945),
+  Лангей (1950), Верони-Вестъ (1185), Роберъ (484), Асарьевъ (2511).
+- **Historical, unlinked by the standing rule**: Титюсъ (75), Фредерикъ (125, 297), Дидье (211), Глушковскій (1108).
