@@ -31282,3 +31282,20 @@ tokens for 2 pages. Output: outputs/role_scan_read_2026-12-21/pilot/ (blind_read
   TRUE 48 = the list exactly, FALSE 3,340, NULL 22,512; sqlite export carries it (1: 48). Not promoted yet.
 - Promoted: production md5 cb217f7ab9419d22ea84b400fb09f558 = trial; no .wal; backup outputs/backups/flag_2026-12-22;
   local sqlite rebuilt (48 flagged); not republished (Andy).
+
+## 2026-12-22 — Designer credits available for a Designers explorer
+
+- research.production_credit (ballet lists) has no design roles (music, author, source, libretto, staging, instrumentation).
+  Design credits come only from research.review_credit: 317 rows in scenery / costume_design / costume_making / costumes /
+  machinery / props / footwear / headwear / wigs; 305 on ballet works (49 works), 1 drama, 11 with no work; 60 rows have no
+  person link. Most works per person: Вальцъ К. Ѳ. 14 (machinery + scenery, Moscow), Ламбинъ П. Б. 11, Пономаревъ Е. П. 10
+  (costume design), Каменскій П. П. 9 (props), Левотъ Г. 9, Коровинъ К. А. 9.
+- How to count a designer's performances (scenery + costume design, person-linked, ballet; research.performance joined to
+  research.event on work, city, season): same season and city as the review credit = 331 performances; that season onward
+  in that city = 1,303 (overlaps when a work has a later credit). Example Ламбинъ П. Б.: «Коппелія» SP 1893-94 = 4 that
+  season, 62 from then on; «Конекъ-горбунокъ» SP credited 1895-96 and again 1912-13 (11 vs 87).
+- Shared scenery (ballet, research.review_credit role scenery, by work-season-city): 33 productions credit 1 painter,
+  28 credit 2-9 (one credits 9); 118 credits name the scene (part_surface) they painted.
+- Unlinked design credits on ballets (person_id null): 60 rows, 35 printed forms, e.g. Клодта 7, Куканова 5 (+ Кукановымъ 2),
+  Бакста 3 costume + 2 scenery + 1 props, Анисфельда/Анисфельдомъ 4, Шеньяна/Шеньяномъ 4, Овчинникова/-ымъ 3, Шангина/-нымъ 3,
+  Вагнера/-омъ 3, footwear/headwear makers (Пироне, Левштедтъ, Терменъ, Брюно). «Царь-Дѣвицы» (scenery) is a title, not a name.
