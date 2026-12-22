@@ -31845,3 +31845,16 @@ select count(*) from research.review_credit where context_flag='historical';
 ```
 
 Result: production 91dd5cb7 (from a49e33e2; md5, .wal and lsof checks as hard stops before the copy). review_credit 2,519; historical-flagged 37. Alignment 25,900 / 0 shifts; no .wal.
+
+## 2026-12-22 — Role spelling zoom check: RG's rulings on the 18 unclear cases, trial vs control
+
+```sql
+-- control and trial both built from production 91dd5cb7 (outputs/role_rulings_fix_2026-12-22); trial raw = 14 rulings applied
+select b.role_name, a.role_name from trial.analysis.person_entry_credit a join control.analysis.person_entry_credit b using(credit_id)
+where <any column differs>;
+select count(*) from trial.analysis.person_entry a join control.analysis.person_entry b using(entry_id)
+where a.credit_summary_text is distinct from b.credit_summary_text;
+-- production vs control: diff_dbs.py over all 74 tables; quality_flags.csv control vs trial
+```
+
+Result: 18 cases ruled by RG one at a time with crops (175 settled without a question): 14 raw changes (11 worn or clogged type stored as the intended letter, 3 our misreads incl. «Колэна», «Озиса»), 4 kept as printed («старшій чубдарь», «перендъ», «Иннеида», «церемовіймейстеръ»). Production vs control: 0 of 74 tables differ. Trial vs control: 6 tables differ, row counts unchanged; exactly 14 role_names change and 14 summary texts, no other column. Two scan-verified tallies needed their summary text refreshed in credit_totals_scan_verified.csv (totals unchanged); after that quality flags are identical. Alignment 25,900 / 0 shifts both. Production md5 unchanged (91dd5cb7). Not promoted.
