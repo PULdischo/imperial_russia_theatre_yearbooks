@@ -205,6 +205,8 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   «бѣлая кошка»/«кошечка» (3 pairs) and «королева»/«королевна Аврора». Not slips: not added to genuine_print_typos.md.
 - C, 3 more same-part pairs (RG 2026-12-22 "Yes, all 3 same"): Два вора «Бебэ»/«Бобе» (Поливановъ), Павильонъ Армиды
   «слуга маркиза»/«маркизы» (the same four men), Фея куколъ «Плумпетермиръ»/«Плумпетемеръ» (Бычковъ beside Сидоровъ).
+- C, 2 pairs = different parts (RG 2026-12-22): Ненюфаръ «Францъ» (Гердтъ) / «Фрицъ» (Степанова 2-я), both 6 in 1890-91;
+  Приключенія Флика и Флока «Селикъ» / «Фликъ», side by side in the same seasons.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

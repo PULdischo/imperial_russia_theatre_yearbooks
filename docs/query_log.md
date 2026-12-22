@@ -32340,3 +32340,7 @@ RG's rulings). The explorer therefore shows each of the three twice; RG: leave b
 ## 2026-12-22 — Role matching stage 3: «Бебэ»/«Бобе», «слуга маркиза»/«маркизы», «Плумпетермиръ»/«Плумпетемеръ» (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages for the 13 remaining near-spelling pairs (roles by city, season, dancer); research.performance × event × work for Дочь фараона SP 1904-05, 1907-08; zoom-check items 010, 013, 202, 216, 249, 257, 260, 263, 289, 312, 375, 398.
 - Result: Поливановъ «Бебэ» 1905-06 / «Бобе» 1906-07 (Два вора); same four men «слуга маркиза» 1907-08 / «маркизы» 1908-09; Бычковъ «Плумпетермиръ» 1 beside Сидоровъ «Плумпетемеръ» 3 (1908-09 Moscow). These 3 ruled same.
+
+## 2026-12-22 — Role matching stage 3: «Францъ» ≠ «Фрицъ», «Селикъ» ≠ «Фликъ» (RG)
+- Query: as the previous entry (analysis.person_entry_credit × person_entry × source_pages, Ненюфаръ and Флика и Флока roles by season, dancer); zoom-check items 010, 013.
+- Result: Гердтъ «Францъ» 6 and Степанова 2-я «Фрицъ» 6, SP 1890-91; Манохинъ «Фликъ» 1890-94 beside Татариновъ / Шашкинъ «Селикъ». Ruled different.
