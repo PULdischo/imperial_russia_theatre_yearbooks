@@ -31531,3 +31531,17 @@ FROM research.person p WHERE person_source = 'review' ORDER BY 1;
 ```
 
 Result (outputs/full_run after promotion, md5 2fc4f1a3…): 25 review-only people. Own-season / historical credits: Клодтъ, Н. А. 12/0 (1900-01..1913-14, Q21817236); Бакстъ 8/0 (Q214666); Внуковъ 5/0; Анисфельдъ 4/0 (Q1961456); Овчинниковъ 3/0; Кукановъ 3/2; Гроппіусъ 2/1; Шеньянъ 1/1; Шангинъ 1/0; Кожинъ, Эдель, Левштедтъ, Терменъ and Брюно 1/0 each. Головъ, Г. И. 7/0 (attested 1905-06..1908-09, unchanged). Alignment on production: 25,900 links, 0 shift blocks.
+
+## Wrong sorts from the role-title zoom check added to genuine_print_typos.md (2026-12-22)
+
+Question: which misprinted ballet titles in the dancers' role lists does the typo list get, after the zoom check and RG's rulings?
+Source: `docs/eval/role_matching/misprint_zoom_check_2026-12-22.csv`, rows whose `raw_now` equals `stored_title` (still printed as stored).
+
+```python
+rows=[r for r in csv.DictReader(open(sheet)) if r['raw_now']==r['stored_title']]
+wrong_sorts=[r for r in rows if r['final_verdict'].startswith('WRONG_SORT') or r['item']=='40']
+```
+
+Result: 63 rows kept as printed = 55 WRONG_SORT (4 of them also spacing) + 1 UNCLEAR ruled kept (item 40, «жемчужнна»)
+= 56 listed as wrong sorts; plus 2 dropped letters (items 18, 29), 1 blank (item 25, «Эсмераль а») and 3 spacing/stop-only
+(items 04, 05, 37), listed under their own headings. The 8 worn/un-inked titles fixed in raw (a7acdea) are named but not listed.
