@@ -32186,3 +32186,28 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 - Question: are the one-off printings «владѣлица селенія», «невольникъ», «Раймонда», «воинъ» our misreads?
 - Query: zoom-check rows 196/246/319/388 + fresh crops of balletartists_1906-07_MSK_p005 and _1908-09_SP_p001; trial `build_roles.py` on a copy of production e943de42 with 5 new held rows in role_aliases.csv; DB diff vs copy_J.
 - Result: all four printed as stored (not misreads). Trial: rulings 898 (728 same, 39 different, 131 held); only the 5 role_candidate statuses changed (pending → held); role, role_link unchanged.
+
+## 2026-12-22 — Design credits from quoted old staging lists (context_flag historical)
+
+- research.review_credit, design/craft roles, context_flag = 'historical': 34 credits on 7 ballets, 11 review pages;
+  25 unlinked, 9 linked (Дочь фараона MSK 1905-06 painters Шеньянъ, Кукановъ ×2, Гроппіусъ, Вальцъ ×2; Млада SP 1896-97
+  Лупановъ, Бочаровъ, Шишковъ). By work: Робертъ и Бертрамъ MSK 1905-06 7, Дочь фараона MSK 1905-06 6, Конекъ-горбунокъ
+  (MSK 1893-94 5, SP 1895-96 4, MSK 1901-02 2), Млада SP 1896-97 5, Катарина 2, Маркитантка SP 1900-01 2, Наяда и рыбакъ 1.
+  Plus 1 'historical?' (Ламбина, Коломбина MSK 1906-07, linked).
+- Excerpts (same credits, context_flag not historical/historical?): 340 design/craft credits on ballets (up from 317 overall
+  this morning; the integration session added credits today), 2 on an excerpt work. Credited season+city: 386 full
+  performances (all credited roles, not only scenery/costume design) plus 15 performances of excerpts of 7 credited ballets
+  (Коппелія, Эсмеральда, Золотая рыбка, Дочь микадо, Звѣзды, Лебединое озеро, Донъ-Кихотъ).
+- Wikidata: 58 linked people with a design/craft credit, 11 with a QID (Пономаревъ, Коровинъ, Головинъ, Ламбинъ,
+  Всеволожской, Вальцъ К. Ѳ., Бенуа А., Глазуновъ А. К., Бакстъ, Анисфельдъ, Клодтъ Н. А.).
+
+## 2026-12-22 — Designers explorer export (docs/figures/explorer/export_designer_data.py)
+
+- research.review_credit (design/craft roles) + work, person, event, performance, read-only on outputs/full_run. 374 credits
+  on ballets, 34 from earlier stagings (not counted). Designers tab 54 people (41 with counted credits, 12 unlinked);
+  Craftspeople 27 (22 counted, 7 unlinked). Designers, each production once: 47 ballets, 367 credited events, 14 excerpt
+  events, 1,049 possible later events. Craftspeople: 18 ballets, 132 credited, 10 excerpt, 526 possible later.
+  Left out as not ballet: Ламбинъ's «Коломбина» scenery (Moscow 1906-07 ballet review, work art_form drama, flagged
+  historical?). 1913-14 review credits have no events (Repertoire ends 1912-13).
+- Re-export after RG unlinked the 1906-07 «Аѳанасьева» wig credit (production fe5706b1): Craftspeople 8 unlinked;
+  «Афанасьева» (1905-06) and «Аѳанасьева» (1906-07) are separate entries (printed letters differ).
