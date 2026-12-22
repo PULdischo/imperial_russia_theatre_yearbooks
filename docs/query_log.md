@@ -32336,3 +32336,7 @@ Result (production fe5706b1): Шеньянъ, Шангинъ, Кукановъ e
 credits linked: «Куканова» ×2, «Шеньяна», 1905-06 MSK «Дочь фараона» (retells the 1891-92 staging). Unlinked (curated): «Кукановымъ»
 1893-94 + 1901-02, «Шангинымъ» ×2 1893-94, «Шангина» 1905-06, «Шеньяномъ» 1893-94, «Шеньяна» 1901-02 (pre-1890 stagings, per
 RG's rulings). The explorer therefore shows each of the three twice; RG: leave both entries until she rules.
+
+## 2026-12-22 — Role matching stage 3: «Бебэ»/«Бобе», «слуга маркиза»/«маркизы», «Плумпетермиръ»/«Плумпетемеръ» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages for the 13 remaining near-spelling pairs (roles by city, season, dancer); research.performance × event × work for Дочь фараона SP 1904-05, 1907-08; zoom-check items 010, 013, 202, 216, 249, 257, 260, 263, 289, 312, 375, 398.
+- Result: Поливановъ «Бебэ» 1905-06 / «Бобе» 1906-07 (Два вора); same four men «слуга маркиза» 1907-08 / «маркизы» 1908-09; Бычковъ «Плумпетермиръ» 1 beside Сидоровъ «Плумпетемеръ» 3 (1908-09 Moscow). These 3 ruled same.

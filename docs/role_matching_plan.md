@@ -203,6 +203,8 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   think they aren't the same parts"). Лебединое озеро «Оттилія»/«Одилія» (crops of the 3 «Оттилія» shown), Донъ-Кихотъ
   «Жуанна»/«Жуанита»/«Жуаннита», Арлекинада «Пьеръ»/«Пьеро»/«Пьерро», Ручей «Наила»/«Наина», Спящая красавица
   «бѣлая кошка»/«кошечка» (3 pairs) and «королева»/«королевна Аврора». Not slips: not added to genuine_print_typos.md.
+- C, 3 more same-part pairs (RG 2026-12-22 "Yes, all 3 same"): Два вора «Бебэ»/«Бобе» (Поливановъ), Павильонъ Армиды
+  «слуга маркиза»/«маркизы» (the same four men), Фея куколъ «Плумпетермиръ»/«Плумпетемеръ» (Бычковъ beside Сидоровъ).
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
