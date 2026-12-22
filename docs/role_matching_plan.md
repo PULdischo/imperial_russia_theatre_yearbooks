@@ -154,6 +154,9 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   4). Revisit after the descriptor pairs, which raise the same question. Evidence: Moscow numbered «корсаръ» only
   1896-97..1901-02 (plain 1892-93..1896-97; Ширяевъ, Хомяковъ cross over), «подруга Сванильды» only Moscow 1901-02;
   dancers mostly keep their number (Хомяковъ «5-й» four seasons) but some move (Никитинъ 1-й «2-й»→«1-й»).
+- Word order (12 + 4 with spelling): RG 2026-12-22 "Yes, same part" («Фея куколъ» MSK «X-кукла» 1907-08 vs «кукла-X»
+  1911-12; «нубійскій царь»; «король вснгерскій, Андрей II»; the Коппелія automaton forms, printed for the same dancers).
+  Trial on db10e524: only these 16 changed (270 same, 37 held, 1,159 pending).
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

@@ -32026,3 +32026,12 @@ uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_
 ```
 
 Result: Moscow numbers «корсаръ» 1-10 only 1896-97..1901-02 (plain 1892-93..1896-97, 16 dancers; Ширяевъ and Хомяковъ printed both ways); «1-я..6-я подруга Сванильды» = six dancers in Moscow 1901-02 only; numbered баядерки/прислужницы Moscow 1897-98 only; dancers mostly keep their number, some move (Никитинъ 1-й 2-й→1-й, Чурбановъ 7-й→3-й, Степановъ 2-й 3-й→2-й). The automaton: Эрлеръ 1-я SP «Коппелія» 1893-94..1901-02, «Коппелія (автоматъ)» 1902-04, «автоматъ» 1904-05, «Коппелія-автоматъ» 1905-06; Алексѣевцева MSK «автоматъ», «Коппелія», «автоматъ—Коппелія»; Бажанова MSK «автоматъ Коппеліи» 1911-12, «Коппелія-автоматъ» 1912-13. Trial on db10e524: 291 rulings (254 same, 37 held); only the 37 held statuses changed.
+
+## 2026-12-22 — Role matching stage 3: trial after the word-order ruling; near-spelling singletons vs the zoom check
+
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_F.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_F.csv
+```
+(then a csv comparison: near_spelling pairs whose side is a single printing, against work + stored_role/print_shows in docs/eval/role_matching/role_spelling_zoom_check_2026-12-22.csv)
+
+Result: 307 rulings (270 same, 37 held); only the 16 word-order statuses changed. Near spelling: 638 pairs, 475 with a single-printing side, 343 distinct single printings, 342 of them already read in the 2026-12-22 zoom check (outcomes there: as_stored 411, for_rg 18, our_parse 5, our_misread 4, our_join 2, all applied); 95 pairs have both forms printed for 3+ dancers.
