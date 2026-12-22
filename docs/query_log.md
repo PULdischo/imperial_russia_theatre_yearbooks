@@ -32240,3 +32240,7 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 ## 2026-12-22 — Role matching stage 3: 9 one-off printings = the dancer's usual part (RG)
 - Query: for each pair, analysis.person_entry_credit × person_entry × source_pages, label ilike the work, role_name = the one-off form and = the usual form; the one-off dancer's seasons with the usual form; zoom-check items 189, 201, 227, 262, 300, 357, 412, 413, 416.
 - Result: each one-off form printed once (SP), by a dancer printed with the usual form in other seasons (Макарова 1-я, Легатъ 1-й, Васильевъ, Киселевъ, Гердтъ, Стуколкинъ, Сѣдова, Андріановъ, Офицерова); all printed as stored.
+
+## 2026-12-22 — Role matching stage 3: 4 parts in two wordings = one part each (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike Талисман%/Хрустальн%/Спящая%/Золотая%, role_name in the two wordings, by season, city, dancer.
+- Result: Булгаковъ «старшій чубдаръ» 1895-96 / «старый» 1905-06; Калмыкова 2-я «повелительница жучковъ» 1890-91, 1894-95 / «жуковъ» 1892-94; Тистрова «Фея Сафира» 1890-91 / «Сафировъ» 1891-92; Домашевъ «старикъ-рыбакъ» 1903-05 / «старый рыбакъ» 1905-06.

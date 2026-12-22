@@ -195,6 +195,10 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
 - C, 9 one-off printings by a dancer who has the usual form in other seasons: same part (RG 2026-12-22 "Yes, all 9 same").
   «Франциска»/«Франческа», «Феликсъ»/«Фениксъ», «Флористанъ»/«Флорестанъ», «Шадура»/«Шаджа», «Миша»/«Мишо»,
   «Мартинъ»/«Мартини», «Никія»/«Низія», «Валіо»/«Ваію», «Дафне»/«Дадже». Added to genuine_print_typos.md.
+- C, 4 parts the same dancer has in two wordings (6 pairs): same part (RG 2026-12-22 "Yes, all 4 same"). Талисманъ
+  «старшій»/«старый чубдаръ» (Булгаковъ), Хрустальный башмачекъ «повелительница жучковъ»/«жуковъ» (Калмыкова 2-я),
+  Спящая красавица «Фея Сафира»/«Сафировъ» (Тистрова), Золотая рыбка «старикъ-рыбакъ»/«старый рыбакъ» (Домашевъ).
+  Wording, not slips: not added to genuine_print_typos.md.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
