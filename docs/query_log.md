@@ -31663,3 +31663,21 @@ where work_source in ('page','page-earlier','previous-page') group by 1;
 ```
 
 Result: of the 47 new credits, cue 21/16 blocks, curated 14/5, block 13/4, page 2/1 (the 1897-98 MSK p018 «Звѣзды» list, not checked). Whole trial: page 115/57, page-earlier 40/27, previous-page 16/9, so 171 weak assignments remain, almost all already in production.
+
+## 2026-12-22 — Role matching stage 3, step 1: zoom check of rare role spellings (RG "Start scan checks")
+
+```sql
+-- outputs/role_scan_check_2026-12-22/make_list.py on the stage 2 copy (outputs/roles_stage2_2026-12-22/copy.duckdb)
+SELECT work_id, key_a, credits_a, key_b, credits_b FROM entities.role_candidate WHERE kind = 'near_spelling';
+-- every printing of a form with <= 2 credits beside an equally or more common spelling, via build_roles.load_role_rows
+SELECT entry_id, page_id, credit_summary_text, family_name_clean FROM analysis.person_entry;
+-- then manifest source_file + source_page_index -> full-resolution page image, tesseract word boxes, 4x crops
+```
+
+Result: 440 printings (405 forms, 236 pages). Two independent zoom passes (12 readers) + Claude's recheck of 22.
+Print matches raw: 411. Our errors, 11: misreads 4 (Жуляевъ 1894-95 MSK «Оанса» = «Озиса»; Киселевъ 1903-04 SP «Ѳефезъ» =
+«Нефезъ»; Легатъ 1909-10 SP «Нурединъ» = «Нуреддинъ», line-end join; Карсавинъ 1890-91 SP «Принцъ» = «принцъ»), parse 5 (count
+glued to the role: «Катарина1», «президента1», «Пахита3», «наядъ—I»; Павлова 2-я 1905-06 SP Moscow credit took «Аспнччія» from
+the SP printing), line-end hyphen kept 2 («по-друга», «повели-тельница»). For RG, 18: worn type vs a different sort, or too
+low-resolution to settle (incl. Чудиновъ 1896-97 MSK «Оаиса», leaning «Озиса»). Nothing applied.
+Worksheet: docs/eval/role_matching/role_spelling_zoom_check_2026-12-22.csv.
