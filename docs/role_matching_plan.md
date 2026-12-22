@@ -212,6 +212,8 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
 - C, Брама «Брама» / «браминъ»: held (RG 2026-12-22, after checking the Season Reviews). The 1904-05 SP review casts
   С. Легатъ as Брама and Н. Легатъ as «Медъ, невольникъ»; the spiski print both «браминъ—1». Needs the same per-printing
   override as «Карабасъ». Side note, not chased: Ширяевъ «Камъ» in the 1904-05 spiski, «Кали, трактирщикъ» in the review.
+- C, Путешествующая танцовщица «Масео» / «Матео»: same part, the bandit chief (RG 2026-12-22, on the Season Reviews' cast
+  lines for 1904-05 and 1906-07). «Массо» (Гердтъ 1906-07, 1) asked separately.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
