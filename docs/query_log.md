@@ -32180,3 +32180,9 @@ select count(*) from research.review_credit;
 ```
 
 Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы» left; 2,522 credits; alignment 0 shifts; no .wal. The seven corrections were also applied to outputs/reviews/merged_full/review_block.csv, which now matches the trial's copy.
+
+
+## 2026-12-22 — Role matching stage 3: 5 one-off printings held (RG)
+- Question: are the one-off printings «владѣлица селенія», «невольникъ», «Раймонда», «воинъ» our misreads?
+- Query: zoom-check rows 196/246/319/388 + fresh crops of balletartists_1906-07_MSK_p005 and _1908-09_SP_p001; trial `build_roles.py` on a copy of production e943de42 with 5 new held rows in role_aliases.csv; DB diff vs copy_J.
+- Result: all four printed as stored (not misreads). Trial: rulings 898 (728 same, 39 different, 131 held); only the 5 role_candidate statuses changed (pending → held); role, role_link unchanged.

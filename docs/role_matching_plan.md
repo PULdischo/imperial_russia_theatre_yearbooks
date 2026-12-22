@@ -171,6 +171,11 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   «Карабасъ» (4 printings 1905-07, all read on the scan) names the fairy for Гельцеръ and Чекрыгинъ 2-й, the marquis for
   Балашовъ, unknown for Домашевъ; a printed form can belong to only one role, so a split needs a per-printing override
   (work + form + season + city + surname). Trial on fe5706b1: only these 3 changed.
+- C, 5 one-off printings beside the usual form: held (RG 2026-12-22 "hold them for now", after asking whether they
+  were misreads). «владѣлица селенія» (Гердтъ 1904-05, Жавотта), «невольникъ» (Карсавина 1908-09, Ручей), «Раймонда»
+  (Больмъ 1910-11, Синяя борода) and «воинъ» (Бекъ 1906-07 Moscow, Спящая красавица; 2 pairs, with «волкъ»/«Волкъ») are
+  all printed so on the scan (two readers + Claude's zoom); slip or real one-time casting is open. Trial on e943de42: only
+  these 5 changed.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
