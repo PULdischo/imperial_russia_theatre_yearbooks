@@ -253,6 +253,32 @@ Follow-ups noted, not done:
 `role_id` to `person_performance_tally`; its printed `label` and `role_name` stay as they are. Trial build on a copy, diff
 against production, RG's OK to promote. `docs/schema.md` and `docs/pipeline.md` get the new tables and the run order.
 
+**Built 2026-12-22 on a trial copy (RG "Build stage 4 now"; not promoted).** 942 rulings applied (766 same, 44
+different, 132 held): 2,189 folded roles become 1,644 parts in 99 works; 12,374 of 12,377 role tally rows carry
+`work_id` and `role_id` (the 3 without are «дивертиссементъ» items naming no part). Against a control rebuild of
+production, only the new tables and the two tally columns differ; every other column and table is identical, person
+links 0 shifts, sqlite export checked. `entities.role_credit` carries each credit's printed role and the research
+build stops if raw has moved since `build_roles.py` ran. Trial: `outputs/roles_stage4_2026-12-22/`.
+Found on the way, not chased: Ширяевъ 1899-00 SP prints «Времена года (сатиръ—1). Капризы бабочки (паукъ—3)» with a
+stop where a semicolon would be, so the parse ran the two works together (role «сатиръ—1). Капризы бабочки (паукъ»):
+scan-check, then fix in raw.
+
+**Descriptor pairs measured 2026-12-22 (RG "then measure the descriptor pairs"; nothing ruled).** The 521 pending
+with/without-descriptor pairs, sorted by a rough classifier
+(`docs/eval/role_matching/measure_descriptor_pairs_2026-12-22.py`, worksheet
+`descriptor_pairs_measure_2026-12-22.csv`) and tested against draft evidence: FOR = one dancer prints one form in one
+season and the other in another, with no entry printing both; AGAINST = one entry prints both forms.
+
+| group | pairs | FOR | AGAINST | neither |
+|---|---|---|---|---|
+| A name or word ± title/epithet, fits one longer part | 340 | 232 | 0 | 108 |
+| B relational word + the name («подруга Флеръ-де-Лисъ», «жена Лоренцо») | 10 | 2 | 1 | 7 |
+| C two parts or a disguise in one printing («Китри—Дульцинея», «маркизъ въ образѣ царя Гидрао») | 46 | 24 | 1 | 21 |
+| D short form fits several different longer parts («рыцарь» / «венгерскій рыцарь», «рыцарь Жанъ де Бріенъ») | 125 | 63 | 0 | 62 |
+
+The classifier is rough (spot-checked: a few appositions and full names land in the wrong group), so the defaults
+RG approves would be applied with the worksheet as the exceptions list.
+
 ### 5. Link the reviews (separate go-ahead)
 Reviews inflect roles («въ роли Одетты», «Мирту»), so matching needs a stem rule on top of the aliases, limited to the
 work the statement is about; a review role that names no work stays unlinked. Measure on the gold review pages first.

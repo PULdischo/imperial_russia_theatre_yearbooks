@@ -52,7 +52,7 @@ def _dates_as_iso(df):
 
 
 TABLES = ["source_page", "theater", "work", "person", "event", "performance", "person_appearance", "person_tenure", "person_tenure_note",
-          "service_period", "person_assignment", "person_performance_tally", "set_design", "person_death",
+          "service_period", "person_assignment", "role", "person_performance_tally", "set_design", "person_death",
           "production", "production_work", "production_credit", "production_date",
           "season_stat_check", "season_stat_line", "season_stat_footnote", "season_stat_gap", "season_stat_gap_event",
           "season_stat_page",
@@ -162,7 +162,15 @@ SCHEMAS = {
             tally_id TEXT PRIMARY KEY,
             appearance_id TEXT REFERENCES person_appearance(appearance_id), person_id TEXT REFERENCES person(person_id),
             season TEXT, list TEXT, city TEXT, tally_order INTEGER, tally_kind TEXT,
-            label TEXT, role_name TEXT, production_count INTEGER, times_text TEXT, times REAL, count_shared_with TEXT
+            label TEXT, role_name TEXT, production_count INTEGER, times_text TEXT, times REAL, count_shared_with TEXT,
+            work_id TEXT REFERENCES work(work_id), role_id TEXT REFERENCES role(role_id)
+        )""",
+    # One row per part of a work as the dancers' lists print it (role matching stage 4, RG 2026-12-22).
+    "role": """
+        CREATE TABLE role (
+            role_id TEXT PRIMARY KEY, work_id TEXT REFERENCES work(work_id), display_name TEXT, display_tie INTEGER,
+            printed_forms INTEGER, printings TEXT, credits INTEGER, dancers INTEGER, first_season TEXT, last_season TEXT,
+            cities TEXT, joined_by_ruling INTEGER, ruling_uncertain INTEGER
         )""",
     # Every printed death of a person, one row per source: roster «†», obituary, review death notice (RG 2026-11-03).
     "person_death": """

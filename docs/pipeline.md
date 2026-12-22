@@ -220,6 +220,21 @@ uv run python pipeline/load_season_stats.py --db outputs/<run>/imperial_theaters
 uv run python pipeline/build_research_model.py --db outputs/<run>/imperial_theaters.duckdb
 ```
 
+**Parts in the dancers' lists (role matching, 2026-12-22).** Run after `build_entities.py` and before every
+`build_research_model.py`, whenever raw or `pipeline/entity_curation/list_title_works.csv` /
+`role_aliases.csv` change:
+
+```
+uv run python pipeline/build_roles.py --db outputs/<run>/imperial_theaters.duckdb
+```
+
+It writes `entities.role`, `role_link`, `role_credit` and `role_candidate`; `build_research_model.py` turns them into
+`research.role` and `person_performance_tally.work_id` / `role_id`. `role_credit` is keyed on `credit_id` (a position)
+and carries the printed role: if raw changed since `build_roles.py` ran, `build_research_model.py` stops and says so
+rather than linking the wrong part. Without `entities.role_credit` at all, `research.role` is left empty with a NOTE.
+`build_roles.py` reads `research.work.art_form` from the previous research build (to tell the opera «Фаустъ» from the
+ballet), so on a fresh database run `build_research_model.py` once first.
+
 The loader writes `raw.season_stat_page/_line/_footnote/_dated_note` (verbatim;
 `build_duckdb.py` leaves them alone). `build_research_model.py` then builds
 `research.season_stat_check` (printed vs Repertoire counts and receipts per season and

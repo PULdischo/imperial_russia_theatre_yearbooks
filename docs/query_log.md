@@ -32395,3 +32395,33 @@ Applied 2026-12-22 (RG "Yes, promote"): trial promoted, production d7dc7ad1 -> 9
 outputs/full_run_pre_promote_backup_2026-12-22_nd_fixes); changed mention files review_assertion, review_credit,
 review_mention, review_solo copied (assertion/mention/solo differ from the previous files only in candidate order).
 Check: `select count(*) from research.review_credit` = 2,512; person_link 25,900 / 0 shift; no .wal.
+
+## 2026-12-22 — Role matching stage 4 trial: research.role and tally links, trial vs control
+
+Question: with RG's 942 role rulings applied, what does research.role hold, and does anything else in the database change?
+Copies only (`outputs/roles_stage4_2026-12-22/`): control = production rebuilt by HEAD's `build_research_model.py`;
+trial = `build_roles.py` + the new `build_research_model.py`. Production md5 908a40a6 before and after.
+
+```
+outputs/role_fixes_2026-12-21/diff_dbs.py control.duckdb trial.duckdb      -- 1 of 74 tables differ (tally: new columns)
+SELECT <old tally columns> FROM trial EXCEPT SELECT ... FROM control        -- 0 rows both ways; 39,359 rows each
+SELECT tally_kind, count(*), count(role_id), count(work_id) ... GROUP BY 1  -- role 12,377 / 12,374 / 12,374
+SELECT sum(credits) FROM research.role                                      -- 12,374
+SELECT count(*) FILTER (joined_by_ruling / ruling_uncertain / display_tie)  -- 377 / 1 / 57
+```
+
+Result: 1,644 parts in 99 works (2,189 folded roles, 545 joined by 'same' rulings). The 3 role rows without a role are
+«дивертиссементъ» items with no part named. Person links 0 shifts; sqlite export built. Example, «Жизель»: «Матильда (21);
+Батильда (10)», «Мирта (22); Марта (1)». Found: Ширяевъ 1899-00 SP role «сатиръ—1). Капризы бабочки (паукъ» (parse ran two
+works together at a printed stop), to scan-check.
+
+## 2026-12-22 — The 521 descriptor pairs measured against a draft merge test
+
+Question: how many pending with/without-descriptor pairs would a dancer-evidence test and group defaults settle?
+Script `docs/eval/role_matching/measure_descriptor_pairs_2026-12-22.py` on the stage 4 trial copy; worksheet
+`docs/eval/role_matching/descriptor_pairs_measure_2026-12-22.csv`. Evidence from `entities.role_credit` joined to
+`research.person_performance_tally` (person, season, city).
+
+Result (group: total / FOR / AGAINST / neither): A name ± title, one longer part 340 / 232 / 0 / 108; B relational word +
+name 10 / 2 / 1 / 7; C two parts or a disguise 46 / 24 / 1 / 21; D fits several longer parts 125 / 63 / 0 / 62. Rough
+classifier, spot-checked by sampling each group; nothing ruled.

@@ -10,6 +10,15 @@ docs/role_matching_plan.md, "### 2. Fold automatically and propose groups". Fill
                               A pair's status (pending / accepted / rejected) comes from RG's rulings in
                               pipeline/entity_curation/role_aliases.csv, keyed on work_id + the two folded keys;
                               the build stops on a ruling that matches no pair or contradicts a chain of 'same'.
+* ``entities.role_credit``    one row per role credit of this build (credit_id = research tally_id) -> work, role and
+                              role group, with the printed role it was built from. Rebuilt from scratch every run,
+                              never curated; build_research_model.py stops if a credit's printed role no longer
+                              matches (raw changed since this script ran: re-run it).
+
+Stage 4 (2026-12-22, RG "Build stage 4 now"): the 'same' rulings join folded roles into a role GROUP, the part
+research.role publishes. role_group_id = the role_id of the group's most-credited folded role (ties: the smaller key),
+so it stays put while later rulings add smaller printings to the group. 'different' and 'held' pairs stay apart:
+an unruled pair is two roles, the cautious default.
 
 Rules (RG via the plan and the stage 2 brief, 2026-12-22):
 
@@ -242,14 +251,14 @@ def build(con, worksheet: Path | None) -> None:
 
     basis = collections.Counter()
     unresolved = collections.Counter()
-    links = []  # (work_id, printed, akey, season, city, person_id, entry_id)
+    links = []  # (work_id, printed, akey, season, city, person_id, entry_id, credit_id)
     for credit_id, entry_id, person_id, season, city, label, role, _times in rows:
         w, how = res.resolve(label or "", season, city)
         basis[how] += 1
         if w is None:
             unresolved[(label, season, city, how)] += 1
             continue
-        links.append((w, role.strip(), auto_key(role.strip()), season, city, str(person_id), entry_id))
+        links.append((w, role.strip(), auto_key(role.strip()), season, city, str(person_id), entry_id, credit_id))
     for k, v in sorted(basis.items(), key=lambda x: -x[1]):
         print(f"    work found by {k}: {v:,}")
     unused = [r["printed_title"] for i, r in enumerate(res.ruled) if not res.ruled_used[i]]
@@ -266,7 +275,7 @@ def build(con, worksheet: Path | None) -> None:
     grp_seasons: dict[tuple, set] = collections.defaultdict(set)
     grp_cities: dict[tuple, set] = collections.defaultdict(set)
     form_rows: collections.Counter = collections.Counter()
-    for w, printed, akey, season, city, pid, _e in links:
+    for w, printed, akey, season, city, pid, _e, _c in links:
         g = (w, akey)
         grp_forms[g][printed] += 1
         grp_people[g].add(pid)
@@ -322,17 +331,38 @@ def build(con, worksheet: Path | None) -> None:
           f"{sum(r['ruling'] == 'different' for r in rulings.values()):,} different, "
           f"{sum(r['ruling'] == 'held' for r in rulings.values()):,} held)")
 
+    # ---- stage 4: role groups from the 'same' rulings
+    members: dict[tuple, list] = collections.defaultdict(list)
+    for g in grp_forms:
+        members[find(g)].append(g)
+    group_of: dict[tuple, str] = {}
+    uncertain_roots = {find((w, a)) for (w, a, b), r in rulings.items()
+                       if r["ruling"] == "same" and "UNCERTAIN" in (r["basis"] or "").upper()}
+    uncertain: set[str] = set()
+    for root, ms in members.items():
+        anchor = sorted(ms, key=lambda g: (-sum(grp_forms[g].values()), g[1]))[0]
+        for g in ms:
+            group_of[g] = role_id(anchor)
+        if root in uncertain_roots:
+            uncertain.add(role_id(anchor))
+    print(f"  role groups after RG's 'same' rulings: {len(members):,} "
+          f"({len(grp_forms) - len(members):,} folded roles joined; {len(uncertain)} group(s) joined by an uncertain ruling)")
+
     # ---- write
+    con.execute("DROP TABLE IF EXISTS entities.role_credit")
     con.execute("DROP TABLE IF EXISTS entities.role_candidate")
     con.execute("DROP TABLE IF EXISTS entities.role_link")
     con.execute("DROP TABLE IF EXISTS entities.role")
     con.execute("""CREATE TABLE entities.role (
             role_id UUID PRIMARY KEY, work_id UUID, folded_key VARCHAR, display_name VARCHAR, display_tie BOOLEAN,
             printed_forms INTEGER, credits INTEGER, dancers INTEGER, first_season VARCHAR, last_season VARCHAR,
-            cities VARCHAR)""")
+            cities VARCHAR, role_group_id UUID, group_uncertain BOOLEAN)""")
     con.execute("""CREATE TABLE entities.role_link (
             work_id UUID, printed_role VARCHAR, folded_key VARCHAR, role_id UUID REFERENCES entities.role(role_id),
-            credits INTEGER, PRIMARY KEY (work_id, printed_role))""")
+            credits INTEGER, role_group_id UUID, PRIMARY KEY (work_id, printed_role))""")
+    con.execute("""CREATE TABLE entities.role_credit (
+            credit_id VARCHAR PRIMARY KEY, printed_role VARCHAR, work_id UUID,
+            role_id UUID REFERENCES entities.role(role_id), role_group_id UUID)""")
     con.execute("""CREATE TABLE entities.role_candidate (
             candidate_id UUID PRIMARY KEY, work_id UUID, key_a VARCHAR, key_b VARCHAR,
             role_a_id UUID REFERENCES entities.role(role_id), role_b_id UUID REFERENCES entities.role(role_id),
@@ -344,11 +374,15 @@ def build(con, worksheet: Path | None) -> None:
         ss = sorted(ss)
         return ss[0] if len(ss) == 1 else f"{ss[0]}..{ss[-1]} ({len(ss)})"
 
-    con.executemany("INSERT INTO entities.role VALUES (?,?,?,?,?,?,?,?,?,?,?)", [
+    con.executemany("INSERT INTO entities.role VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", [
         (role_id(g), g[0], g[1], *display(g), len(grp_forms[g]), sum(grp_forms[g].values()), len(grp_people[g]),
-         min(grp_seasons[g]), max(grp_seasons[g]), "|".join(sorted(grp_cities[g]))) for g in grp_forms])
-    con.executemany("INSERT INTO entities.role_link VALUES (?,?,?,?,?)", [
-        (w, printed, auto_key(printed), role_id((w, auto_key(printed))), n) for (w, printed), n in form_rows.items()])
+         min(grp_seasons[g]), max(grp_seasons[g]), "|".join(sorted(grp_cities[g])),
+         group_of[g], group_of[g] in uncertain) for g in grp_forms])
+    con.executemany("INSERT INTO entities.role_link VALUES (?,?,?,?,?,?)", [
+        (w, printed, auto_key(printed), role_id((w, auto_key(printed))), n, group_of[(w, auto_key(printed))])
+        for (w, printed), n in form_rows.items()])
+    con.executemany("INSERT INTO entities.role_credit VALUES (?,?,?,?,?)", [
+        (c, p, w, role_id((w, akey)), group_of[(w, akey)]) for w, p, akey, _s, _ci, _pid, _e, c in links])
     cand_rows = []
     for a, b, kind, d in pairs:
         st = old_status.get((a[0], a[1], b[1]), ("pending", None))

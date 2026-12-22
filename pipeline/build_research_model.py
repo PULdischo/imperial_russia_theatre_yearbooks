@@ -2268,7 +2268,8 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
               "season_stat_page", "season_stat_dated_note",
               "production_date", "production_credit", "production_work", "production",
               "performance", "event", "person_tenure", "person_tenure_note", "service_period", "person_assignment",
-              "person_death", "set_design", "person_performance_tally", "person_appearance", "person", "work", "theater"]:
+              "person_death", "set_design", "person_performance_tally", "role", "person_appearance", "person", "work",
+              "theater"]:
         con.execute(f"DROP TABLE IF EXISTS research.{t}")
 
     con.execute("""
@@ -3104,7 +3105,7 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
     counts = {
         t: con.execute(f"SELECT count(*) FROM research.{t}").fetchone()[0]
         for t in ["theater", "work", "person", "event", "performance", "person_appearance",
-                  "service_period", "person_assignment", "person_performance_tally", "set_design", "person_death",
+                  "service_period", "person_assignment", "role", "person_performance_tally", "set_design", "person_death",
                   "production", "production_work", "production_credit", "production_date",
                   "season_stat_check", "season_stat_line", "season_stat_footnote", "season_stat_gap", "season_stat_gap_event",
                   "season_stat_page", "source_page"]
@@ -3559,7 +3560,13 @@ def build_person_performance_tallies(con: duckdb.DuckDBPyConnection) -> int:
     entry («Въ 7 балетахъ—9; ... Всего—9 разъ. Въ томъ числѣ: Лебединое озеро (Одетта—1); ...»), one row per item, in
     printed order. Until now these stopped at analysis.person_entry_credit. Labels, titles and role names are kept as
     printed (no work link, no normalised category); the count is the analysis layer's repaired one
-    (category_credit_count_clean: the «N балетахъ—X» swap fixed), as printed text and as a number (half credits exist)."""
+    (category_credit_count_clean: the «N балетахъ—X» swap fixed), as printed text and as a number (half credits exist).
+
+    Stage 4 of docs/role_matching_plan.md (RG 2026-12-22, "Build stage 4 now"): research.role is built first, one row
+    per part of a work, from entities.role_credit (pipeline/build_roles.py: stage 1's title -> work links, the
+    automatic fold and RG's 'same' rulings in role_aliases.csv); role tally rows then carry work_id and role_id. label
+    and role_name stay as printed. A pair RG has not ruled stays two roles."""
+    build_roles_table(con)
     con.execute("""
         CREATE TABLE research.person_performance_tally (
             tally_id VARCHAR PRIMARY KEY,
@@ -3573,9 +3580,15 @@ def build_person_performance_tallies(con: duckdb.DuckDBPyConnection) -> int:
             production_count INTEGER,
             times_text VARCHAR,
             times DECIMAL(9, 2),
-            count_shared_with VARCHAR
+            count_shared_with VARCHAR,
+            work_id UUID REFERENCES research.work(work_id),
+            role_id UUID REFERENCES research.role(role_id)
         )""")
-    con.execute(r"""
+    has_roles = _has_role_credits(con)
+    role_join = ("LEFT JOIN entities.role_credit rc ON rc.credit_id = c.credit_id" if has_roles
+                 else "LEFT JOIN (SELECT NULL::VARCHAR AS credit_id, NULL::UUID AS work_id, NULL::UUID AS role_group_id) rc"
+                      " ON FALSE")
+    con.execute(rf"""
         INSERT INTO research.person_performance_tally
         SELECT c.credit_id, pa.appearance_id, pa.person_id, pa.season, pa.entity_type, pa.city,
                CAST(regexp_extract(c.credit_id, '__cr(\d+)$', 1) AS INTEGER),
@@ -3586,10 +3599,17 @@ def build_person_performance_tallies(con: duckdb.DuckDBPyConnection) -> int:
                TRY_CAST(c.category_production_count AS INTEGER),
                c.category_credit_count_clean,
                CAST(rtrim(trim(c.category_credit_count_clean), '.') AS DECIMAL(9, 2)),
-               NULL
+               NULL, rc.work_id, rc.role_group_id
         FROM analysis.person_entry_credit c
         JOIN research.person_appearance pa ON pa.appearance_id = c.entry_id
+        {role_join}
     """)
+    if has_roles:
+        miss = con.execute("""SELECT count(*) FROM research.person_performance_tally
+            WHERE tally_kind = 'role' AND nullif(trim(role_name), '') IS NOT NULL AND role_id IS NULL""").fetchone()[0]
+        if miss:
+            raise SystemExit(f"research.person_performance_tally: {miss} role rows have no role "
+                             "(re-run pipeline/build_roles.py on this database before build_research_model.py)")
     # RG 2026-11-03: a part printed with a blank count before a second part of the same work («Лебединое озеро (Одетта— ,
     # Одиллія—4)») was danced in the same performances as that part: it takes the next part's count, and
     # count_shared_with names that part, so a sum of role counts skips it (sum WHERE count_shared_with IS NULL).
@@ -3608,6 +3628,79 @@ def build_person_performance_tallies(con: duckdb.DuckDBPyConnection) -> int:
     n = con.execute("SELECT count(*) FROM research.person_performance_tally").fetchone()[0]
     if n != n_all:
         print(f"  NOTE: {n_all - n} tally rows belong to entries that are not research appearances (non-person rows)")
+    return n
+
+
+def _has_role_credits(con: duckdb.DuckDBPyConnection) -> bool:
+    return bool(con.execute("""SELECT count(*) FROM information_schema.tables
+        WHERE table_schema = 'entities' AND table_name = 'role_credit'""").fetchone()[0])
+
+
+def build_roles_table(con: duckdb.DuckDBPyConnection) -> int:
+    """research.role: one row per part of a work, as the dancers' lists print it (role matching stage 4). role_id is
+    the role group of pipeline/build_roles.py. display_name = the most common printing (ties: alphabetical, flagged);
+    printings lists every printed form with its credit count; joined_by_ruling says RG's rulings joined printings that
+    the automatic fold (ѣ/е, і/и, final ъ, hyphens, stops, spacing) kept apart; ruling_uncertain says one of those
+    rulings is marked uncertain in role_aliases.csv. Counts are over research tally rows (one per printed credit)."""
+    con.execute("""
+        CREATE TABLE research.role (
+            role_id UUID PRIMARY KEY,
+            work_id UUID REFERENCES research.work(work_id),
+            display_name VARCHAR,
+            display_tie BOOLEAN,
+            printed_forms INTEGER,
+            printings VARCHAR,
+            credits INTEGER,
+            dancers INTEGER,
+            first_season VARCHAR,
+            last_season VARCHAR,
+            cities VARCHAR,
+            joined_by_ruling BOOLEAN,
+            ruling_uncertain BOOLEAN
+        )""")
+    if not _has_role_credits(con):
+        print("  NOTE: entities.role_credit missing (pipeline/build_roles.py not run): research.role left empty")
+        return 0
+    # credit_id is a position (entry__crN): if raw changed since build_roles.py ran, a link could point at another
+    # credit. Stop rather than link the wrong part.
+    stale = con.execute("""SELECT count(*) FROM entities.role_credit rc
+        FULL JOIN (SELECT credit_id, trim(role_name) AS role_name FROM analysis.person_entry_credit
+                   WHERE credit_type = 'named_work' AND nullif(trim(role_name), '') IS NOT NULL) c USING (credit_id)
+        WHERE rc.printed_role IS DISTINCT FROM c.role_name""").fetchone()[0]
+    if stale:
+        raise SystemExit(f"entities.role_credit is stale: {stale} role credit(s) differ from analysis.person_entry_credit "
+                         "-- re-run pipeline/build_roles.py on this database, then build_research_model.py")
+    con.execute("""
+        INSERT INTO research.role
+        WITH t AS (
+            SELECT rc.role_group_id AS role_id, rc.work_id, trim(c.role_name) AS printed, pa.person_id, pa.season, pa.city
+            FROM entities.role_credit rc
+            JOIN analysis.person_entry_credit c ON c.credit_id = rc.credit_id
+            JOIN research.person_appearance pa ON pa.appearance_id = c.entry_id),
+        f AS (SELECT role_id, printed, count(*) AS n FROM t GROUP BY ALL),
+        ranked AS (SELECT *, row_number() OVER (PARTITION BY role_id ORDER BY n DESC, printed) AS rk,
+                          count(*) OVER (PARTITION BY role_id, n) AS same_n FROM f),
+        g AS (SELECT role_id, any_value(work_id) AS work_id, count(DISTINCT work_id) AS n_works, count(*) AS credits,
+                     count(DISTINCT person_id) AS dancers, min(season) AS first_season, max(season) AS last_season,
+                     string_agg(DISTINCT city, '|' ORDER BY city) AS cities
+              FROM t GROUP BY role_id),
+        er AS (SELECT role_group_id AS role_id, count(*) > 1 AS joined, bool_or(group_uncertain) AS uncertain
+               FROM entities.role GROUP BY role_group_id)
+        SELECT g.role_id, g.work_id, r1.printed, r1.same_n > 1,
+               (SELECT count(*) FROM f WHERE f.role_id = g.role_id),
+               (SELECT string_agg(printed || ' (' || n || ')', '; ' ORDER BY n DESC, printed) FROM f WHERE f.role_id = g.role_id),
+               g.credits, g.dancers, g.first_season, g.last_season, g.cities, er.joined, er.uncertain
+        FROM g JOIN ranked r1 ON r1.role_id = g.role_id AND r1.rk = 1
+        JOIN er ON er.role_id = g.role_id
+    """)
+    bad = con.execute("""SELECT count(*) FROM entities.role_credit rc
+        JOIN analysis.person_entry_credit c ON c.credit_id = rc.credit_id
+        JOIN research.person_appearance pa ON pa.appearance_id = c.entry_id
+        GROUP BY rc.role_group_id HAVING count(DISTINCT rc.work_id) > 1""").fetchall()
+    if bad:
+        raise SystemExit(f"research.role: {len(bad)} role group(s) span more than one work")
+    n = con.execute("SELECT count(*) FROM research.role").fetchone()[0]
+    print(f"  research.role: {n:,} parts")
     return n
 
 

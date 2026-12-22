@@ -656,13 +656,44 @@ layer, one row per printed item. Until then it stopped at `analysis.person_entry
 | `appearance_id`, `person_id`, `season`, `list`, `city` | the listing the line is printed in |
 | `tally_order` | position of the item in the printed line |
 | `tally_kind` | `category` («Въ 7 балетахъ—9»: one art form), `total` («Всего—9 разъ»), `role` (a named work and part, «Лебединое озеро (Одетта—1)») |
-| `label` | as printed: the category word (`балетахъ`, `операхъ`, `дивертиссементѣ` and its many spellings) or the work title. Not linked to `research.work` and not normalised |
+| `label` | as printed: the category word (`балетахъ`, `операхъ`, `дивертиссементѣ` and its many spellings) or the work title. Not normalised; the work is in `work_id` |
 | `role_name` | the part, as printed (`role` rows only) |
 | `production_count` | `category` rows: the number of productions («Въ **7** балетахъ»), when printed |
 | `times_text`, `times` | the count, as `category_credit_count_clean` has it (the analysis repair of the «N балетахъ—X» swap), and as a number; half credits (0.5) exist. Null on 11 items where no count was parsed |
+| `count_shared_with` | a part printed with a blank count before a second part of the same work takes that part's count; this names the part, so a sum skips the row |
+| `work_id` | `role` rows: the work the printed title stands for (role matching stage 1, added 2026-12-22). 12,374 of 12,377 role rows; the 3 without are «дивертиссементъ» items that name no part |
+| `role_id` | `role` rows: the part, `research.role` (stage 4, added 2026-12-22). Same coverage as `work_id` |
 
 A two-city entry («Кромѣ того, въ С.-Петербургѣ: ...», 10 entries) repeats its categories; `city` is the listing's
 city, not the block's. Exported to Datasette (`build_datasette.py`).
+
+## Parts — `research.role` (added 2026-12-22, role matching stage 4)
+
+RG 2026-12-22 ("Build stage 4 now"; plan: `docs/role_matching_plan.md`). One row per part of a work as the dancers' lists
+print it, so a part can be followed across seasons as different dancers take it: `person_performance_tally.role_id`.
+Built by `pipeline/build_roles.py` (into `entities.role`, `role_link`, `role_credit`, `role_candidate`), which must run
+before `build_research_model.py`:
+- **The work** is stage 1's: the printed title's work, with RG's rulings for misprinted and shared titles in
+  `pipeline/entity_curation/list_title_works.csv`.
+- **Printings join automatically** only when they differ in ѣ/е, і/и, final ъ, hyphens, stops or spacing.
+- **Other printings join only by RG's 'same' rulings** in `pipeline/entity_curation/role_aliases.csv` (spelling
+  variants, case, print slips such as «Марта» for «Мирта»).
+- **A pair RG has not ruled, ruled 'different' or 'held' stays two parts.** The cautious default: two parts that should
+  be one show as two shorter runs; nothing is joined that may be two parts. role_id stays the same when later rulings
+  add smaller printings to a part (it is the id of the most-credited printing's group).
+
+| column | meaning |
+|---|---|
+| `role_id` | the part |
+| `work_id` | its work, `research.work` |
+| `display_name` | the most common printing; `display_tie` TRUE where two printings tie (alphabetical first) |
+| `printed_forms`, `printings` | how many different printings, and each with its count of tally rows («Матильда (21); Батильда (10)») |
+| `credits`, `dancers` | tally rows and distinct dancers |
+| `first_season`, `last_season`, `cities` | where the lists print it |
+| `joined_by_ruling` | TRUE where RG's rulings joined printings the automatic fold kept apart |
+| `ruling_uncertain` | TRUE where one of those rulings is marked uncertain (one part: «Масео» / «Матео» / «Массо») |
+
+1,644 parts in 99 works (12,374 tally rows). Reviews are not linked yet (stage 5). Exported to Datasette.
 
 ## `research.person_appearance.city` for the staff lists (filled 2026-11-03)
 
