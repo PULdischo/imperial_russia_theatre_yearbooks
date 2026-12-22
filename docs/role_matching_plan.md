@@ -165,6 +165,8 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   «людоѣдъ»/«людоѣдка»); C_ask 55 (one by one). Trial on e5f9632a: only the 86 changed (270 same, 123 held).
 - Near spelling A + same_number (458): RG 2026-12-22 "Yes, same part". Trial on production 25b38c68: only these 458
   changed (728 same, 123 held, 615 pending).
+- Near spelling B (39): RG 2026-12-22 "Yes, different parts". Trial on 25b38c68: only these 39 changed, no chain
+  contradiction (728 same, 39 different, 123 held, 576 pending).
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

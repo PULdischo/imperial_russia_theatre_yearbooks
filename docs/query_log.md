@@ -32099,3 +32099,18 @@ uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_
 ```
 
 Result: 851 rulings (728 same, 123 held); only the 458 new statuses changed; no chain contradiction; 615 pairs pending (B_different 39, C_ask 55, with_or_without_descriptor 521).
+
+## 2026-12-22 — Role matching stage 3: trial after the near-spelling B ruling; «Карабасъ»/«Карабоссъ» evidence
+
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_I.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_I.csv
+```
+```sql
+-- production 25b38c68
+select c.role_name, sp.season, sp.city, r.family_name, r.first_name, c.category_credit_count from analysis.person_entry_credit c join analysis.person_entry r using(entry_id)
+ join raw.source_pages sp on sp.page_id = r.page_id where c.label ilike 'Спящ%' and c.role_name ilike '%Караб%';
+select sp.season, sp.city, r.family_name, c.role_name from analysis.person_entry_credit c join analysis.person_entry r using(entry_id)
+ join raw.source_pages sp on sp.page_id = r.page_id where r.family_name in ('Домашевъ','Балашовъ','Балашевъ') and c.label ilike 'Спящ%';
+```
+
+Result: trial 890 rulings (728 same, 39 different, 123 held), only the 39 changed, no contradiction. Plain «Карабасъ» (4, all 1905-07): Гельцеръ Василій MSK 1905-06 and Чекрыгинъ 2-й SP 1905-06 are the fairy's dancers in other seasons («Карабоссъ»/«фея Карабоссъ»); Балашовъ SP 1906-07 is the marquis's dancer («маркизъ (де-)Карабасъ» 1904-05, 1905-06, 1907-08, 1909-10); Домашевъ MSK 1905-06 has no other «Спящая красавица» part. «Карабюсъ» (Смирновъ 2-й MSK 1905-06; «Карабосъ» 1907-08). The marquis is also printed «маркизъ де-Карабоссъ» (Герберъ MSK 1912-13) and «Маркизъ де Карабосъ» (Герберъ 1909-10).
