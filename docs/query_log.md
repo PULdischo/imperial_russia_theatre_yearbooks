@@ -32232,3 +32232,7 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 ## 2026-12-22 — Role matching stage 3: Конекъ-горбунокъ «Луиза» = «Луна» (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Конек%', Moscow, role_name ilike 'лу%' by season; 1908-09 Moscow «Царь%»/«Лу%» credits; research.performance × event × work, canonical_title ilike 'Конек%', 1908-09 Moscow; zoom-check item 303.
 - Result: 7 performances; «Царь-дѣвица» Балашова 4 + Гельцеръ 3; «Луна» Грекова 1-я 2; «Луиза» Балашова 3 (only one in the ballet, printed so).
+
+## 2026-12-22 — Role matching stage 3: Времена года «графъ» = «градъ» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Времена%', 1905-06..1909-10, by season and role; zoom-check item 282.
+- Result: «градъ» Кякштъ 2 (1906-07), «графъ» Кякштъ 2 (1907-08, only one, clean ф), «градъ» Сѣдова 2 (1908-09); no «градъ» in 1907-08 besides.

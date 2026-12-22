@@ -190,6 +190,8 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
 - C, Конекъ-горбунокъ «Луиза» / «Луна», «луна» (2 pairs): same part (RG 2026-12-22, "based on the count reasoning").
   Балашова 1908-09 Moscow, the only «Луиза»: of 7 performances she had «Царь-дѣвица» 4, Гельцеръ the other 3, and her
   «Луиза—3» fills those. Added to genuine_print_typos.md.
+- C, Времена года «графъ» / «градъ», «Градъ» (2 pairs): same part (RG 2026-12-22). Кякштъ 1907-08 SP, «градъ» the season
+  before, no other «градъ» that season. Added to genuine_print_typos.md.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

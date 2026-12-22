@@ -1280,3 +1280,7 @@ role matching counts it as «цыганка» (role_aliases.csv), raw keeps «ц
 **«Луиза» for «Луна»:** «Конекъ-Горбунокъ (Царь-дѣвица—4, Луиза—3)» (Балашова, 1908-09 Moscow 001), the only «Луиза» in the
 ballet. Of 7 performances that season she had «Царь-дѣвица» 4 and Гельцеръ the other 3; her 3 fit the «Луна» part
 (Грекова 1-я 2). RG 2026-12-22: same part as «Луна», on the counts; raw keeps «Луиза».
+
+**«графъ» for «градъ»:** «Времена года (графъ—2)» (Кякштъ, 1907-08 SP 002), the only «графъ» in the ballet; he is «градъ—2» in
+1906-07 and nobody else has «градъ» in 1907-08. One letter, and it makes another real word. RG 2026-12-22: same part as «градъ»;
+raw keeps «графъ».
