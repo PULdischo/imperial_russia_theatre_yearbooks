@@ -203,6 +203,11 @@ DIVERT = re.compile(r"дивертис", re.I)
 #: named dances recorded with NO parent ballet (blank parent_work_id): a credit at one of them
 #: has no work, like an unidentified title (RG 2026-11-25: Фокинъ's concert «Лебедь», 1907-08)
 NAMED_DANCES = Path("docs/eval/review_dance_named.csv")
+#: the joint of a scenery-list item, before the names (2026-12-22)
+SCENE_ITEM = re.compile(
+    r"(?:[—–]|,(?=\s*(?:художник|академик|профессор)\w*))\s*"
+    r"(?:(?:также|тоже|обѣ|оба|всѣ|три|двѣ|четыре|художник\w*|академик\w*|профессор\w*|"
+    r"бар" + "\u2024" + r"|бар\.|барон\w*|г-мъ|г-ми|гг?" + "\u2024" + r"|гг?\.)\s*)*")
 PART_WORDS = re.compile(r"картин|дѣйств|актъ|акт\.|прологъ|пролог|апоѳеоз|сцена|«|„", re.I)
 # words that do not count towards the cue-to-name distance: titles and the
 # act/scene count of a title line (`въ 4-хъ дѣйствіяхъ и 7-ми картинахъ`)
@@ -434,6 +439,12 @@ def main() -> None:
         return "", len(cands), cand_ids, ("unresolved" if cands else "printed-only")
 
     conts = block_continuations(con)
+    # 2026-12-22 (RG: "Fix reader, trial first"): a scenery list often runs on into the next
+    # text block(s): `Новыя декораціи написаны:` heads a page of one-line items. The list is
+    # carried while each next text block opens with a list item; captions in between do not
+    # break it.
+    carry_scenery = False
+    bodies: dict[str, str] = {}
     for block_id, page_id, bidx, btype, text, caption in blocks:
         if bidx < skip_before.get(page_id, 0):
             continue
@@ -441,6 +452,7 @@ def main() -> None:
         body = reflow(caption) if caption else (reading_text(text, conts.get(block_id, "")) if text else "")
         if not body:
             continue
+        bodies[block_id] = body
         masked = mask(body)
         is_fig = btype == "figure"
         ms = mentions.get(block_id, [])
@@ -742,6 +754,16 @@ def main() -> None:
                 rs.discard("work-of")
                 if not rs and (last_design_role or is_fig):
                     rs = {last_design_role or "scenery"}
+                # 2026-12-22: the name printed BEFORE the design word, in the same clause --
+                # `написана г. Ламбинымъ новая декорація`, `академикомъ М. И. Бочаровымъ
+                # написана новая декорація`
+                if not rs:
+                    for nph in phrases[pi + 1:pi + 3]:
+                        if nph[0][0] - end_cue > 70 or nph[0][0] >= c1:
+                            break
+                        if any(r == "scenery" for _, _, r in nph):
+                            rs = {"scenery"}
+                            break
             if single and rs == {"choreography"} and not re.search(r"балетмейстер", body[end_cue:limit][:60], re.I):
                 continue
             if rs & DESIGN:
@@ -844,6 +866,74 @@ def main() -> None:
                     emit(ns, [], {"scenery"}, ns[0][0], ns[0][0], m.end(), c0, c1,
                          body[m.start(1):m.end(1)], "")
 
+        # 2026-12-22 (RG: "Fix reader, trial first"): scene-by-scene items of a scenery list,
+        # whatever labels the scene -- `(2-я картина 1-го дѣйствія)—художникомъ В. В.
+        # Васильевымъ`, `для 4-й—г-мъ О. Аллегри`, `4-го дѣйствія и апоѳеоза—К. Ѳ. Вальцемъ`,
+        # `всѣ три—Г. Левотомъ`, `загородный садъ, художникомъ бар. Н. А. Клодтомъ` -- also when
+        # the list's heading is in the block before (carried). The scene part is what the item
+        # prints before the dash (or comma) back to the last `;`, `:` or sentence end.
+        if is_fig:
+            continue
+        zone_from = 0 if carry_scenery else (scen[0][1] if scen else -1)
+        opened_here = False
+        if zone_from >= 0:
+            # `Декораціи для балета «Катарина» написаны: …`: the ballet's own title does not end the list
+            other = [cu[0] for cu in cues if cu[0] >= zone_from and cu[2] not in DESIGN | {"work-of", "ballet-by"}]
+            zone_to = min(other) if other else len(body)
+            for s0 in stops:
+                if zone_from <= s0 < zone_to:
+                    zone_to = s0
+                    break
+            n_items = 0
+            for m in SCENE_ITEM.finditer(masked, zone_from, zone_to):
+                # split points: `;`, `:` and sentence ends, never inside a quoted scene title
+                # (`«Площадь въ Римѣ, съ … соборомъ Св. Петра»`)
+                cuts = [zone_from] + [x.end() for x in re.finditer(r"[;:]|\.(?=\s)", masked[:m.start()])
+                                      if x.end() > zone_from and not in_quote(x.start())]
+                is_part = lambda t: bool(t) and len(t) <= 300 and bool(
+                    PART_WORDS.search(t) or re.search(r"(?:^|\s)для\s+\d", t))
+                left_from = max(cuts)
+                left = body[left_from:m.start()].strip(" ,—–")
+                # `для 1-го дѣйствія 2-й картины: внутренность …, художникомъ …`: the scene
+                # label stands before the colon
+                if not is_part(left) and len(cuts) > 1 and masked[left_from - 1] == ":":
+                    prev_from = max([c for c in cuts if c < left_from], default=left_from)
+                    wider = body[prev_from:m.start()].strip(" ,—–")
+                    if is_part(body[prev_from:left_from]):
+                        left_from, left = prev_from, wider
+                if not is_part(left):
+                    continue
+                ns = names_in(m.end(), min(zone_to, m.end() + 70))
+                # the first name follows the joint directly (its initials may come between)
+                if not ns or not re.fullmatch(r"\s*(?:[" + UC + r"][" + LC + r"]?" + DOT + r"\s*){0,3}",
+                                              masked[m.end():ns[0][0]]):
+                    continue
+                have = {int(r["char_start"]) for r in out if r["block_id"] == block_id}
+                # a designer is printed with initials or a title/honorific (`—Двѣ соперницы,
+                # декорація …` is a scene title); a cast list's nominative (`—гг. Лукьяновъ`) is
+                # a performer, unless the item governs it (`г-мъ Кваппъ`, `художникомъ …`)
+                filler = masked[m.start():m.end()]
+                titled = re.search(r"художник|академик|профессор|бар|г-м|г-ми|гг?" + DOT + r"|гг?\.", filler)
+                governs = re.search(r"художникомъ|академикомъ|профессоромъ|г-мъ|г-ми", filler)
+                ns = [n for n in ns if n[0] not in done_names and n[0] not in have
+                      and (n[3] or titled) and (governs or not re.search(r"(?<![оыеи]м)ъ$", n[2]))][:3]
+                if not ns:
+                    n_items += 1
+                    continue
+                c0, c1 = clause_of(m.start())
+                emit(ns, [], {"scenery"}, left_from, m.end(), ns[-1][1], c0, c1, left, "")
+                for n in ns:
+                    done_names.add(n[0])
+                n_items += 1
+                stats["scene-list items read (2026-12-22)"] += 1
+                if carry_scenery and zone_from == 0:
+                    stats["... of them in a carried list"] += 1
+            # the list stays open for the next block only if it reaches this block's end, and
+            # (when carried in) this block went on with it
+            opened_here = zone_to == len(body) and (n_items > 0 or (bool(scen) and not carry_scenery)) \
+                and not re.search(r"(?:костюм|машин|бутафор|аксессуар)\w*[^.;]*$", body[-120:], re.I)
+        carry_scenery = opened_here
+
     # `ballet_by` is the print's `балетъ X` / `бал. X`, kept as printed (RG
     # 2026-10-26: "a ballet was 'by' many people ... the same production could
     # be Tchaikovsky's Swan Lake, or Petipa's Swan Lake"; and "by cross-
@@ -904,6 +994,34 @@ def main() -> None:
     # decisions on the 2026-10-26 «балетъ X» worksheet: drop a row that is not a
     # credit, or set its person / work / role (`staging|choreography` gives one
     # row per role) / flag / note. Same key as the flags; every row must match.
+    # `add` (2026-12-22): a credit the reader cannot reach, read on the scan (`декораціи 1-го
+    # акта («Дворцовый садъ») … г-ми Петровымъ и Яковлевымъ`). Keyed by block, name as printed
+    # and its occurrence in the block's text; the block must already hold a credit, whose page,
+    # season, date and work the added row takes unless the row gives its own work.
+    if OVERRIDES.exists():
+        for ov in csv.DictReader(open(OVERRIDES, encoding="utf-8")):
+            if ov["action"] != "add":
+                continue
+            body = bodies.get(ov["block_id"], "")
+            spots = [m.start() for m in re.finditer(re.escape(ov["name_surface"]), body)]
+            tmpl = next((r for r in out if r["block_id"] == ov["block_id"]), None)
+            occ = int(ov["occurrence"])
+            if tmpl is None or occ >= len(spots):
+                raise SystemExit(f"{OVERRIDES}: add row finds no place: {ov['block_id']} {ov['name_surface']} {occ}")
+            at = spots[occ]
+            mid = next((m[1] for m in mentions.get(ov["block_id"], []) if m[2] == "person" and m[3] == at), "")
+            out.append({**tmpl, "char_start": at, "name_surface": ov["name_surface"], "initials": "",
+                        "role_category": ov["role_category"],
+                        "person_id": "" if ov["person_id"] in ("", "none") else ov["person_id"],
+                        "person_candidates_n": 0, "person_candidate_ids": "", "link_method": "curated",
+                        "mention_id": mid, "is_anonymous": False,
+                        "work_id": ov["work_id"] or tmpl["work_id"],
+                        "work_surface": ov["work_surface"] or tmpl["work_surface"],
+                        "work_source": "curated" if ov["work_id"] else tmpl["work_source"],
+                        "part_surface": "", "role_text": "",
+                        "printed_phrase": body[max(0, at - 90):at + len(ov["name_surface"])].strip(),
+                        "context_flag": ov["context_flag"], "curator_note": ov["curator_note"]})
+            stats["credits added by curation"] += 1
     if OVERRIDES.exists():
         starts = collections.defaultdict(list)
         for r in out:
@@ -914,6 +1032,8 @@ def main() -> None:
             starts[k].sort()
         missing, drop, extra = [], set(), []
         for ov in csv.DictReader(open(OVERRIDES, encoding="utf-8")):
+            if ov["action"] == "add":
+                continue
             k = (ov["block_id"], ov["name_surface"])
             occ = int(ov["occurrence"])
             if occ >= len(starts.get(k, [])):

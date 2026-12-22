@@ -533,7 +533,7 @@ subscriber register or receipt-book stub (кв. № 126) giving an initial, or a
 resolve it: the 1912-13 BalletArtists lists (Supplement not scanned; who was still in service, Китри in Moscow), a Moscow press
 notice of a Petersburg guest on 14 Feb 1913. Issue #165.
 
-## «барономъ К. А. Клодтомъ» (Moscow ballet review 1901-02, f. 308) — Н. А. Клодтъ or another Клодтъ? REOPENED, unlinked (RG 2026-12-22)
+## «барономъ К. А. Клодтомъ» (Moscow ballet review 1901-02, f. 308) — Н. А. Клодтъ or another Клодтъ? RESOLVED: Н. А., a printer's slip (RG 2026-12-22, final)
 
 «…декораціи 2-го дѣйствія 6-й картины и 4-го дѣйствія 9-й картины (островъ русалокъ и на днѣ моря-океана) написаны К. А.
 Коровинымъ совмѣстно съ барономъ К. А. Клодтомъ» (scan-read by Claude; «Конекъ-Горбунокъ», Горскій's staging of 25 Nov 1901).
@@ -560,6 +560,13 @@ evidence (ru.wikipedia, checked by Claude): Н. А. was a theatre designer from 
 К. А. is described there as a sculptor, and no stage work is recorded for him. That makes the «К. А.» slip more likely, but
 this printing stays unlinked until RG rules on it again.
 
+**Relinked, RG 2026-12-22 (final that day):** "Yes, relink to Н. А." «К. А.» is read as a printer's slip repeating
+Коровинъ's initials from the same line. ru.wiki names this very production («Конёк-Горбунок», Bolshoi 1901, with Коровинъ)
+as Н. А.'s, and К. А. is described as a sculptor with no stage work on record. Revisable if a primary source shows К. А.
+painting for the Moscow stage.
+
+**Correction, 2026-12-22 (Claude):** of the 12 credits on «Клодтъ, Н. А.», 7 print no initials, 4 print «Н. А.» (1905-06 MSK f. 216 ×2; 1906-07 MSK f. 234 ×2), and 1 prints «бар. А. Н. Клодта» (1905-06 MSK f. 216, scene 9, «Площадь города Пи-Рамессу»). That one is linked to Н. А. with the initials apparently reversed: to be scan-checked and put to RG. RG's "Keep them on Н. А." was given on the statement that all 12 had no initials.
+
 ## «г-жи Пироне» (1905-06) / «г. Пироне» (1906-07), Moscow ballet reviews — one footwear maker or two? HELD, no record yet (RG 2026-12-22)
 
 1905-06 MSK f. 217 «Дочь Фараона»: «обувь—г-жи Пироне»; 1906-07 MSK f. 235 «Донъ-Кихотъ»: «обувь г. Пироне» (both zoomed on
@@ -570,3 +577,8 @@ person, but we need more evidence." No record created until then. Third printing
 «Костюмы: женскіе—г-жи Анихановой, мужскіе—г. Неменскаго; обувь—г-жи М. Пироне.» So «г-жа» twice, once with an initial;
 the 1906-07 «г.» is the odd one out. Would resolve
 it: a Moscow directory («Вся Москва») listing for a Пироне shoemaker's workshop, or the theatre office's accounts.
+
+**Web search, 2026-12-22 (Claude):** two searches («Пироне» with обувь / Большой театр / Москва 1900) found nothing on a
+Moscow shoemaker or workshop of that name. The remaining route is the «Вся Москва» directories (image scans, alphabetical
+resident and trade sections, about 1905-1907), not yet searched.
+

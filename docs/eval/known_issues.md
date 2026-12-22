@@ -110,12 +110,15 @@ own entry.**
   `outputs/review_ballet_1909-10_1911-12/NOTES.md`); trial build held (RG "Not now", 2026-12-15), then promotion. Ledger
   rows 1911-12-06 and 1911-12-13 got evidence from them 2026-12-21 (ea7d154); rulings pending. Lead: 1909-10 p. 160
   receipts 195.294 р. vs «113 т.».
-- **Designers and craftspeople (#169), promoted 2026-12-22; open, one at a time:** (stage 2) link the 1899-00 SP f. 116
-  «Пономарева» costume-design credit to roster Пономаревъ, Евгеній Петровичъ? (stage 4) credits the reader missed: Клодтъ
-  1901-02 MSK, Овчинниковъ 1905-06 sc. 8 and 1913-14 act 3, Шангинъ 1905-06 f. 213, names printed before the credit word.
-  Held: Пироне (one maker or two; `uncertain_person_identities.md`); the «К. А. Клодтомъ» printing (unlinked, uncertain). Unchecked
-  text leads: «Пипарь» (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw «3-го»), 1904-05 MSK p010; «Оивахъ»
-  for «Ѳивахъ», 1891-92 MSK p003/p006.
+- **Designers and craftspeople (#169), promoted 2026-12-22; follow-ups promoted the same day; open, one at a time:**
+  the «бар. А. Н. Клодта» printing (1905-06 MSK f. 216, scene 9; scan prints А. Н., the page's other three read Н. А.;
+  linked to Н. А.); who 1913-14 SP f. 80 «г-ми Петровымъ и Яковлевымъ» are (curated credits, unlinked); audit of the 171
+  credits in 93 lists whose ballet came from the page (`work_source` page / page-earlier / previous-page), which the scan check
+  showed is the reader's weakest guess. Held: Пироне (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь»
+  (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw «3-го»), 1904-05 MSK p010; «Оивахъ» for «Ѳивахъ», 1891-92 MSK
+  p003/p006. Lead, not chased: three cast-list mentions of a dancer or pupil «Пономаревъ» (1903-04 SP p017 c. 516, 1904-05
+  SP p016 c. 1086, 1905-06 SP p010 c. 810) are linked to Пономаревъ, Евгеній Петровичъ, the office artist. Remaining
+  design-context misses (24) are mostly plate-illustrator lines «Рисунокъ художника», correctly not credits.
 
 ### 2. Needs new scans or the physical volume
 
@@ -25902,6 +25905,7 @@ from their own-season credits. Гроппіусъ and Шеньянъ are left un
 **Клодтъ.** The 1901-02 MSK «К. А. Клодтомъ» printing is unlinked and uncertain (RG: "Unlink it, mark uncertain").
 His brother Константинъ (Q15068810) exists, though ru.wiki calls him a sculptor. The 12 uninitialled credits stay on
 Н. А. (RG: "Keep them on Н. А.").
+**Correction, 2026-12-22 (Claude):** of the 12 credits on «Клодтъ, Н. А.», 7 print no initials, 4 print «Н. А.» (1905-06 MSK f. 216 ×2; 1906-07 MSK f. 234 ×2), and 1 prints «бар. А. Н. Клодта» (1905-06 MSK f. 216, scene 9, «Площадь города Пи-Рамессу»). That one is linked to Н. А. with the initials apparently reversed: to be scan-checked and put to RG. RG's "Keep them on Н. А." was given on the statement that all 12 had no initials.
 
 **Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
 1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10
@@ -25919,3 +25923,25 @@ season + historical: Клодтъ 12, Бакстъ 8, Внуковъ 5, Анис
 role-mention changes from the role-titles session's committed fixes (a7acdea). Test copy:
 `outputs/rebuild_designers_2026-12-22`. Backups: `outputs/full_run/imperial_theaters.before_designers_2026-12-22.duckdb` and
 `outputs/backups/before_designers_2026-12-22/`. `research_dataset.sqlite`: not rebuilt; republishing is Andy's.
+
+**Follow-ups, PROMOTED 2026-12-22 (RG: "okay let's take care of these", then "Yes, check the Звѣзды list, then promote").**
+- *Пономаревъ* (RG: "Yes, link him"): the 1899-00 SP f. 116 «Пономарева» credit is costume design only, linked to Пономаревъ,
+  Евгеній Петровичъ; the reader's stray scenery row is folded in (the print gives the decor to Ламбинъ).
+- *«К. А. Клодтомъ»* (RG: "Yes, relink to Н. А."): the 1901-02 MSK printing is a printer's slip, relinked to Клодтъ, Н. А.
+- *Пироне*: left parked (RG: "Leave parked"). No review-only name matches a productions-list name (checked 2026-12-22, query log).
+- *Scene-list reader* (RG: "Fix reader, trial first" / "and let's do this"). `build_review_credits.py` now reads lists of
+  the form «картина—художникомъ X», «для N-й—г-мъ X» and «X: scene—г. Y», including lists carried over from the block
+  before, and «написана г. X новая декорація» (name before the cue). A new override action `add` puts in a credit the reader
+  cannot reach (used for 1913-14 SP f. 80 Петровъ, Яковлевъ, Овчинниковъ; the Клодтъ credit there is set to «Спящая красавица»,
+  the act 2 panorama). Credits 2,471 → 2,518 (+44 read, +3 curated). Design-context mentions with no credit: 49 → 24.
+- *Scan check* (zoomed, 13 lists, by Claude): every name and initial matches. Found and fixed: four lists on the wrong
+  ballet, which the reader had taken from elsewhere on the page. 1899-00 SP f. 99 is «Эсмеральда» (not «Приказъ короля»),
+  1900-01 SP f. 172 is «Баядерка» (not «Камарго»; identified from the synopsis, the title is not printed there), 1897-98 MSK
+  f. 392 is «Шалости сверчка» (not «Звѣзды»), and the first item of 1894-95 SP f. 215 is «Лебединое озеро». That is 16 override rows, 9 of them on
+  credits already in production. Three misreads on 1905-06 MSK f. 228 were fixed in `review_text_corrections.csv`
+  («5-й картины»→«3-й», «5-го дѣйствія»→«3-го», «Mabile»→«Mabille»). «Брауна» there is unlinked: the only candidate is an SP
+  office household official attested 1908-09..1912-13 (`review_mention_links.csv`). Ширяевъ, В. П. and Яковлевъ, Г. А.
+  (1899-00 «Эсмеральда») are both in that season's SP decor department. 1897-98 MSK f. 390 names «Звѣзды» in the list itself.
+- Alignment 25,900 links, 0 shifts; person, work, event, performance, review_mention and review_assertion counts unchanged.
+  Test copy `outputs/trial_scene_lists_2026-12-22`; backup `outputs/full_run_pre_promote_backup_2026-12-22_scene_lists`
+  (DB md5 2fc4f1a3…, promoted DB ea02197f…). `research_dataset.sqlite` not rebuilt (Andy).

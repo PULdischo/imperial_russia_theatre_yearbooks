@@ -31573,3 +31573,93 @@ word order and spelling 4. Re-measure of the plan's "995 pairs" (letter-or-two v
 688 now, plus 253 that differ only in case or punctuation. Pattern: 453 pairs set a single printing beside a form
 printed 5+ times; 221 have both forms printed for 3+ dancers. Re-run on the same copy gives the same counts.
 Worksheet: docs/eval/role_matching/role_proposals_2026-12-22.csv.
+
+## 2026-12-22 — Is Клодтъ in the ballet productions lists (the production-team spiski)?
+
+```sql
+-- every VARCHAR column of raw.production_entry, raw.production_entry_performance, research.production,
+-- research.production_credit, research.production_date, research.production_work: ILIKE '%Клодт%'
+SELECT role_category, count(*) FROM research.production_credit GROUP BY 1 ORDER BY 2 DESC;
+-- and raw.production_entry (all VARCHAR columns) ILIKE '%Коровин%' / '%Бакст%' / '%Овчинник%' / '%Ламбин%' / '%Андреев%'
+```
+
+Result: 0 rows for Клодтъ in every productions-list table. The lists credit no designers at all: production_credit roles are music 764, author 690, source 139, libretto 125, staging 58 and instrumentation 22, and the 694 entries contain none of Коровинъ, Бакстъ, Овчинниковъ, Ламбинъ or Андреевъ. The reviews are the only Yearbook source for designers.
+
+## 2026-12-22 — Do any review-only people match a name in the ballet productions lists (spiski)? (RG: "just in case")
+
+```sql
+SELECT display_name, canonical_family_name FROM research.person WHERE person_source = 'review';   -- 25 people
+-- (1) stem match (first 4-5 letters, ѣ/і/ѳ/ъ/ь folded) against the 101 person_source = 'production_list' people and the
+--     227 distinct research.production_credit.name_printed
+-- (2) loose: every VARCHAR column of raw.production_entry, raw.production_entry_performance, research.production_credit,
+--     entities.creator_person, research.production  ILIKE '%<stem>%' for each of the 25 stems
+--     (Анисфельд, Бакст, Барковск, Брюно, Внуков, Воскресенск, Галакт, Голов, Громов, Гроппі, Клодт, Кожин, Куканов,
+--      Левштед, Никифоров, Овчинник, Пѣшков, Терентьев, Термен, Титов, Шангин, Шеньян, Эдел, Ячменев)
+```
+
+Result: no match in either direction or at any level. None of the 25 review-only people (14 designers and craftspeople, Головъ, 10 review-only dancers) appears anywhere in the productions lists. Those lists credit only music, author, source, libretto, staging and instrumentation.
+
+## 2026-12-22 — Initials printed on every Клодтъ, Н. А. credit (correcting "all 12 uninitialled")
+
+```sql
+SELECT season, city, printed_folio, block_id, char_start, initials, printed_phrase
+FROM research.review_credit WHERE person_id = '3400b760-693b-5de2-894a-82efcb66228e' ORDER BY season;
+```
+
+Result (production): 12 credits. 7 have no initials (1900-01 MSK ×2, 1901-02 MSK, 1901-02 SP ×2, 1908-09 MSK, 1913-14 SP). 4 print «Н. А.» (1905-06 MSK f. 216 ×2, 1906-07 MSK f. 234 ×2). 1 prints «А. Н.» (1905-06 MSK f. 216, char 718, «художника бар. А. Н. Клодта»). My earlier statement that all 12 were uninitialled was wrong.
+
+## 2026-12-22 — Scene-list reader trial: credits in the trial copy vs production (RG: "Fix reader, trial first")
+
+```sql
+-- trial copy outputs/trial_scene_lists_2026-12-22 vs outputs/full_run, research.review_credit keyed on
+-- (block_id, name_surface, char_start, role_category); plus missed.py: designer mentions in ballet blocks with
+-- no credit starting within 45 characters before them, with design words nearby
+```
+
+Result: credits 2,471 → 2,515. 44 new scenery credits come from scene-by-scene lists (42 read by the new rule, 17 of them in lists carried over from the block before, plus 2 names printed before «декорація»). One row is removed: the stray Пономарева scenery row (RG's ruling). One is changed: the Клодтъ 1913-14 scene fix. Design-context misses for known designers fell from 49 to 24; the rest are mostly plate-illustrator lines, the quoted 1901-02 critique and dancers. Alignment: 25,900 links, 0 shift blocks.
+
+## 2026-12-22 — Review credits: how was each credit's ballet assigned? (production)
+
+```sql
+select work_source, count(*), count(distinct block_id) from research.review_credit group by 1 order by 2 desc
+```
+
+Result (outputs/full_run): block 1,067 credits / 578 blocks; clause 674/313; after-names 180/111; page 116/59; cue 105/65; caption-after 98/76; curated 64/54; none 49/24; page-earlier 42/28; clause-after 35/27; divertissement 17/5; previous-page 16/9; unidentified title 5/5; several works 3/2. Asked because the scan check of the scene-list trial found three blocks whose ballet, taken from the page ('page'/'page-earlier'), was wrong: 1899-00 SP f. 99 (Эсмеральда, not Приказъ короля / «Ученики Дюпрэ»), 1900-01 SP f. 172 (Баядерка, not Камарго), 1897-98 MSK f. 392 (Шалости сверчка, not Звѣзды). The page/page-earlier/previous-page credits (174 in 96 blocks) are the weakest assignments; audit lead, not chased.
+
+## 2026-12-22 — Scene-list trial: new credits with their linked ballet (trial vs production)
+
+```sql
+-- trial outputs/trial_scene_lists_2026-12-22, production attached as prod
+select t.block_id, t.char_start, t.name_surface, t.role_category, p.display_name, t.link_method, w.canonical_title, t.work_surface
+from research.review_credit t left join research.person p using(person_id) left join research.work w on w.work_id=t.work_id
+where not exists (select 1 from prod.research.review_credit q where q.block_id=t.block_id and q.char_start=t.char_start and q.name_surface=t.name_surface)
+order by 1,2
+```
+
+Result (before the work fixes): 47 new credits. Ballet wrong or missing in 4 blocks against the scans: 1899-00 SP p015 (Приказъ короля → Эсмеральда), 1900-01 SP p019 (Камарго → Баядерка), 1897-98 MSK p020 (Звѣзды → Шалости сверчка), 1894-95 SP p021 first Бочаровъ (none → Лебединое озеро). 16 curated work fixes were written, covering the existing credits in those blocks too.
+
+## 2026-12-22 — Scene-list reader trial, final run: credits vs production
+
+```sql
+-- trial outputs/trial_scene_lists_2026-12-22 (with 16 work fixes, 3 text fixes, Браунъ unlink), production attached as prod
+select count(*) from research.review_credit;  -- and prod
+select block_id,char_start,name_surface,role_category from prod.research.review_credit
+  except select block_id,char_start,name_surface,role_category from research.review_credit;
+-- existing credits whose work_id or person_id changed (joined on block_id, char_start, name_surface, role_category)
+select count(*) from research.review_mention where person_id=(select person_id from research.person where display_name='Браунъ, Алексѣй Алексѣевичъ');
+```
+
+Result: credits 2,471 -> 2,518 (+44 read, +3 curated adds). Gone: Пономарева scenery (folded into costumes, ruled); Машье and Вальца moved one character (848/829) because «Mabile» became «Mabille». Existing credits relinked to the right ballet: Сергѣевъ (Звѣзды -> Шалости сверчка), Андреевъ and Аллегри (Приказъ короля -> Эсмеральда), Кваппъ and Ивановъ (Камарго -> Баядерка); Клодтъ 1913-14 -> Спящая красавица. The Фокинъ 1910-11 rows differ only by multi-work ordering. Браунъ mentions: 0. person, work, event, performance, person_appearance, review_mention and review_assertion counts are unchanged. Alignment: 0 shifts. Production md5 is unchanged (2fc4f1a3...).
+
+## 2026-12-22 — Scene-list trial: how were the new credits' ballets assigned?
+
+```sql
+-- trial DB, prod attached
+select t.work_source, count(*), count(distinct t.block_id) from research.review_credit t
+where not exists (select 1 from prod.research.review_credit q where q.block_id=t.block_id and q.char_start=t.char_start and q.name_surface=t.name_surface)
+group by 1 order by 2 desc;
+select work_source, count(*), count(distinct block_id) from research.review_credit
+where work_source in ('page','page-earlier','previous-page') group by 1;
+```
+
+Result: of the 47 new credits, cue 21/16 blocks, curated 14/5, block 13/4, page 2/1 (the 1897-98 MSK p018 «Звѣзды» list, not checked). Whole trial: page 115/57, page-earlier 40/27, previous-page 16/9, so 171 weak assignments remain, almost all already in production.
