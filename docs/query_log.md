@@ -32216,3 +32216,7 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 - Question: is Новиковъ's one 1907-08 «цыганъ» in Эсмеральда the same part as «цыганка»?
 - Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Эсмеральд%', role_name like 'цыган%', SP 1905-06..1910-11, dancers + counts by season; scan crops of Новиковъ's four entries (balletartists_1906-07_SP_p008, 1907-08_SP_p008, 1908-09_SP_p006, 1909-10_SP_p008); trial build_roles.py on a copy of production e943de42.
 - Result: two dancers each SP season at equal counts; Новиковъ «цыганка» 1906-07 (2), 1908-09 (1), 1909-10 (1), «цыганъ» 1907-08 (2) beside Эрлеръ 1-я «цыганка» (2); all printed as stored. Trial: rulings 899 (729 same, 39 different, 131 held); only this pair's status changed.
+
+## 2026-12-22 — Role matching stage 3: Жизель «Батильда» = «Матильда» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name ilike '%тильд%', grouped by season and city.
+- Result: Moscow «Матильда» 1893-94..1898-99 (Крылова 2-я, Востокова, Панова 3-я), «Батильда» 1900-01..1912-13 (Ѳедорова 2-я, Балашова, Адамовичъ 2-я, Шелепина 2-я); SP «Матильда» 1899-00..1911-12 (Махотина, Петипа 2-я); never both in one city and season.
