@@ -1,12 +1,12 @@
 item,page_id,family_name,label,old_role,new_role,new_count,credit_occurrence,text_old,text_new,kind,basis
-058,balletartists_1894-95_MSK_p006,Жуляевъ,Кипрская статуя,приближенный Оанса,приближенный Озиса,,1,(приближенный Оанса—5),(приближенный Озиса—5),our_misread,"print: clear з and и; two zoom readers agree (Claude check)"
-171,balletartists_1903-04_SP_p007,Киселевъ,Конекъ-Горбунокъ,Ѳефезъ,Нефезъ,,1,"Ѳефезъ—5)","Нефезъ—5)",our_misread,"print: clean Н with crossbar, not Ѳ (Claude check; one reader)"
-364,balletartists_1909-10_SP_p007,Легатъ,Талисманъ,Нурединъ,Нуреддинъ,,1,(Нурединъ—1),(Нуреддинъ—1),our_misread,"print «Нуред-|динъ» across the line end: two д; both readers"
-015,balletartists_1890-91_SP_p008,Карсавинъ,Спящая красавица,Принцъ Фортюне,принцъ Фортюне,,1,(Принцъ Фортюне—21),(принцъ Фортюне—21),our_misread,"print lower-case п; both readers"
-229,balletartists_1905-06_SP_p003,Павлова 2-я,Дочь фараона,Аспнччія,Аспиччія,,2,,,our_parse,"«Въ Москвѣ» printing has a clean и; text already «Аспиччія» there; second credit took the SP form"
-006,balletartists_1890-91_SP_p001,Горшенкова 1-я,Катарина,Катарина1,Катарина,1,1,(Катарина1),(Катарина 1),our_parse,"no dash printed before the count (blank); count glued to the role"
-183,balletartists_1904-05_SP_p000,Бурмистрова,Щелкунчикъ,родственница президента1,родственница президента,1,1,(родственница президента1),(родственница президента 1),our_parse,"blank where the dash should be; count glued to the role"
-190,balletartists_1904-05_SP_p003,Павлова 2-я,Пахита,Пахита3,Пахита,3,1,(Пахита3),(Пахита 3),our_parse,"no dash at the line end before the count; count glued to the role"
+058,balletartists_1894-95_MSK_p006,Жуляевъ,Кипрская статуя,приближенный Оанса,приближенный Озиса,,1,(приближенный Оанса—5),(приближенный Озиса—5),our_misread,print: clear з and и; two zoom readers agree (Claude check)
+171,balletartists_1903-04_SP_p007,Киселевъ,Конекъ-Горбунокъ,Ѳефезъ,Нефезъ,,1,Ѳефезъ—5),Нефезъ—5),our_misread,"print: clean Н with crossbar, not Ѳ (Claude check; one reader)"
+364,balletartists_1909-10_SP_p007,Легатъ,Талисманъ,Нурединъ,Нуреддинъ,,1,(Нурединъ—1),(Нуреддинъ—1),our_misread,print «Нуред-|динъ» across the line end: two д; both readers
+015,balletartists_1890-91_SP_p008,Карсавинъ,Спящая красавица,Принцъ Фортюне,принцъ Фортюне,,1,(Принцъ Фортюне—21),(принцъ Фортюне—21),our_misread,print lower-case п; both readers
+229,balletartists_1905-06_SP_p003,Павлова 2-я,Дочь фараона,Аспнччія,Аспиччія,,2,,,our_parse,«Въ Москвѣ» printing has a clean и; text already «Аспиччія» there; second credit took the SP form
+006,balletartists_1890-91_SP_p001,Горшенкова 1-я,Катарина,Катарина1,Катарина,1,1,(Катарина1),(Катарина 1),our_parse,"no dash printed before the count (blank); count glued to the role; RG 2026-12-22: a dash was set and did not print (dash-width blank, nothing inked): a typo missing the dash; raw keeps the blank"
+183,balletartists_1904-05_SP_p000,Бурмистрова,Щелкунчикъ,родственница президента1,родственница президента,1,1,(родственница президента1),(родственница президента 1),our_parse,"blank where the dash should be; count glued to the role; RG 2026-12-22: a dash was set and did not print (dash-width blank, nothing inked): a typo missing the dash; raw keeps the blank"
+190,balletartists_1904-05_SP_p003,Павлова 2-я,Пахита,Пахита3,Пахита,3,1,(Пахита3),(Пахита 3),our_parse,no dash at the line end before the count; count glued to the role
 114,balletartists_1900-01_MSK_p005,Шишко,Наяда и рыбакъ,повелительница наядъ—I,повелительница наядъ,1,1,,,our_parse,"count printed with a capital-I sort; text keeps «—I» as printed, credit takes role and count 1"
-004,balletartists_1890-91_MSK_p003,Михайлова,Эсмеральда,по-друга Флеръ-де-Лисъ,подруга Флеръ-де-Лисъ,,1,,,our_join,"line-end hyphen «по-|друга»; text already joined"
-089,balletartists_1897-98_MSK_p004,Шарпантье,Конекъ-горбунокъ,повели-тельница нереидъ,повелительница нереидъ,,1,,,our_join,"line-end hyphen «повели-|тельница»; text already joined"
+004,balletartists_1890-91_MSK_p003,Михайлова,Эсмеральда,по-друга Флеръ-де-Лисъ,подруга Флеръ-де-Лисъ,,1,,,our_join,line-end hyphen «по-|друга»; text already joined
+089,balletartists_1897-98_MSK_p004,Шарпантье,Конекъ-горбунокъ,повели-тельница нереидъ,повелительница нереидъ,,1,,,our_join,line-end hyphen «повели-|тельница»; text already joined

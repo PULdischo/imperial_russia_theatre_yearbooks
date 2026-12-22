@@ -1260,3 +1260,11 @@ blank.
 
 **Spacing or stop only:** «Донъ - Кихотъ Ламанчскій» (Ваганова, Іосафовъ, 1911-12 SP); «Донъ.Кихотъ Ламанчскій» (Бекъ, 1903-04
 Moscow 005).
+
+## Dancers' lists, role names: zoom check 2026-12-22 (role matching stage 3; two zoom readers + Claude's recheck; raw keeps the print)
+
+**A dash set but not printed, before the count** (RG 2026-12-22: "keep raw text as is with the blank, but know that it's a
+typo missing the dash"). A dash-width blank with nothing inked; raw stores the blank as a space, and the credit carries the count:
+- «Катарина (Катарина 1)» (Горшенкова 1-я, 1890-91 SP 001).
+- «Щелкунчикъ (родственница президента 1)» (Бурмистрова, 1904-05 SP 000).
+- Not this case: «Пахита (Пахита / 3)» (Павлова 2-я, 1904-05 SP 003), where the count starts a new line and there is no gap to read.
