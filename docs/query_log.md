@@ -32236,3 +32236,7 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 ## 2026-12-22 — Role matching stage 3: Времена года «графъ» = «градъ» (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Времена%', 1905-06..1909-10, by season and role; zoom-check item 282.
 - Result: «градъ» Кякштъ 2 (1906-07), «графъ» Кякштъ 2 (1907-08, only one, clean ф), «градъ» Сѣдова 2 (1908-09); no «градъ» in 1907-08 besides.
+
+## 2026-12-22 — Role matching stage 3: 9 one-off printings = the dancer's usual part (RG)
+- Query: for each pair, analysis.person_entry_credit × person_entry × source_pages, label ilike the work, role_name = the one-off form and = the usual form; the one-off dancer's seasons with the usual form; zoom-check items 189, 201, 227, 262, 300, 357, 412, 413, 416.
+- Result: each one-off form printed once (SP), by a dancer printed with the usual form in other seasons (Макарова 1-я, Легатъ 1-й, Васильевъ, Киселевъ, Гердтъ, Стуколкинъ, Сѣдова, Андріановъ, Офицерова); all printed as stored.

@@ -192,6 +192,9 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   «Луиза—3» fills those. Added to genuine_print_typos.md.
 - C, Времена года «графъ» / «градъ», «Градъ» (2 pairs): same part (RG 2026-12-22). Кякштъ 1907-08 SP, «градъ» the season
   before, no other «градъ» that season. Added to genuine_print_typos.md.
+- C, 9 one-off printings by a dancer who has the usual form in other seasons: same part (RG 2026-12-22 "Yes, all 9 same").
+  «Франциска»/«Франческа», «Феликсъ»/«Фениксъ», «Флористанъ»/«Флорестанъ», «Шадура»/«Шаджа», «Миша»/«Мишо»,
+  «Мартинъ»/«Мартини», «Никія»/«Низія», «Валіо»/«Ваію», «Дафне»/«Дадже». Added to genuine_print_typos.md.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
