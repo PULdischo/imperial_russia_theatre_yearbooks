@@ -96,8 +96,8 @@ Petipa/Glazunov (work_id given, since Fokine's fantasy shares the title). Worksh
 11 parse leftovers (a899551). «Балдерка»/«Валдерка»/«Байдерка»: settled by the 12-21 read (mostly our slips, fixed in raw).
 Zoom check of the 64 misprints done 2026-12-22 (`docs/eval/role_matching/misprint_zoom_check_2026-12-22.csv`, RG
 ruling one by one): 1 misread of ours (Бекефи 1902-03 «Баядерка») and 8 worn/un-inked titles stored as the intended
-letter in raw (promoted); 57 wrong sorts and the rest kept as printed. Still to do: add the wrong sorts to
-`genuine_print_typos.md`. `build_roles.py` (stage 2) reads this file and the
+letter in raw (promoted); 57 wrong sorts and the rest kept as printed. The wrong sorts were added to
+`genuine_print_typos.md` on 2026-12-22 (c3b468b). `build_roles.py` (stage 2) reads this file and the
 season/city rule.
 
 ### 2. Fold automatically and propose groups (Claude, no production change)
