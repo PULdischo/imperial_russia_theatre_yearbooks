@@ -147,6 +147,13 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   («Спящая красавица»): RG 2026-12-22 "Yes, same part" (one king of that name per ballet; the same dancers are printed
   both ways in different seasons). «Флорестанъ» in «Карнавалъ» is another work and never paired. Trial on production
   db10e524 (moved since c9e11973; no role data changed): only these 2 changed.
+- Numbered or not, ordinals (37 pairs: «1-й…10-й корсаръ», «1-я…6-я подруга Сванильды», «1-й…5-й цыганъ», баядерки,
+  прислужницы, царедворцы, «1-й офицеръ»): RG 2026-12-22 "Hmmm, i'm not sure about these" / "Yes, hold them and move on".
+  Recorded as ruling `held` (new in build_roles.py: status "held", neither merged nor split). Options put to her: same
+  part; each number its own part; or numbered slots as their own roles linked to the group part (a `group_role_id`, stage
+  4). Revisit after the descriptor pairs, which raise the same question. Evidence: Moscow numbered «корсаръ» only
+  1896-97..1901-02 (plain 1892-93..1896-97; Ширяевъ, Хомяковъ cross over), «подруга Сванильды» only Moscow 1901-02;
+  dancers mostly keep their number (Хомяковъ «5-й» four seasons) but some move (Никитинъ 1-й «2-й»→«1-й»).
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

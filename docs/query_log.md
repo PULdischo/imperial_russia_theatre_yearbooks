@@ -32009,3 +32009,20 @@ select season, city, printed_folio, role_category, name_surface, context_flag, l
 ```
 
 Result: production db10e524 (was c9e11973): 2,522 credits; the wig credit is present (wigs, person none, curated); mention 22357 unlinked; alignment 0 shifts; no .wal. Design/craft: 375 credits, 58 distinct people linked, 29 unlinked: 24 flagged historical (pre-1890 stagings, unlinked by RG's rule) and 5 not: «г. Иванова» 1902-03 SP f. 145 (link ruled, promotion held), «Афанасьева» 1905-06 MSK f. 217 (wigs, uncertain), «Пироне» 1905-06 f. 217 and 1906-07 f. 235 (footwear, held), and «Роллера» 1894-95 MSK f. 317 «Пахита» scenery (printed-only, not flagged historical; not yet checked).
+
+## 2026-12-22 — Role matching stage 3: numbered group parts (evidence), held; Коппелія automaton printings
+
+```sql
+-- copy of db10e524 (copy_D), dancers behind each numbered/unnumbered printing
+select c.role_name, sp.season, sp.city, r.family_name, c.category_credit_count from analysis.person_entry_credit c join analysis.person_entry r using(entry_id)
+ join raw.source_pages sp on sp.page_id = r.page_id where c.credit_type = 'named_work' and regexp_matches(c.role_name, ?);
+ -- ? = '^\d+-я подруга Сванильды$', '^(\d+(-й)? )?корсаръ$', '^\d-я баядерка$', '^\d-я прислужница', '^\d-й царедворецъ', '^1-й офицеръ'
+-- production db10e524: every Коппелія automaton printing
+select c.role_name, sp.season, sp.city, r.family_name, r.first_name from analysis.person_entry_credit c join analysis.person_entry r using(entry_id)
+ join raw.source_pages sp on sp.page_id = r.page_id where c.label ilike 'Коппел%' and (c.role_name ilike '%автомат%' or c.role_name ilike 'Коппелія%');
+```
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_E.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_E.csv
+```
+
+Result: Moscow numbers «корсаръ» 1-10 only 1896-97..1901-02 (plain 1892-93..1896-97, 16 dancers; Ширяевъ and Хомяковъ printed both ways); «1-я..6-я подруга Сванильды» = six dancers in Moscow 1901-02 only; numbered баядерки/прислужницы Moscow 1897-98 only; dancers mostly keep their number, some move (Никитинъ 1-й 2-й→1-й, Чурбановъ 7-й→3-й, Степановъ 2-й 3-й→2-й). The automaton: Эрлеръ 1-я SP «Коппелія» 1893-94..1901-02, «Коппелія (автоматъ)» 1902-04, «автоматъ» 1904-05, «Коппелія-автоматъ» 1905-06; Алексѣевцева MSK «автоматъ», «Коппелія», «автоматъ—Коппелія»; Бажанова MSK «автоматъ Коппеліи» 1911-12, «Коппелія-автоматъ» 1912-13. Trial on db10e524: 291 rulings (254 same, 37 held); only the 37 held statuses changed.

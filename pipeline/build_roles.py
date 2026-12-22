@@ -50,7 +50,8 @@ ROOT = Path(__file__).resolve().parent.parent
 LIST_TITLE_WORKS = ROOT / "pipeline" / "entity_curation" / "list_title_works.csv"
 WORK_TITLE_ALIASES = ROOT / "pipeline" / "entity_curation" / "work_title_aliases.csv"
 # RG's rulings on proposed pairs (stage 3). One row per pair, keyed on work_id + the two folded keys (auto_key), never
-# on a row id. ruling = same (one part) | different (two parts). The status of entities.role_candidate comes from here.
+# on a row id. ruling = same (one part) | different (two parts) | held (RG has seen it and set it aside: neither merged
+# nor split, status "held"). The status of entities.role_candidate comes from here.
 ROLE_ALIASES = ROOT / "pipeline" / "entity_curation" / "role_aliases.csv"
 ROLE_ALIASES_FIELDS = ["work_id", "work", "key_a", "key_b", "printing_a", "printing_b", "kind", "ruling", "basis",
                        "rg_words", "date"]
@@ -65,8 +66,8 @@ def load_role_aliases(path: Path = ROLE_ALIASES) -> dict[tuple, dict]:
         for r in csv.DictReader(f):
             a, b = sorted((r["key_a"], r["key_b"]))
             k = (r["work_id"], a, b)
-            if r["ruling"] not in ("same", "different"):
-                raise SystemExit(f"role_aliases.csv: ruling must be same/different, got {r['ruling']!r} for {k}")
+            if r["ruling"] not in ("same", "different", "held"):
+                raise SystemExit(f"role_aliases.csv: ruling must be same/different/held, got {r['ruling']!r} for {k}")
             if k in out:
                 raise SystemExit(f"role_aliases.csv: pair ruled twice: {k}")
             out[k] = r
@@ -298,7 +299,7 @@ def build(con, worksheet: Path | None) -> None:
     rulings = load_role_aliases()
     old_status = {}
     for (w, a, b), r in rulings.items():
-        st = "accepted" if r["ruling"] == "same" else "rejected"
+        st = {"same": "accepted", "different": "rejected", "held": "held"}[r["ruling"]]
         old_status[(w, a, b)] = (st, f"{r['date']} {r['basis']}".strip())
     pair_keys = {(a[0], *sorted((a[1], b[1]))) for a, b, _k, _d in pairs}
     stale = [k for k in rulings if k not in pair_keys]
@@ -318,7 +319,8 @@ def build(con, worksheet: Path | None) -> None:
     if clash:
         raise SystemExit(f"role_aliases.csv: {len(clash)} pair(s) ruled different but joined by 'same' rulings: {clash[:10]}")
     print(f"  rulings: {len(rulings):,} ({sum(r['ruling'] == 'same' for r in rulings.values()):,} same, "
-          f"{sum(r['ruling'] == 'different' for r in rulings.values()):,} different)")
+          f"{sum(r['ruling'] == 'different' for r in rulings.values()):,} different, "
+          f"{sum(r['ruling'] == 'held' for r in rulings.values()):,} held)")
 
     # ---- write
     con.execute("DROP TABLE IF EXISTS entities.role_candidate")
@@ -379,7 +381,7 @@ def build(con, worksheet: Path | None) -> None:
                 wr.writerow([res.title.get(r[1], ""), res.art_form.get(r[1], ""), r[6], da, oa, r[10], r[8], r[12],
                              r[14], db, ob, r[11], r[9], r[13], r[15],
                              pattern_of(r[8], r[9], r[10], r[11]), r[1], r[0],
-                             {"accepted": "same", "rejected": "different"}.get(r[16], "")])
+                             {"accepted": "same", "rejected": "different", "held": "held"}.get(r[16], "")])
         print(f"  worksheet: {worksheet} ({len(cand_rows):,} rows)")
 
 
