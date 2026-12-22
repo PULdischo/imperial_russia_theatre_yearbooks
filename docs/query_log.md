@@ -31299,3 +31299,37 @@ tokens for 2 pages. Output: outputs/role_scan_read_2026-12-21/pilot/ (blind_read
 - Unlinked design credits on ballets (person_id null): 60 rows, 35 printed forms, e.g. Клодта 7, Куканова 5 (+ Кукановымъ 2),
   Бакста 3 costume + 2 scenery + 1 props, Анисфельда/Анисфельдомъ 4, Шеньяна/Шеньяномъ 4, Овчинникова/-ымъ 3, Шангина/-нымъ 3,
   Вагнера/-омъ 3, footwear/headwear makers (Пироне, Левштедтъ, Терменъ, Брюно). «Царь-Дѣвицы» (scenery) is a title, not a name.
+
+## 2026-12-22 — Role matching stage 1: list titles that match no work or several works
+
+```sql
+-- outputs/title_to_work_2026-12-22/{label_to_work2,multi_evidence,build_worksheet}.py on a copy of production
+SELECT label, season, city, role_name FROM research.person_performance_tally WHERE tally_kind = 'role';
+SELECT p.performance_title, wl.work_id FROM raw.event_entry_performance p
+  JOIN entities.work_link wl ON wl.raw_performance_id = p.performance_id;            -- title -> work index
+SELECT p.work_id, e.season, e.city, count(*) FROM research.performance p JOIN research.event e USING (event_id) GROUP BY ALL;
+```
+
+Result: 12,409 role rows. One work 11,172 rows (113 titles); several works 1,084 (15); none 153 (89).
+Several works: in every season and city but one, the Repertoire gives only one of the same-named works, and the roles
+fit it (opera «Фаустъ» = Walpurgis-night parts; «Млада» opera 1892-93 SP 1 row, ballet 1896-99 SP 53). The exception is
+1908-09 SP «Времена года» (14 rows), when both the Petipa/Glazunov ballet and Fokine's school fantasy were given.
+None: all 89 titles are as printed (two readers agree, or scan-checked 12-21). They are 13 parse leftovers in our credits
+(roles taken for titles, «Въ томъ числѣ:» prefixes, total lines), 79 rows of plain misprints, 16 «оп. …» rows,
+17 rows needing a ruling, and 28 rows of «ком. Батюшкина дочка—въ бал. Своенравная жена».
+Also found: in 5 entries the 12-21 role fix appended the corrected paragraph instead of replacing it, which doubles their
+role credits: Эрлеръ 1-я and Яковлева 1-я (1905-06 SP), Гавриловъ (1911-12 MSK), Ивановъ 3-й and Кусовъ (1911-12 SP).
+Worksheet: docs/eval/role_matching/title_to_work_2026-12-22.csv.
+
+## 2026-12-22 — Role repair trial: doubled paragraphs and parse leftovers (RG "Fix them")
+
+```sql
+-- outputs/role_dup_fix_2026-12-22/trial vs production, outputs/role_fixes_2026-12-21/diff_dbs.py
+SELECT appearance_id, role_tally_exceeds_ballets FROM research.person_appearance;   -- trial vs production
+SELECT season, count(*) FROM research.person_appearance WHERE role_tally_exceeds_ballets GROUP BY 1;
+```
+
+Result: 6 tables differ of 74; person_entry_credit / person_performance_tally 39,391 -> 39,359 (30 doubled role credits
+and 2 total lines that were parsed as works). 5 credit_summary_text values lose the doubled paragraph. Role tallies
+that exceed the ballet count: 48 -> 46 (Ширяевъ 1901-02 MSK, the «1 оперѣ» line; Яковлева 1-я 1905-06 SP, the
+doubling). Quality flags unchanged (1, the known Исаева duplicate); person_link alignment 0 shifts.

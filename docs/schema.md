@@ -699,7 +699,7 @@ same entry's printed ballet count: the roles need more performances than «въ 
 listed than N. Counting is generous: per work only the largest role count (two parts of one ballet are often danced in
 the same performance), opera works («оп. ...») left out, counts as repaired in `analysis.person_entry_credit`. Both
 sides are stored as printed and were read twice, so this is the Yearbook's own inconsistency and nothing is corrected.
-FALSE where the entry has a role list and a ballet count that fit; NULL where it lacks either. 48 TRUE (1909-10 has 11);
+FALSE where the entry has a role list and a ballet count that fit; NULL where it lacks either. 46 TRUE (1909-10 has 11; 48 before the 2026-12-22 role repair removed two false ones);
 list with the numbers: `docs/eval/role_matching/role_tally_vs_ballet_count_2026-12-22.csv`. Example read on the scan:
 Гончаровъ 1-й, 1909-10 SP no. 17, «Съ 6 балетахъ—15», 8 ballets listed with roles adding to 28. Anyone summing
 `person_performance_tally` role counts for a flagged entry will get more than the printed ballet performances.

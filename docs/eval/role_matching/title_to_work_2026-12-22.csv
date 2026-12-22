@@ -1,0 +1,90 @@
+printed_title,rows,seasons,cities,category,proposed_title,art_form,resolved_work,work_given_that_season_city,note
+ком. Батюшкина дочка—въ бал. Своенравная жена,28,1893-94..1894-95,SP,E_ask,,,,,comedy-ballet with an inner ballet: which work do the roles belong to?
+Папоротникъ,10,1892-93..1892-93,Moscow,B_ask,Папоротникъ или Ночь на Ивана Купала,ballet,Папоротникъ или Ночь на Ивана Купала [ballet],1892-93 Moscow: none given,"short title; Repertoire 1892-93 Moscow gives only «2-е д. бал. Папоротникъ», an excerpt of this ballet"
+оп. Фаустъ,9,1892-93..1896-97,SP/Moscow,C,Фаустъ,opera,Фаустъ [opera],1892-93 Moscow: Фаустъ [opera]=4 ; 1893-94 SP: Фаустъ [opera]=2 ; 1894-95 Moscow: Фаустъ [opera]=8 ; 1896-97 Moscow: Фаустъ [opera]=6,print says «оп.»
+Зарайя,4,1890-91..1891-92,SP,B,Зорайя,ballet,Зорайя [ballet],1890-91 SP: Зорайя [ballet]=2 ; 1891-92 SP: Зорайя [ballet]=2,"«Зорайя» given SP 1890-91, 1891-92"
+Наль и Анитра,4,1907-08..1907-08,Moscow,B_ask,Нуръ и Анитра,ballet,Нуръ и Анитра [ballet],1907-08 Moscow: Нуръ и Анитра [ballet]=2,«Наль» is a role in «Талисманъ»; «Нуръ и Анитра» given Moscow 1907-08 (2)
+Донъ - Кихотъ Ламанчскій,3,1911-12..1911-12,SP,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1911-12 SP: Донъ-Кихотъ [ballet]=2,"misprint/variant, two reads agree"
+Конскъ-горбунокъ,3,1895-96..1899-00,Moscow,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1895-96 Moscow: Конекъ-горбунокъ [ballet]=8 ; 1899-00 Moscow: Конекъ-горбунокъ [ballet]=3,"misprint, two reads agree"
+Дочь фараопа,3,1891-92..1899-00,Moscow/SP,B,Дочь фараона,,Дочь фараона [ballet],1891-92 Moscow: Дочь фараона [ballet]=2 ; 1899-00 SP: Дочь фараона [ballet]=4,"misprint, two reads agree"
+Конъ-Кихотъ,3,1908-09..1908-09,Moscow,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1908-09 Moscow: Донъ-Кихотъ [ballet]=4,"misprint/variant, two reads agree"
+оп. Робертъ,2,1892-93..1892-93,Moscow,C,Робертъ,opera,Робертъ [opera],1892-93 Moscow: Робертъ [opera]=4,print says «оп.»
+Спящаи красавица,2,1899-00..1899-00,Moscow,B,Спящая красавица,,Спящая красавица [ballet],1899-00 Moscow: Спящая красавица [ballet]=19,"misprint, two reads agree"
+оп. Тангейзеръ,2,1893-94..1893-94,SP,C,Тангейзеръ,opera,Тангейзеръ [opera],1893-94 SP: Тангейзеръ [opera]=5,print says «оп.»
+Волшебная флсйта,2,1899-00..1899-00,SP,B,Волшебная флейта,,Волшебная флейта [ballet] | Волшебная флейта [opera],1899-00 SP: Волшебная флейта [ballet]=1,"misprint, two reads agree"
+Въ томъ числѣ: Баядерка,2,1905-06..1911-12,SP,A_parse,,,,,prefix left in label
+Донъ-Кихогъ Ламанчскій,2,1911-12..1911-12,SP,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1911-12 SP: Донъ-Кихотъ [ballet]=2,"misprint/variant, two reads agree"
+Спящая краеавица,1,1911-12..1911-12,SP,B,Спящая красавица,,Спящая красавица [ballet],1911-12 SP: Спящая красавица [ballet]=4,"misprint, two reads agree"
+Голубая гсоргина,1,1904-05..1904-05,SP,B,Голубая георгина,,Голубая георгина [ballet],1904-05 SP: Голубая георгина [ballet]=2,"misprint, two reads agree"
+Генріе Кузенъ,1,1902-03..1902-03,Moscow,A_parse,,,,,role in «Эсмеральда»
+Байдерка,1,1902-03..1902-03,SP,B,Баядерка,,Баядерка [ballet],1902-03 SP: Баядерка [ballet]=3,"misprint, two reads agree"
+Копелія,1,1891-92..1891-92,SP,B,Коппелія,,Коппелія [ballet],1891-92 SP: Коппелія [ballet]=4,"misprint, two reads agree"
+Нефезъ,1,1903-04..1903-04,SP,A_parse,,,,,role in «Конекъ-Горбунокъ»
+Донъ-Кихотъ Ламапчскій,1,1900-01..1900-01,Moscow,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1900-01 Moscow: Донъ-Кихотъ [ballet]=9,"misprint/variant, two reads agree"
+Щелкупчикъ,1,1892-93..1892-93,SP,B,Щелкунчикъ,,Щелкунчикъ [ballet],1892-93 SP: Щелкунчикъ [ballet]=18,"misprint, two reads agree"
+Синяя борола,1,1910-11..1910-11,SP,B,Синяя борода,,Синяя борода [ballet],1910-11 SP: Синяя борода [ballet]=1,"misprint, two reads agree"
+Испытанія Дамиса,1,1906-07..1906-07,SP,B,Испытаніе Дамиса,,Испытаніе Дамиса [ballet],1906-07 SP: Испытаніе Дамиса [ballet]=3,"misprint, two reads agree"
+Приключевія Флика и Флока,1,1892-93..1892-93,Moscow,B,Приключенія Флика и Флока,,Приключенія Флика и Флока [ballet],1892-93 Moscow: Приключенія Флика и Флока [ballet]=7,"misprint, two reads agree"
+Спящаа красавица,1,1910-11..1910-11,SP,B,Спящая красавица,,Спящая красавица [ballet],1910-11 SP: Спящая красавица [ballet]=4,"misprint, two reads agree"
+Эсмераль а,1,1905-06..1905-06,Moscow,B,Эсмеральда,,Эсмеральда [ballet],1905-06 Moscow: Эсмеральда [ballet]=3,"misprint, two reads agree"
+фен куколъ,1,1898-99..1898-99,Moscow,B,Фея куколъ,,Фея куколъ [ballet],1898-99 Moscow: Фея куколъ [ballet]=7,"misprint, two reads agree"
+Царь Кандавалъ,1,1908-09..1908-09,SP,B,Царь Кандавлъ,,Царь Кандавлъ [ballet],1908-09 SP: Царь Кандавлъ [ballet]=3,"misprint, two reads agree"
+Па перепутьп,1,1904-05..1904-05,SP,B_ask,На перепутьи,ballet,На перепутьи [ballet],1904-05 SP: На перепутьи [ballet]=4,scan-checked 12-21: wrong sorts П/п; Фокинъ as Родриго; ballet given SP 1904-05 (4); the drama «На перепутьѣ» is a different work
+Испытаніе Дямиса,1,1908-09..1908-09,SP,B,Испытаніе Дамиса,,Испытаніе Дамиса [ballet],1908-09 SP: Испытаніе Дамиса [ballet]=2,"misprint, two reads agree"
+Испыніе Дамиса,1,1906-07..1906-07,SP,B,Испытаніе Дамиса,,Испытаніе Дамиса [ballet],1906-07 SP: Испытаніе Дамиса [ballet]=3,"misprint, two reads agree"
+Царь Капдавлъ,1,1893-94..1893-94,SP,B,Царь Кандавлъ,,Царь Кандавлъ [ballet],1893-94 SP: Царь Кандавлъ [ballet]=3,"misprint, two reads agree"
+Конехъ-горбунокъ,1,1912-13..1912-13,Moscow,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1912-13 Moscow: Конекъ-горбунокъ [ballet]=9,"misprint, two reads agree"
+Конекъ-гербунокъ,1,1910-11..1910-11,SP,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1910-11 SP: Конекъ-горбунокъ [ballet]=2,"misprint, two reads agree"
+Капризы бабочкм,1,1912-13..1912-13,SP,B,Капризы бабочки,,Капризы бабочки [ballet],1912-13 SP: Капризы бабочки [ballet]=3,"misprint, two reads agree"
+Цань-Кандавлъ,1,1908-09..1908-09,SP,B,Царь Кандавлъ,,Царь Кандавлъ [ballet],1908-09 SP: Царь Кандавлъ [ballet]=3,"misprint, two reads agree"
+Аленькій цвѣточскъ,1,1907-08..1907-08,SP,B,Аленькій цвѣточекъ,,Аленькій цвѣточекъ [ballet],1907-08 SP: Аленькій цвѣточекъ [ballet]=6,"misprint, two reads agree"
+Конскъ горбунокъ,1,1905-06..1905-06,Moscow,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1905-06 Moscow: Конекъ-горбунокъ [ballet]=3,"misprint, two reads agree"
+Донъ.Кихотъ Ламанчскій,1,1903-04..1903-04,Moscow,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1903-04 Moscow: Донъ-Кихотъ [ballet]=4,"misprint/variant, two reads agree"
+Конекъ-Горбуновъ,1,1904-05..1904-05,Moscow,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1904-05 Moscow: Конекъ-горбунокъ [ballet]=7,"misprint, two reads agree"
+Ковекъ-горбунокъ,1,1905-06..1905-06,Moscow,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1905-06 Moscow: Конекъ-горбунокъ [ballet]=3,"misprint, two reads agree"
+Прелестная жемчужнна,1,1895-96..1895-96,Moscow,B,Прелестная жемчужина,,Прелестная жемчужина [ballet],1895-96 Moscow: Прелестная жемчужина [ballet]=2,"misprint, two reads agree"
+Пахига,1,1892-93..1892-93,SP,B,Пахита,,Пахита [ballet],1892-93 SP: Пахита [ballet]=4,"misprint, two reads agree"
+Въ томъ чиелѣ: Конекъ - горбунокъ,1,1911-12..1911-12,Moscow,A_parse,,,,,prefix left in label
+Волшебное озеро,1,1909-10..1909-10,Moscow,B_ask,Волшебное зеркало,ballet,Волшебное зеркало [ballet],1909-10 Moscow: Волшебное зеркало [ballet]=5,"Волининъ, принцъ; «Волшебное зеркало» given Moscow 1909-10 (5); «Лебединое озеро» listed separately in the same entry"
+оп. Фенелла,1,1892-93..1892-93,Moscow,C,Фенелла,opera,Фенелла [opera],1892-93 Moscow: none given,print says «оп.»
+Робертъ п Бертрамъ,1,1892-93..1892-93,Moscow,B,Робертъ и Бертрамъ,,Робертъ и Бертрамъ [ballet],1892-93 Moscow: Робертъ и Бертрамъ [ballet]=4,"misprint, two reads agree"
+Житель,1,1908-09..1908-09,SP,B_ask,Жизель,ballet,Жизель [ballet],1908-09 SP: Жизель [ballet]=2,"Кусовъ, оруженосецъ (1911-12: «оруженосецъ Альберта» in «Жизель»); «Жизель» given SP 1908-09 (2)"
+1 оперѣ,1,1901-02..1901-02,Moscow,A_parse,,,,,"total line, not a work"
+Шалости Амура,1,1890-91..1890-91,SP,B,Шалость Амура,ballet,Шалость Амура [ballet],1890-91 SP: Шалость Амура [ballet]=6,given SP 1890-91 (6)
+Довъ-Кихотъ Ламанчскій,1,1903-04..1903-04,Moscow,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1903-04 Moscow: Донъ-Кихотъ [ballet]=4,"misprint/variant, two reads agree"
+Эвнина,1,1910-11..1910-11,SP,B,Эвника,,Эвника [ballet],1910-11 SP: Эвника [ballet]=5,"misprint, two reads agree"
+Конекъ-горбуонкъ,1,1907-08..1907-08,Moscow,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1907-08 Moscow: Конекъ-горбунокъ [ballet]=8,"misprint, two reads agree"
+Данъ-Кихотъ,1,1908-09..1908-09,Moscow,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1908-09 Moscow: Донъ-Кихотъ [ballet]=4,"misprint/variant, two reads agree"
+Гарлемскій тюльпапъ,1,1891-92..1891-92,SP,B,Гарлемскій тюльпанъ,,Гарлемскій тюльпанъ [ballet],1891-92 SP: Гарлемскій тюльпанъ [ballet]=1,"misprint, two reads agree"
+Дочь фараоаа,1,1908-09..1908-09,Moscow,B,Дочь фараона,,Дочь фараона [ballet],1908-09 Moscow: Дочь фараона [ballet]=2,"misprint, two reads agree"
+Спящая красаваца,1,1905-06..1905-06,SP,B,Спящая красавица,,Спящая красавица [ballet],1905-06 SP: Спящая красавица [ballet]=3,"misprint, two reads agree"
+Лебединос озеро,1,1905-06..1905-06,SP,B,Лебединое озеро,,Лебединое озеро [ballet],1905-06 SP: Лебединое озеро [ballet]=3,"misprint, two reads agree"
+Граціелло,1,1903-04..1903-04,SP,B,Граціелла,,Граціелла [ballet],1903-04 SP: Граціелла [ballet]=2,"misprint, two reads agree"
+Аленькій цвѣточехъ,1,1908-09..1908-09,SP,B,Аленькій цвѣточекъ,,Аленькій цвѣточекъ [ballet],1908-09 SP: Аленькій цвѣточекъ [ballet]=2,"misprint, two reads agree"
+Коппелін,1,1892-93..1892-93,Moscow,B,Коппелія,,Коппелія [ballet],1892-93 Moscow: Коппелія [ballet]=2,"misprint, two reads agree"
+Конекъ-горбупокъ,1,1896-97..1896-97,Moscow,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1896-97 Moscow: Конекъ-горбунокъ [ballet]=9,"misprint, two reads agree"
+Дебединое озеро,1,1909-10..1909-10,Moscow,B,Лебединое озеро,,Лебединое озеро [ballet],1909-10 Moscow: Лебединое озеро [ballet]=6,"misprint, two reads agree"
+Въ томъ числѣ: Донъ-Кихотъ Ламанчскій,1,1911-12..1911-12,SP,A_parse,,,,,prefix left in label
+Очаровакный лѣсъ,1,1897-98..1897-98,SP,B,Очарованный лѣсъ,,Очарованный лѣсъ [ballet],1897-98 SP: Очарованный лѣсъ [ballet]=1,"misprint, two reads agree"
+Спящая крзсавица,1,1905-06..1905-06,Moscow,B,Спящая красавица,,Спящая красавица [ballet],1905-06 Moscow: Спящая красавица [ballet]=2,"misprint, two reads agree"
+Хитарисъ,1,1905-06..1905-06,Moscow,A_parse,,,,,role in «Дочь фараона»
+оп. Вражья сила,1,1894-95..1894-95,SP,C,Вражья сила,opera,Вражья сила [opera],1894-95 SP: none given,print says «оп.»
+Балдерка,1,1905-06..1905-06,SP,B,Баядерка,,Баядерка [ballet],1905-06 SP: Баядерка [ballet]=2,"misprint, two reads agree"
+Копекъ-Горбунокъ,1,1902-03..1902-03,Moscow,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1902-03 Moscow: Конекъ-горбунокъ [ballet]=12,"misprint, two reads agree"
+Клорипда,1,1902-03..1902-03,Moscow,B,Клоринда,,Клоринда [ballet],1902-03 Moscow: Клоринда [ballet]=2,"misprint, two reads agree"
+Спящая ксасавица,1,1890-91..1890-91,SP,B,Спящая красавица,,Спящая красавица [ballet],1890-91 SP: Спящая красавица [ballet]=21,"misprint, two reads agree"
+Конекъ-горбуяокъ,1,1905-06..1905-06,SP,B,Конекъ-горбунокъ,,Конекъ-горбунокъ [ballet],1905-06 SP: Конекъ-горбунокъ [ballet]=4,"misprint, two reads agree"
+Донъ-Кихогъ,1,1905-06..1905-06,SP,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1905-06 SP: Донъ-Кихотъ [ballet]=6,"misprint/variant, two reads agree"
+Жизезь,1,1912-13..1912-13,Moscow,B,Жизель,,Жизель [ballet],1912-13 Moscow: Жизель [ballet]=4,"misprint, two reads agree"
+С.-Петербургъ,1,1897-98..1897-98,Moscow,A_parse,,,,,"total line, not a work"
+· Донъ-Кихотъ Ламанчскій,1,1911-12..1911-12,SP,A_parse,,,,,«числѣ·» point left in label
+Денъ-Кихотъ Ламанчскій,1,1910-11..1910-11,SP,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1910-11 SP: Донъ-Кихотъ [ballet]=2,"misprint/variant, two reads agree"
+Мерседесъ,1,1904-05..1904-05,Moscow,A_parse,,,,,role in «Донъ-Кихотъ»
+Допъ-Кихотъ,1,1891-92..1891-92,Moscow,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1891-92 Moscow: Донъ-Кихотъ [ballet]=2,"misprint/variant, two reads agree"
+Старѣйшина,1,1909-10..1909-10,Moscow,A_parse,,,,,role in «Саламбо» (print closes the bracket late; scan-checked)
+оп. Млада,1,1892-93..1892-93,SP,C,Млада,opera,Млада [opera],1892-93 SP: Млада [opera]=6,print says «оп.»
+Спащая красавица,1,1897-98..1897-98,SP,B,Спящая красавица,,Спящая красавица [ballet],1897-98 SP: Спящая красавица [ballet]=10,"misprint, two reads agree"
+Тщетнак предосторожность,1,1896-97..1896-97,SP,B,Тщетная предосторожность,,Тщетная предосторожность [ballet],1896-97 SP: Тщетная предосторожность [ballet]=4,"misprint, two reads agree"
+Шаджа,1,1903-04..1903-04,SP,A_parse,,,,,role in «Конекъ-Горбунокъ»
+Донъ-Кихотъ Ломанчскій,1,1900-01..1900-01,Moscow,B,Донъ-Кихотъ,,Донъ-Кихотъ [ballet] | Донъ-Кихотъ [opera],1900-01 Moscow: Донъ-Кихотъ [ballet]=9,"misprint/variant, two reads agree"
+Спящая красавмца,1,1904-05..1904-05,SP,B,Спящая красавица,,Спящая красавица [ballet],1904-05 SP: Спящая красавица [ballet]=5,"misprint, two reads agree"
