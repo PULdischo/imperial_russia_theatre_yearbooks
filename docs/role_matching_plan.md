@@ -230,7 +230,13 @@ nothing promoted). Resume list, in order:
      lists «Рекруты: Шарль и Аристадъ — Блохинъ и Бекль».
    - Приказъ короля «Маркино» (Гердтъ 1891-93) / «маркизъ» (Павлова 1-я 1906-07, in Ученики Дюпре, matched to the same
      work). No review evidence found.
-2. The 521 with_or_without_descriptor pairs, work by work. Bring the Season Reviews' cast lines
+2. The 521 with_or_without_descriptor pairs. Planned with RG 2026-12-22 ("let's plan on doing that later"): sort them into
+   rule groups, work out the evidence per pair first, then RG rules each group with an exceptions list. The groups are
+   about 200 name ± title/epithet (likely same), about 40 where the extra words make someone else («подруга X», «слуга X»,
+   «жена X»; likely different), about 90 where one printing names two parts (one decision, likely hold for a two-part
+   link), about 50 plain word with one longer form (same where the evidence agrees), and up to 145 plain word fitting
+   several longer parts (small questions per ballet). The first sort is `desc_sort.py` (scratchpad, rough). Evidence
+   per pair: same dancer printing both forms, season counts, and the Season Reviews' cast lines
    (research.review_assertion) as evidence: 299 of them have a dancer with a review cast line in the same work, season
    and city (query log 2026-12-22).
 3. The held pairs (132): numbered group parts (the three options already put to RG), «Карабасъ» and «Брама»/«браминъ».

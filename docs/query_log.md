@@ -32365,3 +32365,7 @@ RG's rulings). The explorer therefore shows each of the three twice; RG: leave b
 ## 2026-12-22 — Role matching stage 3: «Массо» = bandit chief, uncertain (RG)
 - Query: spiski credits for Путешествующая танцовщица 1906-07 SP (Гердтъ «Массо» 1, «Собрино» 2; Легатъ «Матео» 2; Обуховъ «Собрино» 1); research.performance count 3; crop of Гердтъ's entry (balletartists_1906-07_SP_p006 foot, p007 top), clean «Массо».
 - Result: ruled same, with the uncertainty noted in the basis (counts only; review says «бандита»).
+
+## 2026-12-22 — Role matching: first sort of the 521 descriptor pairs (plan only)
+- Query: proposals_Z.csv (build_roles worksheet on d7dc7ad1 + rulings), kind with_or_without_descriptor, no ruling; rough classification by shape (comma, «и» or bracket in a form; capitalised core; plain word shared by several longer forms in one work).
+- Result: 238 capitalised name ± title (includes relational ones such as «подруга Флеръ-де-Лисъ», to split out), 88 combined/bracketed printings, 50 plain word with one longer form, 145 plain word matching several longer forms. Plan only; nothing ruled.
