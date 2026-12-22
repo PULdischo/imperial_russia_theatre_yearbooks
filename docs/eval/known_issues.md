@@ -114,9 +114,10 @@ own entry.**
   the 1902-03 SP f. 145 «г. Иванова» decor credit («Ручей»): RG ruled «link to К. М. Ивановъ» (only Ивановъ in that season's SP
   decor department); trial clean, promotion HELD (RG "Not yet"); the two rows wait in
   `docs/eval/designer_ballet_audit_2026-12-22/held_ivanov_*.csv`, out of the curated CSVs. «парики — г. Афанасьева» 1905-06
-  MSK f. 217 (printed with Ф): no credit, and the mention is wrongly linked to the dancer Вѣра Афанасьева despite «г.»;
-  candidate П. И. Аѳанасьевъ (SP drama wig maker 1890-91..1905-06, already on the 1906-07 MSK «Донъ-Кихотъ» wig credit), but
-  Moscow lists have no wig department 1901-02..1907-08, so a Moscow wig maker cannot be excluded (not yet ruled). Seven stored
+  MSK f. 217: credit added UNLINKED and dancer link removed (RG 2026-12-22; probably П. И. Аѳанасьевъ, not proven;
+  `uncertain_person_identities.md`), promoted db10e524. Not yet put to RG: the 1906-07 «Донъ-Кихотъ» wig credit is on
+  П. И. Аѳанасьевъ while its mention is on the doctor Н. Н. Афанасьевъ; «Роллера» 1894-95 MSK f. 317 «Пахита» scenery is
+  unlinked and not flagged historical (unchecked). Seven stored
   «новыя костюмы» are not yet scan-checked (five checked ones read «новые»). Not yet audited: non-design credits with a
   page-guessed or missing ballet (about 115 page-guessed and 61 with no ballet, all roles minus design). Held: Пироне
   (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь» (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw
@@ -25951,6 +25952,10 @@ page-guessed ballet (57), no ballet (12) or an unresolved person (6) — 74 cred
   К. А. Клодтомъ» (К. А. = slip for Н. А., RG), both scenery on «Клодтъ, Н. А.» (two `add` rows). Credits 2,519 → 2,521;
   nothing else changed; alignment 0 shifts. Production 0c0035d4 → c9e11973; backup
   `outputs/full_run_pre_promote_backup_2026-12-22_klodt`.
+- *Wig credit, PROMOTED 2026-12-22 (RG "Add it, unlinked", "Yes, promote"):* 1905-06 MSK f. 217 «парики — г. Афанасье-ва»
+  added as `wigs`, person none (the list breaks off at «г.» and ends in the next block; `build_review_credits.py` add rows can
+  now borrow from an earlier credit on the page); mention 22357 taken off the dancer Вѣра Афанасьева. Credits 2,521 → 2,522;
+  alignment 0 shifts. Production c9e11973 → db10e524; backup `outputs/full_run_pre_promote_backup_2026-12-22_afanasiev`.
 
 **Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
 1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10

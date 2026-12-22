@@ -31975,3 +31975,37 @@ uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_
 ```
 
 Result: one king of each name per ballet. Сидоровъ (Moscow) «Рамзесъ II» 1906-07, 1908-09, «Рамзесъ» 1909-10, «Рамзесъ II, фараонъ» 1912-13; «Рамзея»/«Рамзеа» are the slave girl (other part). «Флорестанъ XIV» 23 credits / 6 dancers; «Флорестанъ» 4 credits: Гердтъ 1909-10, Сидоровъ 1908-09/1909-10, Чудиновъ 1-й 1908-09, all printed «Флорестанъ XIV» in other seasons; «Карнавалъ» has its own «Флорестанъ» (Васильевъ, Романовъ). Trial on production db10e524 (moved from c9e11973 by another session): 254 rulings; only the 2 new statuses changed.
+
+## 2026-12-22 — «парики — г. Афанасьева» (1905-06 MSK f. 217): П. И. Аѳанасьевъ's tenure, Moscow wig/wardrobe lists, every Афанасьева/Аѳанасьева review mention
+
+```sql
+select season, city, heading_path, tenure_note_text, printed_start_text, printed_folio from research.person_appearance where person_id='254342d7-46d8-4cb5-903f-447a88d09761' order by season;
+select season, heading_path, string_agg(printed_family_name, ', ') from research.person_appearance
+ where city='Moscow' and (heading_path ilike '%парик%' or heading_path ilike '%гардероб%') and season between '1900-01' and '1908-09' group by 1,2;
+select season, city, block_id, surface, person_id from research.review_mention where surface ilike '%фанасьев%' or surface ilike '%ѳанасьев%';
+select block_id, text from raw.review_block where page_id like 'review_1905-06_MSK_ballet%' and text ilike '%Фараона%';
+```
+
+Result: П. И. Аѳанасьевъ: SP wig maker, Russian drama troupe (Михайловскій, then Александринскій), «съ 1 мая 1890 г.», 1890-91..1905-06; the 1905-06 entry adds «Оставилъ службу 1 августа 1906 г.». The Moscow «Дочь Фараона» revival is 27 Nov 1905 (p001__b005), while he was still in SP service. Moscow wig makers: 1900-01 «Отдѣлъ гардеробный / Парикмахеръ» Бьенвеню; no wig heading 1901-02..1907-08; 1908-09 «Парикмахерскій отдѣлъ»: Шанцевъ, Карнѣевъ, Каминская, Конторщиковъ, Логинова, Карнѣева, Сорокинъ (no Афанасьевъ in any Moscow list). Review mentions: every Афанасьева/Аѳанасьева mention in Moscow reviews 1894-95..1907-08 is linked to the dancer Вѣра, except 1906-07 p003__b001 c. 82 (the «Донъ-Кихотъ» wig credit), linked to the doctor Н. Н. Афанасьевъ (honorific-list+ranked, medium), while that block's credit is on П. И. Аѳанасьевъ (department-other-city).
+
+## 2026-12-22 — 1905-06 MSK wig credit added unlinked: trial vs production c9e11973 (RG "Yes, do that")
+
+```sql
+-- every table, production c9e11973 vs outputs/trial_afanasiev_2026-12-22 (alldiff.py, EXCEPT ALL both ways);
+-- review_credit compared without credit_id; mentions/assertions by key, candidate lists as sorted sets
+```
+
+Result: credits 2,521 → 2,522; the only content differences are the added credit (1905-06 MSK p008__b003 char 0 «Афанасьева», wigs, Дочь Фараона, person none, curated) and mention 22357 «Афанасьева» unlinked from the dancer Вѣра Афанасьева (scan-verified). No assertion changes; other table differences are credit_id renumbering and candidate-list order. Alignment 0 shifts. build_review_credits.py: an add row in a block with no credit now borrows from the last credit in an earlier block of the same page.
+
+## 2026-12-22 — Wig-credit promotion check, and how many design/craft credits are unlinked now (RG: "how many designers are unlinked now?")
+
+```sql
+select count(*) from research.review_credit;
+select role_category, person_id, link_method from research.review_credit where block_id='review_1905-06_MSK_ballet_p008__b003';
+-- design/craft roles: scenery, costume_design, costume_making, costumes, footwear, headwear, machinery, props, wigs
+select count(*), count(*) filter (where person_id is null), count(distinct person_id) from research.review_credit where role_category in (<design/craft>);
+select coalesce(context_flag,'-'), count(*) from research.review_credit where role_category in (<design/craft>) and person_id is null group by 1;
+select season, city, printed_folio, role_category, name_surface, context_flag, link_method, work_surface from research.review_credit where role_category in (<design/craft>) and person_id is null;
+```
+
+Result: production db10e524 (was c9e11973): 2,522 credits; the wig credit is present (wigs, person none, curated); mention 22357 unlinked; alignment 0 shifts; no .wal. Design/craft: 375 credits, 58 distinct people linked, 29 unlinked: 24 flagged historical (pre-1890 stagings, unlinked by RG's rule) and 5 not: «г. Иванова» 1902-03 SP f. 145 (link ruled, promotion held), «Афанасьева» 1905-06 MSK f. 217 (wigs, uncertain), «Пироне» 1905-06 f. 217 and 1906-07 f. 235 (footwear, held), and «Роллера» 1894-95 MSK f. 317 «Пахита» scenery (printed-only, not flagged historical; not yet checked).

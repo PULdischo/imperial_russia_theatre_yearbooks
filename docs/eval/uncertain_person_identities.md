@@ -584,3 +584,23 @@ it: a Moscow directory («Вся Москва») listing for a Пироне shoe
 Moscow shoemaker or workshop of that name. The remaining route is the «Вся Москва» directories (image scans, alphabetical
 resident and trade sections, about 1905-1907), not yet searched.
 
+
+## «парики — г. Афанасьева» (Moscow ballet review 1905-06, f. 217) — П. И. Аѳанасьевъ, the SP wig maker, or a Moscow Афанасьевъ? Unlinked (RG 2026-12-22)
+
+1905-06 MSK f. 217, «Дочь Фараона» (revival 27 Nov 1905): «обувь — г-жи Пироне, парики — г. Афанасье-ва», printed with «Ф»
+(zoomed on the scan by Claude). «г.» marks a man, so the earlier link to the dancer Вѣра Афанасьева was wrong and is removed.
+Credit added, unlinked.
+
+For П. И. Аѳанасьевъ: he is the only wig maker of that name in any staff list, either city (SP, Russian drama troupe,
+Михайловскій then Александринскій, «съ 1 мая 1890 г.», listed 1890-91..1905-06); the 1906-07 Moscow «Донъ-Кихотъ» review
+prints «парики— г. Аѳанасьева» again; and SP wigs reached Moscow reviews before: «парики—г. Педдеръ» (1904-05 MSK), whose only
+staff-list Педдеръ is Г. И., the SP ballet wig maker. RG: "it's probably the SP wigmaker's work, because it would be easy to
+ship wigs to Moscow. But we can't prove it."
+
+Against a link: on 27 Nov 1905 he was still in SP service (his 1905-06 entry: «Оставилъ службу 1 августа 1906 г.»); the Moscow
+lists carry no wig department for 1901-02..1907-08, so a Moscow wig maker of that name cannot be excluded (Moscow wig makers
+listed: 1900-01 Бьенвеню; 1908-09 Шанцевъ, Карнѣевъ, Каминская, Конторщиковъ, Логинова, Карнѣева, Сорокинъ).
+
+Would resolve it: a Moscow wig-department list for 1901-08 (RGIA Fond 497 or the Moscow office), or an account for the 1905
+revival naming the wig maker. Related, not yet put to RG: the 1906-07 «Донъ-Кихотъ» wig credit is on П. И. Аѳанасьевъ while its
+name mention is on the Moscow office doctor Н. Н. Афанасьевъ.

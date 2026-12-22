@@ -445,7 +445,9 @@ def main() -> None:
     # break it.
     carry_scenery = False
     bodies: dict[str, str] = {}
+    btype_of: dict[str, str] = {}
     for block_id, page_id, bidx, btype, text, caption in blocks:
+        btype_of[block_id] = btype
         if bidx < skip_before.get(page_id, 0):
             continue
         pg = pages[page_id]
@@ -1005,12 +1007,21 @@ def main() -> None:
             body = bodies.get(ov["block_id"], "")
             spots = [m.start() for m in re.finditer(re.escape(ov["name_surface"]), body)]
             tmpl = next((r for r in out if r["block_id"] == ov["block_id"]), None)
+            # 2026-12-22: a list can break off at a block's end and finish in the next block,
+            # which holds no credit (1905-06 MSK f. 217 «парики — г. | Афанасьева»). Then the
+            # row borrows page, season, date and work from the last credit in an earlier block
+            # of the same page.
+            if tmpl is None:
+                pg = ov["block_id"].rsplit("__", 1)[0]
+                tmpl = next((r for r in reversed(out) if r["page_id"] == pg
+                             and r["block_id"] < ov["block_id"]), None)
             occ = int(ov["occurrence"])
             if tmpl is None or occ >= len(spots):
                 raise SystemExit(f"{OVERRIDES}: add row finds no place: {ov['block_id']} {ov['name_surface']} {occ}")
             at = spots[occ]
             mid = next((m[1] for m in mentions.get(ov["block_id"], []) if m[2] == "person" and m[3] == at), "")
-            out.append({**tmpl, "char_start": at, "name_surface": ov["name_surface"], "initials": "",
+            out.append({**tmpl, "block_id": ov["block_id"], "block_type": btype_of.get(ov["block_id"], tmpl["block_type"]),
+                        "char_start": at, "name_surface": ov["name_surface"], "initials": "",
                         "role_category": ov["role_category"],
                         "person_id": "" if ov["person_id"] in ("", "none") else ov["person_id"],
                         "person_candidates_n": 0, "person_candidate_ids": "", "link_method": "curated",
