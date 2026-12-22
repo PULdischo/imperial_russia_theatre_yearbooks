@@ -127,6 +127,16 @@ curation file, `pipeline/entity_curation/role_aliases.csv` (work, printed role �
 build fails if a row stops matching. Proposals and their status live in `entities.role_candidate`; a pair RG rules
 "different parts" is marked rejected there and in `role_aliases.csv`, and is not proposed again.
 
+**Step 2 started 2026-12-22.** Proposals refreshed on a copy of production 0c0035d4 (after a5047ef and 8ab2362):
+1,466 pairs (was 1,521; 57 dropped, 51 of them near-spellings that were our slips now fixed in raw; 2 new). Worksheet
+`docs/eval/role_matching/role_proposals_refresh_2026-12-22.csv`. `role_aliases.csv` holds one row per ruled pair
+(work_id + the two folded keys, ruling same/different, basis, RG's words, date); `build_roles.py` takes each pair's
+status from it and stops on a row that matches no pair or a "different" pair joined by a chain of "same" rulings
+(both guards tested). Order proposed to RG, easiest bulk groups first, one decision per turn: A capital letters only →
+B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → numbered or not → word order → near spelling
+(singletons scan-checked first) → with/without descriptor (work by work, never bulk).
+- A (188 pairs, capital letters only): RG 2026-12-22 "Yes, same part". Trial rebuild: only these 188 statuses changed.
+
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
 `research.role` (role_id, work_id, display_name = most common printing, printings, first/last season) and adds `work_id` and

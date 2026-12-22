@@ -31867,3 +31867,12 @@ select count(*) from person_performance_tally where role_name in (<the 14 old fo
 ```
 
 Result: production 0c0035d4 (= trial; from 91dd5cb7, md5/.wal/lsof/raw-drift checks as hard stops before the copy; backup outputs/backups/role_rulings_fix_2026-12-22). Old forms 0 in both duckdb and the local sqlite; no .wal. sqlite not republished (Andy).
+
+## 2026-12-22 — Role matching stage 3 step 2: proposals refreshed on a copy of production 0c0035d4
+
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_refresh.csv
+```
+(build_roles.py's own queries: analysis.person_entry_credit role credits with season/city/person; work index from raw.event_entry_performance + entities.work_link; then a csv diff on candidate_id against docs/eval/role_matching/role_proposals_2026-12-22.csv.)
+
+Result: 12,374 role credits, 2,284 printed forms in 99 works fold to 2,189 roles (95 forms folded in). 1,466 proposals (was 1,521): near_spelling 638 (688), with_or_without_descriptor 521 (525), same_but_case_or_punctuation 252 (253), numbered_or_not 39, word_order 12, word_order_and_spelling 4. 57 old pairs dropped (51 near-spelling: our slips fixed in raw by a5047ef/8ab2362, e.g. «кшатвій», «фся канарескъ», «Пахита3»), 2 new («Трульефу»), 50 kept pairs changed counts or display form. Case/punctuation pairs split: case only 188, punctuation/spacing 28, ё/ѳ 22, ъ/ь 6, mixed 8.

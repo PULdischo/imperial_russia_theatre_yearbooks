@@ -7,8 +7,9 @@ docs/role_matching_plan.md, "### 2. Fold automatically and propose groups". Fill
 * ``entities.role_link``      one row per DISTINCT printed form (work_id, printed role text) -> role_id. Keyed on text,
                               never on a tally/credit/entry id (the issue #131 trap, plan "Corrected 2026-12-21").
 * ``entities.role_candidate`` pairs of roles in the same work that may be one part: proposals only, never merged here.
-                              A pair keeps its status (pending / accepted / rejected) across rebuilds, keyed on
-                              work_id + the two folded keys.
+                              A pair's status (pending / accepted / rejected) comes from RG's rulings in
+                              pipeline/entity_curation/role_aliases.csv, keyed on work_id + the two folded keys;
+                              the build stops on a ruling that matches no pair or contradicts a chain of 'same'.
 
 Rules (RG via the plan and the stage 2 brief, 2026-12-22):
 
@@ -48,6 +49,28 @@ import build_entities as be  # noqa: E402  (_match_key, _title_key, _strip_genre
 ROOT = Path(__file__).resolve().parent.parent
 LIST_TITLE_WORKS = ROOT / "pipeline" / "entity_curation" / "list_title_works.csv"
 WORK_TITLE_ALIASES = ROOT / "pipeline" / "entity_curation" / "work_title_aliases.csv"
+# RG's rulings on proposed pairs (stage 3). One row per pair, keyed on work_id + the two folded keys (auto_key), never
+# on a row id. ruling = same (one part) | different (two parts). The status of entities.role_candidate comes from here.
+ROLE_ALIASES = ROOT / "pipeline" / "entity_curation" / "role_aliases.csv"
+ROLE_ALIASES_FIELDS = ["work_id", "work", "key_a", "key_b", "printing_a", "printing_b", "kind", "ruling", "basis",
+                       "rg_words", "date"]
+
+
+def load_role_aliases(path: Path = ROLE_ALIASES) -> dict[tuple, dict]:
+    """(work_id, key_a, key_b) with key_a < key_b -> the ruling row. Stops on a duplicate or an unknown ruling."""
+    if not path.exists():
+        return {}
+    out: dict[tuple, dict] = {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            a, b = sorted((r["key_a"], r["key_b"]))
+            k = (r["work_id"], a, b)
+            if r["ruling"] not in ("same", "different"):
+                raise SystemExit(f"role_aliases.csv: ruling must be same/different, got {r['ruling']!r} for {k}")
+            if k in out:
+                raise SystemExit(f"role_aliases.csv: pair ruled twice: {k}")
+            out[k] = r
+    return out
 
 # ----------------------------------------------------------------------------------------------- folds
 
@@ -271,12 +294,31 @@ def build(con, worksheet: Path | None) -> None:
                 if k:
                     pairs.append((a, b, k[0], k[1]))
 
-    # carry the status of earlier proposals (keyed on work + both folded keys)
+    # the status of each proposal comes from RG's rulings in role_aliases.csv (keyed on work + both folded keys)
+    rulings = load_role_aliases()
     old_status = {}
-    if con.execute("""SELECT count(*) FROM information_schema.tables
-            WHERE table_schema = 'entities' AND table_name = 'role_candidate'""").fetchone()[0]:
-        old_status = {(str(w), a, b): (s, n) for w, a, b, s, n in con.execute(
-            "SELECT work_id, key_a, key_b, status, status_note FROM entities.role_candidate").fetchall()}
+    for (w, a, b), r in rulings.items():
+        st = "accepted" if r["ruling"] == "same" else "rejected"
+        old_status[(w, a, b)] = (st, f"{r['date']} {r['basis']}".strip())
+    pair_keys = {(a[0], *sorted((a[1], b[1]))) for a, b, _k, _d in pairs}
+    stale = [k for k in rulings if k not in pair_keys]
+    if stale:
+        raise SystemExit(f"role_aliases.csv: {len(stale)} ruling(s) match no proposed pair: {stale[:10]}")
+    # "same" rulings chain (A=B, B=C); a "different" pair inside one chain is a contradiction
+    parent: dict[tuple, tuple] = {}
+
+    def find(x):
+        while parent.get(x, x) != x:
+            x = parent[x]
+        return x
+    for (w, a, b), r in rulings.items():
+        if r["ruling"] == "same":
+            parent[find((w, a))] = find((w, b))
+    clash = [(w, a, b) for (w, a, b), r in rulings.items() if r["ruling"] == "different" and find((w, a)) == find((w, b))]
+    if clash:
+        raise SystemExit(f"role_aliases.csv: {len(clash)} pair(s) ruled different but joined by 'same' rulings: {clash[:10]}")
+    print(f"  rulings: {len(rulings):,} ({sum(r['ruling'] == 'same' for r in rulings.values()):,} same, "
+          f"{sum(r['ruling'] == 'different' for r in rulings.values()):,} different)")
 
     # ---- write
     con.execute("DROP TABLE IF EXISTS entities.role_candidate")
@@ -336,7 +378,8 @@ def build(con, worksheet: Path | None) -> None:
                 ob = "; ".join(f"{p} ({n})" for p, n in grp_forms[gb].most_common() if p != db)
                 wr.writerow([res.title.get(r[1], ""), res.art_form.get(r[1], ""), r[6], da, oa, r[10], r[8], r[12],
                              r[14], db, ob, r[11], r[9], r[13], r[15],
-                             pattern_of(r[8], r[9], r[10], r[11]), r[1], r[0], ""])
+                             pattern_of(r[8], r[9], r[10], r[11]), r[1], r[0],
+                             {"accepted": "same", "rejected": "different"}.get(r[16], "")])
         print(f"  worksheet: {worksheet} ({len(cand_rows):,} rows)")
 
 
