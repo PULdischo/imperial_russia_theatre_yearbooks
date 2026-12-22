@@ -214,6 +214,9 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   override as «Карабасъ». Side note, not chased: Ширяевъ «Камъ» in the 1904-05 spiski, «Кали, трактирщикъ» in the review.
 - C, Путешествующая танцовщица «Масео» / «Матео»: same part, the bandit chief (RG 2026-12-22, on the Season Reviews' cast
   lines for 1904-05 and 1906-07). «Массо» (Гердтъ 1906-07, 1) asked separately.
+- C, «Массо» (Гердтъ 1906-07, 2 pairs): same part as «Масео»/«Матео», **uncertain** (RG 2026-12-22 "same part, but make a
+  note of the uncertainty"). Printed «(Массо—1, Собрино—2)»; rests on the counts only (chief Легатъ 2 + this 1 = 3
+  performances; «Собрино» Гердтъ 2 + Обуховъ 1); the review calls him only «бандита». The basis column says UNCERTAIN.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

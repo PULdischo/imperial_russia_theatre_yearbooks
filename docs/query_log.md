@@ -32361,3 +32361,7 @@ RG's rulings). The explorer therefore shows each of the three twice; RG: leave b
 
 ## 2026-12-22 — Role matching stage 3: «Масео» = «Матео» (RG)
 - Evidence: the previous entry's review_assertion query for Путешествующая танцовщица (1904-05 «Масео, начальникъ бандитовъ — С. Легатъ»; 1906-07 «Mateo, начальникъ бандитовъ — г. Легатъ») and the spiski credits (Легатъ 2-й «Масео—2» 1904-05, Легатъ «Матео—2» 1906-07). Ruled same.
+
+## 2026-12-22 — Role matching stage 3: «Массо» = bandit chief, uncertain (RG)
+- Query: spiski credits for Путешествующая танцовщица 1906-07 SP (Гердтъ «Массо» 1, «Собрино» 2; Легатъ «Матео» 2; Обуховъ «Собрино» 1); research.performance count 3; crop of Гердтъ's entry (balletartists_1906-07_SP_p006 foot, p007 top), clean «Массо».
+- Result: ruled same, with the uncertainty noted in the basis (counts only; review says «бандита»).
