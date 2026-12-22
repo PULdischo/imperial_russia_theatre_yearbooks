@@ -31333,3 +31333,24 @@ Result: 6 tables differ of 74; person_entry_credit / person_performance_tally 39
 and 2 total lines that were parsed as works). 5 credit_summary_text values lose the doubled paragraph. Role tallies
 that exceed the ballet count: 48 -> 46 (Ширяевъ 1901-02 MSK, the «1 оперѣ» line; Яковлева 1-я 1905-06 SP, the
 doubling). Quality flags unchanged (1, the known Исаева duplicate); person_link alignment 0 shifts.
+
+## 2026-12-22 — Role matching stage 1: evidence for RG's title rulings
+
+```sql
+SELECT a.printed_family_name, t.season, t.city, t.label, t.role_name, t.times FROM research.person_performance_tally t
+  JOIN research.person_appearance a USING (appearance_id)
+ WHERE t.label IN ('Папоротникъ','Наль и Анитра','Волшебное озеро','Житель','Па перепутьп','Времена года')
+    OR t.label LIKE 'оп.%' OR t.label LIKE 'ком. Батюшкина%' OR t.label ILIKE '%своенрав%' OR t.role_name ILIKE 'оруженос%';
+SELECT w.canonical_title, w.art_form, e.season, e.city, e.date_verbatim, p.verbatim_title, p.verbatim_genre, e.annotation
+  FROM research.performance p JOIN research.event e USING (event_id) JOIN research.work w USING (work_id)
+ WHERE w.canonical_title IN ('Фаустъ','Робертъ','Тангейзеръ','Вражья сила','Млада','Нуръ и Анитра','Волшебное зеркало',
+       'Лебединое озеро','Жизель','На перепутьи','На перепутьѣ','Батюшкина дочка','Своенравная жена','Времена года')
+    OR p.verbatim_title ILIKE '%Фенелл%' OR p.verbatim_title ILIKE '%папорот%';
+-- plus outputs/ballet_productions_all_2026-12-10 (1895-96 SP «Своенравная жена»), and a check that every row of
+-- pipeline/entity_curation/list_title_works.csv matches tally rows and resolves to exactly one work
+```
+
+Result: evidence as given to RG ruling by ruling (counts match the Repertoire performances: «Нуръ и Анитра» 2,
+«Волшебное зеркало» принцъ 2+1+2 = 5, «Жизель» SP 1908-09 2, Petipa «Времена года» 2; «Своенравная жена» 1895-96 = 4
+ballet + 1 «Батюшкина дочка»; no ballet-list entry for either title in 1893-95). list_title_works.csv: 77 titles,
+153 tally rows, 0 unmatched or ambiguous.

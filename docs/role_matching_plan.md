@@ -83,6 +83,21 @@ to it (the opera «Фаустъ»'s Walpurgis-night dances vs the ballet). Where
 **Check first:** «Балдерка» (45 rows), «Валдерка» (10), «Байдерка» (11) for «Баядерка» — printed slips or transcription
 slips? A scan check before any alias, because a transcription slip is fixed in raw, not aliased.
 
+**Done 2026-12-22 (RG's rulings one by one):** every list title now has a work. Rows matching one work by the title
+rules: 11,172. Titles matching several works (1,070 rows outside the ruling below) take the only same-named work the
+Repertoire gives in that season and city; the roles fit in every case (opera «Фаустъ» = Walpurgis-night parts, «Млада» opera
+1892-93 vs ballet 1896-99). The rest are ruled in `pipeline/entity_curation/list_title_works.csv` (77 printed titles, 153 rows;
+lists only, so Repertoire matching is untouched; printed titles stay verbatim): 64 plain misprints, 6 «оп.» titles → the
+opera, «Папоротникъ» → «Папоротникъ или Ночь на Ивана Купала», «Наль и Анитра» → «Нуръ и Анитра», «Волшебное озеро» →
+«Волшебное зеркало», «Житель» → «Жизель», «Па перепутьп» → «На перепутьи», «ком. Батюшкина дочка—въ бал. Своенравная жена»
+→ the ballet «Своенравная жена» (the comedy is the umbrella work, the ballet inside it), and 1908-09 SP «Времена года» →
+Petipa/Glazunov (work_id given, since Fokine's fantasy shares the title). Worksheet:
+`docs/eval/role_matching/title_to_work_2026-12-22.csv`. Also repaired the same day: 5 entries doubled by the 12-21 apply and
+11 parse leftovers (a899551). «Балдерка»/«Валдерка»/«Байдерка»: settled by the 12-21 read (mostly our slips, fixed in raw).
+Still to do: a zoom check of the 64 misprints, worn type (store the intended letter in raw) vs true misprint (keep,
+add to `genuine_print_typos.md`); it cannot change a link. `build_roles.py` (stage 2) reads this file and the
+season/city rule.
+
 ### 2. Fold automatically and propose groups (Claude, no production change)
 Built as `pipeline/build_roles.py` run on a copy of production, filling `entities.role`, `entities.role_link` and
 `entities.role_candidate`.
