@@ -32146,3 +32146,17 @@ select count(*) from research.review_credit rc join research.work w using(work_i
 ```
 
 Result: production fe5706b1 (was 25b38c68): 2,522 credits; credit and mention 24601 both unlinked; alignment 0 shifts; no .wal. Ready check: 4 (Афанасьева 1905-06, Аѳанасьева 1906-07, Пироне ×2).
+
+## 2026-12-22 — Role matching stage 3: «Карабасъ» held; other-sex single printings (evidence)
+
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_J.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_J.csv
+```
+```sql
+-- production fe5706b1, per pair: every printing of both forms with season, city and dancer
+select c.role_name, sp.season, sp.city, r.family_name, r.first_name from analysis.person_entry_credit c join analysis.person_entry r using(entry_id)
+ join raw.source_pages sp on sp.page_id = r.page_id where c.label ilike ? and c.role_name in (...);
+ -- Ручей невольникъ/невольница; Жавотта владѣлецъ/владѣлица селенія; Эсмеральда цыганъ/цыганка; Синяя борода Раймондъ/Раймонда; Спящая красавица воинъ/волкъ
+```
+
+Result: trial 893 rulings (728 same, 39 different, 126 held); only the 3 «Карабасъ» pairs changed. Карсавина SP «невольница» 1902-03..1907-08, «невольникъ» 1908-09; Гердтъ SP «владѣлецъ селенія» 1901-04 and 1905-06, «владѣлица» 1904-05; Бекъ MSK «волкъ» 1904-06, 1907-08, 1909-10, «воинъ» 1906-07; Больмъ SP «Раймонда» 1910-11 (only printing; «Раймондъ» 5 by others); Новиковъ SP «цыганка» 1906-07, 1908-10 and «цыганъ» 1907-08.

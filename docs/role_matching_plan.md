@@ -167,6 +167,10 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   changed (728 same, 123 held, 615 pending).
 - Near spelling B (39): RG 2026-12-22 "Yes, different parts". Trial on 25b38c68: only these 39 changed, no chain
   contradiction (728 same, 39 different, 123 held, 576 pending).
+- C, «Карабасъ» (3 pairs with «Карабоссъ», «Карабосъ», «Карабюсъ»): held (RG 2026-12-22 "hold for now"). Plain
+  «Карабасъ» (4 printings 1905-07, all read on the scan) names the fairy for Гельцеръ and Чекрыгинъ 2-й, the marquis for
+  Балашовъ, unknown for Домашевъ; a printed form can belong to only one role, so a split needs a per-printing override
+  (work + form + season + city + surname). Trial on fe5706b1: only these 3 changed.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
