@@ -32160,3 +32160,23 @@ select c.role_name, sp.season, sp.city, r.family_name, r.first_name from analysi
 ```
 
 Result: trial 893 rulings (728 same, 39 different, 126 held); only the 3 «Карабасъ» pairs changed. Карсавина SP «невольница» 1902-03..1907-08, «невольникъ» 1908-09; Гердтъ SP «владѣлецъ селенія» 1901-04 and 1905-06, «владѣлица» 1904-05; Бекъ MSK «волкъ» 1904-06, 1907-08, 1909-10, «воинъ» 1906-07; Больмъ SP «Раймонда» 1910-11 (only printing; «Раймондъ» 5 by others); Новиковъ SP «цыганка» 1906-07, 1908-10 and «цыганъ» 1907-08.
+
+## 2026-12-22 — The seven stored «новыя костюмы» (#169): where they are, scan check, and trial vs production fe5706b1
+
+```sql
+select b.page_id, b.block_id, p.printed_folio, coalesce(b.text,'')||' '||coalesce(b.caption_text,'') from raw.review_block b join research.review_page p using(page_id)
+ where regexp_matches(coalesce(b.text,'')||' '||coalesce(b.caption_text,''), '(?i)новыя[\s\-]*\n?\s*ко-?\s*\n?\s*стюм');
+-- then every table, production fe5706b1 vs outputs/trial_novye_2026-12-22 (alldiff.py); review_credit without credit_id;
+-- mentions/assertions by key (incl. char_start), candidate lists as sorted sets
+```
+
+Result: 7 blocks: 1893-94 SP ballet f. 249, 1893-94 SP opera f. 209, 1894-95 SP opera f. 188, 1897-98 SP ballet f. 250 and f. 269, 1902-03 SP opera f. 127, 1910-11 SP opera f. 119. All seven read «новые» / «Новые» on the zoomed scans (checked by Claude), so the stored «новыя» are our misreadings; seven page-scoped rows added to review_text_corrections.csv (each matches once). Trial: raw.review_block changes in exactly those 7 blocks (+ their review_passage rows); no credit, mention or assertion changes (person, link method, char_start); other table differences are candidate-list order only. Alignment 0 shifts. «Новыя декораціи» on the same pages left as printed.
+
+## 2026-12-22 — «новыя костюмы» text fixes promotion: check production after the copy
+
+```sql
+select count(*) from raw.review_block where regexp_matches(coalesce(text,''), '(?i)новыя[\s\-]*ко-?\s*стюм');
+select count(*) from research.review_credit;
+```
+
+Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы» left; 2,522 credits; alignment 0 shifts; no .wal. The seven corrections were also applied to outputs/reviews/merged_full/review_block.csv, which now matches the trial's copy.

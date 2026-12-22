@@ -115,8 +115,8 @@ own entry.**
   MSK f. 217: credit added UNLINKED and dancer link removed (RG 2026-12-22; probably П. И. Аѳанасьевъ, not proven;
   `uncertain_person_identities.md`), promoted db10e524; the 1906-07 «Донъ-Кихотъ» wig credit and mention likewise unlinked (RG
   "Unlink both, like 1905-06"), promoted fe5706b1. Explorer ready check (RG: leave historical credits out) = 4 at fe5706b1:
-  Афанасьева 1905-06, Аѳанасьева 1906-07, Пироне ×2, all by RG's decisions. Seven stored
-  «новыя костюмы» are not yet scan-checked (five checked ones read «новые»). Not yet audited: non-design credits with a
+  Афанасьева 1905-06, Аѳанасьева 1906-07, Пироне ×2, all by RG's decisions. All 12 stored «новыя костюмы» were
+  our misreadings of «новые» and are fixed (scan-checked by Claude; last 7 promoted e943de42). Not yet audited: non-design credits with a
   page-guessed or missing ballet (about 115 page-guessed and 61 with no ballet, all roles minus design). Held: Пироне
   (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь» (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw
   «3-го»), 1904-05 MSK p010; «Оивахъ» for «Ѳивахъ», 1891-92 MSK p003/p006. Lead, not chased: three cast-list mentions of a
@@ -25964,6 +25964,10 @@ page-guessed ballet (57), no ballet (12) or an unresolved person (6) — 74 cred
 - *1906-07 wig credit, PROMOTED 2026-12-22 (RG "Unlink both, like 1905-06", "Yes, promote"):* MSK f. 235 «парики— г.
   Аѳанасьева»: credit unlinked from П. И. Аѳанасьевъ, mention 24601 unlinked from the doctor Н. Н. Афанасьевъ.
   Production 25b38c68 → fe5706b1; backup `outputs/full_run_pre_promote_backup_2026-12-22_afanasiev2`.
+- *Seven «новыя костюмы», PROMOTED 2026-12-22 (RG "Yes, check them", "Yes, promote"):* 1893-94 SP ballet f. 249, 1893-94 SP
+  opera f. 209, 1894-95 SP opera f. 188, 1897-98 SP ballet ff. 250 and 269, 1902-03 SP opera f. 127, 1910-11 SP opera f. 119 all
+  print «новые»; seven `review_text_corrections.csv` rows. Text only, no credit/mention change. Production fe5706b1 → e943de42;
+  backup `outputs/full_run_pre_promote_backup_2026-12-22_novye`.
 
 **Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
 1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10
