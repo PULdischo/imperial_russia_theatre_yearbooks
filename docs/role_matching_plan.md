@@ -187,6 +187,9 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
 - C, Жизель «крестьянка» / «крестьяночка»: different parts (RG 2026-12-22). «крестьяночка» is two men in 1907-08 Moscow
   (Бониславскій, Гулинъ 2-й), «крестьянинъ» the seasons either side; a travesty part or their usual part is open, and
   «крестьяночка» / «крестьянинъ» is not a proposed pair (too far apart to propose).
+- C, Конекъ-горбунокъ «Луиза» / «Луна», «луна» (2 pairs): same part (RG 2026-12-22, "based on the count reasoning").
+  Балашова 1908-09 Moscow, the only «Луиза»: of 7 performances she had «Царь-дѣвица» 4, Гельцеръ the other 3, and her
+  «Луиза—3» fills those. Added to genuine_print_typos.md.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

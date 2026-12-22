@@ -32228,3 +32228,7 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 ## 2026-12-22 — Role matching stage 3: Жизель «крестьяночка» ≠ «крестьянка» (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name ilike '%крестьян%', by season, city, role; zoom-check items 273, 275.
 - Result: «крестьяночка» only 1907-08 Moscow, Бониславскій 3 + Гулинъ 2-й 3 (both «крестьянинъ» 1906-07 and 1908-09); «крестьянка» Другашева, Михайлова, Некрасова 2-я, Рагузина 1907-08 and 1908-09.
+
+## 2026-12-22 — Role matching stage 3: Конекъ-горбунокъ «Луиза» = «Луна» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Конек%', Moscow, role_name ilike 'лу%' by season; 1908-09 Moscow «Царь%»/«Лу%» credits; research.performance × event × work, canonical_title ilike 'Конек%', 1908-09 Moscow; zoom-check item 303.
+- Result: 7 performances; «Царь-дѣвица» Балашова 4 + Гельцеръ 3; «Луна» Грекова 1-я 2; «Луиза» Балашова 3 (only one in the ballet, printed so).

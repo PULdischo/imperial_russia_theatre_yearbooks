@@ -1276,3 +1276,7 @@ role matching counts it as «цыганка» (role_aliases.csv), raw keeps «ц
 **«Марта» for «Мирта»:** «Жизель (Мар-/та — 1)» (Рыхлякова 1-я, 1906-07 SP 004), the only «Марта» printed in Жизель; she is
 «Мирта» in 1904-05, and that season's «Мирта» count (Егорова 1 + hers) matches «Берта» (2). RG 2026-12-22: same part as
 «Мирта»; raw keeps «Марта».
+
+**«Луиза» for «Луна»:** «Конекъ-Горбунокъ (Царь-дѣвица—4, Луиза—3)» (Балашова, 1908-09 Moscow 001), the only «Луиза» in the
+ballet. Of 7 performances that season she had «Царь-дѣвица» 4 and Гельцеръ the other 3; her 3 fit the «Луна» part
+(Грекова 1-я 2). RG 2026-12-22: same part as «Луна», on the counts; raw keeps «Луиза».
