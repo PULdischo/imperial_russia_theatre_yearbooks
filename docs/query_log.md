@@ -32035,3 +32035,13 @@ uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_
 (then a csv comparison: near_spelling pairs whose side is a single printing, against work + stored_role/print_shows in docs/eval/role_matching/role_spelling_zoom_check_2026-12-22.csv)
 
 Result: 307 rulings (270 same, 37 held); only the 16 word-order statuses changed. Near spelling: 638 pairs, 475 with a single-printing side, 343 distinct single printings, 342 of them already read in the 2026-12-22 zoom check (outcomes there: as_stored 411, for_rg 18, our_parse 5, our_misread 4, our_join 2, all applied); 95 pairs have both forms printed for 3+ dancers.
+
+## 2026-12-22 — Role matching stage 3: near-spelling batches (dancers printed both ways); 86 numbered siblings held
+
+```
+# pipeline/build_roles.py functions on outputs/roles_stage3_2026-12-22/copy_F.duckdb (db10e524): WorkResolver + load_role_rows,
+# then for each near_spelling candidate the person_ids behind each side (entities.person_link) and their family names
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_G.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_G.csv
+```
+
+Result: 325 of 638 near-spelling pairs have a dancer printed with both forms. Batches (docs/eval/role_matching/near_spelling_batches_2026-12-22.csv): A_same 456, same_number 2, B_different 39, C_ask 55, held_sibling 86; of the 458 A/same_number pairs 283 have a dancer printed both ways, 227 are a single printing beside a form printed 3+ times. Trial on production e5f9632a: 393 rulings (270 same, 123 held); only the 86 new held statuses changed.

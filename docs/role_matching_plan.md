@@ -157,6 +157,12 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
 - Word order (12 + 4 with spelling): RG 2026-12-22 "Yes, same part" («Фея куколъ» MSK «X-кукла» 1907-08 vs «кукла-X»
   1911-12; «нубійскій царь»; «король вснгерскій, Андрей II»; the Коппелія automaton forms, printed for the same dancers).
   Trial on db10e524: only these 16 changed (270 same, 37 held, 1,159 pending).
+- Near spelling (638): 342 of the 343 single printings were already read in the 2026-12-22 zoom check, so no new scan
+  pass. Split into batches in `docs/eval/role_matching/near_spelling_batches_2026-12-22.csv` (with the dancers printed
+  both ways): 86 held_sibling (two numbers of one group part, «1-й корсаръ»/«2-й корсаръ», and «4 Корсаръ»/«корсаръ»:
+  recorded `held` as a consequence of RG's hold on the numbered pairs); A_same 456 + same_number 2 (plain spelling
+  variants of one name); B_different 39 (different words or the other sex: «Нева»/«негръ», «Берта»/«Мирта»,
+  «людоѣдъ»/«людоѣдка»); C_ask 55 (one by one). Trial on e5f9632a: only the 86 changed (270 same, 123 held).
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
