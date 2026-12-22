@@ -602,5 +602,9 @@ lists carry no wig department for 1901-02..1907-08, so a Moscow wig maker of tha
 listed: 1900-01 Бьенвеню; 1908-09 Шанцевъ, Карнѣевъ, Каминская, Конторщиковъ, Логинова, Карнѣева, Сорокинъ).
 
 Would resolve it: a Moscow wig-department list for 1901-08 (RGIA Fond 497 or the Moscow office), or an account for the 1905
-revival naming the wig maker. Related, not yet put to RG: the 1906-07 «Донъ-Кихотъ» wig credit is on П. И. Аѳанасьевъ while its
-name mention is on the Moscow office doctor Н. Н. Афанасьевъ.
+revival naming the wig maker.
+
+**1906-07, same ruling (RG 2026-12-22, "Unlink both, like 1905-06"):** 1906-07 MSK f. 235, «Донъ-Кихотъ» revival of 19 Nov 1906:
+«обувь г. Пироне, парики— г. Аѳанасьева» (with «Ѳ»; scan-checked by Claude). The credit had been linked to П. И. Аѳанасьевъ and
+the mention to the Moscow office doctor Н. Н. Афанасьевъ; both now unlinked. A little stronger for П. И. than 1905-06, since he
+had left SP service on 1 Aug 1906, before this revival; the same Moscow wig-list gap still leaves a Moscow Афанасьевъ open.

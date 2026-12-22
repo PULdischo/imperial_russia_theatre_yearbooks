@@ -32114,3 +32114,35 @@ select sp.season, sp.city, r.family_name, c.role_name from analysis.person_entry
 ```
 
 Result: trial 890 rulings (728 same, 39 different, 123 held), only the 39 changed, no contradiction. Plain «Карабасъ» (4, all 1905-07): Гельцеръ Василій MSK 1905-06 and Чекрыгинъ 2-й SP 1905-06 are the fairy's dancers in other seasons («Карабоссъ»/«фея Карабоссъ»); Балашовъ SP 1906-07 is the marquis's dancer («маркизъ (де-)Карабасъ» 1904-05, 1905-06, 1907-08, 1909-10); Домашевъ MSK 1905-06 has no other «Спящая красавица» part. «Карабюсъ» (Смирновъ 2-й MSK 1905-06; «Карабосъ» 1907-08). The marquis is also printed «маркизъ де-Карабоссъ» (Герберъ MSK 1912-13) and «Маркизъ де Карабосъ» (Герберъ 1909-10).
+
+## 2026-12-22 — Evidence for the 1906-07 MSK f. 235 «Донъ-Кихотъ» wig credit «г. Аѳанасьева» (credit on П. И. Аѳанасьевъ, mention on the doctor Н. Н. Афанасьевъ)
+
+```sql
+select printed_folio from research.review_page where page_id='review_1906-07_MSK_ballet_p003';
+select block_id, block_type, coalesce(text,caption_text,'') from raw.review_block where page_id in ('review_1906-07_MSK_ballet_p002','review_1906-07_MSK_ballet_p003');
+select char_start, work_surface, work_source, date_undate, role_category, name_surface, person_id, link_method from research.review_credit where block_id='review_1906-07_MSK_ballet_p003__b001';
+select mention_id, char_start, surface, person_id, link_method, link_confidence, candidates_n from research.review_mention where block_id='review_1906-07_MSK_ballet_p003__b001' and surface ilike '%анась%';
+```
+
+Result: f. 235 (scan-checked): «…обувь г. Пироне, парики— г. Аѳанасьева.», the credit list of the «Донъ-Кихотъ» revival first given 19 Nov 1906 (p002__b007; Горскій, Коровинъ sketches). Credit (char 82, wigs) is on Аѳанасьевъ, Павелъ Ивановичъ (department-other-city); mention 24601 is on Афанасьевъ, Николай Николаевичъ, Moscow office doctor (honorific-list+ranked, medium, 3 candidates). П. И. left SP service 1 Aug 1906 (his 1905-06 entry), before this revival; Moscow lists still carry no wig department 1901-02..1907-08.
+
+## 2026-12-22 — 1906-07 wig credit and mention unlinked: trial vs production 25b38c68 (RG "Unlink both, like 1905-06")
+
+```sql
+-- every table, production 25b38c68 vs outputs/trial_afanasiev2_2026-12-22 (alldiff.py); review_credit without credit_id both ways;
+-- mentions/assertions by key, candidate lists as sorted sets; explorer ready check (historical left out)
+```
+
+Result: only two changes: credit 1906-07 MSK p003__b001 char 82 «Аѳанасьева» (wigs) from П. И. Аѳанасьевъ to unlinked, and mention 24601 from the doctor Н. Н. Афанасьевъ to unlinked (scan-verified). No assertion changes; other table differences are candidate-list order. Alignment 0 shifts. Ready check in the trial: 4 (Афанасьева 1905-06, Аѳанасьева 1906-07, Пироне ×2).
+
+## 2026-12-22 — 1906-07 wig unlink promotion: check production after the copy, and the explorer ready check
+
+```sql
+select count(*) from research.review_credit;
+select person_id from research.review_credit where block_id='review_1906-07_MSK_ballet_p003__b001' and char_start=82;
+select person_id from research.review_mention where mention_id=24601;
+select count(*) from research.review_credit rc join research.work w using(work_id)
+ where w.art_form='ballet' and rc.person_id is null and rc.role_category in (<design/craft>) and coalesce(rc.context_flag,'') <> 'historical';
+```
+
+Result: production fe5706b1 (was 25b38c68): 2,522 credits; credit and mention 24601 both unlinked; alignment 0 shifts; no .wal. Ready check: 4 (Афанасьева 1905-06, Аѳанасьева 1906-07, Пироне ×2).
