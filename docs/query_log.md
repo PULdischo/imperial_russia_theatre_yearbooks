@@ -32045,3 +32045,49 @@ uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_
 ```
 
 Result: 325 of 638 near-spelling pairs have a dancer printed with both forms. Batches (docs/eval/role_matching/near_spelling_batches_2026-12-22.csv): A_same 456, same_number 2, B_different 39, C_ask 55, held_sibling 86; of the 458 A/same_number pairs 283 have a dancer printed both ways, 227 are a single printing beside a form printed 3+ times. Trial on production e5f9632a: 393 rulings (270 same, 123 held); only the 86 new held statuses changed.
+
+## 2026-12-22 — Evidence for the 1894-95 MSK f. 317 «Роллера» scenery credit (work «Пахита», not flagged historical)
+
+```sql
+select credit_id, page_id, block_id, char_start, work_id, work_surface, work_source, role_category, printed_phrase, link_method, context_flag
+from research.review_credit where season='1894-95' and city='Moscow' and name_surface ilike 'Роллер%';
+select text from raw.review_block where block_id='review_1894-95_MSK_ballet_p003__b001';
+select page_id, block_id, block_type, coalesce(text,caption_text,'') from raw.review_block where page_id in ('review_1894-95_MSK_ballet_p001','review_1894-95_MSK_ballet_p002');
+select work_id, canonical_title, art_form from research.work where canonical_title ilike 'Катарина%';
+```
+
+Result: one credit (1894-95 MSK p003__b001 char 1121, scenery, printed-only, work «Пахита» from the block, no flag, no mention). The block (scan-checked, f. 317) is a quoted chronicle on the first Moscow «Катарина или Дочь разбойника» («12-го января давали въ первый разъ»; p001__b005: first Moscow staging by Фредерикъ, 12 Jan 1850): «Даже декорація послѣдняго дѣйствія, надѣлавшая такого шума въ Петербургѣ подъ кистью г. Роллера, здѣсь не произвела ни малѣйшаго эффекта». «Пахита» is only named earlier in the sentence as a comparison. The work is «Катарина» (c44766a9-2056-5f40-beb0-db545dbbd718, ballet); the Роллеръ decor is the St Petersburg staging, 1849, pre-1890.
+
+## 2026-12-22 — Роллера 1894-95 → «Катарина», historical: trial vs production db10e524 (RG "Yes, do that")
+
+```sql
+-- every table, production db10e524 vs outputs/trial_roller_2026-12-22 (alldiff.py); review_credit without credit_id, both ways
+select count(*) from b.research.review_credit rc join b.research.work w using(work_id)
+ where w.art_form='ballet' and rc.person_id is null and rc.role_category in ('scenery','costume_design','costume_making','costumes','footwear','headwear','machinery','props','wigs')
+   and coalesce(rc.context_flag,'') <> 'historical';   -- the explorer ready check (RG: leave historical out)
+```
+
+Result: one credit changes: 1894-95 MSK p003__b001 char 1121 «Роллера» from «Пахита» (date 1895-01-12) to «Катарина» (curated, date cleared), context_flag historical. No mention or assertion changes; other table differences are candidate-list order only. Alignment 0 shifts. Ready check in the trial: 4 (Иванова, Афанасьева, Пироне ×2).
+
+## 2026-12-22 — Роллера promotion: check production after the copy, and the explorer ready check
+
+```sql
+select count(*) from research.review_credit;
+select work_surface, context_flag, person_id from research.review_credit where block_id='review_1894-95_MSK_ballet_p003__b001' and name_surface='Роллера';
+select rc.season, rc.city, rc.name_surface, rc.role_category from research.review_credit rc join research.work w using(work_id)
+ where w.art_form='ballet' and rc.person_id is null and rc.role_category in (<design/craft>) and coalesce(rc.context_flag,'') <> 'historical';
+```
+
+Result: production e5f9632a (was db10e524): 2,522 credits; Роллера now «Катарина», historical, unlinked; alignment 0 shifts; no .wal. Ready check: 4 — Иванова 1902-03 SP scenery, Афанасьева 1905-06 MSK wigs, Пироне 1905-06 and 1906-07 MSK footwear.
+
+## 2026-12-22 — «г. Иванова» → К. М. Ивановъ: fresh trial vs production e5f9632a, promotion, and the explorer ready check (RG "go ahead and promote")
+
+```sql
+-- every table, production e5f9632a vs outputs/trial_ivanov2_2026-12-22 (alldiff.py); review_credit without credit_id, both ways;
+-- mentions/assertions by key, candidate lists as sorted sets
+select person_id, link_method from research.review_credit where block_id='review_1902-03_SP_ballet_p003__b005' and name_surface='Иванова';
+select rc.season, rc.city, rc.name_surface, rc.role_category from research.review_credit rc join research.work w using(work_id)
+ where w.art_form='ballet' and rc.person_id is null and rc.role_category in (<design/craft>) and coalesce(rc.context_flag,'') <> 'historical';
+```
+
+Result: trial changes only mention 16668, credit «Иванова» (1902-03 SP p003__b005, «Ручей», scenery) and assertion 2638, all to Ивановъ, Константинъ Матвѣевичъ; other differences are candidate-list order. Promoted: production e5f9632a → 25b38c68, 2,522 credits, alignment 0 shifts, no .wal. Ready check: 3 — Афанасьева 1905-06 MSK wigs, Пироне 1905-06 and 1906-07 MSK footwear.

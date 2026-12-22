@@ -111,13 +111,11 @@ own entry.**
   rows 1911-12-06 and 1911-12-13 got evidence from them 2026-12-21 (ea7d154); rulings pending. Lead: 1909-10 p. 160
   receipts 195.294 р. vs «113 т.».
 - **Designers and craftspeople (#169), promoted 2026-12-22, with follow-ups and a design/craft audit the same day; open, one at a time:**
-  the 1902-03 SP f. 145 «г. Иванова» decor credit («Ручей»): RG ruled «link to К. М. Ивановъ» (only Ивановъ in that season's SP
-  decor department); trial clean, promotion HELD (RG "Not yet"); the two rows wait in
-  `docs/eval/designer_ballet_audit_2026-12-22/held_ivanov_*.csv`, out of the curated CSVs. «парики — г. Афанасьева» 1905-06
+  «парики — г. Афанасьева» 1905-06
   MSK f. 217: credit added UNLINKED and dancer link removed (RG 2026-12-22; probably П. И. Аѳанасьевъ, not proven;
   `uncertain_person_identities.md`), promoted db10e524. Not yet put to RG: the 1906-07 «Донъ-Кихотъ» wig credit is on
-  П. И. Аѳанасьевъ while its mention is on the doctor Н. Н. Афанасьевъ; «Роллера» 1894-95 MSK f. 317 «Пахита» scenery is
-  unlinked and not flagged historical (unchecked). Seven stored
+  П. И. Аѳанасьевъ while its mention is on the doctor Н. Н. Афанасьевъ. Explorer ready check (RG: leave historical credits out) = 3 at 25b38c68:
+  Афанасьева, Пироне ×2. Seven stored
   «новыя костюмы» are not yet scan-checked (five checked ones read «новые»). Not yet audited: non-design credits with a
   page-guessed or missing ballet (about 115 page-guessed and 61 with no ballet, all roles minus design). Held: Пироне
   (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь» (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw
@@ -25956,6 +25954,13 @@ page-guessed ballet (57), no ballet (12) or an unresolved person (6) — 74 cred
   added as `wigs`, person none (the list breaks off at «г.» and ends in the next block; `build_review_credits.py` add rows can
   now borrow from an earlier credit on the page); mention 22357 taken off the dancer Вѣра Афанасьева. Credits 2,521 → 2,522;
   alignment 0 shifts. Production c9e11973 → db10e524; backup `outputs/full_run_pre_promote_backup_2026-12-22_afanasiev`.
+- *Роллера, PROMOTED 2026-12-22 (RG "Yes, do that", "Yes, promote"):* 1894-95 MSK f. 317 «подъ кистью г. Роллера» is a quoted
+  chronicle on the first Moscow «Катарина» (Фредерикъ, 12 Jan 1850), about Роллеръ's St Petersburg decor; moved from «Пахита»
+  (a comparison in the same sentence) to «Катарина», historical, unlinked. Production db10e524 → e5f9632a; backup
+  `outputs/full_run_pre_promote_backup_2026-12-22_roller`.
+- *«г. Иванова», PROMOTED 2026-12-22 (RG "Yes, link him", then "go ahead and promote"):* 1902-03 SP f. 145 «Ручей», 2nd scene
+  decor, linked to К. М. Ивановъ, the only Ивановъ in that season's SP decor department (curated credit + mention rows).
+  Production e5f9632a → 25b38c68; backup `outputs/full_run_pre_promote_backup_2026-12-22_ivanov`.
 
 **Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
 1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10
