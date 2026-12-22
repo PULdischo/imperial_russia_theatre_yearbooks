@@ -32348,3 +32348,8 @@ RG's rulings). The explorer therefore shows each of the three twice; RG: leave b
 ## 2026-12-22 — Role matching stage 3: «слуга вѣрная» ≠ «слуга вѣрный» (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Аленьк%', role_name in («слуга вѣрная», «слуга вѣрный»), by season and dancer; zoom-check items 375, 398.
 - Result: Moscow 1910-11 «вѣрный» Чумаковъ 7, Хасперъ 7, Ивановъ 2-й 6, Гулинъ 1; «вѣрная» Другашева 7; 1911-12 all 1. Ruled different.
+
+## 2026-12-22 — Role matching stage 3: «Брама» / «браминъ» checked against the Season Reviews
+- Question (RG): can the Брама parts be cross-referenced from the season reviews?
+- Query: outputs/reviews/merged_full/review_block.csv, text matching «Брам|брамин»; analysis.person_entry_credit × person_entry × source_pages, label ilike 'Брам%', SP 1904-05; zoom-check items 070, 081, 200, 204.
+- Result: Moscow reviews 1895-96 (p002) and 1896-97 (p003) give «Брама, индѣйскій богъ … — г. Манохинъ», matching the spiski «Брама». SP 1904-05 review (p009 b003 + p010 b001), one performance: «Брама, богъ Индіи … — г-нъ С. Легатъ», «Медъ, невольникъ — г-нъ Н. Легатъ»; the spiski print both Легатъ 1-й (Николай) and Легатъ 2-й (Сергѣй) «браминъ—1» (clean on the scan). Other parts agree (Падмана Кшесинская, Эдеръ-Али Кшесинскій 2-й, Фарингеа Васильевъ, Акбаръ Гердтъ, Пифея Карсавина, жрецы Кусовъ, Медалинскій, Огневъ, Ѳедуловъ). Side note, not chased: Ширяевъ is «Камъ» in the spiski, «Кали, трактирщикъ» in the review.

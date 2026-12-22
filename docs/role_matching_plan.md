@@ -209,6 +209,9 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   Приключенія Флика и Флока «Селикъ» / «Фликъ», side by side in the same seasons.
 - C, Аленькій цвѣточекъ «слуга вѣрная» / «слуга вѣрный»: different parts (RG 2026-12-22). Другашева, printed «вѣрная» both
   seasons, at 7 on top of three men's places at 7 each in 1910-11.
+- C, Брама «Брама» / «браминъ»: held (RG 2026-12-22, after checking the Season Reviews). The 1904-05 SP review casts
+  С. Легатъ as Брама and Н. Легатъ as «Медъ, невольникъ»; the spiski print both «браминъ—1». Needs the same per-printing
+  override as «Карабасъ». Side note, not chased: Ширяевъ «Камъ» in the 1904-05 spiski, «Кали, трактирщикъ» in the review.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
