@@ -31939,3 +31939,12 @@ select block_id, char_start, work_surface, role_category, person_id, link_method
 ```
 
 Result: production c9e11973 (was 0c0035d4): 2,521 credits, 37 historical; both added credits present (scenery, «Клодтъ, Н. А.», curated); check_person_link_alignment 0 shifts; no .wal.
+
+## 2026-12-22 — Role matching stage 3: trial rebuild after ruling B, on a copy of production c9e11973
+
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_B.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_B.csv
+select status, count(*) from entities.role_candidate group by 1;   -- on the copy
+```
+
+Result: same 1,466 proposals and candidate ids as the 0c0035d4 refresh; only the 31 ruled pairs changed. role_aliases.csv 219 rulings (all "same"); role_candidate 219 accepted, 1,247 pending.

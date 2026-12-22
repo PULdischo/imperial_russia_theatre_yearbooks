@@ -136,6 +136,9 @@ status from it and stops on a row that matches no pair or a "different" pair joi
 B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → numbered or not → word order → near spelling
 (singletons scan-checked first) → with/without descriptor (work by work, never bulk).
 - A (188 pairs, capital letters only): RG 2026-12-22 "Yes, same part". Trial rebuild: only these 188 statuses changed.
+- B (31 pairs, punctuation or spacing only): RG 2026-12-22 "Yes, same part". Singletons «подруга (Сванильды» (Лукашевичъ
+  1906-07 SP, stray bracket in print) and «принцъ-хохликъ» (Кремневъ 1907-08 SP) checked by Claude on the scan: printed
+  as stored. Trial rebuild on production c9e11973: only these 31 statuses changed (219 accepted, 1,247 pending).
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
