@@ -31876,3 +31876,66 @@ uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy.
 (build_roles.py's own queries: analysis.person_entry_credit role credits with season/city/person; work index from raw.event_entry_performance + entities.work_link; then a csv diff on candidate_id against docs/eval/role_matching/role_proposals_2026-12-22.csv.)
 
 Result: 12,374 role credits, 2,284 printed forms in 99 works fold to 2,189 roles (95 forms folded in). 1,466 proposals (was 1,521): near_spelling 638 (688), with_or_without_descriptor 521 (525), same_but_case_or_punctuation 252 (253), numbered_or_not 39, word_order 12, word_order_and_spelling 4. 57 old pairs dropped (51 near-spelling: our slips fixed in raw by a5047ef/8ab2362, e.g. «кшатвій», «фся канарескъ», «Пахита3»), 2 new («Трульефу»), 50 kept pairs changed counts or display form. Case/punctuation pairs split: case only 188, punctuation/spacing 28, ё/ѳ 22, ъ/ь 6, mixed 8.
+
+## 2026-12-22 — Evidence for the 1902-03 SP «Ручей» decor credit «г. Иванова» (#169 open item)
+
+```sql
+select credit_id, season, city, printed_folio, block_id, work_surface, role_category, printed_phrase, initials, person_id, link_method
+from research.review_credit where name_surface ilike 'Иванов%' order by season, char_start;
+select text from raw.review_block where block_id='review_1902-03_SP_ballet_p003__b005';
+select season, city, printed_family_name, printed_first_name, printed_patronymic, heading_path, person_id
+from research.person_appearance where printed_family_name like 'Иванов%' and season in ('1901-02','1902-03','1903-04')
+  and (heading_path ilike '%декора%' or heading_path ilike '%художн%' or heading_path ilike '%костюм%' or heading_path ilike '%бутафор%' or heading_path ilike '%мастер%' or heading_path ilike '%машин%');
+select printed_first_name, printed_patronymic, city, min(season), max(season), count(*) from research.person_appearance
+where printed_family_name like 'Иванов%' and heading_path ilike '%декора%' group by all;
+select p.season, pc.role_text, pc.name_printed from research.production p left join research.production_credit pc using(production_id) where p.list_title ilike '%Ручей%';
+select block_id, text from raw.review_block where (text ilike '%Ручей%' or caption_text ilike '%Ручей%') and (text ilike '%декор%' or caption_text ilike '%декор%');
+```
+
+Result: credit 1386 (1902-03 SP f. 145, «Ручей», scenery, «2-й картины—г. Иванова», no initials) is the only unresolved Ивановъ credit; 30 other scenery credits to «К. М. Иванова/Ивановымъ» (1891-92 to 1903-04) all link to Ивановъ, Константинъ Матвѣевичъ. In the 1902-03 SP decor department the only Ивановъ is К. М. (Декораторы); the only other Ивановъ in any decor department is Семенъ (Васильевичъ), assistant machinist-mechanic at the Alexandrinsky, 1907-08 to 1912-13, plus Иванъ Ивановичъ, assistant machinist at the Moscow Малый театръ, to 1901-02. The same-block «г. Ламбина» (no initials) is linked by the department rule. The «Ручей» production lists (1902-03 to 1911-12) carry no decor credits; no other review passage credits «Ручей» decor. Scan (zoomed): printed «г. Иванова.», no initials.
+
+## 2026-12-22 — «г. Иванова» → К. М. Ивановъ: trial vs production (RG "Yes, link him")
+
+```sql
+-- every table, production 91dd5cb7 vs outputs/trial_ivanov_2026-12-22: SELECT * EXCEPT ALL both ways (alldiff.py), then by key per column;
+-- candidate lists compared as sorted sets: list_sort(string_split(candidate_ids,'|'))
+select credit_id, work_surface, role_category, person_id, link_method from research.review_credit where credit_id=1386;
+```
+
+Result: changed: review_mention 16668 «Иванова» (1902-03 SP p003__b005) → Ивановъ, Константинъ Матвѣевичъ (scan-verified); review_credit 1386 («Ручей» scenery) → same person; review_assertion 2638 → same person (already-linked). Every other difference (237 mention candidate lists, 7 assertion candidate lists, 2 review_person page lists, 3 dance-composer and 13 dance-performer rows) is the same set in a different order. Credits 2,519; alignment 0 shifts.
+
+## 2026-12-22 — Evidence for three missed design/craft printings (#169 open item): Клодтъ 1905-06 MSK f. 216, «парики — г. Афанасьева» 1905-06 MSK f. 217, second Клодтъ 1901-02 MSK f. 308
+
+```sql
+select block_id, block_type, text from raw.review_block where page_id in ('review_1905-06_MSK_ballet_p006','review_1905-06_MSK_ballet_p007','review_1905-06_MSK_ballet_p008') order by block_id;
+select credit_id, block_id, char_start, work_id, work_surface, role_category, name_surface, initials, person_id from research.review_credit
+ where block_id in ('review_1905-06_MSK_ballet_p007__b004','review_1901-02_MSK_ballet_p023__b004') or block_id like 'review_1905-06_MSK_ballet_p008%';
+select mention_id, block_id, char_start, surface, person_id, link_method, candidates_n, link_confidence from research.review_mention
+ where (block_id in ('review_1905-06_MSK_ballet_p007__b004','review_1901-02_MSK_ballet_p023__b004') and surface ilike 'Клодт%') or (page_id='review_1905-06_MSK_ballet_p008' and surface ilike 'Афанас%');
+select printed_family_name, printed_first_name, printed_patronymic, city, min(season), max(season), any_value(heading_path) from research.person_appearance where printed_family_name ilike 'Афанас%' or printed_family_name ilike 'Аѳанас%' group by all;
+select rc.credit_id, rc.block_id, rc.person_id, p.display_name, rc.link_method from research.review_credit rc left join research.person p using(person_id) where rc.printed_phrase ilike '%парик%';
+select season, count(*) from research.person_appearance where city='Moscow' and heading_path ilike '%парик%' group by 1;
+select season, city, printed_family_name, heading_path from research.person_appearance where heading_path ilike '%парик%' and season between '1904-05' and '1906-07';
+```
+
+Result: (1) 1905-06 MSK f. 216 «для 1-го дѣйствія 1-й картины, „У сфинкса“, художникомъ бар. Н. А. Клодтомъ» (block b004 char 23) has no credit (the sentence is broken by a figure; credits start at char 116); mention 22341 is already linked to «Клодтъ, Н. А.». (2) 1905-06 MSK f. 217, printed «парики — г. Афанасье-ва» (Ф; zoomed scan): no credit; mention 22357 is linked to the dancer Вѣра Михайловна Афанасьева (bare-sentence-initial+ranked, medium), despite «г.». The 1906-07 MSK «парики— г. Аѳанасьева» credit 2110 is linked to Аѳанасьевъ, Павелъ Ивановичъ (department-other-city), a SP wig maker (Russian drama troupe, Alexandrinsky), listed 1890-91 to 1905-06. Moscow staff lists carry no wig department for 1901-02 to 1907-08 (rows only 1890-91..1900-01 and 1908-09..1912-13), so a Moscow Афанасьевъ cannot be checked. Other Афанасьевы: Н. Н. (Moscow office doctor), Вѣра (Moscow dancer). (3) 1901-02 MSK f. 308 «написаны К. А. Коровинымъ совмѣстно съ барономъ К. А. Клодтомъ» (char 568): Коровинъ's credit 1118 exists, Клодтъ has none; mention 13650 is linked to Н. А. (RG ruling 2026-12-22, final).
+
+## 2026-12-22 — Two missed Клодтъ scenery credits: trial vs production 0c0035d4 (RG "Yes, add both")
+
+```sql
+-- every table, production 0c0035d4 vs outputs/trial_klodt_2026-12-22 (alldiff.py, EXCEPT ALL both ways); then
+select <all columns but credit_id> from a.research.review_credit except all select ... from b.research.review_credit; -- and the reverse
+-- mentions/assertions by key, candidate lists compared as sorted sets
+```
+
+Result: credits 2,519 → 2,521; the only content difference is the two added rows: 1905-06 MSK p007__b004 char 23 «Клодтомъ» (Дочь Фараона, scenery, «Клодтъ, Н. А.») and 1901-02 MSK p023__b004 char 568 «Клодтомъ» (Конекъ-Горбунокъ, scenery, same person). Other table differences are credit_id renumbering and candidate-list order only (0 person or link changes in mentions and assertions). Alignment 0 shifts. The held «г. Иванова» rows were moved out of the curated CSVs into docs/eval/designer_ballet_audit_2026-12-22/held_ivanov_*.csv first, so this trial does not include them.
+
+## 2026-12-22 — Клодтъ credits promotion: check production after the copy
+
+```sql
+select count(*), count(*) filter (where context_flag='historical') from research.review_credit;
+select block_id, char_start, work_surface, role_category, person_id, link_method from research.review_credit
+ where (block_id='review_1905-06_MSK_ballet_p007__b004' and char_start=23) or (block_id='review_1901-02_MSK_ballet_p023__b004' and char_start=568);
+```
+
+Result: production c9e11973 (was 0c0035d4): 2,521 credits, 37 historical; both added credits present (scenery, «Клодтъ, Н. А.», curated); check_person_link_alignment 0 shifts; no .wal.

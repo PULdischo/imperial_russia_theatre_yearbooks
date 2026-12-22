@@ -111,9 +111,12 @@ own entry.**
   rows 1911-12-06 and 1911-12-13 got evidence from them 2026-12-21 (ea7d154); rulings pending. Lead: 1909-10 p. 160
   receipts 195.294 р. vs «113 т.».
 - **Designers and craftspeople (#169), promoted 2026-12-22, with follow-ups and a design/craft audit the same day; open, one at a time:**
-  the 1902-03 SP f. 145 «г. Иванова» decor credit («Ручей»): К. М. Ивановъ is the only Ивановъ in that season's SP decor
-  department (unresolved, not yet put to RG). Missed printings (no credit row): the 1905-06 MSK f. 216 Клодтъ prologue item
-  (p007__b004 char 23), «парики — г. Афанасьева» 1905-06 MSK p008, a second Клодтъ on 1901-02 MSK f. 308. Seven stored
+  the 1902-03 SP f. 145 «г. Иванова» decor credit («Ручей»): RG ruled «link to К. М. Ивановъ» (only Ивановъ in that season's SP
+  decor department); trial clean, promotion HELD (RG "Not yet"); the two rows wait in
+  `docs/eval/designer_ballet_audit_2026-12-22/held_ivanov_*.csv`, out of the curated CSVs. «парики — г. Афанасьева» 1905-06
+  MSK f. 217 (printed with Ф): no credit, and the mention is wrongly linked to the dancer Вѣра Афанасьева despite «г.»;
+  candidate П. И. Аѳанасьевъ (SP drama wig maker 1890-91..1905-06, already on the 1906-07 MSK «Донъ-Кихотъ» wig credit), but
+  Moscow lists have no wig department 1901-02..1907-08, so a Moscow wig maker cannot be excluded (not yet ruled). Seven stored
   «новыя костюмы» are not yet scan-checked (five checked ones read «новые»). Not yet audited: non-design credits with a
   page-guessed or missing ballet (about 115 page-guessed and 61 with no ballet, all roles minus design). Held: Пироне
   (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь» (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw
@@ -25943,6 +25946,11 @@ page-guessed ballet (57), no ballet (12) or an unresolved person (6) — 74 cred
 - *Text:* «Новые костюмы» ×5 (stored «Новыя»), «до» (stored Latin «do»), `review_text_corrections.csv`.
 - Credits 2,518 → 2,519; historical-flagged credits 37. 4 mention unlinks (`review_mention_links.csv`). Alignment 0 shifts.
   Production 91dd5cb7; backup `outputs/full_run_pre_promote_backup_2026-12-22_design_audit`. sqlite not rebuilt (Andy).
+- *Missed Клодтъ printings added, PROMOTED 2026-12-22 (RG "Yes, add both", "Yes, promote"):* 1905-06 MSK f. 216 act 1 scene 1
+  «У сфинкса» («художникомъ бар. Н. А. Клодтомъ», a figure splits the sentence) and 1901-02 MSK f. 308 «совмѣстно съ барономъ
+  К. А. Клодтомъ» (К. А. = slip for Н. А., RG), both scenery on «Клодтъ, Н. А.» (two `add` rows). Credits 2,519 → 2,521;
+  nothing else changed; alignment 0 shifts. Production 0c0035d4 → c9e11973; backup
+  `outputs/full_run_pre_promote_backup_2026-12-22_klodt`.
 
 **Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
 1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10
