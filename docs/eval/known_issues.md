@@ -25980,7 +25980,18 @@ page-guessed ballet (57), no ballet (12) or an unresolved person (6) — 74 cred
   «Франца Шуберта» / «Ф. Шуберта» as a role danced by г-жа Пожицкая drop out. Production e943de42 → d7dc7ad1; review-only
   persons 27 → 43; credits 2,522; person_link 0 shift; backup `outputs/full_run_pre_promote_backup_2026-12-22_outside16`.
   Open, for RG one by one: group B (13 probable), group C stays printed-only, ballet fixes batch, «Кольцо любви», person
-  identities; explorer session's proposal to link 7 pre-1890 credits of Шеньянъ, Шангинъ, Кукановъ to their records.
+  identities. Explorer session's proposal to link 7 pre-1890 credits of Шеньянъ, Шангинъ, Кукановъ to their records:
+  RG "Keep them unlinked" (bare surname 25 years earlier; a relative cannot be excluded); no data change.
+- *Non-design audit, group B and the clear fixes, PROMOTED 2026-12-22 (RG "Yes, printed only", "Yes, build them", "Yes,
+  promote"):* the 13 probable outside names stay printed-only (leads in `docs/research_questions.md`, Future directions).
+  101 `review_credit_overrides.csv` rows (decided_by "Claude 2026-12-22 (non-design audit …)"): 64 credits get the ballet the
+  print names (wrong guesses came mostly from photo captions or operas named in another number); 12 divertissement numbers
+  lose a wrongly attached work (new override value work_id `none` in `build_review_credits.py`: blank work, work_source
+  'divertissement'); 9 non-credits dropped (characters, «Францію», Ваземъ as ballerina, Ибсенъ); Листъ's music + staging pair
+  merged into one music credit; 11 historical flags; 8 links to existing creator records; Свѣтловъ 1907-08 -> ballet_by
+  «Принцъ-садовникъ». Production d7dc7ad1 -> 908a40a6; credits 2,522 -> 2,512; person_link 0 shift; backup
+  `outputs/full_run_pre_promote_backup_2026-12-22_nd_fixes`. Open: 1935 Равецкій historical?, «Кольцо любви», person
+  identities, stored-text misreads (findings.md).
 
 **Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
 1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10

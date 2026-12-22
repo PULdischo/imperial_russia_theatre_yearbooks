@@ -64,3 +64,16 @@ Proposed grouping (Claude), each group put to RG in turn:
   Равецкій (771, 1935), Гольдштейнъ (1093), Бускето (1478), Шенбургъ (1484), Морлей (1942), Филиповскій (1945),
   Лангей (1950), Верони-Вестъ (1185), Роберъ (484), Асарьевъ (2511).
 - **Historical, unlinked by the standing rule**: Титюсъ (75), Фредерикъ (125, 297), Дидье (211), Глушковскій (1108).
+
+## Ruled: old-staging painters stay unlinked (RG 2026-12-22, "Keep them unlinked")
+
+The explorer session proposed linking the 7 pre-1890 credits of Шеньянъ, Шангинъ, Кукановъ (1893-94 f. 368; 1901-02
+ff. 300, 306; 1905-06 f. 228) to their existing review-only records. RG kept them unlinked: the print gives a bare surname
+25 years before the in-range credits, and nothing excludes a father or other relative in the same workshop. No data
+change. The explorer may show them beside the person as "earlier staging, same surname, not linked".
+
+## Ruled: group B stays printed-only (RG 2026-12-22, "Yes, printed only")
+
+The 13 probable names keep their printed form with no person; their identification depends on sources outside the
+Yearbooks. Leads recorded in `docs/research_questions.md`, Future directions (review-only composers). No data change.
+Group C likewise stays printed-only.

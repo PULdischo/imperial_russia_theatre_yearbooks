@@ -1069,7 +1069,13 @@ def main() -> None:
                 elif ov["person_id"]:
                     r["person_id"], r["link_method"] = ov["person_id"], "curated"
                     r["person_candidate_ids"] = ""
-                if ov["work_id"]:
+                if ov["work_id"] == "none":
+                    # 2026-12-22 (non-design audit, #169): curated BLANK work. The credit is a number in an
+                    # unnamed divertissement on the bill, which the reader had pinned to a caption's ballet or
+                    # to an opera named in another number; held like the divertissement rule's own blanks.
+                    r["work_id"], r["work_source"] = "", "divertissement"
+                    r["work_surface"] = ov.get("work_surface") or ""
+                elif ov["work_id"]:
                     r["work_id"], r["work_source"] = ov["work_id"], "curated"
                     r["work_surface"] = ov.get("work_surface") or r["work_surface"]
                 if ov["context_flag"]:

@@ -331,3 +331,11 @@ lists' «музыка» credits).
   person link.
 - **Questions:** which music was borrowed for dance numbers, and from whom; how this differs between SP and Moscow and changes over
   time; who the obscure names are (Морлей, Шенбургъ, Верони-Вестъ, Симонова are all unidentified).
+- **Update 2026-12-22 (non-design audit, #169):** 16 identifiable outside composers and authors are now review-only persons
+  (RG "Identifiable ones only"; Мендельсонъ, Глинка, Шубертъ, Гуно …). 13 "probable" names stay printed-only for now (RG "Yes,
+  printed only"), identification left for secondary sources, with these leads (Claude, not from the print): «Тома» (Ambroise
+  Thomas?), «Пуньо» (Raoul Pugno?), «Гиро» / «г. Гиро» (Ernest Guiraud? the «г.» of 1906-07 may mean a living Moscow man),
+  «Блейхмана» / «Блехмана» (Ю. И. Блейхманъ?), «Фильда» (John Field, a Nocturne), «Гольтермана» (Georg Goltermann),
+  «Эйленберга» (Richard Eilenberg), «Бильзе» (Benjamin Bilse), «Блона» («Blumengeflüster»: Franz von Blon), «Мюльдорфера»
+  (a Mühldorfer), «Э. Матерна», «Гаузера» (Miska Hauser?), «Маренго». Credits and evidence:
+  `docs/eval/nondesign_ballet_audit_2026-12-22/findings.md` (group B).
