@@ -86,7 +86,7 @@ slips? A scan check before any alias, because a transcription slip is fixed in r
 **Done 2026-12-22 (RG's rulings one by one):** every list title now has a work. Rows matching one work by the title
 rules: 11,172. Titles matching several works (1,070 rows outside the ruling below) take the only same-named work the
 Repertoire gives in that season and city; the roles fit in every case (opera «Фаустъ» = Walpurgis-night parts, «Млада» opera
-1892-93 vs ballet 1896-99). The rest are ruled in `pipeline/entity_curation/list_title_works.csv` (77 printed titles, 153 rows;
+1892-93 vs ballet 1896-99). The rest are ruled in `pipeline/entity_curation/list_title_works.csv` (77 printed titles, 153 rows when ruled; 69 titles, 143 rows after the zoom-check fixes below;
 lists only, so Repertoire matching is untouched; printed titles stay verbatim): 64 plain misprints, 6 «оп.» titles → the
 opera, «Папоротникъ» → «Папоротникъ или Ночь на Ивана Купала», «Наль и Анитра» → «Нуръ и Анитра», «Волшебное озеро» →
 «Волшебное зеркало», «Житель» → «Жизель», «Па перепутьп» → «На перепутьи», «ком. Батюшкина дочка—въ бал. Своенравная жена»
@@ -94,8 +94,10 @@ opera, «Папоротникъ» → «Папоротникъ или Ночь �
 Petipa/Glazunov (work_id given, since Fokine's fantasy shares the title). Worksheet:
 `docs/eval/role_matching/title_to_work_2026-12-22.csv`. Also repaired the same day: 5 entries doubled by the 12-21 apply and
 11 parse leftovers (a899551). «Балдерка»/«Валдерка»/«Байдерка»: settled by the 12-21 read (mostly our slips, fixed in raw).
-Still to do: a zoom check of the 64 misprints, worn type (store the intended letter in raw) vs true misprint (keep,
-add to `genuine_print_typos.md`); it cannot change a link. `build_roles.py` (stage 2) reads this file and the
+Zoom check of the 64 misprints done 2026-12-22 (`docs/eval/role_matching/misprint_zoom_check_2026-12-22.csv`, RG
+ruling one by one): 1 misread of ours (Бекефи 1902-03 «Баядерка») and 8 worn/un-inked titles stored as the intended
+letter in raw (promoted); 57 wrong sorts and the rest kept as printed. Still to do: add the wrong sorts to
+`genuine_print_typos.md`. `build_roles.py` (stage 2) reads this file and the
 season/city rule.
 
 ### 2. Fold automatically and propose groups (Claude, no production change)

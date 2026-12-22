@@ -31354,3 +31354,33 @@ Result: evidence as given to RG ruling by ruling (counts match the Repertoire pe
 «Волшебное зеркало» принцъ 2+1+2 = 5, «Жизель» SP 1908-09 2, Petipa «Времена года» 2; «Своенравная жена» 1895-96 = 4
 ballet + 1 «Батюшкина дочка»; no ballet-list entry for either title in 1893-95). list_title_works.csv: 77 titles,
 153 tally rows, 0 unmatched or ambiguous.
+
+## 2026-12-22 — Zoom check of the 64 misprinted list titles (worn type vs wrong sort)
+
+```sql
+SELECT t.appearance_id, a.printed_family_name, t.season, t.city FROM research.person_performance_tally t
+  JOIN research.person_appearance a USING (appearance_id)
+ WHERE t.label IN (SELECT printed_title FROM read_csv('pipeline/entity_curation/list_title_works.csv')
+                   WHERE ruling LIKE '%plain misprints%');
+-- then the full-resolution page image from each source PDF (manifest source_file + source_page_index), word crops at 4x
+```
+
+Result: 71 printings (78 tally rows). Three zoom readers plus Claude's recheck of the unsure ones:
+wrong sort 57, spacing/punctuation only 3, dropped letter(s) 2 («Копелія», «Испы-/ніе»), worn 1 (Егорова 1911-12 SP
+«Донъ-Кихогъ»: broken о and т), blank gap 1 («Эсмераль а»), unclear 6 (low-resolution or faint), and 1 transcription
+slip of ours: Бекефи 1902-03 SP prints «Баядерка», not «Байдерка» (the 12-21 second read was wrong).
+Sheet: docs/eval/role_matching/misprint_zoom_check_2026-12-22.csv; crops in outputs/title_to_work_2026-12-22/zoom/.
+Noticed outside the titles (not checked): «Галифровъ», «Копцелія», «Сиящая», «операжъ», «англичанмнъ», «канарескъ».
+
+## 2026-12-22 — Zoom-check raw fixes: trial vs production
+
+```sql
+-- outputs/misprint_zoom_fix_2026-12-22/trial (built from a clean HEAD worktree) vs production
+SELECT b.label, a.label, count(*) FROM research.person_performance_tally a
+  JOIN p.research.person_performance_tally b USING (tally_id) WHERE a.label IS DISTINCT FROM b.label GROUP BY ALL;
+```
+
+Result: 6 tables differ of 74, row counts unchanged; only 10 labels (9 entries, 9 pages) and their
+credit_summary_text change: Байдерка→Баядерка (our misread), and worn/un-inked type stored as the intended letter per
+RG's rulings (флсйта ×2, Донъ-Кихогъ ×1, Донъ-Кихогъ Ламанчскій ×2, гсоргина, Пахига, Робертъ п Бертрамъ, Клорипда).
+No other tally or appearance column changes. list_title_works.csv: 69 titles, 143 rows, none unmatched.

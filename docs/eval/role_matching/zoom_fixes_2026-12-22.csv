@@ -1,0 +1,12 @@
+page_id,family_name,field,old,new,basis,ruling
+balletartists_1902-03_SP_p006,Бекефи,credit_summary_text+named_work label,Байдерка,Баядерка,our misread: print reads «Баядерка» (zoom 6x; checked by Claude),"RG 2026-12-22: ""Fix it"""
+balletartists_1911-12_SP_p002,Егорова,credit_summary_text+named_work label,Донъ-Кихогъ Ламанчскій,Донъ-Кихотъ Ламанчскій,worn type: о open at top and т with only its right arm (checked by Claude); stored as the intended letter,"RG 2026-12-22: ""Store «Донъ-Кихотъ»"""
+balletartists_1905-06_MSK_p002,Молчанова,none,Эсмераль а,Эсмераль а,blank gap where д did not print; kept as printed,"RG 2026-12-22: ""Keep the blank"""
+balletartists_1895-96_MSK_p003,Рославлева,none,Прелестная жемчужнна,Прелестная жемчужнна,"title letter has a level bar (н), unlike the и of «жемчужина» in the role on the same line; wrong sort, kept as printed","RG 2026-12-22: ""Keep as printed"""
+balletartists_1904-05_SP_p008,Пащенко,credit_summary_text+named_work label,Голубая гсоргина,Голубая георгина,"faint crossbar visible on the е (RG); under-inked hairlines in the whole line","RG 2026-12-22: ""Store «георгина» because I see the faint crossbar"""
+balletartists_1899-00_SP_p010,Яковлевъ,credit_summary_text+named_work label,Волшебная флсйта,Волшебная флейта,"worn spot: я of «ная» lost its bowl next to it; е bar taken as not printed","RG 2026-12-22: ""Store «флейта»"""
+balletartists_1899-00_SP_p007,Гиллертъ,credit_summary_text+named_work label,Волшебная флсйта,Волшебная флейта,"е read as un-inked bar (compare «флейта (Оберонъ» on the same page)","RG 2026-12-22: ""Store «флейта»"""
+balletartists_1892-93_SP_p002,Кшесинская 2-я,credit_summary_text+named_work label,Пахига,Пахита,"faint т with un-inked left arm (the role «Пахита—1» on the next line prints a whole т)","RG 2026-12-22: ""Store «Пахита»"""
+balletartists_1892-93_MSK_p005,Кувакинъ,credit_summary_text+named_work label,Робертъ п Бертрамъ,Робертъ и Бертрамъ,"read as и (low-resolution scan; no diagonal visible)","RG 2026-12-22: ""Store «и»"""
+balletartists_1902-03_MSK_p005,Валининъ,credit_summary_text+named_work label,Клорипда,Клоринда,"un-inked и diagonal throughout the paragraph (дп-, чп-, долпнъ already stored with и)","RG 2026-12-22: ""Store «Клоринда»"""
+balletartists_1905-06_SP_p008,Стуколкинъ,credit_summary_text+named_work label,Донъ-Кихогъ,Донъ-Кихотъ,"oversized о beside a faint т with only its right arm (as Егорова 1911-12)","RG 2026-12-22: ""Store «Донъ-Кихотъ»"""
