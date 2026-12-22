@@ -31384,3 +31384,150 @@ Result: 6 tables differ of 74, row counts unchanged; only 10 labels (9 entries, 
 credit_summary_text change: Байдерка→Баядерка (our misread), and worn/un-inked type stored as the intended letter per
 RG's rulings (флсйта ×2, Донъ-Кихогъ ×1, Донъ-Кихогъ Ламанчскій ×2, гсоргина, Пахига, Робертъ п Бертрамъ, Клорипда).
 No other tally or appearance column changes. list_title_works.csv: 69 titles, 143 rows, none unmatched.
+
+## 2026-12-22 — Designers and craftspeople: how far are they integrated? (gap survey)
+
+```sql
+SELECT role_category, count(*) n, count(nullif(person_id,'')) linked FROM research.review_credit GROUP BY 1;
+SELECT person_source, count(*) FROM research.person GROUP BY 1;
+SELECT link_method, count(*) FROM research.review_credit
+ WHERE role_category IN ('scenery','costume_design','costume_making','costumes','machinery','props','footwear','headwear','wigs') GROUP BY 1;
+SELECT name_surface, initials, role_category, count(*), max(person_candidates_n), string_agg(DISTINCT season||' '||city,'; ')
+  FROM research.review_credit WHERE role_category IN (...design/craft...) AND coalesce(person_id,'')='' GROUP BY ALL;
+SELECT person_id, display_name, person_source FROM research.person
+ WHERE regexp_matches(lower(display_name), '^(анисфельд|бакст|…|эдел)');   -- the 23 unlinked surnames
+WITH d AS (SELECT DISTINCT person_id FROM research.review_credit WHERE role_category IN (...design/craft...) AND person_id<>'')
+SELECT p.person_source, count(*), count(p.wikidata_qid) FROM d JOIN research.person p ON p.person_id::varchar=d.person_id GROUP BY 1;
+```
+
+Result: design/craft credits 317 (scenery 234/190 linked, costume_design 29/22, machinery 15/15, costume_making 14/12,
+props 13/12, costumes 5/4, footwear 3/0, wigs 2/2, headwear 2/0) — 58 unlinked by this count (link_method printed-only 54,
+unresolved 5). Unlinked printed forms (39 surface/initials/role groups, ~23 surnames): only Вагнеръ (3 roster candidates),
+Егоровъ (7), Какуринъ (1), Пономаревъ (4) have any candidate; Анисфельдъ, Бакстъ, Брюно, Внуковъ, Гроппіусъ, Кальеръ,
+Клодтъ, Кожинъ, Кукановъ, Левштедтъ, Машье, Можаръ, Овчинниковъ, Пироне, Роллеръ, Терменъ, Шангинъ, Шарлеманъ, Шеньянъ,
+Эдель have no person row at all; «Царь-Дѣвицы» is a title. research.person: roster 2,720, production_list 101, review 12
+(only one craftsperson, «Головъ, Г. И.»). The 41 linked design/craft people: 38 roster (6 with a QID), 2 production_list
+(both QID), 1 review (none).
+
+## 2026-12-22 — Do the unlinked designers/craftspeople appear in any roster under another spelling?
+
+```sql
+SELECT family_name, first_name, patronymic, any_value(heading_path), min(page_id), count(*) FROM raw.person_entry
+ WHERE regexp_matches(lower(family_name||' '||coalesce(rank_or_title,'')),
+   '(анисф|бакст|брюн|внуков|гроп|какур|кальер|клод|кожин|кукан|левшт|машь|можар|овчинн|пирон|роллер|термен|шанг|шарлем|шень|эдел)')
+ GROUP BY ALL;
+SELECT family_name, first_name, patronymic, any_value(heading_path), count(*) FROM raw.person_entry
+ WHERE (lower(family_name) LIKE 'вагнер%' OR lower(family_name) LIKE 'егоров%' OR lower(family_name) LIKE 'пономарев%')
+   AND regexp_matches(lower(heading_path), 'декора|художн|машин|гардероб|костюм|бутаф|монтир') GROUP BY ALL;
+```
+
+Result: none of the 20 surnames is in any roster (only hit: Брюнинъ, Евгеній Гавриловичъ, SP school clerk, unrelated).
+Design-department roster rows among the ambiguous three: Егоровъ, Ѳедоръ Егоровичъ (Moscow assistant decorator, 1 entry)
+and Пономаревъ, Евгеній Петровичъ (SP Монтировочная часть, «Художникъ и библіотекарь», 16 entries); no Вагнеръ there.
+
+## 2026-12-22 — Unlinked design/craft credits: scan check and context flags
+
+```sql
+SELECT context_flag, count(*), count(nullif(person_id,'')) FROM research.review_credit
+ WHERE role_category IN ('scenery','costume_design','costume_making','costumes','machinery','props','footwear','headwear','wigs') GROUP BY 1;
+SELECT credit_id, season, city, name_surface, context_flag FROM research.review_credit WHERE credit_id IN (30,36,37,39,40,41,169,...,2210);
+```
+
+Result: context_flag NULL 304 (251 linked), historical? 7 (3), historical 6 (3). All 60 unlinked printings scan-read
+(Claude, zoomed, 4 readers): docs/eval/designer_person_worksheet_2026-12-22.csv. Many historical passages carry no flag:
+Роллеръ, Шарлемань, Кальеръ, Можаръ, Машье, and the 1893-94 MSK «Конекъ-горбунокъ» first staging, are NULL. Stored-text
+slips found: «Шангнинымъ» ×2 = print «Шангинымъ» (1893-94 MSK f. 368); «Шарлемана» = print «Шарлеманя» (1895-96 SP f. 240);
+1906-07 SP plate «ею» = print «его»; «Царь-Дѣвицы» (1901-02 MSK f. 308) is a role name, not a painter.
+1899-00 SP f. 116 «Пономарева» is costume design, not scenery.
+
+## 2026-12-22 — 1901-02 Moscow «Конекъ-Горбунокъ» review: is the Шеньянъ/Кукановъ critique about the current staging?
+
+```sql
+SELECT block_index, block_type, left(coalesce(text, caption_text), 110) FROM raw.review_block
+ WHERE page_id = 'review_1901-02_MSK_ballet_p0NN' ORDER BY block_index;   -- p014..p023
+```
+
+Result: p014–p023 (f. 299–308) are one continuous quoted critique (every paragraph opens „), ending with «Г-жа Гранцева
+исполняла роль Царь-Дѣвицы» (the first Moscow staging); then «При своей первой постановкѣ…» and «Всѣ декораціи для
+балета написаны вновь К. А. Коровинымъ и барономъ Клодтомъ» (Горскій, 25 Nov 1901). So «Декорація, работы г. Шеньяна»
+(f. 306) and «написанная г. Кукановымъ» (f. 300) describe the old staging, not 1901-02 (one scan reader had read f. 306 as current).
+
+## 2026-12-22 — «Дочь фараона» 1892 revival: does the 1905-06 account agree with the 1891-92 review's own credits?
+
+```sql
+SELECT text FROM raw.review_block WHERE page_id IN ('review_1891-92_MSK_ballet_p006','review_1905-06_MSK_ballet_p004')
+   AND text LIKE '%кисти%';
+```
+
+Result: the credits agree scene for scene (Вальцъ new «Подводное царство»; restored Шангинъ prologue 1, Кукановъ prologue 2
+and act 3 sc. 1, Вальцъ «Лѣсистая мѣстность», Гроппіусъ act 2, Шеньянъ act 4 + apotheosis); 1905-06 only omits «(1-е
+дѣйствіе)» after «Лѣсистая мѣстность». No disagreement. Stored-text slips in the 1905-06 block, checked on the scan by Claude
+(crops p1905_a/b): stored «Шантина» = print «Шангина»; «Оазисъ, въ» = «Оазисъ въ»; «пирамиды“ пирамиды“» = one «пирамиды“»;
+«рыбачкой хижини» = «рыбацкой хижины». The 1891-92 block's stored «Оивахъ» (a scan reader read «Ѳивахъ») is not yet checked by me.
+
+## 2026-12-22 — Every printing of «Пироне» in the reviews (all genres)
+
+```sql
+SELECT page_id, coalesce(caption_text, text) FROM raw.review_block WHERE coalesce(caption_text, text) LIKE '%роне%';
+-- then regex .{15}Пироне over reflow(text)
+```
+
+Result: 3 printings, all Moscow footwear credits: 1902-03 opera f. 209 «обувь—г-жи М. Пироне» («Морякъ-Скиталецъ»; scan-checked
+by Claude), 1905-06 ballet f. 217 «обувь—г-жи Пироне», 1906-07 ballet f. 235 «обувь г. Пироне». Not in any roster (earlier query).
+
+## 2026-12-22 — Wikidata candidates for the 14 approved review-only designers/craftspeople (not a DB query)
+
+Wikidata wbsearchentities (ru + en, modern and Latin spellings) + wbgetentities, humans only; script in the session scratchpad.
+Result (docs/eval/designer_wikidata_candidates_2026-12-22.csv): high — Бакстъ Q214666, Анисфельдъ Q1961456, Клодтъ Н. А.
+Q21817236; medium — Гроппіусъ Q1733415 (Karl Wilhelm, Berlin, 1793-1870); low — Шеньянъ Q126964884 (bare genealogy item,
+1811-1876); none — Внуковъ (only a 1900-born В. Г.), Овчинниковъ, Кожинъ, Эдель, Кукановъ, Шангинъ, Левштедтъ, Терменъ, Брюно.
+Side finding: Клодт, Константин Александрович Q15068810 (1868-1928, painter and sculptor, brother of Н. А.) exists.
+
+## 2026-12-22 — Designers test build: review persons step stops on «Шеншина» (stale review-only person)
+
+```sql
+SELECT surface, mention_type, entity_id, block_id FROM entities.review_mention WHERE surface ILIKE '%шеншин%';
+SELECT printed_form, n_mentions, pages FROM entities.review_person WHERE printed_form = 'Шеншина';
+SELECT count(*) FROM research.review_assertion WHERE performer_person_id = <Шеншина>;   -- and entities.review_mention entity_id
+-- then build_review_persons.py --dry-run on the copy with Шеншина held out of the approved list
+```
+
+Result: production still holds review person «Шеншина» (c656c583…, 1 mention, review_1902-03_MSK_ballet_p002), but the
+2026-11-30 captions audit corrected that caption to «Г-да Шеншинъ, …» (review_text_corrections.csv row S0311; the 1902-03 men),
+so no text names her any more: 0 mentions, 0 statements link to her. build_review_persons.py refuses to mint a person with no
+evidence and stops the chain. With her held out the dry run creates the other 25 (11 existing + the 14 designers/craftspeople).
+
+## 2026-12-22 — Designers test build (pass 2): diff of every table, copy vs production
+
+Copy `outputs/rebuild_designers_2026-12-22/imperial_theaters.duckdb` vs `outputs/full_run/imperial_theaters.duckdb` (production md5 unchanged, 962f3513…, no .wal). Per table, `EXCEPT ALL` both ways on all shared columns; then for changed tables a key join (review_credit on block_id, name_surface, char_start, role_category; review_mention on block_id, char_start, mention_type; person on person_id), counting differing columns and listing new/removed keys. Scratch scripts: diff.py, diff2.py, coldiff.py.
+
+```sql
+SELECT a.block_id, a.name_surface, a.char_start, a.role_category, a.person_id, a.work_surface, a.context_flag
+FROM research.review_credit a
+WHERE NOT EXISTS (SELECT 1 FROM prod.research.review_credit b
+                  WHERE a.block_id=b.block_id AND a.name_surface=b.name_surface
+                    AND a.char_start=b.char_start AND a.role_category IS NOT DISTINCT FROM b.role_category);
+-- plus the reverse, and a joined comparison of person_id / work_id / context_flag / date_undate / link_method
+```
+
+Result: research.person 2,833 → 2,846 (+14 designers, −Шеншина, retired by RG). review_credit 2,464 → 2,471. 17 credit keys exist only in the copy and 10 only in production; most are char shifts from the 5 text fixes, plus new captures of Бакстъ 1910-11, Внуковъ ×2 captions 1906-07, Клодтъ 1901-02 SP ×2, 1901-02 MSK, 1908-09 and 1913-14. The Царь-Дѣвицы credit is dropped. Person links that changed on existing credits: 26 now point to the new people, 6 pre-1890 credits are now curated unlinks flagged historical, and 6 in the 1905-06 retelling are flagged historical. review_mention 27,934 → 28,006. Two changes not caused by this work: about 40 role-mention differences from the role-matching session's commits after 11:06; and «Шарпантъе» ×2 (1896-97 f. 285 and 1897-98 f. 388) is no longer matched to Шарпантье, Елизавета Александровна, which is a regression from a raw spelling fix elsewhere. Alignment: 25,900 links, 0 shift blocks. Other differing rows (assertions, dance performers, solos) are candidate-list order and candidate counts (for example, Шеншинъ now has 1 candidate instead of 2).
+
+## 2026-12-22 — Every credit linked to Клодтъ, Н. А. in the designers test copy
+
+```sql
+SELECT season, city, printed_folio, name_surface, work_surface, role_category, context_flag
+FROM research.review_credit WHERE person_id = '3400b760-693b-5de2-894a-82efcb66228e' ORDER BY season, city, char_start;
+```
+
+Result (copy `outputs/rebuild_designers_2026-12-22`): 12 credits, not 13 as I first reported. «Донъ-Кихотъ»: 1900-01 MSK f. 270 ×2, 1901-02 SP f. 194 ×2 and 1906-07 MSK f. 234 ×2. Also «Конекъ-Горбунокъ» 1901-02 MSK f. 308, «Дочь Фараона» («У сфинкса») 1905-06 MSK f. 216 ×3, «Раймонда» 1908-09 MSK f. 159 and «Спящая красавица» 1913-14 SP f. 80. Compared with ru.wikipedia and Wikidata for both brothers (read 2026-12-22): Н. А. was a theatre designer from 1901; Конёк-Горбунок 1901 at the Bolshoi with Коровинъ and Спящая красавица 1914 are named. К. А. (Q15068810) was a sculptor, and no stage work is recorded for him.
+
+## 2026-12-22 — Designers promoted: review-only people and their credits in production
+
+```sql
+SELECT display_name, wikidata_qid, first_attested_season, last_attested_season,
+  (SELECT count(*) FROM research.review_credit r WHERE r.person_id = CAST(p.person_id AS VARCHAR) AND coalesce(context_flag,'') NOT LIKE 'historical%') AS own,
+  (SELECT count(*) FROM research.review_credit r WHERE r.person_id = CAST(p.person_id AS VARCHAR) AND context_flag LIKE 'historical%') AS hist
+FROM research.person p WHERE person_source = 'review' ORDER BY 1;
+```
+
+Result (outputs/full_run after promotion, md5 2fc4f1a3…): 25 review-only people. Own-season / historical credits: Клодтъ, Н. А. 12/0 (1900-01..1913-14, Q21817236); Бакстъ 8/0 (Q214666); Внуковъ 5/0; Анисфельдъ 4/0 (Q1961456); Овчинниковъ 3/0; Кукановъ 3/2; Гроппіусъ 2/1; Шеньянъ 1/1; Шангинъ 1/0; Кожинъ, Эдель, Левштедтъ, Терменъ and Брюно 1/0 each. Головъ, Г. И. 7/0 (attested 1905-06..1908-09, unchanged). Alignment on production: 25,900 links, 0 shift blocks.

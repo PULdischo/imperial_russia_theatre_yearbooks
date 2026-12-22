@@ -1,0 +1,15 @@
+person,wikidata_qid,wikidata_label,wikidata_description,dates,confidence,note,rg_decision
+"Бакстъ, Л. С.",Q214666,Лев Бакст / Léon Bakst,"Russian painter, costume designer, scenographer",1866-1924,high,"Initials Л. С. (Лев Самойлович); SP designer of «Фея куколъ» 1907, «Papillons» 1912; the «Шехерезада» with Фокинъ printed on f. 142 is his.",accept (RG 2026-12-22)
+"Анисфельдъ, Б. И.",Q1961456,Борис Израилевич Анисфельд / Boris Anisfeld,"Russian-American painter, theatre designer",1878-1973,high,Initials Б. И. match; SP designer of Фокинъ's «Исламей» and «Les préludes» 1912-13.,accept (RG 2026-12-22)
+"Клодтъ, Н. А.",Q21817236,"Клодт, Николай Александрович",Russian painter and theater decorator,1865-1918,high,"Initials Н. А. and «баронъ» match (Clodt von Jürgensburg); Moscow decor 1900-01..1913-14. NB: his brother Q15068810 «Клодт, Константин Александрович» (1868-1928, painter/sculptor, same father) also exists -- bears on the 1901-02 «К. А. Клодтомъ» ruling.",accept (RG 2026-12-22)
+Гроппіусъ,Q1733415,Карл Вильгельм Гропиус / Karl Wilhelm Gropius,"German stage painter and theatre inspector, Berlin",1793-1870,medium,"Famous Berlin theatre painter; plausible for old Moscow sets restored in 1892, but nothing in the Yearbooks says Berlin or gives a first name, and the Gropius firm outlived him. Other Gropius painters on Wikidata: Paul Gropius Q2059868 (1821-1888, son, Berlin painter), Ferdinand Gropius Q55904863 (1796-1831, stage designer).",leave unlinked (RG 2026-12-22): Karl Wilhelm / Paul / Ferdinand Gropius not separable on the Yearbook evidence
+Шеньянъ,Q126964884,Федор Иванович Шеньян / Christian Ferdinand Schönjann,(item gives only 1811-1876),1811-1876,low,"A bare genealogy item: no occupation, no sources; the name fits an older Moscow painter whose sets were restored in 1892, but the item proves nothing.","leave unlinked (RG 2026-12-22): bare genealogy item, no occupation; QID kept as a lead"
+"Внуковъ, В. С.",,,,,none,"Only hit: Внуков, Василий Григорьевич (Q21092105, 1900-1974) -- initials and dates rule him out.",
+"Овчинниковъ, П. Я.",,,,,none,No plausible Wikidata item (searched Russian and Latin spellings).,
+"Кожинъ, М.",,,,,none,No plausible Wikidata item (searched Russian and Latin spellings).,
+"Эдель, А.",,,,,none,No plausible Wikidata item (searched Russian and Latin spellings).,
+Кукановъ,,,,,none,No plausible Wikidata item (searched Russian and Latin spellings).,
+Шангинъ,,,,,none,No plausible Wikidata item (searched Russian and Latin spellings).,
+Левштедтъ,,,,,none,No plausible Wikidata item (searched Russian and Latin spellings).,
+Терменъ,,,,,none,No plausible Wikidata item (searched Russian and Latin spellings).,
+Брюно,,,,,none,No plausible Wikidata item (searched Russian and Latin spellings).,

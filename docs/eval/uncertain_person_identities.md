@@ -532,3 +532,41 @@ subscriber register or receipt-book stub (кв. № 126) giving an initial, or a
 «Павловой» occurrence 0 (ruling in docs/eval/review_mention_links.csv; its candidate list still carries all 9 Павлов*). Would
 resolve it: the 1912-13 BalletArtists lists (Supplement not scanned; who was still in service, Китри in Moscow), a Moscow press
 notice of a Petersburg guest on 14 Feb 1913. Issue #165.
+
+## «барономъ К. А. Клодтомъ» (Moscow ballet review 1901-02, f. 308) — Н. А. Клодтъ or another Клодтъ? REOPENED, unlinked (RG 2026-12-22)
+
+«…декораціи 2-го дѣйствія 6-й картины и 4-го дѣйствія 9-й картины (островъ русалокъ и на днѣ моря-океана) написаны К. А.
+Коровинымъ совмѣстно съ барономъ К. А. Клодтомъ» (scan-read by Claude; «Конекъ-Горбунокъ», Горскій's staging of 25 Nov 1901).
+Every other Moscow review printing with initials gives «Н. А.» (1905-06 f. 216 x4, 1906-07 f. 234 x2; one «А. Н.» reversal,
+linked); the same paragraph's first mention, «барономъ Клодтомъ», has no initials and is linked to «Клодтъ, Н. А.». «К. А.» may
+repeat Коровинъ's initials from the same line, but on the page alone another Клодтъ cannot be excluded, so this printing stays
+unlinked (RG: "Yes, as proposed"). Would resolve it: the Moscow productions' records (who painted the island and sea-bed scenes),
+or another printing of this staging's credits. No credit row exists yet: the credit reader does not capture this sentence.
+
+**Ruling, RG 2026-12-22 (same day):** "since there is no other candidate, i think this is a printer's slip, accidentally repeating
+the other person's initials." Linked to «Клодтъ, Н. А.»; the printed «К. А.» stays verbatim in the text.
+
+**Reopened, RG 2026-12-22 (later the same day):** the Wikidata run found «Клодт, Константин Александрович» (Q15068810,
+1868-1928, painter and sculptor; Николай's brother, same father). Wikidata calls him sculptor/painter, not theatre decorator,
+and nothing yet shows him working for the Moscow theatres, so the slip is still possible -- but another plausible person now
+exists. RG: "Unlink it, mark uncertain." Would resolve it: evidence of К. А. Клодтъ painting for the Imperial Moscow stage
+(the 1901 «Конекъ-Горбунокъ» sets), e.g. a biography or the Moscow office records.
+
+**Uninitialled printings stay on Н. А., RG 2026-12-22:** all 12 «барона Клодта» / «Клодтомъ» credits without initials
+(«Донъ-Кихотъ» 1900-01 MSK ×2, 1901-02 SP ×2, 1906-07 MSK ×2; «Конекъ-Горбунокъ» 1901-02 MSK; «Дочь Фараона» 1905-06 MSK ×3;
+«Раймонда» 1908-09 MSK; «Спящая красавица» 1913-14 SP) are linked to «Клодтъ, Н. А.». RG: "Keep them on Н. А." Secondary
+evidence (ru.wikipedia, checked by Claude): Н. А. was a theatre designer from 1901, and two of the 12 are named in his article:
+«Конёк-Горбунок» 1901 at the Bolshoi with Коровинъ, and «Спящая красавица» 1914 with Коровинъ, Овчинниковъ and Петровъ.
+К. А. is described there as a sculptor, and no stage work is recorded for him. That makes the «К. А.» slip more likely, but
+this printing stays unlinked until RG rules on it again.
+
+## «г-жи Пироне» (1905-06) / «г. Пироне» (1906-07), Moscow ballet reviews — one footwear maker or two? HELD, no record yet (RG 2026-12-22)
+
+1905-06 MSK f. 217 «Дочь Фараона»: «обувь—г-жи Пироне»; 1906-07 MSK f. 235 «Донъ-Кихотъ»: «обувь г. Пироне» (both zoomed on
+the scans by Claude; both honorifics clear). Same craft, city and kind of credit line (Коровинъ's new costumes for Горскій's
+revivals; the same Аниханова / Васильевъ / Аѳанасьевъ beside them both times). Could be one person with a typesetter's slip,
+a couple or family running one workshop, or a shop credited loosely. RG first said "Two people", then, on the opera lead: "could it even be a husband and wife team? It's probably one
+person, but we need more evidence." No record created until then. Third printing, scan-checked by Claude 2026-12-22: 1902-03 Moscow OPERA review f. 209 «Морякъ-Скиталецъ» (19 Nov 1902):
+«Костюмы: женскіе—г-жи Анихановой, мужскіе—г. Неменскаго; обувь—г-жи М. Пироне.» So «г-жа» twice, once with an initial;
+the 1906-07 «г.» is the odd one out. Would resolve
+it: a Moscow directory («Вся Москва») listing for a Пироне shoemaker's workshop, or the theatre office's accounts.

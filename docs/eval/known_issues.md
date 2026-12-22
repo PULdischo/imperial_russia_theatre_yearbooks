@@ -110,6 +110,12 @@ own entry.**
   `outputs/review_ballet_1909-10_1911-12/NOTES.md`); trial build held (RG "Not now", 2026-12-15), then promotion. Ledger
   rows 1911-12-06 and 1911-12-13 got evidence from them 2026-12-21 (ea7d154); rulings pending. Lead: 1909-10 p. 160
   receipts 195.294 р. vs «113 т.».
+- **Designers and craftspeople (#169), promoted 2026-12-22; open, one at a time:** (stage 2) link the 1899-00 SP f. 116
+  «Пономарева» costume-design credit to roster Пономаревъ, Евгеній Петровичъ? (stage 4) credits the reader missed: Клодтъ
+  1901-02 MSK, Овчинниковъ 1905-06 sc. 8 and 1913-14 act 3, Шангинъ 1905-06 f. 213, names printed before the credit word.
+  Held: Пироне (one maker or two; `uncertain_person_identities.md`); the «К. А. Клодтомъ» printing (unlinked, uncertain). Unchecked
+  text leads: «Пипарь» (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw «3-го»), 1904-05 MSK p010; «Оивахъ»
+  for «Ѳивахъ», 1891-92 MSK p003/p006.
 
 ### 2. Needs new scans or the physical volume
 
@@ -25870,3 +25876,46 @@ left unlinked; the matcher picked Лядовъ, К., a man; no female Лядов
 **Still open.** Only the broken word is joined. A cast list or dance that runs on for more names on the next page still
 keeps those names apart from the role or dance on the page before. `research_dataset.sqlite`: rebuilt locally only;
 republish is Andy's. Backup: `outputs/backups/crossblock_join_2026-12-10/`.
+
+## Issue #169: designers and craftspeople in the reviews -- 14 review-only people, PROMOTED 2026-12-22 (RG: "Yes, promote")
+
+**Scope (RG 2026-12-22).** "I am interested in the designers and craftspeople [who] contributed to the ballets in the
+database date range." The 1913-14 reviews are in range ("this is in our range"). There are three kinds of passage:
+(1) the season's own staging is linked; (2) a later review retelling an in-range staging is linked with
+`context_flag = historical` (RG: "Link and flag them"; season counts use own-season credits only); (3) a pre-1890
+staging stays unlinked. Where an after-the-fact credit disagrees with the original season's review, the disagreement is
+noted. 1905-06 f. 213 and 1891-92 f. 241 («Дочь Фараона») agree scene for scene.
+
+**Worksheet.** `docs/eval/designer_person_worksheet_2026-12-22.csv`: all 60 unlinked design and craft printings, scan-read.
+
+**People (review_person_approved.csv, each approved by RG one at a time).** Бакстъ, Л. С.; Анисфельдъ, Б. И.; Клодтъ, Н. А.;
+Внуковъ, В. С.; Овчинниковъ, П. Я. (Moscow and SP, one person); Кожинъ, М.; Эдель, А.; Кукановъ; Шангинъ; Шеньянъ;
+Гроппіусъ; Левштедтъ; Терменъ; Брюно. Шеншина, a stale review person from before the 11-30 captions fix, was retired
+(RG: "Yes, retire her"). Пироне was parked (see `uncertain_person_identities.md`). Historical-only names stay unlinked:
+Роллеръ, Вагнеръ, Егоровъ, Какуринъ, Шарлемань, Кальеръ, Можаръ, Машье.
+
+**Wikidata** (`designer_wikidata_candidates_2026-12-22.csv`, RG decided each): Бакстъ Q214666, Анисфельдъ Q1961456 and
+Клодтъ Н. А. Q21817236 are accepted and carried by the new `docs/eval/review_person_wikidata.csv`.
+`build_research_model.py` now gives review-only people a QID (match_method `rg_review`) and sets their attested seasons
+from their own-season credits. Гроппіусъ and Шеньянъ are left unlinked (no separable item); the other 9 have no candidate.
+
+**Клодтъ.** The 1901-02 MSK «К. А. Клодтомъ» printing is unlinked and uncertain (RG: "Unlink it, mark uncertain").
+His brother Константинъ (Q15068810) exists, though ru.wiki calls him a sculptor. The 12 uninitialled credits stay on
+Н. А. (RG: "Keep them on Н. А.").
+
+**Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
+1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10
+`review_mention_links.csv` unlinks: 9 historical-passage mentions and the «К. А.» printing. 7 `review_text_corrections.csv`
+rows (8 replacements), all scan-read: Шангнинымъ→Шангинымъ ×2, Шарлемана→Шарлеманя, and the 1905-06 f. 213 slips
+(Шантина, the Оазисъ comma, the doubled «пирамиды“», «рыбачкой хижини»). Two «Шарпантъе»→«Шарпантье» fixes (1896-97 f. 379,
+1897-98 f. 388) apply RG's ruling in `triage_rulings.md` row 1. Without them, those links to Шарпантье, Е. А. were lost
+after the roster spelling fix. Two `review_work_mention_links.csv` rows are re-keyed to the corrected surfaces.
+
+**Result (production, 2026-12-22).** research.person 2,833 → 2,846; review_credit 2,464 → 2,471. Credits per new person, own
+season + historical: Клодтъ 12, Бакстъ 8, Внуковъ 5, Анисфельдъ 4, Овчинниковъ 3, Кукановъ 3+2, Гроппіусъ 2+1, Шеньянъ
+1+1, Шангинъ 1, and 1 each for Кожинъ, Эдель, Левштедтъ, Терменъ and Брюно. Six newly captured printings were scan-checked
+(Бакстъ 1910-11 f. 138; Внуковъ captions 1906-07 f. 243 and p012; Клодтъ 1901-02 SP f. 194 ×2 and 1908-09 f. 159). The
+1913-14 f. 80 Клодтъ credit is not yet zoomed. Alignment: 25,900 links, 0 shifted. The rebuild also carried about 28
+role-mention changes from the role-titles session's committed fixes (a7acdea). Test copy:
+`outputs/rebuild_designers_2026-12-22`. Backups: `outputs/full_run/imperial_theaters.before_designers_2026-12-22.duckdb` and
+`outputs/backups/before_designers_2026-12-22/`. `research_dataset.sqlite`: not rebuilt; republishing is Andy's.

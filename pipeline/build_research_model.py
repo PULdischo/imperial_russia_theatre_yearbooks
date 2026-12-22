@@ -1297,6 +1297,7 @@ def load_supplied_performances(con: duckdb.DuckDBPyConnection) -> int:
 #: keeps its own title, performances and list entries (as «Оживленный садъ» does under «Корсаръ»). The build fails
 #: unless each side matches exactly one work.
 REVIEW_PARENT_EXCERPTS_CSV = Path(__file__).parent / "research_corrections" / "review_parent_excerpts.csv"
+REVIEW_PERSON_WIKIDATA_CSV = Path(__file__).parent.parent / "docs" / "eval" / "review_person_wikidata.csv"
 
 
 def apply_review_parent_excerpts(con: duckdb.DuckDBPyConnection) -> int:
@@ -2551,14 +2552,51 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
         # Thin records by necessity: the reviews print a surname and sometimes
         # an ordinal, never a first name or patronymic. display_name is the
         # printed form, so a reader can see exactly what the source said.
+        # Wikidata for review-only people (2026-12-22, designers: Бакстъ,
+        # Анисфельдъ, Клодтъ): RG's accept decisions, keyed on the printed form
+        # in docs/eval/review_person_approved.csv. Every row must match a person.
+        rwd = {}
+        if REVIEW_PERSON_WIKIDATA_CSV.exists():
+            with open(REVIEW_PERSON_WIKIDATA_CSV, encoding="utf-8", newline="") as f:
+                for r in csv.DictReader(f):
+                    rwd[r["printed_in_review"]] = (r["wikidata_qid"], r["wikidata_label"],
+                                                   r["wikidata_description"])
+        forms = {f for (f,) in con.execute("SELECT printed_form FROM entities.review_person").fetchall()}
+        stray = sorted(set(rwd) - forms)
+        if stray:
+            raise SystemExit(f"{REVIEW_PERSON_WIKIDATA_CSV}: no review person printed as {stray}")
+        con.execute("CREATE OR REPLACE TEMP TABLE review_person_wd (printed_form VARCHAR, qid VARCHAR, label VARCHAR, descr VARCHAR)")
+        if rwd:
+            con.executemany("INSERT INTO review_person_wd VALUES (?,?,?,?)",
+                            [(k, *v) for k, v in rwd.items()])
         con.execute("""
             INSERT INTO research.person
             SELECT rp.person_id, rp.printed_form, rp.canonical_family_name,
                    NULL, NULL, rp.ordinal_suffix,
                    rp.first_attested_season, rp.last_attested_season,
-                   NULL, NULL, NULL, 'review', NULL
+                   wd.qid, wd.label, wd.descr, 'review',
+                   CASE WHEN wd.qid IS NOT NULL THEN 'rg_review' END
             FROM entities.review_person rp
+            LEFT JOIN review_person_wd wd ON wd.printed_form = rp.printed_form
         """)
+        # A review-only person with review credits (designers, craftspeople) is
+        # attested in the seasons of those credits, not every season whose text
+        # names them: a later review retelling an earlier staging is flagged
+        # historical and does not count (RG 2026-12-22, "Link and flag them").
+        # review_credit is built after this script, so this reads the one already
+        # in the DB; on a first build (none yet) the text-based seasons stand.
+        if con.execute("""SELECT count(*) FROM information_schema.columns WHERE table_schema = 'research'
+                          AND table_name = 'review_credit' AND column_name = 'context_flag'""").fetchone()[0]:
+            con.execute("""
+                UPDATE research.person p
+                SET first_attested_season = c.first_s, last_attested_season = c.last_s
+                FROM (SELECT person_id, min(season) AS first_s, max(season) AS last_s
+                      FROM research.review_credit
+                      WHERE coalesce(person_id, '') <> ''
+                        AND coalesce(context_flag, '') NOT LIKE 'historical%'
+                      GROUP BY person_id) c
+                WHERE p.person_source = 'review' AND CAST(p.person_id AS VARCHAR) = c.person_id
+            """)
 
     for pid, (disp, first, _why) in RESEARCH_PERSON_DISPLAY_OVERRIDES.items():
         n = con.execute("SELECT count(*) FROM research.person WHERE person_id = ?", [pid]).fetchone()[0]
