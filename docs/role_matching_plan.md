@@ -163,6 +163,8 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   recorded `held` as a consequence of RG's hold on the numbered pairs); A_same 456 + same_number 2 (plain spelling
   variants of one name); B_different 39 (different words or the other sex: «Нева»/«негръ», «Берта»/«Мирта»,
   «людоѣдъ»/«людоѣдка»); C_ask 55 (one by one). Trial on e5f9632a: only the 86 changed (270 same, 123 held).
+- Near spelling A + same_number (458): RG 2026-12-22 "Yes, same part". Trial on production 25b38c68: only these 458
+  changed (728 same, 123 held, 615 pending).
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

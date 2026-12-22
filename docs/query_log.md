@@ -32091,3 +32091,11 @@ select rc.season, rc.city, rc.name_surface, rc.role_category from research.revie
 ```
 
 Result: trial changes only mention 16668, credit «Иванова» (1902-03 SP p003__b005, «Ручей», scenery) and assertion 2638, all to Ивановъ, Константинъ Матвѣевичъ; other differences are candidate-list order. Promoted: production e5f9632a → 25b38c68, 2,522 credits, alignment 0 shifts, no .wal. Ready check: 3 — Афанасьева 1905-06 MSK wigs, Пироне 1905-06 and 1906-07 MSK footwear.
+
+## 2026-12-22 — Role matching stage 3: trial after the near-spelling A ruling, on a copy of production 25b38c68
+
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_H.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_H.csv
+```
+
+Result: 851 rulings (728 same, 123 held); only the 458 new statuses changed; no chain contradiction; 615 pairs pending (B_different 39, C_ask 55, with_or_without_descriptor 521).
