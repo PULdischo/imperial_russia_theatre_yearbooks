@@ -394,10 +394,15 @@ Not checked on the scans yet: compare posts, rank and dates before asking. Not a
 clerk of the same name who died 20 Feb 1893 (1892-93 obituary). Found while ruling the 1912-13 «†» line (RG 2026-12-21: the
 «† 14 іюля 1913 г.» under Тарасовъ is Черемухинъ's death).
 
-## Added 2026-12-22: Смирягина, Надежда Николаевна -- 1892-93 split off (Moscow ballet), for RG, NOT applied
+## Added 2026-12-22: Смирягина, Надежда Николаевна -- 1892-93 split off (Moscow ballet) -- MERGED 2026-12-22 (RG)
 
 abdc409c holds only balletartists_1892-93_MSK_p003__e019 (no. 95, «съ 15 іюля 1880 г.»); 9ac5e11b holds 1890-91..1899-00
 without 1892-93 (nos. 92-108, «съ 13 іюля 1880 г.»). The 1892-93 surname was our misread «Смирнягина», fixed to the printed
 «Смирягина» on 2026-12-22. The automatic candidate pairing them had been rejected for conflicting dates (15 vs 13 July);
 with the names now identical that candidate row no longer appears. The gap in 9ac5e11b is exactly 1892-93. Not checked
 on the scan for the 15/13 July reading yet: do that before asking.
+**Outcome (RG 2026-12-22, "Merge and fix date"):** the scan prints «съ 13 іюля 1880 г.» in 1892-93 too (old-style 3, faint top;
+checked by Claude, crops outputs/surname_check_2026-12-22/q_smiryagina_*.png), so «15» was our misread, in both
+tenure_note_text and service_periods. With name and date corrected in raw, build_entities merged abdc409c into 9ac5e11b
+by itself (merge log: same_name / confirmed_duplicate / shared_start_date), so the merge survives rebuilds. 9ac5e11b now
+1890-91..1899-00, 10 appearances, tenure start 13 July 1880 consistent. Promoted (md5 78bd0211...).

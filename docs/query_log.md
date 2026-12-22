@@ -31252,3 +31252,14 @@ tokens for 2 pages. Output: outputs/role_scan_read_2026-12-21/pilot/ (blind_read
   (raw/analysis person_entry, research.person_appearance), 3 rows each; no person or link changes; alignment 0 shift blocks.
   Promoted: production md5 0a442dc52bf7811c0f5e29be8fba0ea6 = trial; no .wal; backups outputs/backups/misprints_2026-12-22.
   Local sqlite rebuilt; not republished (Andy).
+
+## 2026-12-22 — Смирягина, Надежда Николаевна: 1892-93 date fixed, records merged (RG)
+
+- research.person_tenure / entities.person_link for 9ac5e11b and abdc409c: 9ac5e11b = 1890-91..1899-00 minus 1892-93,
+  «съ 13 іюля 1880 г.»; abdc409c = 1892-93 only, raw «съ 15 іюля 1880 г.». Scan (checked by Claude): 1892-93 prints 13.
+- RG: "Merge and fix date". Raw balletartists_1892-93_MSK_p003 entry 18: tenure_note_text and service_periods[0].start_date_text
+  15 → 13. Rebuilt trial (outputs/smiryagina_2026-12-22): build_entities merged the two by itself (same_name /
+  confirmed_duplicate / shared_start_date); the manual merge script was therefore not needed. Trial vs production: 11 of 74
+  tables, all rows for this one entry/person; research.person 2834 → 2833, person_tenure 3306 → 3305; alignment 0 shift blocks.
+  Promoted (now also copies parsed person_entry_service.csv): production md5 78bd021183d3d7211fba715f5269772f = trial;
+  no .wal; backups outputs/backups/smiryagina_2026-12-22. Local sqlite rebuilt; not republished (Andy).
