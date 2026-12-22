@@ -32344,3 +32344,7 @@ RG's rulings). The explorer therefore shows each of the three twice; RG: leave b
 ## 2026-12-22 — Role matching stage 3: «Францъ» ≠ «Фрицъ», «Селикъ» ≠ «Фликъ» (RG)
 - Query: as the previous entry (analysis.person_entry_credit × person_entry × source_pages, Ненюфаръ and Флика и Флока roles by season, dancer); zoom-check items 010, 013.
 - Result: Гердтъ «Францъ» 6 and Степанова 2-я «Фрицъ» 6, SP 1890-91; Манохинъ «Фликъ» 1890-94 beside Татариновъ / Шашкинъ «Селикъ». Ruled different.
+
+## 2026-12-22 — Role matching stage 3: «слуга вѣрная» ≠ «слуга вѣрный» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Аленьк%', role_name in («слуга вѣрная», «слуга вѣрный»), by season and dancer; zoom-check items 375, 398.
+- Result: Moscow 1910-11 «вѣрный» Чумаковъ 7, Хасперъ 7, Ивановъ 2-й 6, Гулинъ 1; «вѣрная» Другашева 7; 1911-12 all 1. Ruled different.
