@@ -1268,3 +1268,7 @@ typo missing the dash"). A dash-width blank with nothing inked; raw stores the b
 - «Катарина (Катарина 1)» (Горшенкова 1-я, 1890-91 SP 001).
 - «Щелкунчикъ (родственница президента 1)» (Бурмистрова, 1904-05 SP 000).
 - Not this case: «Пахита (Пахита / 3)» (Павлова 2-я, 1904-05 SP 003), where the count starts a new line and there is no gap to read.
+
+**Masculine ending for a woman's part:** «Эсмеральда (цыганъ—2)» (Новиковъ, Илья, 1907-08 SP 008) for the part printed
+«цыганка» for him in 1906-07, 1908-09 and 1909-10, beside Эрлеръ 1-я «цыганка—2» that season. RG 2026-12-22: a print slip;
+role matching counts it as «цыганка» (role_aliases.csv), raw keeps «цыганъ».

@@ -176,6 +176,9 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   (Больмъ 1910-11, Синяя борода) and «воинъ» (Бекъ 1906-07 Moscow, Спящая красавица; 2 pairs, with «волкъ»/«Волкъ») are
   all printed so on the scan (two readers + Claude's zoom); slip or real one-time casting is open. Trial on e943de42: only
   these 5 changed.
+- C, Эсмеральда «цыганъ» / «цыганка»: same part (RG 2026-12-22 "the one-off is a print slip"). The one «цыганъ» is Новиковъ
+  1907-08 SP, the man who is printed «цыганка» in 1906-07, 1908-09 and 1909-10, at the same count as his partner each
+  season (Эрлеръ 1-я «цыганка—2» in 1907-08). Added to genuine_print_typos.md.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

@@ -32211,3 +32211,8 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
   historical?). 1913-14 review credits have no events (Repertoire ends 1912-13).
 - Re-export after RG unlinked the 1906-07 «Аѳанасьева» wig credit (production fe5706b1): Craftspeople 8 unlinked;
   «Афанасьева» (1905-06) and «Аѳанасьева» (1906-07) are separate entries (printed letters differ).
+
+## 2026-12-22 — Role matching stage 3: Эсмеральда «цыганъ» = «цыганка» (RG)
+- Question: is Новиковъ's one 1907-08 «цыганъ» in Эсмеральда the same part as «цыганка»?
+- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Эсмеральд%', role_name like 'цыган%', SP 1905-06..1910-11, dancers + counts by season; scan crops of Новиковъ's four entries (balletartists_1906-07_SP_p008, 1907-08_SP_p008, 1908-09_SP_p006, 1909-10_SP_p008); trial build_roles.py on a copy of production e943de42.
+- Result: two dancers each SP season at equal counts; Новиковъ «цыганка» 1906-07 (2), 1908-09 (1), 1909-10 (1), «цыганъ» 1907-08 (2) beside Эрлеръ 1-я «цыганка» (2); all printed as stored. Trial: rulings 899 (729 same, 39 different, 131 held); only this pair's status changed.
