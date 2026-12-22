@@ -109,6 +109,16 @@ Within each work: group role printings whose folded key (orthography + punctuati
 the same text and need no ruling. Then list near-spellings (the 995 pairs) as proposed merges, each with counts, seasons and
 cities, sorted largest first. Output a worksheet in `docs/eval/role_matching/`.
 
+**Done 2026-12-22 on a copy of production (nothing promoted):** `pipeline/build_roles.py` reads the list credits from
+analysis/raw (not research), so it can run before `build_research_model.py`. 12,374 role credits, every one with a
+single work; 2,307 printed forms in 99 works fold to 2,212 roles (the fold joins 95 forms; nothing beyond ѣ/е, і/и,
+final ъ, hyphens, stops and spacing). 1,521 proposed pairs in 70 ballets: near spelling 688 (the re-measured "995"),
+with/without a descriptor 525, case or punctuation only 253, numbered or not 39, word order 12 + 4. Worksheet
+`docs/eval/role_matching/role_proposals_2026-12-22.csv`, largest first, with a `pattern` column (453 pairs are a single
+printing beside a form printed 5+ times; 221 have both forms printed for 3+ dancers). Many single printings look like
+transcription slips of ours («Сванпльды», «нзъ»): stage 3 checks these on the scan first, since a slip is fixed in raw,
+not ruled as a role variant. Run log and copy: `outputs/roles_stage2_2026-12-22/`.
+
 ### 3. RG rules the proposed groups
 One at a time where the evidence is mixed; in batches where it is plain (a single-letter variant of a name used every
 season). Typical calls: spelling variant vs different part («Аврора, королевна» / «Аврора, королева»); a role printed with

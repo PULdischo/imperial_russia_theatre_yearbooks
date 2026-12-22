@@ -31545,3 +31545,31 @@ wrong_sorts=[r for r in rows if r['final_verdict'].startswith('WRONG_SORT') or r
 Result: 63 rows kept as printed = 55 WRONG_SORT (4 of them also spacing) + 1 UNCLEAR ruled kept (item 40, «жемчужнна»)
 = 56 listed as wrong sorts; plus 2 dropped letters (items 18, 29), 1 blank (item 25, «Эсмераль а») and 3 spacing/stop-only
 (items 04, 05, 37), listed under their own headings. The 8 worn/un-inked titles fixed in raw (a7acdea) are named but not listed.
+
+## 2026-12-22 — Role matching stage 2: automatic fold and proposed pairs (build_roles.py on a copy)
+
+```sql
+-- pipeline/build_roles.py --db outputs/roles_stage2_2026-12-22/copy.duckdb (copy of production, md5 2fc4f1a3…, unchanged)
+SELECT c.credit_id, pl.person_id, sp.season, coalesce(sp.city, <person_appearance city rule>), c.label, c.role_name
+  FROM analysis.person_entry_credit c JOIN analysis.person_entry r USING (entry_id)
+  JOIN raw.source_pages sp ON sp.page_id = r.page_id JOIN entities.person_link pl ON pl.entry_id = c.entry_id
+ WHERE c.credit_type = 'named_work' AND nullif(trim(c.role_name), '') IS NOT NULL;
+SELECT p.performance_title, wl.work_id FROM raw.event_entry_performance p
+  JOIN entities.work_link wl ON wl.raw_performance_id = p.performance_id;                 -- title -> work index
+SELECT DISTINCT wl.work_id, e.season, e.city FROM raw.event_entry e JOIN raw.event_entry_performance p USING (event_id)
+  JOIN entities.work_link wl ON wl.raw_performance_id = p.performance_id;                 -- works given per season/city
+SELECT work_id, art_form FROM research.work;                    -- only for list_title_works.csv rows naming an art form
+-- check: SELECT count(*) FROM research.person_performance_tally WHERE tally_kind = 'role' [AND role_name not blank]
+```
+
+Result: 12,374 role credits with a role name (research tally: 12,377 role rows, 3 without a name). Every one has
+exactly one work: by title 11,239; title + the work the Repertoire gives that season/city 992; list_title_works.csv
+129 + 14 (work_id); all 69 ruled titles used. 2,307 printed forms (work + role text) in 99 works; the automatic fold
+(ѣ/е, і/и, final ъ, hyphens, stops, spacing only) joins 95 forms, leaving 2,212 roles (78 with more than one printing;
+21 where two printings tie for the display name). Proposed pairs, all in ballets, 70 works: 1,521 — near spelling 688
+(edit distance 1-2 after also ignoring case, ѳ/ё, final ь and punctuation; keys of 4+ letters), with/without a
+descriptor 525, same but for case or punctuation 253, numbered or not («1-я подруга Сванильды») 39, word order 12,
+word order and spelling 4. Re-measure of the plan's "995 pairs" (letter-or-two variants within a work, before stage 1):
+688 now, plus 253 that differ only in case or punctuation. Pattern: 453 pairs set a single printing beside a form
+printed 5+ times; 221 have both forms printed for 3+ dancers. Re-run on the same copy gives the same counts.
+Worksheet: docs/eval/role_matching/role_proposals_2026-12-22.csv.
