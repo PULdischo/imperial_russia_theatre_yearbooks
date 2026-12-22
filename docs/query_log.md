@@ -32224,3 +32224,7 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 ## 2026-12-22 — Role matching stage 3: Жизель «Марта» = «Мирта», not «Берта» (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name in ('Берта','Марта','Мирта'), 1904-05..1908-09 by season and city; Рыхлякова 1-я's Жизель credits; zoom-check item 258.
 - Result: SP 1906-07 «Берта» Яковлева 1-я 2, «Мирта» Егорова 1, «Марта» Рыхлякова 1-я 1 (printed «Мар-/та», clean а); she is «Мирта» 1904-05. Trial on e943de42: rulings 902 (731 same, 40 different, 131 held); only these 2 statuses changed.
+
+## 2026-12-22 — Role matching stage 3: Жизель «крестьяночка» ≠ «крестьянка» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name ilike '%крестьян%', by season, city, role; zoom-check items 273, 275.
+- Result: «крестьяночка» only 1907-08 Moscow, Бониславскій 3 + Гулинъ 2-й 3 (both «крестьянинъ» 1906-07 and 1908-09); «крестьянка» Другашева, Михайлова, Некрасова 2-я, Рагузина 1907-08 and 1908-09.

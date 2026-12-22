@@ -184,6 +184,9 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
 - C, Жизель «Марта» (Рыхлякова 1-я 1906-07 SP, the only one): same as «Мирта», so different from «Берта» (RG 2026-12-22
   "Yes, same as Мирта"). Print slip: she is «Мирта» in 1904-05, and the 1906-07 «Мирта» count needs her 1 to match
   «Берта»'s 2. Added to genuine_print_typos.md.
+- C, Жизель «крестьянка» / «крестьяночка»: different parts (RG 2026-12-22). «крестьяночка» is two men in 1907-08 Moscow
+  (Бониславскій, Гулинъ 2-й), «крестьянинъ» the seasons either side; a travesty part or their usual part is open, and
+  «крестьяночка» / «крестьянинъ» is not a proposed pair (too far apart to propose).
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
