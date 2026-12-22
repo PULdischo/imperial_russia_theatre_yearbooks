@@ -31698,3 +31698,15 @@ Result: control = production (0 of 74 tables differ). Trial vs control: 6 tables
 Нурединъ→Нуреддинъ, Принцъ→принцъ Фортюне, Аспнччія→Аспиччія on the Moscow credit, 4 counts unglued with times 1/1/1/3,
 2 line-end hyphens removed); credit_summary_text changes on 7 entries; role_tally_exceeds_ballets unchanged; quality
 flags unchanged; person_link alignment 0 shifts. Not promoted.
+
+## 2026-12-22 — Role spelling fixes promoted (RG "Promote it")
+
+```sql
+-- outputs/role_spelling_fix_2026-12-22/promote.sh: production md5 checked = ea02197f… (unchanged since the trial), no .wal,
+-- raw drift = the 11 fixed pages only; backups in outputs/backups/role_spelling_fix_2026-12-22 (duckdb, sqlite, 11 raw pages, parsed)
+SELECT role_name FROM person_performance_tally
+ WHERE tally_id IN ('balletartists_1903-04_SP_p007__e003__cr6', 'balletartists_1894-95_MSK_p006__e001__cr6');  -- local sqlite
+```
+
+Result: production md5 5d5ce80f243a50ebce38c26d6c323441 = trial; no .wal; raw == trial; parsed person_entry /
+person_entry_credit copied. Local research_dataset.sqlite rebuilt: «Нефезъ», «приближенный Озиса». Not republished (Andy).
