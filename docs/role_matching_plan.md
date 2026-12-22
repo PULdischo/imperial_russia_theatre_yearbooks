@@ -139,6 +139,10 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
 - B (31 pairs, punctuation or spacing only): RG 2026-12-22 "Yes, same part". Singletons «подруга (Сванильды» (Лукашевичъ
   1906-07 SP, stray bracket in print) and «принцъ-хохликъ» (Кремневъ 1907-08 SP) checked by Claude on the scan: printed
   as stored. Trial rebuild on production c9e11973: only these 31 statuses changed (219 accepted, 1,247 pending).
+- C (33 pairs: ё/е 24, ъ/ь 6 + «О-Генъ-Ми»/«О-Ген-ми» 1, ѳ/ф 2): RG 2026-12-22 "Yes, same part". Every single printing
+  checked by Claude on the scan, all printed as stored («слуга негрь», «кава-лерь», «Алгвазиль», «чубдарь» 1892-93 and
+  «чубдаръ» 1895-96, «Куш-каръ» heavily inked, «Флёръ» ×2, «Кристёль», «Полиѳемъ», «Карфагена»; crops in
+  outputs/roles_stage3_2026-12-22/scanC). Trial on c9e11973: only these 33 changed; all 252 case/punctuation pairs ruled.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

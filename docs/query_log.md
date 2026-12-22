@@ -31948,3 +31948,14 @@ select status, count(*) from entities.role_candidate group by 1;   -- on the cop
 ```
 
 Result: same 1,466 proposals and candidate ids as the 0c0035d4 refresh; only the 31 ruled pairs changed. role_aliases.csv 219 rulings (all "same"); role_candidate 219 accepted, 1,247 pending.
+
+## 2026-12-22 — Role matching stage 3: trial rebuild after ruling C, on a copy of production c9e11973
+
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_C.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_C.csv
+select kind, status, count(*) from entities.role_candidate group by all;   -- on the copy
+select c.credit_id, r.page_id, r.family_name, c.label, sp.season, sp.city from analysis.person_entry_credit c join analysis.person_entry r using(entry_id)
+ join raw.source_pages sp on sp.page_id = r.page_id where c.role_name = ?;   -- production, for each single printing scan-checked in groups B and C
+```
+
+Result: 252 rulings (all same); same_but_case_or_punctuation 252 accepted; every other kind pending (near_spelling 638, with_or_without_descriptor 521, numbered_or_not 39, word_order 12, word_order_and_spelling 4). Only the 33 group C statuses changed against the B trial.
