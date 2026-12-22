@@ -31242,3 +31242,13 @@ tokens for 2 pages. Output: outputs/role_scan_read_2026-12-21/pilot/ (blind_read
   309ce977 display «Лукьяновъ 2-й» → «Лукьяновъ» (tie-break, noted under the display-name audit). Production md5
   c09b603ac19ff2da3dc9522a94286bf9 = trial; no .wal; backups in outputs/backups/faliony_surnames_2026-12-22 (36 raw pages).
   Local research_dataset.sqlite rebuilt; not republished (Andy).
+
+## 2026-12-22 — Three surnames matching the print: RG rulings applied and promoted
+
+- Evidence per entry: research.person_appearance ⨝ entities.person_link for the person of each entry. «Лсбовъ» 1892-93 is
+  «Лобовъ» in 1890-91, 1891-92, 1893-94; «Трекова 2-я» 1902-03 is «Грекова 2-я» in 12 other seasons 1901-02..1912-13;
+  «Эдуарлова» 1905-06 SP is «Эдуардова» in 12 other appearances 1901-02..1912-13. Crops q_*_zoom.png in outputs/surname_check_2026-12-22.
+- RG: «Лобовъ» (worn о), «Грекова 2-я», «Эдуардова». Trial (outputs/misprints_2026-12-22): 3 of 74 tables differ
+  (raw/analysis person_entry, research.person_appearance), 3 rows each; no person or link changes; alignment 0 shift blocks.
+  Promoted: production md5 0a442dc52bf7811c0f5e29be8fba0ea6 = trial; no .wal; backups outputs/backups/misprints_2026-12-22.
+  Local sqlite rebuilt; not republished (Andy).

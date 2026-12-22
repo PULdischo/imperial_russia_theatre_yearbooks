@@ -47,3 +47,12 @@ print and are now stored as printed: «Галатъ» ×9, «Смирягинъ�
 «Гиллертъ», «Джури», «Ларіонова», «Добролюбова», «Лукьяновъ», «Іосафовъ». All were already linked to the right person.
 Three match the print and stay as printed (misprint candidates, to put to RG): «Лсбовъ» 1892-93 MSK no. 38,
 «Трекова 2-я» 1902-03 MSK no. 26 (no. 25 is «Грекова 1-я»), «Эдуарлова» 1905-06 SP no. 112.
+
+## 2026-12-22: the three surnames that matched the print, ruled by RG one at a time
+
+Crops: outputs/surname_check_2026-12-22/q_lsbov_zoom.png, q_trekova_zoom.png, q_eduarlova_zoom.png. All three were already
+linked to the right person; the rulings change the raw text only.
+- 1892-93 MSK no. 38 «Лсбовъ» → «Лобовъ» (RG: worn о). Claude had read a с sort (open right side, top hook).
+- 1902-03 MSK no. 26 «Трекова 2-я» → «Грекова 2-я» (RG: store «Грекова»). Claude had read a Т (bar both sides).
+- 1905-06 SP no. 112 «Эдуарлова» → «Эдуардова» (RG: store «Эдуардова»). Claude had leaned to an л sort (no feet).
+Where RG reads the intended letter on a doubtful sort, raw stores it; none of the three goes on the genuine-typo list.
