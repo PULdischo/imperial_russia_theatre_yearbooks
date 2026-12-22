@@ -1020,7 +1020,11 @@ def main() -> None:
                         "work_source": "curated" if ov["work_id"] else tmpl["work_source"],
                         "part_surface": "", "role_text": "",
                         "printed_phrase": body[max(0, at - 90):at + len(ov["name_surface"])].strip(),
-                        "context_flag": ov["context_flag"], "curator_note": ov["curator_note"]})
+                        "context_flag": ov["context_flag"], "curator_note": ov["curator_note"],
+                        # internal marker: a `set` row keyed on the same spot leaves an added row
+                        # alone (a second work for one list, e.g. 1899-00 SP f. 101 «Для новыхъ
+                        # балетовъ»); never written out
+                        "_added": True})
             stats["credits added by curation"] += 1
     if OVERRIDES.exists():
         starts = collections.defaultdict(list)
@@ -1041,7 +1045,7 @@ def main() -> None:
                 continue
             at = starts[k][occ]
             hits = [i for i, r in enumerate(out) if (r["block_id"], r["name_surface"]) == k
-                    and int(r["char_start"]) == at]
+                    and int(r["char_start"]) == at and not r.get("_added")]
             if ov["action"] == "drop":
                 drop.update(hits)
                 continue

@@ -110,14 +110,16 @@ own entry.**
   `outputs/review_ballet_1909-10_1911-12/NOTES.md`); trial build held (RG "Not now", 2026-12-15), then promotion. Ledger
   rows 1911-12-06 and 1911-12-13 got evidence from them 2026-12-21 (ea7d154); rulings pending. Lead: 1909-10 p. 160
   receipts 195.294 р. vs «113 т.».
-- **Designers and craftspeople (#169), promoted 2026-12-22; follow-ups promoted the same day («А. Н. Клодта»: kept on Н. А., RG; 1913-14 Петровъ and Яковлевъ created as review-only people, RG); open, one at a time:**
-  audit of the 171
-  credits in 93 lists whose ballet came from the page (`work_source` page / page-earlier / previous-page), which the scan check
-  showed is the reader's weakest guess. Held: Пироне (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь»
-  (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw «3-го»), 1904-05 MSK p010; «Оивахъ» for «Ѳивахъ», 1891-92 MSK
-  p003/p006. Lead, not chased: three cast-list mentions of a dancer or pupil «Пономаревъ» (1903-04 SP p017 c. 516, 1904-05
-  SP p016 c. 1086, 1905-06 SP p010 c. 810) are linked to Пономаревъ, Евгеній Петровичъ, the office artist. Remaining
-  design-context misses (24) are mostly plate-illustrator lines «Рисунокъ художника», correctly not credits.
+- **Designers and craftspeople (#169), promoted 2026-12-22, with follow-ups and a design/craft audit the same day; open, one at a time:**
+  the 1902-03 SP f. 145 «г. Иванова» decor credit («Ручей»): К. М. Ивановъ is the only Ивановъ in that season's SP decor
+  department (unresolved, not yet put to RG). Missed printings (no credit row): the 1905-06 MSK f. 216 Клодтъ prologue item
+  (p007__b004 char 23), «парики — г. Афанасьева» 1905-06 MSK p008, a second Клодтъ on 1901-02 MSK f. 308. Seven stored
+  «новыя костюмы» are not yet scan-checked (five checked ones read «новые»). Not yet audited: non-design credits with a
+  page-guessed or missing ballet (about 115 page-guessed and 61 with no ballet, all roles minus design). Held: Пироне
+  (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь» (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw
+  «3-го»), 1904-05 MSK p010; «Оивахъ» for «Ѳивахъ», 1891-92 MSK p003/p006. Lead, not chased: three cast-list mentions of a
+  dancer or pupil «Пономаревъ» (1903-04 SP p017 c. 516, 1904-05 SP p016 c. 1086, 1905-06 SP p010 c. 810) are linked to
+  Пономаревъ, Евгеній Петровичъ, the office artist.
 
 ### 2. Needs new scans or the physical volume
 
@@ -25919,6 +25921,28 @@ Collision: my first copy overwrote the role session's newer production (5d5ce80f
 from backup and the change rebuilt on it; the only other change is the role session's own (two 1902-03 «Принцъ Фортюне»
 role mentions resolved, confirmed by that session). Production a49e33e2, alignment 0 shifts; backup
 `outputs/full_run_pre_promote_backup_2026-12-22_petrov_yakovlev_2`. sqlite not rebuilt (Andy).
+
+**Design/craft audit, PROMOTED 2026-12-22 (RG: "Yes, all three", "Yes, promote").** Every design or craft credit with a
+page-guessed ballet (57), no ballet (12) or an unresolved person (6) — 74 credits in 39 lists — was read on zoomed scans
+(three Claude helpers; every change re-checked by Claude). Worksheet and readings: `docs/eval/designer_ballet_audit_2026-12-22/`.
+- *Ballet corrected:* 1895-96 SP f. 254 Перминовъ, Пономаревъ «Привалъ кавалеріи» → «Ацисъ и Галатея» (the list closes the
+  «Ацисъ» passage); 1900-01 SP f. 188 Кальеръ, Можаръ «Камарго» → «Маркитантка», 1855 (historical).
+- *Ballet supplied:* 1893-94 SP f. 254 «Лебединое озеро» act 2 (Бочаровъ, Пономаревъ, Каменскій; 17 Feb 1894 concert);
+  1897-98 SP f. 275 «Капризы бабочки»; 1899-00 SP f. 101 «Для новыхъ балетовъ» = «Испытаніе Дамиса» and «Жемчужина» (Ламбинъ
+  and Пономаревъ credited for both: two `add` rows; `build_review_credits.py` now keeps a `set` row from folding an added
+  row back into the original); 1904-05 MSK f. 194 «Лебединое озеро»; 1907-08 MSK «Донъ-Кихотъ», «Золотая рыбка»; 1910-11 SP
+  f. 138 «Карнавалъ»; 1903-04 SP f. 113 «Наяда и рыбакъ», 1851 (historical; Вагнеръ link removed).
+- *Pre-1890, flagged historical and unlinked (RG's rule):* 1893-94 MSK Какуринъ (1866 «Конекъ-горбунокъ»); 1895-96 SP
+  Роллеръ, Вагнеръ, Шарлемань, Гавриловъ (quoted 1864 review; the link to Гавриловъ, А. М. removed); **1905-06 MSK f. 228
+  «Робертъ и Бертрамъ»: Бредовъ, Браунъ, Форнари, Исаковъ, Шангинъ, «Ф. Вальца», Машье.** This corrects the scene-list trial
+  above, which read the list as the season's own. The page gives the first Moscow staging by Кшесинскій (who played Робертъ),
+  its decors and cast, and only then «Нынѣ, балетъ возобновленъ … Горскимъ»; the 1892-93 review calls that season's
+  production a revival by Мендесъ, with Гельцеръ as Робертъ, so Кшесинскій's staging is earlier. Шангинъ is now attested 1891-92
+  only. The print has «Ф. Вальца», not К. Ѳ.
+- *Dropped:* 1893-94 SP f. 235 «Жукова», a dancer in «Jeu dansant des marmitons», not a credit.
+- *Text:* «Новые костюмы» ×5 (stored «Новыя»), «до» (stored Latin «do»), `review_text_corrections.csv`.
+- Credits 2,518 → 2,519; historical-flagged credits 37. 4 mention unlinks (`review_mention_links.csv`). Alignment 0 shifts.
+  Production 91dd5cb7; backup `outputs/full_run_pre_promote_backup_2026-12-22_design_audit`. sqlite not rebuilt (Andy).
 
 **Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
 1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10

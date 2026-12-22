@@ -31786,3 +31786,62 @@ where block_id='review_1913-14_SP_ballet_p003__b005' and name_surface in ('Пе�
 ```
 
 Result: production a49e33e2 (from 5d5ce80f; md5 checked as a hard stop right before the copy). research.person 2,848; Петровымъ -> «Петровъ, декораторъ», Яковлевымъ -> «Яковлевъ, декораторъ». Alignment 25,900 / 0 shifts; no .wal.
+
+## 2026-12-22 — Is Клодтъ in the ballet productions lists (the production-team spiski)?
+
+```sql
+-- every VARCHAR column of raw.production_entry, raw.production_entry_performance, research.production,
+-- research.production_credit, research.production_date, research.production_work: ILIKE '%Клодт%'
+SELECT role_category, count(*) FROM research.production_credit GROUP BY 1 ORDER BY 2 DESC;
+-- and raw.production_entry (all VARCHAR columns) ILIKE '%Коровин%' / '%Бакст%' / '%Овчинник%' / '%Ламбин%' / '%Андреев%'
+```
+
+Result: 0 rows for Клодтъ in every productions-list table. The lists credit no designers at all: production_credit roles are music 764, author 690, source 139, libretto 125, staging 58 and instrumentation 22, and the 694 entries contain none of Коровинъ, Бакстъ, Овчинниковъ, Ламбинъ or Андреевъ. The reviews are the only Yearbook source for designers.
+
+## 2026-12-22 — Design and craft credits with no ballet, no person, or a page-guessed ballet (production)
+
+```sql
+-- D = ('scenery','costume_design','costume_making','machinery','props','costumes','footwear','wigs','headwear')
+select count(*) from research.review_credit where role_category in D;
+select season, city, printed_folio, name_surface, role_category from research.review_credit where role_category in D and work_id is null order by 1;
+select link_method, count(*) from research.review_credit where role_category in D and person_id is null group by 1;
+select count(*), count(distinct block_id) from research.review_credit where role_category in D and work_source in ('page','page-earlier','previous-page');
+-- all roles: work_id null 73 credits / 33 blocks; person null: printed-only 93, unresolved 13, curated 8, anonymous 4
+```
+
+Result (production a49e33e2): 371 design and craft credits. No ballet linked: 12 (1893-94 SP f. 254 Бочаровъ, Пономаревъ, Каменскій; 1897-98 SP f. 275 Перминовъ; 1899-00 SP f. 101 Ламбинъ, Пономаревъ; 1903-04 SP f. 113 Вагнеръ; 1904-05 MSK f. 194 Вальцъ; 1907-08 MSK f. 154-155 Коровинъ ×2, Вальцъ; 1910-11 SP f. 138 Бакстъ). No person: 24 (printed-only 11, unresolved 6, curated 7). Ballet guessed from the page: 57 credits in 27 lists (of the 171 / 93 for all roles).
+
+## 2026-12-22 — Design/craft audit worksheet: the three gaps, credit by credit (production)
+
+```sql
+select r.credit_id, r.season, r.city, r.printed_folio, r.page_id, r.block_id, r.char_start, r.name_surface, r.initials, r.role_category,
+  p.display_name, r.link_method, r.person_candidate_ids, w.canonical_title, r.work_source, r.work_surface, r.part_surface, r.printed_phrase, r.context_flag
+from research.review_credit r left join research.person p using(person_id) left join research.work w on w.work_id=r.work_id
+where r.role_category in ('scenery','costume_design','costume_making','machinery','props','costumes','footwear','wigs','headwear')
+  and (r.work_id is null or r.work_source in ('page','page-earlier','previous-page') or (r.person_id is null and r.link_method='unresolved'))
+order by r.page_id, r.block_id, r.char_start
+```
+
+Result: 74 credits in 39 blocks on 36 pages: 56 guessed ballet, 12 no ballet, 5 unresolved person, 1 both. Written to docs/eval/designer_ballet_audit_2026-12-22/worksheet.csv; zoomed scan reads in progress.
+
+## 2026-12-22 — Design/craft audit: «Робертъ и Бертрамъ» in the Repertoire, and the trial diff
+
+```sql
+select e.season, t.city, count(*), min(e.date_undate), max(e.date_undate)
+from research.performance p join research.event e using(event_id) join research.theater t on t.theater_id=e.theater_id
+join research.work w on w.work_id=p.work_id where w.canonical_title ilike 'Робертъ и Бертр%' group by 1,2 order by 1;
+-- Карнавалъ records: performances, credits, mentions per work_id
+-- corpus count of «новыя костюмы» vs «новые костюмы» in outputs/reviews/merged_full/review_block.csv (python regex)
+-- trial outputs/trial_design_audit_2026-12-22 vs production: research.review_credit rows new or changed in work_id, person_id or context_flag
+```
+
+Result: «Робертъ и Бертрамъ» Moscow 1892-93 (4, from 1893-03-31), 1893-94 (7), 1905-06 (2), 1906-07 (2), 1907-08 (1). The 1892-93 review calls that a revival by Мендесъ, with Гельцеръ as Робертъ; the 1905-06 decor list (cast: Кшесинскій as Робертъ) is the first Moscow staging, before 1890. «Карнавалъ» 1910-11 SP = e6467b73 (ballet list, 3 SP performances from 1911-02-06). «новыя костюмы» 12 / «новые костюмы» 10 stored; 5 «новыя» checked on the scans read «новые» (fixed), 7 unchecked. Trial: credits 2,518 -> 2,519 (Жукова dropped; «Жемчужина» added for Ламбинъ and Пономаревъ); 28 credits change ballet, flag or person as planned (listed in the #169 write-up); 4 mentions unlinked (Гавриловъ 1864, Вагнеръ 1851, Шангинъ and «Ф. Вальца» 1905-06 retelling); Шангинъ's attested range 1891-92..1905-06 -> 1891-92 only. Alignment 25,900 / 0 shifts; production md5 unchanged (a49e33e2).
+
+## 2026-12-22 — Design/craft audit promotion: check production after the copy
+
+```sql
+select count(*) from research.review_credit;
+select count(*) from research.review_credit where context_flag='historical';
+```
+
+Result: production 91dd5cb7 (from a49e33e2; md5, .wal and lsof checks as hard stops before the copy). review_credit 2,519; historical-flagged 37. Alignment 25,900 / 0 shifts; no .wal.
