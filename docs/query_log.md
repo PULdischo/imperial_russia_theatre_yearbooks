@@ -32369,3 +32369,29 @@ RG's rulings). The explorer therefore shows each of the three twice; RG: leave b
 ## 2026-12-22 — Role matching: first sort of the 521 descriptor pairs (plan only)
 - Query: proposals_Z.csv (build_roles worksheet on d7dc7ad1 + rulings), kind with_or_without_descriptor, no ruling; rough classification by shape (comma, «и» or bracket in a form; capitalised core; plain word shared by several longer forms in one work).
 - Result: 238 capitalised name ± title (includes relational ones such as «подруга Флеръ-де-Лисъ», to split out), 88 combined/bracketed printings, 50 plain word with one longer form, 145 plain word matching several longer forms. Plan only; nothing ruled.
+
+## 2026-12-22 — Trial: non-design audit fixes (RG "Yes, build them"), outputs/trial_nd_fixes_2026-12-22 vs production d7dc7ad1
+
+```sql
+-- alldiff (EXCEPT ALL both ways, every table); keyed compares with candidate lists sorted on
+-- entities.review_mention, entities.review_person, research.review_assertion, review_dance_composer,
+-- review_dance_performer, review_solo; review_credit compared on
+-- (block_id, char_start, name_surface, role_category, work title, work_source, person display_name, context_flag);
+-- each of the 76 non-design-audit work rows checked against the trial:
+select distinct coalesce(work_id,''), work_source from research.review_credit where block_id = ? and name_surface = ?;
+select count(*) from research.review_credit where work_source = 'divertissement';
+select count(*) from research.review_credit;
+```
+
+Result: review_credit 2,522 -> 2,512 (9 non-credits dropped: Ваземъ, Арджино, Артура, Базиль, Иванушка-Дурачокъ,
+Пьера Гренгуара, Бѣлой, Францію, Ибсена; Листъ's music + staging pair at 1900-01 SP f. 158 merged into one music credit).
+76 work rows: 0 mismatches (64 ballets set or corrected, 12 divertissement numbers blanked; work_source 'divertissement'
+17 -> 29). 11 historical flags; 8 person links (Даль-Аржине К., Асрейтеръ, Сенъ-Жоржъ, Байеръ Іосифъ, Коппини Ахиллъ ×2,
+Перро [Perrault], Делибъ Лео); Свѣтловъ 1907-08 staging -> ballet_by on «Принцъ-садовникъ». Mentions, assertions,
+dances, solos identical (candidate lists sorted). entities.review_person: 5 rows differ only in n_mentions tallies
+(Гуно 2 -> 1: the tally now counts matched mentions, not text-pattern hits). person_link 25,900 / 0 shift; no .wal.
+
+Applied 2026-12-22 (RG "Yes, promote"): trial promoted, production d7dc7ad1 -> 908a40a6 (backup
+outputs/full_run_pre_promote_backup_2026-12-22_nd_fixes); changed mention files review_assertion, review_credit,
+review_mention, review_solo copied (assertion/mention/solo differ from the previous files only in candidate order).
+Check: `select count(*) from research.review_credit` = 2,512; person_link 25,900 / 0 shift; no .wal.
