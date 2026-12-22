@@ -199,6 +199,10 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   «старшій»/«старый чубдаръ» (Булгаковъ), Хрустальный башмачекъ «повелительница жучковъ»/«жуковъ» (Калмыкова 2-я),
   Спящая красавица «Фея Сафира»/«Сафировъ» (Тистрова), Золотая рыбка «старикъ-рыбакъ»/«старый рыбакъ» (Домашевъ).
   Wording, not slips: not added to genuine_print_typos.md.
+- C, 6 names spelt or worded differently over the years (10 pairs): same part (RG 2026-12-22 "we don't have any reason to
+  think they aren't the same parts"). Лебединое озеро «Оттилія»/«Одилія» (crops of the 3 «Оттилія» shown), Донъ-Кихотъ
+  «Жуанна»/«Жуанита»/«Жуаннита», Арлекинада «Пьеръ»/«Пьеро»/«Пьерро», Ручей «Наила»/«Наина», Спящая красавица
+  «бѣлая кошка»/«кошечка» (3 pairs) and «королева»/«королевна Аврора». Not slips: not added to genuine_print_typos.md.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes

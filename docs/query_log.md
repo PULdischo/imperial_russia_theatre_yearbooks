@@ -32316,3 +32316,7 @@ Applied 2026-12-22 (RG "Yes, promote"): trial copy promoted, production e943de42
 outputs/full_run_pre_promote_backup_2026-12-22_outside16); changed mention files review_assertion, review_credit,
 review_mention, review_mention_unknown, review_solo copied. Check: `select count(*) from research.review_credit` = 2,522;
 `select count(*) from research.person where person_source='review'` = 43; person_link 25,900 / 0 shift; no .wal.
+
+## 2026-12-22 — Role matching stage 3: 6 names spelt differently over the years = one part each (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike Лебедин%/Донъ%/Арлекинад%/Ручей%/Спящая%, role_name in the spellings, by role, city, season, dancer; entities.role_link printed forms for Донъ-Кихотъ «Жуан%»; crops of the 3 «Оттилія» (balletartists_1907-08_SP_p002, p004, p005).
+- Result: dancers carry both spellings across seasons (Карсавина, Преображенская; Лукьяновъ 1-й; Преображенская, Трефилова; Мендесъ; Гельцеръ, Гримальди, Балашова); «Оттилія» always beside «Одетта» at the same count; the Queen is plain «королева». Донъ-Кихотъ also prints «Жуанитта» (23) and «Жуанетта» (4).
