@@ -31681,3 +31681,20 @@ glued to the role: «Катарина1», «президента1», «Пахи�
 the SP printing), line-end hyphen kept 2 («по-друга», «повели-тельница»). For RG, 18: worn type vs a different sort, or too
 low-resolution to settle (incl. Чудиновъ 1896-97 MSK «Оаиса», leaning «Озиса»). Nothing applied.
 Worksheet: docs/eval/role_matching/role_spelling_zoom_check_2026-12-22.csv.
+
+## 2026-12-22 — Role spelling fixes (11 errors of ours): trial vs control (RG "Fix on a trial")
+
+```sql
+-- outputs/role_spelling_fix_2026-12-22/{control,trial} built from a clean HEAD worktree, both from a copy of production
+-- (md5 ea02197f…); trial raw = production raw + docs/eval/role_matching/apply_role_spelling_fixes_2026-12-22.py
+-- outputs/role_fixes_2026-12-21/diff_dbs.py control trial --rows; diff_dbs.py production control
+SELECT tally_id, b.role_name, a.role_name, b.times, a.times FROM trial.research.person_performance_tally a
+  JOIN control.research.person_performance_tally b USING (tally_id)
+ WHERE a.role_name IS DISTINCT FROM b.role_name OR a.times IS DISTINCT FROM b.times;      -- and per column of person_appearance
+```
+
+Result: control = production (0 of 74 tables differ). Trial vs control: 6 tables differ, row counts unchanged
+(person_entry_credit / person_performance_tally 39,359). Exactly 11 role names change (Оанса→Озиса, Ѳефезъ→Нефезъ,
+Нурединъ→Нуреддинъ, Принцъ→принцъ Фортюне, Аспнччія→Аспиччія on the Moscow credit, 4 counts unglued with times 1/1/1/3,
+2 line-end hyphens removed); credit_summary_text changes on 7 entries; role_tally_exceeds_ballets unchanged; quality
+flags unchanged; person_link alignment 0 shifts. Not promoted.
