@@ -31263,3 +31263,36 @@ tokens for 2 pages. Output: outputs/role_scan_read_2026-12-21/pilot/ (blind_read
   tables, all rows for this one entry/person; research.person 2834 → 2833, person_tenure 3306 → 3305; alignment 0 shift blocks.
   Promoted (now also copies parsed person_entry_service.csv): production md5 78bd021183d3d7211fba715f5269772f = trial;
   no .wal; backups outputs/backups/smiryagina_2026-12-22. Local sqlite rebuilt; not republished (Andy).
+
+## 2026-12-22 — Dancers' printed totals that don't add up
+
+- quality_checks.py on outputs/full_run/parsed: 7 balletartists entries whose category counts don't sum to «Всего».
+  3 were scan-verified before (credit_totals_scan_verified.csv) and flagged only because yesterday's role fixes changed
+  their summary text (totals part identical; record refreshed). 4 from 1911-12 (Крутицкая MSK no. 42, Герберъ MSK no. 12,
+  Кшесинская SP no. 40, Богдановъ SP no. 7) read on the scan by Claude: print matches raw, the print does not add up;
+  added as print_not_additive. Re-run: 0 credit flags.
+- Role tallies vs ballet counts (analysis.person_entry_credit, cleaned counts; per work the largest role count; opera works
+  excluded): 44 entries whose «Въ томъ числѣ» roles cannot fit in the printed ballet performances, 16 listing more works
+  than ballets printed; 48 entries in all (1909-10 11, 1906-07 6, 1910-11 6, ...). List:
+  outputs/totals_check_2026-12-22/role_tally_vs_ballet_count.csv. Example read on the scan: Гончаровъ 1-й 1909-10 SP
+  «Съ 6 балетахъ—15», 8 ballets listed, roles 28. For RG: how to treat them.
+
+## 2026-12-22 — Designer credits available for a Designers explorer
+
+- research.production_credit (ballet lists) has no design roles (music, author, source, libretto, staging, instrumentation).
+  Design credits come only from research.review_credit: 317 rows in scenery / costume_design / costume_making / costumes /
+  machinery / props / footwear / headwear / wigs; 305 on ballet works (49 works), 1 drama, 11 with no work; 60 rows have no
+  person link. Most works per person: Вальцъ К. Ѳ. 14 (machinery + scenery, Moscow), Ламбинъ П. Б. 11, Пономаревъ Е. П. 10
+  (costume design), Каменскій П. П. 9 (props), Левотъ Г. 9, Коровинъ К. А. 9.
+- How to count a designer's performances (scenery + costume design, person-linked, ballet; research.performance joined to
+  research.event on work, city, season): same season and city as the review credit = 331 performances; that season onward
+  in that city = 1,303 (overlaps when a work has a later credit). Example Ламбинъ П. Б.: «Коппелія» SP 1893-94 = 4 that
+  season, 62 from then on; «Конекъ-горбунокъ» SP credited 1895-96 and again 1912-13 (11 vs 87).
+- RG: "Flag in research". build_research_model.py: new research.person_appearance.role_tally_exceeds_ballets (SQL over
+  analysis.person_entry_credit, same rule as the list); build_datasette.py schema updated; docs/schema.md section added.
+  Trial (outputs/flag_2026-12-22, production copy + research rebuild): only research.person_appearance differs (new column);
+  TRUE 48 = the list exactly, FALSE 3,340, NULL 22,512; sqlite export carries it (1: 48). Not promoted yet.
+- Shared scenery (ballet, research.review_credit role scenery, by work-season-city): 33 productions credit 1 painter,
+  28 credit 2-9 (one credits 9); 118 credits name the scene (part_surface) they painted.
+- Promoted: production md5 cb217f7ab9419d22ea84b400fb09f558 = trial; no .wal; backup outputs/backups/flag_2026-12-22;
+  local sqlite rebuilt (48 flagged); not republished (Andy).

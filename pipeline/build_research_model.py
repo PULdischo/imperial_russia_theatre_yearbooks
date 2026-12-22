@@ -2951,9 +2951,32 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
             credit_summary_text VARCHAR,
             source_file VARCHAR,
             scan_page INTEGER,
-            printed_folio INTEGER
+            printed_folio INTEGER,
+            role_tally_exceeds_ballets BOOLEAN
         )
     """)
+    # RG 2026-12-22 ("Flag in research"): a dancer's «Въ томъ числѣ» role list that cannot fit inside the same entry's printed
+    # ballet count. TRUE when the roles need more performances than «въ N балетахъ—X» gives (per work the largest role count,
+    # since two parts of one ballet are often danced in the same performance; opera works «оп. ...» left out), or when more
+    # ballets are listed than N. Both sides are stored as printed and were read twice (blind role read 2026-12-21, total
+    # check); the Yearbook's own inconsistency, not corrected. NULL when the entry has no role list or no ballet count.
+    # Scan example: Гончаровъ 1-й 1909-10 SP «Съ 6 балетахъ—15», 8 ballets listed, roles 28. List of the 48 (2026-12-22):
+    # docs/eval/role_matching/role_tally_vs_ballet_count_2026-12-22.csv.
+    con.execute(r"""CREATE OR REPLACE TEMP TABLE _role_tally_check AS
+        WITH c AS (
+            SELECT entry_id, credit_type, label, TRY_CAST(category_production_count AS INTEGER) AS pc,
+                   TRY_CAST(rtrim(trim(coalesce(category_credit_count_clean, category_credit_count)), '.') AS DECIMAL(9, 2)) AS n,
+                   TRY_CAST(regexp_extract(credit_id, '__cr(\d+)$', 1) AS INTEGER) AS ord
+            FROM analysis.person_entry_credit WHERE entry_id LIKE 'balletartists%'),
+        bal AS (  -- the entry's first «балетахъ» category (one per entry in practice)
+            SELECT entry_id, arg_min(pc, ord) AS pc, arg_min(n, ord) AS n
+            FROM c WHERE credit_type = 'category_totals' AND label LIKE 'балет%' GROUP BY entry_id),
+        per_work AS (
+            SELECT entry_id, label, max(n) AS m FROM c
+            WHERE credit_type = 'named_work' AND NOT starts_with(label, 'оп') GROUP BY entry_id, label),
+        roles AS (SELECT entry_id, sum(coalesce(m, 0)) AS lb, count(*) AS works FROM per_work GROUP BY entry_id)
+        SELECT b.entry_id, (r.lb > b.n) OR coalesce(r.works > b.pc, false) AS exceeds
+        FROM bal b JOIN roles r USING (entry_id) WHERE b.n IS NOT NULL""")
     # Where the entry is printed (RG 2026-11-03): the scan PDF, its page (1-based) and the printed page number, from
     # docs/folios/staff_list_folios.csv (read by Qwen and checked against each PDF's page sequence; 16 read by Claude, 6 last
     # pages without a printed number taken from the sequence; `basis` says which). A page missing from that file stops the build.
@@ -2997,11 +3020,13 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
             r.tenure_note_text_clean,
             st.d, st.t, st.n,
             r.credit_summary_text,
-            sp.source_file, f.scan_page, f.printed_folio
+            sp.source_file, f.scan_page, f.printed_folio,
+            rt.exceeds
         FROM analysis.person_entry r
         JOIN entities.person_link pl ON pl.entry_id = r.entry_id
         JOIN raw.source_pages sp ON sp.page_id = r.page_id
         LEFT JOIN _staff_folios f ON f.page_id = r.page_id
+        LEFT JOIN _role_tally_check rt ON rt.entry_id = r.entry_id
         LEFT JOIN (
             SELECT entry_id,
                    min(try_cast(CAST(start_date_undate AS VARCHAR) AS DATE)) AS d,

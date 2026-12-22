@@ -692,6 +692,18 @@ printer's signature mark («6», «8», «9*») were read on the scan by Claude;
 Printed pages are skipped only in the Theatre School reports (Graduates), which were scanned selectively. The build stops if a
 staff-list page has no row. The printed list numbers are not carried (RG: not needed once volume and folio are there).
 
+## Role tallies that exceed the ballet count — `research.person_appearance.role_tally_exceeds_ballets` (added 2026-12-22)
+
+RG 2026-12-22 ("Flag in research"). TRUE on a dancer's entry whose «Въ томъ числѣ» role list cannot fit inside the
+same entry's printed ballet count: the roles need more performances than «въ N балетахъ—X» gives, or more ballets are
+listed than N. Counting is generous: per work only the largest role count (two parts of one ballet are often danced in
+the same performance), opera works («оп. ...») left out, counts as repaired in `analysis.person_entry_credit`. Both
+sides are stored as printed and were read twice, so this is the Yearbook's own inconsistency and nothing is corrected.
+FALSE where the entry has a role list and a ballet count that fit; NULL where it lacks either. 48 TRUE (1909-10 has 11);
+list with the numbers: `docs/eval/role_matching/role_tally_vs_ballet_count_2026-12-22.csv`. Example read on the scan:
+Гончаровъ 1-й, 1909-10 SP no. 17, «Съ 6 балетахъ—15», 8 ballets listed with roles adding to 28. Anyone summing
+`person_performance_tally` role counts for a flagged entry will get more than the printed ballet performances.
+
 ## Deaths — `research.person_death` (added 2026-11-03)
 
 RG 2026-11-03 (person field audit C4, "Yes, add them"): every printed death of a research person, one row per source, so that a
