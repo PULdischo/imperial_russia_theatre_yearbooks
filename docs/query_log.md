@@ -32220,3 +32220,7 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 ## 2026-12-22 — Role matching stage 3: Жизель «Батильда» = «Матильда» (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name ilike '%тильд%', grouped by season and city.
 - Result: Moscow «Матильда» 1893-94..1898-99 (Крылова 2-я, Востокова, Панова 3-я), «Батильда» 1900-01..1912-13 (Ѳедорова 2-я, Балашова, Адамовичъ 2-я, Шелепина 2-я); SP «Матильда» 1899-00..1911-12 (Махотина, Петипа 2-я); never both in one city and season.
+
+## 2026-12-22 — Role matching stage 3: Жизель «Марта» = «Мирта», not «Берта» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name in ('Берта','Марта','Мирта'), 1904-05..1908-09 by season and city; Рыхлякова 1-я's Жизель credits; zoom-check item 258.
+- Result: SP 1906-07 «Берта» Яковлева 1-я 2, «Мирта» Егорова 1, «Марта» Рыхлякова 1-я 1 (printed «Мар-/та», clean а); she is «Мирта» 1904-05. Trial on e943de42: rulings 902 (731 same, 40 different, 131 held); only these 2 statuses changed.

@@ -181,6 +181,9 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   season (Эрлеръ 1-я «цыганка—2» in 1907-08). Added to genuine_print_typos.md.
 - C, Жизель «Батильда» / «Матильда»: same part (RG 2026-12-22). Moscow «Матильда» to 1898-99, «Батильда» from 1900-01; SP
   «Матильда» throughout; never both in one city and season.
+- C, Жизель «Марта» (Рыхлякова 1-я 1906-07 SP, the only one): same as «Мирта», so different from «Берта» (RG 2026-12-22
+  "Yes, same as Мирта"). Print slip: she is «Мирта» in 1904-05, and the 1906-07 «Мирта» count needs her 1 to match
+  «Берта»'s 2. Added to genuine_print_typos.md.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
