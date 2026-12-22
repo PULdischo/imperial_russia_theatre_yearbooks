@@ -567,6 +567,8 @@ painting for the Moscow stage.
 
 **Correction, 2026-12-22 (Claude):** of the 12 credits on «Клодтъ, Н. А.», 7 print no initials, 4 print «Н. А.» (1905-06 MSK f. 216 ×2; 1906-07 MSK f. 234 ×2), and 1 prints «бар. А. Н. Клодта» (1905-06 MSK f. 216, scene 9, «Площадь города Пи-Рамессу»). That one is linked to Н. А. with the initials apparently reversed: to be scan-checked and put to RG. RG's "Keep them on Н. А." was given on the statement that all 12 had no initials.
 
+**Ruled, RG 2026-12-22: "Yes, keep on Н. А."** The «бар. А. Н. Клодта» printing (1905-06 MSK f. 216, scene 9) is read as reversed initials, a typesetting slip: the same list names «бар. Н. А. Клодтъ» four times above it (zoomed scan by Claude: А. Н., letters clear). It stays linked to Клодтъ, Н. А.; no data change. Recount (query log): the 13 credits on Н. А. print no initials 6, «Н. А.» 5, «К. А.» 1 (1901-02 MSK, relinked), «А. Н.» 1; the Correction above miscounted. Lead: the list's first Клодтъ printing (block p007__b004 char 23, carried from the column before) has a mention link but no credit row.
+
 ## «г-жи Пироне» (1905-06) / «г. Пироне» (1906-07), Moscow ballet reviews — one footwear maker or two? HELD, no record yet (RG 2026-12-22)
 
 1905-06 MSK f. 217 «Дочь Фараона»: «обувь—г-жи Пироне»; 1906-07 MSK f. 235 «Донъ-Кихотъ»: «обувь г. Пироне» (both zoomed on

@@ -110,9 +110,8 @@ own entry.**
   `outputs/review_ballet_1909-10_1911-12/NOTES.md`); trial build held (RG "Not now", 2026-12-15), then promotion. Ledger
   rows 1911-12-06 and 1911-12-13 got evidence from them 2026-12-21 (ea7d154); rulings pending. Lead: 1909-10 p. 160
   receipts 195.294 р. vs «113 т.».
-- **Designers and craftspeople (#169), promoted 2026-12-22; follow-ups promoted the same day; open, one at a time:**
-  the «бар. А. Н. Клодта» printing (1905-06 MSK f. 216, scene 9; scan prints А. Н., the page's other three read Н. А.;
-  linked to Н. А.); who 1913-14 SP f. 80 «г-ми Петровымъ и Яковлевымъ» are (curated credits, unlinked); audit of the 171
+- **Designers and craftspeople (#169), promoted 2026-12-22; follow-ups promoted the same day («А. Н. Клодта»: kept on Н. А., RG; 1913-14 Петровъ and Яковлевъ created as review-only people, RG); open, one at a time:**
+  audit of the 171
   credits in 93 lists whose ballet came from the page (`work_source` page / page-earlier / previous-page), which the scan check
   showed is the reader's weakest guess. Held: Пироне (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь»
   (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw «3-го»), 1904-05 MSK p010; «Оивахъ» for «Ѳивахъ», 1891-92 MSK
@@ -25906,6 +25905,20 @@ from their own-season credits. Гроппіусъ and Шеньянъ are left un
 His brother Константинъ (Q15068810) exists, though ru.wiki calls him a sculptor. The 12 uninitialled credits stay on
 Н. А. (RG: "Keep them on Н. А.").
 **Correction, 2026-12-22 (Claude):** of the 12 credits on «Клодтъ, Н. А.», 7 print no initials, 4 print «Н. А.» (1905-06 MSK f. 216 ×2; 1906-07 MSK f. 234 ×2), and 1 prints «бар. А. Н. Клодта» (1905-06 MSK f. 216, scene 9, «Площадь города Пи-Рамессу»). That one is linked to Н. А. with the initials apparently reversed: to be scan-checked and put to RG. RG's "Keep them on Н. А." was given on the statement that all 12 had no initials.
+
+**Ruled, RG 2026-12-22: "Yes, keep on Н. А."** The «бар. А. Н. Клодта» printing (1905-06 MSK f. 216, scene 9) is read as reversed initials, a typesetting slip: the same list names «бар. Н. А. Клодтъ» four times above it (zoomed scan by Claude: А. Н., letters clear). It stays linked to Клодтъ, Н. А.; no data change. Recount (query log): the 13 credits on Н. А. print no initials 6, «Н. А.» 5, «К. А.» 1 (1901-02 MSK, relinked), «А. Н.» 1; the Correction above miscounted. Lead: the list's first Клодтъ printing (block p007__b004 char 23, carried from the column before) has a mention link but no credit row.
+
+**1913-14 Петровъ and Яковлевъ, PROMOTED 2026-12-22 (RG: "Yes, create both", "Yes, promote").** Two review-only people, «Петровъ,
+декораторъ» and «Яковлевъ, декораторъ» (`review_person_approved.csv`, text patterns limited to the one printing), carry the
+1913-14 SP f. 80 «Спящая красавица» decors «г-ми Петровымъ и Яковлевымъ» (act 1 and act 2 scene 2). No list prints them: from
+1908-09 the SP decor department lists only its chief decorators. Roster namesakes are not assumed (Петровъ, М. И. and Петровъ,
+С. И.; Яковлевъ, Г. А. and Яковлевъ, В. Г.). The matcher's link of «Яковлевымъ» to the dancer Яковлевъ, Н. Н. is replaced.
+Outside lead, unverified: ru.wikipedia lists «В. С. Яковлев, С. И. Петров» for the 1922 revival, with the same five designers. They
+now show as unchosen candidates in 30 unlinked «Петровъ/Яковлевъ» cast statements; no link changed.
+Collision: my first copy overwrote the role session's newer production (5d5ce80f, a5047ef) for a few minutes. It was restored
+from backup and the change rebuilt on it; the only other change is the role session's own (two 1902-03 «Принцъ Фортюне»
+role mentions resolved, confirmed by that session). Production a49e33e2, alignment 0 shifts; backup
+`outputs/full_run_pre_promote_backup_2026-12-22_petrov_yakovlev_2`. sqlite not rebuilt (Andy).
 
 **Curated rows.** 13 `review_credit_overrides.csv` rows: 6 pre-1890 credits get person `none` and `historical`, the 6
 1905-06 retelling credits get `historical`, and the «Царь-Дѣвицы» credit (the character) is dropped. 10

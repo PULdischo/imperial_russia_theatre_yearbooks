@@ -31710,3 +31710,79 @@ SELECT role_name FROM person_performance_tally
 
 Result: production md5 5d5ce80f243a50ebce38c26d6c323441 = trial; no .wal; raw == trial; parsed person_entry /
 person_entry_credit copied. Local research_dataset.sqlite rebuilt: «Нефезъ», «приближенный Озиса». Not republished (Andy).
+
+## 2026-12-22 — «бар. А. Н. Клодта» (1905-06 MSK f. 216): is any Клодтъ other than Н. А. in the data?
+
+```sql
+select display_name, person_source from research.person where display_name ilike 'Клодт%';
+select count(*) from research.person_appearance where printed_family_name ilike 'Клодт%';
+select surface, count(*) from research.review_mention where surface ilike '%Клодт%' group by 1;
+-- every credit on Клодтъ, Н. А. with initials and printed phrase (research.review_credit join research.person)
+```
+
+Result: one person, Клодтъ, Н. А. (review-only); no staff-list appearance of any Клодтъ. 13 credits on Н. А.: 8 print no initials, 4 print «Н. А.» (1905-06 MSK f. 216 ×2 in the same list, plus 1906-07 MSK f. 234 ×2), and 1 prints «бар. А. Н. Клодта» (f. 216, scene 9, the last item of the same list; zoomed scan confirms А. Н.). The same block also opens «художникомъ бар. Н. А. Клодтомъ» (the prologue item).
+
+## 2026-12-22 — Correction to the entry above (Клодтъ initials recount) + the f. 216 list's credits
+
+```sql
+select block_id, char_start, name_surface, role_category, person_id is not null, printed_phrase from research.review_credit
+where block_id like 'review_1905-06_MSK_ballet_p007__b00%' or block_id like 'review_1905-06_MSK_ballet_p006__b%' order by 1,2;
+select block_id, char_start, surface, person_id is not null from research.review_mention
+where block_id like 'review_1905-06_MSK_ballet_p007%' and surface like 'Клодт%';
+```
+
+Result: recount of the 13 credits on Клодтъ, Н. А. from the credit list above: 6 print no initials (1900-01 MSK ×2, 1901-02 SP ×2, 1908-09 MSK, 1913-14 SP), 1 prints «К. А.» (1901-02 MSK, relinked by RG), 5 print «Н. А.» (1905-06 MSK f. 216 ×3, 1906-07 MSK f. 234 ×2), 1 prints «А. Н.» (f. 216, scene 9). The f. 216 list has five Клодтъ mentions, all linked to Н. А.; the first (char 23, «художникомъ бар. Н. А. Клодтомъ», the item carried from the column before) has no credit row: a missed credit.
+
+## 2026-12-22 — Who are the 1913-14 SP f. 80 «г-ми Петровымъ и Яковлевымъ» («Спящая красавица» decors)?
+
+```sql
+-- Петровъ / Яковлевъ / Петрова in decor, montage, props, machinery or painting headings, any city
+select p.display_name, pa.city, min(pa.season), max(pa.season), count(distinct pa.season), string_agg(distinct pa.heading_path, ' || ')
+from research.person p join research.person_appearance pa using(person_id)
+where p.display_name ilike ? and (pa.heading_path ilike '%декорац%' or pa.heading_path ilike '%монтиров%' or pa.heading_path ilike '%художник%'
+  or pa.heading_path ilike '%живопис%' or pa.heading_path ilike '%бутафор%' or pa.heading_path ilike '%машин%') group by 1,2 order by 1;
+-- SP decor department by heading, 1906-07 onward
+select pa.season, pa.heading_path, string_agg(p.display_name, '; ' order by p.display_name) from research.person_appearance pa join research.person p using(person_id)
+where city='SP' and heading_path ilike '%декорац%' and season>='1906-07' group by 1,2 order by 1,2;
+-- review credits and 1908-09+ mentions with these surnames
+select ... from research.review_credit where name_surface ilike 'Петров%' or name_surface ilike 'Яковлев%';
+select season, city, surface, count(*), any_value(p.display_name) from research.review_mention m left join research.person p using(person_id)
+where season>='1908-09' and (surface ilike 'Петров%' or surface ilike 'Яковлев%') group by all;
+```
+
+Result: from 1908-09 the SP decor department prints only the chief decorators (Головинъ, Ламбинъ, Ширяевъ to 1908-09), the acting chief decorator (Зандинъ) and machinists; no assistant decorators or pupils, so no Петровъ or Яковлевъ. Earlier SP decor people: Яковлевъ, Григорій Артемьевичъ (assistant decorator 1891-92..1906-07); Яковлевъ, Вячеславъ Григорьевичъ (decor pupil 1903-04..1906-07); Петровъ, Михаилъ Ивановичъ (decor pupil 1897-98..1899-00); Петровъ, Семенъ Ивановичъ (Moscow, assistant props maker, 1911-12..1912-13); the other Петровы are machinists or montage staff. The 1913-14 «Яковлевымъ» mention is linked by the matcher to Яковлевъ, Николай Николаевичъ, an SP dancer last listed 1901-02 (wrong). Outside lead (ru.wikipedia «Спящая красавица (балет)», «Возобновления», no source cited): the 8 October 1922 Mariinsky revival lists «художники К. А. Коровин, П. Я. Овчинников, В. С. Яковлев, С. И. Петров, Н. А. Клодт», the same five as the 1913-14 review; the 1914 entry names only Коровин.
+
+## 2026-12-22 — Test build: review-only «Петровъ, декораторъ» and «Яковлевъ, декораторъ» vs production (RG: "Yes, create both")
+
+```sql
+-- trial outputs/trial_petrov_yakovlev_2026-12-22, production attached as prod
+select person_id, display_name, canonical_family_name, first_attested_season, last_attested_season, person_source from research.person where display_name like '%декораторъ%';
+-- row counts of person, work, event, performance, person_appearance, review_mention, review_assertion, review_credit, both sides
+select block_id,char_start,surface,person_id from research.review_mention except select block_id,char_start,surface,person_id from prod.research.review_mention;  -- and reverse
+select block_id,char_start,name_surface,role_category,person_id,work_id from research.review_credit except ... ;  -- and reverse
+select count(*) from (select * exclude(assertion_id, performer_candidate_ids, performer_candidates_n) from research.review_assertion
+  except select * exclude(assertion_id, performer_candidate_ids, performer_candidates_n) from prod.research.review_assertion);
+select season, performer_surface, performer_candidates_n from research.review_assertion
+where performer_candidate_ids like '%724fa448%' or performer_candidate_ids like '%850efbfd%';
+```
+
+Result: research.person 2,846 -> 2,848 (the two, 1913-14 SP only); every other table count unchanged. Mentions changed: 2 (1913-14 SP p003 «Петровымъ» unlinked -> new Петровъ; «Яковлевымъ» dancer Яковлевъ, Н. Н. -> new Яковлевъ). Credits changed: the same 2 (unlinked -> linked). review_assertion: 0 changes outside candidate lists; 40 rows differ in candidate lists only (tie order, and the two new people now appear as listed, unchosen candidates in 30 unlinked cast assertions «Яковлевъ/Яковлева» 1893-94..1906-07 and «Петровъ/Петрова» 1900-01..1904-05). Alignment 25,900 links, 0 shifts; production md5 unchanged (ea02197f...).
+
+## 2026-12-22 — Promotion collision check: production overwritten by mistake, then restored (designers, Петровъ/Яковлевъ)
+
+```sql
+-- full-table EXCEPT ALL diff, every base table: backup of production taken at promotion (5d5ce80f) vs my promoted trial (built from ea02197f)
+-- then, after restoring 5d5ce80f and rebuilding: production vs new trial, with candidate-list columns excluded
+```
+
+Result: production had moved to 5d5ce80f (role spelling fixes, a5047ef) after my test build; my copy overwrote it (c8183157) for a few minutes. The diff showed their changes (raw.person_entry ±7, person_entry_credit ±11, person_appearance ±7, review_mention ±455 ...). I restored 5d5ce80f and the mention CSVs from outputs/full_run_pre_promote_backup_2026-12-22_petrov_yakovlev (alignment 0 shifts) and rebuilt from it. New trial vs production, ignoring candidate lists: review_person +2 (plus 2 rows with a different page order), review_mention 4 (my 2 + 1902-03 SP «Принцъ Фортюне» ×2: production role_name NULL, rebuild «принцъ Фортюне»), review_credit 2 (mine). Not promoted yet; asked the role-matching session about the two role mentions.
+
+## 2026-12-22 — Petrov/Yakovlev promotion: check production after the copy
+
+```sql
+select count(*) from research.person;
+select name_surface, p.display_name from research.review_credit r join research.person p using(person_id)
+where block_id='review_1913-14_SP_ballet_p003__b005' and name_surface in ('Петровымъ','Яковлевымъ');
+```
+
+Result: production a49e33e2 (from 5d5ce80f; md5 checked as a hard stop right before the copy). research.person 2,848; Петровымъ -> «Петровъ, декораторъ», Яковлевымъ -> «Яковлевъ, декораторъ». Alignment 25,900 / 0 shifts; no .wal.
