@@ -31222,3 +31222,23 @@ tokens for 2 pages. Output: outputs/role_scan_read_2026-12-21/pilot/ (blind_read
 - **Trial apply** (`outputs/role_fixes_2026-12-21/apply_role_fixes.py`): 1,392 entries on 348 pages change credit_summary_text; named_work credits rebuilt from the corrected text for 1,300 (where `rolepass.parse()` reproduces the old credits exactly), word-substituted for 92 (12 of these rebuilt from the parse after a one-by-one check). Log: `apply_log_trial.txt`.
 - **Trial vs control** (`outputs/role_fixes_2026-12-21/diff_trial_vs_control.txt`, chain.sh on copies of production; nothing written to full_run): 6 of 74 tables differ — raw/analysis person_entry (credit_summary_text, 1,387 rows), raw/analysis person_entry_credit and research.person_performance_tally (39,265 → 39,391 rows), research.person_appearance (credit_summary_text only). Entities layer unchanged; person_link alignment 0 shift blocks; parse validation failures 274 pages in both (pre-existing). research.person_performance_tally role rows 12,277 → 12,409; distinct work labels 378 → 217; distinct work|role pairs 3,684 → 2,653; role rows whose work label equals a research.work canonical_title exactly 10,440/12,277 (85.0%) → 11,353/12,409 (91.5%), distinct unmatched labels 282 → 120. Category rows −4 and totals −2 = the invented Айдаровъ/Каменевъ tallies. Not promoted.
 - **Promoted** (RG 2026-12-21 "Promote it", `outputs/role_fixes_2026-12-21/promote.sh`): production DB md5 a guard-checked swap to the trial (now f7d757a7…, identical to the trial); 348 raw pages and parsed person_entry/person_entry_credit copied; backups in outputs/backups/role_fixes_2026-12-21/. Checked after: research.person_performance_tally role 12,409 / category 18,575 / total 8,407; Васильевъ 1899-00 SP carries his printed list; local research_dataset.sqlite rebuilt (role 12,409). Not republished (Andy).
+
+## 2026-12-22 — Фаліонъ ruling applied on a trial; misread surnames checked on the scans
+
+- RG ruled Татариновъ 1894-95 MSK «Фаліонъ» (n042). The trial (`outputs/faliony_2026-12-22`) changes only the raw page
+  balletartists_1894-95_MSK_p007. Trial vs production: 6 of 74 tables differ, each by the one credit/entry row
+  («Фаліопъ» → «Фаліонъ»); person-link alignment 0 shift blocks. Not promoted yet.
+- Surnames flagged by the blind reader: grep of `outputs/full_run/raw/balletartists_*.raw.json` for 23 suspect spellings
+  → 42 entries. Each was cropped (tesseract word boxes, 3 placed by hand) and checked by Claude on the scan:
+  39 are our misreads with clear print (e.g. «Галать» ×9 → «Галатъ», «Смирятинъ» ×3 → «Смирягинъ», «Голъде»/«Голльде» → «Гольде»);
+  3 match the print and stay: «Лсбовъ» 1892-93 MSK, «Трекова 2-я» 1902-03 MSK, «Эдуарлова» 1905-06 SP.
+  List: `outputs/surname_check_2026-12-22/surname_checks.csv`; contact sheets `sheet_0..6.png` there.
+- research.person_appearance ⨝ research.person on printed_family_name: every one of the 39 is already linked to the
+  correctly spelled person (e.g. «Галать» → «Галатъ, Надежда Петровна», 9 appearances), so the fix is raw-text only.
+- Promoted (RG: "Fix and promote"): trial = «Фаліонъ» + 39 surname fixes (outputs/faliony_2026-12-22/apply_surnames.py,
+  one family_name line per entry). Trial vs production: 9 of 74 tables differ; 39 raw.person_entry family_name changes;
+  0 person_link changes; alignment 0 shift blocks. Person-level effects: abdc409c display «Смирнягина» → «Смирягина»
+  (its rejected merge candidate with 9ac5e11b drops out: person_candidate 46 → 45; added to person_merge_candidates_batch.md);
+  309ce977 display «Лукьяновъ 2-й» → «Лукьяновъ» (tie-break, noted under the display-name audit). Production md5
+  c09b603ac19ff2da3dc9522a94286bf9 = trial; no .wal; backups in outputs/backups/faliony_surnames_2026-12-22 (36 raw pages).
+  Local research_dataset.sqlite rebuilt; not republished (Andy).

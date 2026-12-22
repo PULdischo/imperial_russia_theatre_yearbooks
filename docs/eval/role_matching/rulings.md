@@ -30,5 +30,20 @@ rule governs the line-end joins the readers made elsewhere when the fixes are ap
 ## 2026-12-21: applied under the worn-type ruling without a separate question (Claude)
 
 Легатъ 3-й 1899-00 SP (i00963): the second reader saw a raised dot «графини· 1» where the dash failed to print; stored as
-the intended dash. Open for RG: Татариновъ 1894-95 MSK «Фаліопъ» or «Фаліонъ» (n042; crop rg_questions/q10); kept as
-«Фаліопъ» until she rules.
+the intended dash. Татариновъ 1894-95 MSK (n042; crop rg_questions/q10)
+was put to RG instead; ruled below.
+
+## 2026-12-22: Татариновъ 1894-95 MSK «Фаліонъ» (RG: "it's Фаліонъ")
+
+The second reader leaned to «Фаліопъ» (blurred bold type, top bar read as п); RG reads «Фаліонъ» on the scan, the
+spelling printed for this role in every other Moscow season 1890-91 to 1897-98. Raw stores «Фаліонъ».
+
+## 2026-12-22: 39 misread surnames fixed in raw (RG: "Fix and promote")
+
+The blind reader flagged 42 dancers'-list entries whose surname differed from our raw. Each was checked by Claude on the
+scan (crops: outputs/surname_check_2026-12-22/sheet_0..6.png; list: surname_checks.csv). 39 were our misreads with clear
+print and are now stored as printed: «Галатъ» ×9, «Смирягинъ» ×3, «Шарпантье» ×3, «Гольде» ×3, «Милютина» ×2,
+«Кулыгинъ» ×2, «Какорина» ×2, «Тривчикъ» ×2, «Аслинъ» ×2, «Мендесъ» ×2, «Смирягина», «Горсткинъ», «Солянникова»,
+«Гиллертъ», «Джури», «Ларіонова», «Добролюбова», «Лукьяновъ», «Іосафовъ». All were already linked to the right person.
+Three match the print and stay as printed (misprint candidates, to put to RG): «Лсбовъ» 1892-93 MSK no. 38,
+«Трекова 2-я» 1902-03 MSK no. 26 (no. 25 is «Грекова 1-я»), «Эдуарлова» 1905-06 SP no. 112.

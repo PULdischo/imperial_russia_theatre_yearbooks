@@ -220,7 +220,7 @@ pp. 130-135 are all done and filed). RG 2026-12-11: no Repertoire or spiski were
 
 - Dramas and plays with dancers (planned investigation; leads entry at the end of this file).
 - Genre carried in `performance_title` (~76 + 138) and possible invented genres (4 titles); a normalised genre level.
-- Display-name audit, once every season and list is loaded (includes the Егорова 0eea687d patronymic leftover). Every
+- Display-name audit, once every season and list is loaded (includes the Егорова 0eea687d patronymic leftover; and Лукьяновъ, Иліодоръ 309ce977, which lost «2-й» on 2026-12-22 when the 1909-10 «Лукъяновъ» misread was fixed: 4 plain vs 3 «2-й» printings). Every
   season with lists (to 1912-13) is now loaded (#166); whether to start is RG's call.
 - 17 ballet works with no Repertoire performance (2026-11-16).
 - Typeface register; Gregorian dates; «Горина», «Брантъ»; ~620 old-cast names; tagging guest appearances.
