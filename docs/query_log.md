@@ -32320,3 +32320,19 @@ review_mention, review_mention_unknown, review_solo copied. Check: `select count
 ## 2026-12-22 — Role matching stage 3: 6 names spelt differently over the years = one part each (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages, label ilike Лебедин%/Донъ%/Арлекинад%/Ручей%/Спящая%, role_name in the spellings, by role, city, season, dancer; entities.role_link printed forms for Донъ-Кихотъ «Жуан%»; crops of the 3 «Оттилія» (balletartists_1907-08_SP_p002, p004, p005).
 - Result: dancers carry both spellings across seasons (Карсавина, Преображенская; Лукьяновъ 1-й; Преображенская, Трефилова; Мендесъ; Гельцеръ, Гримальди, Балашова); «Оттилія» always beside «Одетта» at the same count; the Queen is plain «королева». Донъ-Кихотъ also prints «Жуанитта» (23) and «Жуанетта» (4).
+
+## 2026-12-22 — Are the unlinked old-staging painters (Вагнеръ, Шангинъ, Шеньянъ, Кукановъ) people in the database?
+
+```sql
+select p.person_id, p.display_name, p.person_source, p.first_attested_season, p.last_attested_season,
+  (select string_agg(distinct a.city||':'||a.entity_type, '; ') from research.person_appearance a where a.person_id=p.person_id)
+from research.person p where regexp_matches(lower(p.canonical_family_name), '^(вагнер|шангин|шеньян|куканов|роллер)');
+select name_surface, season, city, context_flag, person_id is not null, link_method, person_candidates_n
+from research.review_credit where regexp_matches(lower(name_surface), '^(вагнер|шангин|шеньян|куканов)');
+```
+
+Result (production fe5706b1): Шеньянъ, Шангинъ, Кукановъ exist (person_source review, from the 1891-92 Moscow review). No painter
+Вагнеръ: the 3 Вагнеры are SP Musicians (Ѳедоръ Карловичъ, Конрадъ Робертовичъ, Шарлотта Ѳедоровна); no Роллеръ. Historical
+credits linked: «Куканова» ×2, «Шеньяна», 1905-06 MSK «Дочь фараона» (retells the 1891-92 staging). Unlinked (curated): «Кукановымъ»
+1893-94 + 1901-02, «Шангинымъ» ×2 1893-94, «Шангина» 1905-06, «Шеньяномъ» 1893-94, «Шеньяна» 1901-02 (pre-1890 stagings, per
+RG's rulings). The explorer therefore shows each of the three twice; RG: leave both entries until she rules.
