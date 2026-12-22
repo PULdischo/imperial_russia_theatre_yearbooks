@@ -32433,3 +32433,11 @@ RG: "Promote it, with the CLAUDE.md update and the message". `outputs/roles_stag
 Checks after: `SELECT count(*) FROM research.role` = 1,644; `count(role_id)` on person_performance_tally = 12,374;
 person links 0 shifts; local research_dataset.sqlite rebuilt (role 1,644 rows). The designers session was told first to
 rebuild any trial made from 908a40a6. Republishing the sqlite is Andy's job.
+
+## 2026-12-22 — Unlinked earlier-staging surnames that match a credited designer or craftsperson (Designers explorer)
+
+- research.review_credit design/craft roles, context_flag historical%, person_id empty, printed form with its case ending
+  stripped (-ымъ, -омъ, -емъ, -а, -я) vs canonical_family_name of every person with a design/craft credit (production d7dc7ad1).
+  Matches: Шеньяномъ, Шеньяна → Шеньянъ; Кукановымъ ×2 → Кукановъ; Шангинымъ ×2, Шангина → Шангинъ (7 credits);
+  «Ф. Вальца» → Вальцъ, Карлъ Ѳедоровичъ (different printed initial). No match for the other 13 forms. Display option
+  drafted and PAUSED by RG: docs/figures/explorer/paused_same_surname_2026-12-22/README.md.

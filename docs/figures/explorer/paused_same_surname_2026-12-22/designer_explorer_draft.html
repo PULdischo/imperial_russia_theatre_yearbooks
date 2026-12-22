@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Ballet Designers and Craftspeople</title>
+<meta name="claude:search" content="An explorer of the scene painters, costume designers and theatre craftspeople credited with ballets in the Season Reviews of the Imperial Theatres Yearbook. A sortable table gives each person's ballets, events and cities; clicking a name opens a season-by-season record with scenes, co-credited people and the credit as printed. Dark green page with serif headings, in the style of a research database browser.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Raleway:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Fifth explorer beside Ballet Explorer, Ballet Composers, Ballet Seasons by City and Dancer Tracker: same CDH deck palette
+   (single deliberate dark look). Layout: tabs (Designers / Craftspeople), search + role filter, summary figures, a sortable
+   people table; a row opens the person's season timeline in a pop-up. */
+:root {
+  color-scheme: dark;
+  --bg: #2C3932; --panel: #36463D; --panel-2: #3F4F45; --rule: #6F7D73;
+  --text: #DFD2C4; --muted: #BDB2A5; --faint: #9C9488;
+  --sp: #8296AA; --sp-fill: #2F3F4C; --sp-text: #AFC0D1;
+  --mo: #D2BD9A; --mo-fill: #4A4537; --mo-text: #DCCAA8;
+  --hl: #E3B66B; --flag: #E39A7F;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "Raleway", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.45; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+}
+.wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 22px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+header { display: grid; gap: 6px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 17px; margin: 0; max-width: 78ch; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); }
+.tab { font: inherit; font-family: var(--display); font-size: 24px; color: var(--faint); background: transparent; border: 0;
+  border-bottom: 3px solid transparent; padding: 6px 16px 8px; cursor: pointer; margin-bottom: -1px; }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--hl); }
+.tab .n { font-family: var(--body); font-size: 13px; color: var(--faint); margin-left: 6px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: end; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > label, .field > .lbl { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+input[type=search] { font: inherit; font-size: 17px; color: var(--text); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; width: min(340px, 80vw); }
+input::placeholder { color: var(--faint); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 13px; cursor: pointer; }
+.chip[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); font-weight: 600; }
+.tab:focus-visible, .chip:focus-visible, input:focus-visible, tr.p:focus-visible, th button:focus-visible, .close:focus-visible, .lnk:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--mo); outline-offset: 2px; }
+.figs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.fig { border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; background: var(--panel); display: grid; gap: 2px; }
+.fig b { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4vw, 46px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+.fig span { font-size: 13px; color: var(--muted); }
+.fig.poss b { color: var(--muted); font-style: italic; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); border-top: 3px solid var(--hl); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
+#people { min-width: 900px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid color-mix(in srgb, var(--rule) 50%, transparent); }
+th { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); background: var(--panel); white-space: nowrap; }
+th button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+th button[aria-sort]::after { content: ' ▾'; color: var(--hl); }
+th button[aria-sort="ascending"]::after { content: ' ▴'; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.p { cursor: pointer; }
+tr.p:hover td { background: var(--panel-2); }
+tr.p.hist td { color: var(--faint); }
+td.nm { font-weight: 600; min-width: 220px; }
+td.poss { color: var(--muted); font-style: italic; }
+.sm { display: block; font-size: 12.5px; color: var(--faint); line-height: 1.35; margin-top: 2px; font-weight: 400; }
+.pill { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px;
+  padding: 0 7px; margin-left: 6px; vertical-align: 2px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.un { color: var(--flag); }
+.pill.hi { color: var(--faint); }
+.pill.SP { color: var(--sp-text); }
+.pill.Moscow { color: var(--mo-text); }
+.cities { white-space: nowrap; }
+.cities .c { display: inline-block; min-width: 58px; }
+.cities .SP { color: var(--sp-text); }
+.cities .Moscow { color: var(--mo-text); }
+.empty { color: var(--faint); font-style: italic; padding: 14px 12px; }
+/* person pop-up */
+dialog#pd { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--rule); border-radius: 14px;
+  background: var(--bg); color: var(--text); }
+dialog#pd::backdrop { background: rgb(10 14 12 / .65); }
+.dlg { display: grid; gap: 14px; padding: 18px 18px 16px; }
+.dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.dlg-head h3 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0; line-height: 1.15; }
+.dlg h4 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 6px 0 0; }
+.close { font: inherit; font-size: 14px; color: var(--text); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.meta a { color: var(--hl); }
+.lnk { font: inherit; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; text-align: left; }
+.lnk:hover { color: var(--hl); }
+.tl { min-width: 860px; }
+.tl td.s { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl tr.hist td { color: var(--faint); background: color-mix(in srgb, var(--panel) 60%, var(--bg)); }
+.tl tr.hist td:first-child { box-shadow: inset 4px 0 0 var(--rule); }
+.tl .ttl { font-weight: 600; }
+.tl .tag { font-size: 12px; color: var(--faint); }
+.tl q { quotes: none; font-style: italic; color: var(--muted); }
+.tl tr.hist q { color: var(--faint); }
+details { font-size: 12.5px; color: var(--faint); margin-top: 3px; }
+details summary { cursor: pointer; }
+details .dates { columns: 2 140px; margin: 4px 0 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.tl tr.lat td { color: var(--faint); font-style: italic; font-size: 13px; padding-block: 4px; }
+.tl tr.grp td { background: var(--panel-2); border-top: 2px solid var(--hl); font-size: 16px; padding-block: 10px; }
+.tl tr.grp.hist td { border-top-color: var(--rule); color: var(--faint); }
+.tl tr.grp .pill { margin-left: 8px; }
+.tl .gsum { float: right; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl .gsum i { color: var(--faint); }
+.note { color: var(--faint); font-size: 13px; margin: 0; max-width: 120ch; }
+.bl { display: grid; gap: 4px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); padding: 10px 12px 12px; }
+.bl.hist { background: color-mix(in srgb, var(--panel) 55%, var(--bg)); }
+.bh { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 16px; margin-bottom: 6px; }
+.bh .ttl { font-weight: 700; }
+.bh .gsum { margin-left: auto; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bh .gsum i { color: var(--faint); }
+.bl.hist .bh .ttl { color: var(--faint); }
+.crow { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: end; }
+.cl { padding-bottom: 2px; }
+.ch, .ax { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; }
+.ch { height: 92px; align-items: end; border-bottom: 1px solid var(--rule); }
+.col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; position: relative; border-radius: 3px 3px 0 0; }
+.col:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.col.nore { background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--rule) 35%, transparent) 4px 5px); }
+.col i, .lg i { display: block; border-radius: 4px 4px 0 0; min-height: 2px; }
+.cr { background: var(--hl); }
+.ex { background: color-mix(in srgb, var(--hl) 62%, var(--panel)); }
+.pos { background: color-mix(in srgb, var(--hl) 14%, transparent); border: 1.5px dashed color-mix(in srgb, var(--hl) 75%, transparent); border-bottom: 0; }
+.col .v { font-size: 12px; line-height: 1; text-align: center; color: var(--text); font-variant-numeric: tabular-nums; }
+.cm, .hm { display: block; position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); }
+.cm { width: 10px; height: 10px; border: 2px solid var(--hl); border-radius: 50%; }
+.hm { width: 3px; height: 16px; background: var(--faint); border-radius: 2px; }
+.ax { font-size: 12px; color: var(--faint); padding-top: 3px; }
+.ax span { white-space: nowrap; overflow: visible; }
+.lg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.lg span { display: inline-flex; align-items: center; gap: 6px; position: relative; }
+.lg i { width: 14px; height: 14px; border-radius: 3px; }
+.lg .cm, .lg .hm { position: static; transform: none; }
+.evl { font-size: 13.5px; color: var(--muted); border-top: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); padding-top: 6px; margin-top: 4px; }
+.evl > b { color: var(--text); font-variant-numeric: tabular-nums; }
+.evl.hist { color: var(--faint); }
+.evl .pr { margin-top: 2px; }
+.bl.ss { border-style: dashed; }
+.bl.ss .evl:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.evl .ttl { font-weight: 600; }
+.evl q { quotes: none; font-style: italic; color: var(--muted); }
+#tip { position: fixed; z-index: 1000; pointer-events: none; display: none; max-width: 300px; padding: 7px 11px; background: var(--panel-2);
+  border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 18px rgb(0 0 0 / .4); font-size: 13px; line-height: 1.4; color: var(--muted); }
+#tip b { color: var(--text); }
+footer { display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Ежегодникъ Императорскихъ театровъ · Season Reviews and Repertoire</div>
+    <h1>Ballet designers and craftspeople</h1>
+    <p class="sub">Everyone the Season Reviews credit with the scenery, costumes, machinery, props and other work on a ballet, with the ballets, the events that gave them, and the cities. Click a name for the season-by-season record.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Who">
+    <button class="tab" role="tab" id="tab-design" data-tab="design" aria-selected="true">Designers<span class="n"></span></button>
+    <button class="tab" role="tab" id="tab-craft" data-tab="craft" aria-selected="false">Craftspeople<span class="n"></span></button>
+  </div>
+
+  <div class="controls">
+    <div class="field"><label for="q">Find a name</label><input type="search" id="q" placeholder="e.g. Коровинъ, Korovin" autocomplete="off"></div>
+    <div class="field"><span class="lbl">Role</span><div class="chips" id="roles"></div></div>
+    <div class="field"><span class="lbl">City</span><div class="chips" id="cityf"></div></div>
+    <div class="field"><span class="lbl">Earlier stagings</span><div class="chips" id="histf"></div></div>
+  </div>
+
+  <div class="figs" id="figs"></div>
+
+  <div class="tablewrap"><table id="people"></table></div>
+
+  <dialog id="pd" aria-labelledby="pd-h"><div class="dlg" id="pd-body"></div><div id="tip" role="tooltip"></div></dialog>
+
+  <footer>
+    <p class="note">Credits come only from the Season Reviews (research.review_credit): the productions lists print no designers. <b>Designers</b> are credited with scenery or costume design; <b>craftspeople</b> with machinery, props, costume making, costumes, footwear, headwear or wigs. One person can appear in both tabs. Credits filed under an excerpt count under the ballet it comes from. Names are shown as identified in the research database; where a name is not linked to a person record it is shown as printed (two printed forms of one surname, e.g. «Вагнера / Вагнеромъ», are listed together without making a person of them).</p>
+    <p class="note">Counts are events (one theatre, date and session) from the Repertoire. <b>Credited</b>: events that gave the ballet in full in the season and city the review credits. <b>Excerpt</b>: events in that season and city that gave only an act, scene or number of it. <b>Possible later</b>: events giving the ballet in full in that city in later seasons, until a review credits the same role on it again; the design may or may not still have been in use, so these are a reading aid, not a count of the person's work. When several people share a production, each is given every event of it (no fractions); the scenes each did and the others credited are listed in the pop-up. The Repertoire in this database ends in 1912/13, so credits from 1913/14 reviews have no events.</p>
+    <p class="note"><b>Earlier stagings</b>: some reviews quote the credits of an earlier production of a ballet. These are listed, marked, and never counted; their names stay unlinked to person records. The reviews do not date those stagings. Where such a credit prints only the surname of a person credited in the Yearbook years (Шеньянъ, Шангинъ, Кукановъ), it is listed on that person's entry under "Earlier staging, same surname, not linked": shown beside them, not counted, and not identified with them.</p>
+    <p class="note" id="stamp"></p>
+    <p class="note">Made with Claude Code (AI): drafting, layout and database queries. Data model, choice of what to show and editorial decisions by the author.</p>
+  </footer>
+</div>
+
+<script>
+const CITY = {SP: 'St Petersburg', Moscow: 'Moscow'};
+const CITY_SHORT = {SP: 'SP', Moscow: 'Moscow'};
+const ROLE = {scenery: 'scenery', costume_design: 'costume design', machinery: 'machinery', props: 'props',
+  costume_making: 'costume making', costumes: 'costumes', footwear: 'footwear', headwear: 'headwear', wigs: 'wigs'};
+const TAB_ROLES = {design: ['scenery', 'costume_design'], craft: ['machinery', 'props', 'costume_making', 'costumes', 'footwear', 'headwear', 'wigs']};
+const lab = s => s ? s.replace('-', '/') : '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const nf = n => n.toLocaleString('en-US');
+
+// search folds pre-reform letters and accepts Latin
+const fold = s => s.toLowerCase().replace(/ѣ/g, 'е').replace(/[іїѵ]/g, 'и').replace(/ѳ/g, 'ф').replace(/ё/g, 'е').replace(/ъ(?=[\s,.\-/]|$)/g, '').replace(/[«»]/g, '');
+const LAT = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'iu',я:'ia'};
+const latin = s => [...fold(s)].map(c => LAT[c] ?? c).join('');
+const norm = s => latin(s).replace(/kh/g, 'h').replace(/[^a-z0-9 ]/g, '');
+
+let DATA = null, tab = 'design', role = 'all', city = 'all', showHist = true, sortKey = 'works', sortDir = -1;
+
+const SORTS = {
+  name: (a, b) => a.name.localeCompare(b.name, 'ru'),
+  works: (a, b) => a.works - b.works || a.credited - b.credited,
+  credited: (a, b) => a.credited - b.credited || a.works - b.works,
+  excerpt: (a, b) => a.excerpt - b.excerpt,
+  later: (a, b) => a.later - b.later,
+  first: (a, b) => (a.first || '9999').localeCompare(b.first || '9999'),
+};
+
+// a person's figures restricted to the chosen role and city (timeline rows carry roles + city)
+function view(p) {
+  const rows = p.timeline.filter(r => 'full' in r && (role === 'all' || r.roles.includes(role)) && (city === 'all' || r.city === city));
+  const hist = p.timeline.filter(r => r.hist && (role === 'all' || r.roles.includes(role)) && (city === 'all' || r.city === city));
+  const works = new Set(rows.map(r => r.work));
+  const later = p.later_rows.filter(r => (city === 'all' || r.city === city) && (role === 'all' || rows.some(x => x.work === r.work && x.city === r.city)));
+  const cp = {};
+  rows.forEach(r => cp[r.city] = (cp[r.city] || 0) + r.full);
+  const ss = rows.map(r => r.season).sort();
+  return {...p, rows, hist, works: works.size, credited: rows.reduce((a, r) => a + r.full, 0), excerpt: rows.reduce((a, r) => a + r.excerpt, 0),
+    later: later.reduce((a, r) => a + r.full, 0), cp, first: ss[0], last: ss.at(-1), n_seasons: new Set(ss).size,
+    roles: [...new Set(rows.flatMap(r => r.roles))].concat(rows.length ? [] : [...new Set(hist.flatMap(r => r.roles))])};
+}
+
+function chips(el, opts, cur, on) {
+  el.innerHTML = opts.map(([v, t]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${v === cur}">${esc(t)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('.chip'); if (b) on(b.dataset.v); };
+}
+
+function render() {
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  for (const t of ['design', 'craft']) $('tab-' + t).querySelector('.n').textContent = DATA.tabs[t].length;
+  chips($('roles'), [['all', 'All roles'], ...TAB_ROLES[tab].filter(r => DATA.tabs[tab].some(p => p.timeline.some(x => x.roles.includes(r)))).map(r => [r, ROLE[r]])],
+    role, v => { role = v; render(); });
+  chips($('cityf'), [['all', 'Both cities'], ['SP', 'St Petersburg'], ['Moscow', 'Moscow']], city, v => { city = v; render(); });
+  chips($('histf'), [['show', 'Show'], ['hide', 'Hide']], showHist ? 'show' : 'hide', v => { showHist = v === 'show'; render(); });
+
+  const qv = norm($('q').value.trim());
+  let list = DATA.tabs[tab].map(view).filter(p => p.rows.length || (showHist && p.hist.length));
+  if (qv) list = list.filter(p => [p.name, ...p.printed_forms, ...(p.surname_forms || [])].some(n => norm(n).includes(qv)));
+  const cmp = SORTS[sortKey];
+  list.sort((a, b) => (a.rows.length ? 0 : 1) - (b.rows.length ? 0 : 1) || sortDir * cmp(a, b) || a.name.localeCompare(b.name, 'ru'));
+
+  // summary: distinct productions, so a shared production's events count once
+  const prod = new Map(), later = new Map(), works = new Set();
+  for (const p of list) {
+    for (const r of p.rows) { prod.set(`${r.season}|${r.city}|${r.work}`, [r.full, r.excerpt]); works.add(r.work); }
+  }
+  for (const p of list) for (const r of p.later_rows) {
+    const k = `${r.season}|${r.city}|${r.work}`;
+    if ((city === 'all' || r.city === city) && p.rows.some(x => x.work === r.work && x.city === r.city) && !prod.has(k)) later.set(k, r.full);
+  }
+  const sum = m => [...m.values()].reduce((a, v) => a + (Array.isArray(v) ? v[0] : v), 0);
+  const counted = list.filter(p => p.rows.length).length;
+  $('figs').innerHTML = [
+    [nf(counted), tab === 'design' ? 'designers credited' : 'craftspeople credited'],
+    [nf(works.size), 'ballets'],
+    [nf(sum(prod)), 'credited events (each production once)'],
+    [nf([...prod.values()].reduce((a, v) => a + v[1], 0)), 'excerpt events'],
+    [nf(sum(later)), 'possible later events', 'poss'],
+  ].map(([b, s, c]) => `<div class="fig ${c || ''}"><b>${b}</b><span>${s}</span></div>`).join('');
+
+  const th = (k, t, cls = '') => `<th class="${cls}"><button type="button" data-sort="${k}" ${sortKey === k ? `aria-sort="${sortDir < 0 ? 'descending' : 'ascending'}"` : ''}>${t}</button></th>`;
+  const head = `<thead><tr>${th('name', 'Name')}<th>Roles</th>${th('works', 'Ballets', 'num')}${th('credited', 'Credited events', 'num')}${th('excerpt', 'Excerpt', 'num')}${th('later', 'Possible later', 'num')}<th>Credited events by city</th>${th('first', 'Seasons')}</tr></thead>`;
+  const body = list.map(p => {
+    const pills = (p.linked ? '' : '<span class="pill un" title="Not linked to a person record; shown as printed">unlinked</span>') +
+      (p.rows.length ? '' : '<span class="pill hi" title="Named only in the credits of an earlier staging that a review quotes; never counted">earlier stagings only</span>');
+    const ns = (p.surname_rows || []).length;
+    const extra = (p.hist.length && p.rows.length ? `<span class="sm">+ ${p.hist.length} earlier-staging credit${p.hist.length > 1 ? 's' : ''}, not counted</span>` : '') +
+      (ns ? `<span class="sm">+ ${ns} earlier-staging credit${ns > 1 ? 's' : ''} under the same surname, not linked</span>` : '');
+    const cities = ['SP', 'Moscow'].filter(c => p.cp[c] !== undefined).map(c => `<span class="c ${c}">${CITY_SHORT[c]} ${p.cp[c]}</span>`).join(' ');
+    const seasons = p.rows.length ? `${lab(p.first)}${p.last !== p.first ? '–' + lab(p.last) : ''}<span class="sm">${p.n_seasons} season${p.n_seasons > 1 ? 's' : ''}</span>` :
+      `<span class="sm">${[...new Set(p.hist.map(r => 'quoted ' + lab(r.season)))].join(', ')}</span>`;
+    return `<tr class="p ${p.rows.length ? '' : 'hist'}" tabindex="0" data-k="${esc(p.key)}">
+      <td class="nm">${esc(p.name)}${pills}${extra}</td>
+      <td>${p.roles.map(r => ROLE[r]).join(', ')}</td>
+      <td class="num">${p.rows.length ? p.works : '–'}</td><td class="num">${p.rows.length ? p.credited : '–'}</td>
+      <td class="num">${p.rows.length ? p.excerpt : '–'}</td><td class="num poss">${p.rows.length ? p.later : '–'}</td>
+      <td class="cities">${cities}</td><td>${seasons}</td></tr>`;
+  }).join('');
+  $('people').innerHTML = head + `<tbody>${body || '<tr><td colspan="8" class="empty">No one matches.</td></tr>'}</tbody>`;
+}
+
+$('people').addEventListener('click', e => {
+  const s = e.target.closest('th button');
+  if (s) { const k = s.dataset.sort; sortDir = sortKey === k ? -sortDir : (k === 'name' || k === 'first' ? 1 : -1); sortKey = k; render(); return; }
+  const r = e.target.closest('tr.p'); if (r) openPerson(r.dataset.k);
+});
+$('people').addEventListener('keydown', e => { const r = e.target.closest('tr.p'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPerson(r.dataset.k); } });
+
+function openPerson(key, which = tab) {
+  const raw = DATA.tabs[which].find(p => p.key === key);
+  if (!raw) return;
+  const p = raw;
+  const other = which === 'design' ? 'craft' : 'design';
+  const alsoOther = DATA.tabs[other].find(x => x.key === key);
+  const wd = p.qid ? `<a href="https://www.wikidata.org/wiki/${esc(p.qid)}" target="_blank" rel="noopener">Wikidata ${esc(p.qid)}</a>${p.wd_desc ? ' · ' + esc(p.wd_desc) : ''}` : '';
+  const counted = p.timeline.filter(r => 'full' in r);
+  const figs = counted.length ? `<div class="figs">
+      <div class="fig"><b>${p.works}</b><span>ballets</span></div>
+      <div class="fig"><b>${p.credited}</b><span>credited events</span></div>
+      <div class="fig"><b>${p.excerpt}</b><span>excerpt events</span></div>
+      <div class="fig poss"><b>${p.later}</b><span>possible later events</span></div></div>` : '';
+  const coLink = c => {
+    const t = DATA.tabs[which].find(x => x.key === c.key);
+    const nm = t ? `<button class="lnk" type="button" data-open="${esc(c.key)}">${esc(c.name)}</button>` : esc(c.name);
+    return nm + (c.parts.length ? ` <span class="tag">(${c.parts.map(esc).join('; ')})</span>` : c.roles.length && c.roles.join() !== 'scenery' ? ` <span class="tag">(${c.roles.map(r => ROLE[r]).join(', ')})</span>` : '');
+  };
+  const dates = (arr, label) => arr.length ? `<details><summary>${label}</summary><ul class="dates">${arr.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>` : '';
+  const cityPill = c => `<span class="pill ${c}">${CITY_SHORT[c]}</span>`;
+  // all seasons on the x-axis: Repertoire start to the last review season
+  const y0 = +DATA.rep_first.slice(0, 4), y1 = +DATA.review_last.slice(0, 4);
+  const SEAS = Array.from({length: y1 - y0 + 1}, (_, i) => `${y0 + i}-${String(y0 + i + 1).slice(2)}`);
+  // one group per ballet: its credits, earlier-staging credits and possible later seasons
+  const groups = new Map();
+  const grp = (k, r) => groups.get(k) || groups.set(k, {title: r.title, tag: r.tag, items: []}).get(k);
+  p.timeline.forEach(r => grp(r.work || 'h:' + r.title, r).items.push({...r, kind: r.hist ? 'hist' : 'credit'}));
+  p.later_rows.forEach(r => grp(r.work, r).items.push({...r, kind: 'later'}));
+  const glist = [...groups.values()].map(g => {
+    g.items.sort((a, b) => a.season.localeCompare(b.season) || (a.city === 'SP' ? -1 : 1) * (a.city !== b.city));
+    const cr = g.items.filter(i => i.kind === 'credit');
+    g.counted = cr.length > 0;
+    g.first = (cr[0] || g.items[0]).season;
+    g.sum = {full: cr.reduce((a, i) => a + (i.full || 0), 0), ex: cr.reduce((a, i) => a + (i.excerpt || 0), 0),
+             later: g.items.filter(i => i.kind === 'later').reduce((a, i) => a + i.full, 0)};
+    g.cities = ['SP', 'Moscow'].filter(c => g.items.some(i => i.city === c));
+    return g;
+  }).sort((a, b) => (b.counted - a.counted) || a.first.localeCompare(b.first) || a.title.localeCompare(b.title, 'ru'));
+  // per-season cells {c credited full, x excerpt, l possible later, h earlier staging quoted, k credited}
+  const cellsOf = items => {
+    const m = {};
+    for (const i of items) {
+      const o = m[i.season] ??= {c: 0, x: 0, l: 0, h: false, k: false};
+      if (i.kind === 'credit') { o.c += i.full; o.x += i.excerpt; o.k = true; }
+      else if (i.kind === 'later') o.l += i.full;
+      else o.h = true;
+    }
+    return m;
+  };
+  const allCells = glist.map(g => g.cities.map(c => cellsOf(g.items.filter(i => i.city === c))));
+  const total = {};
+  allCells.flat().forEach(m => Object.entries(m).forEach(([s, o]) => {
+    const t = total[s] ??= {c: 0, x: 0, l: 0, h: false, k: false};
+    t.c += o.c; t.x += o.x; t.l += o.l; t.h ||= o.h; t.k ||= o.k;
+  }));
+  const maxOf = ms => Math.max(1, ...ms.flatMap(m => Object.values(m).map(o => o.c + o.x + o.l)));
+  const scale = maxOf(allCells.flat());
+  const chart = (m, max, where) => `<div class="ch" style="--n:${SEAS.length}">${SEAS.map(s => {
+    const o = m[s], pct = v => (100 * v / max).toFixed(1) + '%';
+    const nore = s > DATA.rep_last;
+    if (!o) return `<div class="col${nore ? ' nore' : ''}" data-t="${esc(lab(s) + where + (nore ? '|no Repertoire in the database' : '|no events credited or possible'))}"></div>`;
+    const t = [lab(s) + where];
+    if (o.k) t.push(nore ? 'credited · no Repertoire in the database' : `credited: ${o.c} full${o.x ? `, ${o.x} excerpt` : ''}`);
+    if (o.l) t.push(`possible later: ${o.l} full`);
+    if (o.h) t.push('earlier staging quoted in this review (not counted)');
+    return `<div class="col${nore ? ' nore' : ''}" data-t="${esc(t.join('|'))}">` +
+      (o.k && o.c + o.x ? `<span class="v">${o.c + o.x}</span>` : '') +
+      (o.x ? `<i class="ex" style="height:${pct(o.x)}"></i>` : '') + (o.c ? `<i class="cr" style="height:${pct(o.c)}"></i>` : '') +
+      (o.l ? `<i class="pos" style="height:${pct(o.l)}"></i>` : '') +
+      (o.k && !(o.c + o.x) ? '<b class="cm"></b>' : '') + (o.h ? '<b class="hm"></b>' : '') + '</div>';
+  }).join('')}</div>`;
+  const axis = `<div class="crow"><span></span><div class="ax" style="--n:${SEAS.length}">${SEAS.map(s => `<span>${+s.slice(0, 4) % 5 === 0 ? lab(s) : ''}</span>`).join('')}</div></div>`;
+  const legend = `<div class="lg"><span><i class="cr"></i>credited season, full events</span><span><i class="ex"></i>excerpt events</span>
+    <span><i class="pos"></i>possible later events (no new credit for the role yet)</span><span><b class="cm"></b>credited, no Repertoire</span><span><b class="hm"></b>earlier staging quoted</span></div>`;
+  const evLine = r => {
+    const co = (r.co || []).map(coLink).join(', ');
+    const printed = r.printed.map(x => `<q>${esc(x.phrase)}</q> <span class="tag">p. ${esc(x.folio || '?')}</span>`).join(' · ');
+    const ev = r.hist ? 'earlier staging, quoted in this review; not counted' :
+      (r.season > DATA.rep_last ? 'no Repertoire for this season in the database' :
+       `${r.full} full${r.excerpt ? `, ${r.excerpt} excerpt` : ''}`);
+    return `<div class="evl${r.hist ? ' hist' : ''}"><b>${lab(r.season)}</b> ${cityPill(r.city)} <span>${r.roles.map(x => ROLE[x]).join(', ')}${r.parts.length ? ': ' + r.parts.map(esc).join('; ') : ''}</span>
+      <span class="tag"> · ${ev}</span>${co ? `<span class="tag"> · with </span>${co}` : ''}
+      ${r.excerpts.length ? `<span class="tag"> · filed under the excerpt ${r.excerpts.map(esc).join(', ')}</span>` : ''}
+      <div class="pr">${printed}</div>${dates(r.dates || [], 'dates')}${dates(r.excerpt_dates || [], 'excerpt dates')}</div>`;
+  };
+  const blocks = glist.map((g, gi) => {
+    const cs = g.items.filter(i => i.kind === 'credit').map(i => i.season);
+    const span = cs.length ? `credited ${[...new Set(cs)].map(lab).join(', ')}` : 'earlier stagings only';
+    const tot = g.counted ? `<span class="gsum">${g.sum.full} credited${g.sum.ex ? ` · ${g.sum.ex} excerpt` : ''}${g.sum.later ? ` · <i>${g.sum.later} possible later</i>` : ''}</span>` : '';
+    return `<section class="bl${g.counted ? '' : ' hist'}"><div class="bh"><span class="ttl">${esc(g.title)}</span>${g.tag ? ` <span class="tag">(${esc(g.tag)})</span>` : ''}
+      <span class="tag">${span}</span>${tot}</div>
+      ${g.cities.map((c, ci) => `<div class="crow"><span class="cl">${cityPill(c)}</span>${chart(allCells[gi][ci], scale, ' · ' + CITY[c] + ' · ' + g.title)}</div>`).join('')}
+      ${axis}
+      ${g.items.filter(i => i.kind !== 'later').map(evLine).join('')}</section>`;
+  }).join('');
+  const overview = glist.length > 1 && glist.some(g => g.counted) ? `<h4>Events by season, all ballets</h4>
+    <div class="bl"><div class="crow"><span class="cl"></span>${chart(total, maxOf([total]), ' · all ballets')}</div>${axis}</div>` : '';
+  $('pd-body').innerHTML = `<div class="dlg-head"><div><div class="eyebrow">${which === 'design' ? 'Designer' : 'Craftsperson'}</div><h3 id="pd-h">${esc(p.name)}</h3></div>
+      <button class="close" type="button" id="pd-x">Close</button></div>
+    <div class="meta">
+      ${p.linked ? '' : '<span><span class="pill un">unlinked</span> not linked to a person record; shown as printed</span>'}
+      ${p.printed_forms.length && (p.printed_forms.length > 1 || p.printed_forms[0] !== p.name) ? `<span>printed as ${p.printed_forms.map(f => '«' + esc(f) + '»').join(', ')}</span>` : ''}
+      ${wd ? `<span>${wd}</span>` : ''}
+      ${alsoOther ? `<span>also in <button class="lnk" type="button" data-open="${esc(key)}" data-tab="${other}">${other === 'design' ? 'Designers' : 'Craftspeople'}</button></span>` : ''}
+    </div>
+    ${figs}
+    ${legend}
+    ${overview}
+    <h4>By ballet</h4>
+    <p class="note">Bars share one scale across this person's ballets. Hover a bar for its figures.</p>
+    ${blocks}
+    ${(p.surname_rows || []).length ? `<h4>Earlier staging, same surname, not linked</h4>
+    <p class="note">Credits for a staging before the Yearbook years, quoted in a review, that print only the surname ${p.surname_forms.map(f => '«' + esc(f) + '»').join(', ')}.
+      They are not linked to ${esc(p.name)}: a bare surname decades earlier could be another member of the family or workshop. Not counted anywhere on this page.</p>
+    <section class="bl hist ss">${p.surname_rows.map(r => `<div class="evl hist"><b>${lab(r.season)}</b> ${cityPill(r.city)} <span class="ttl">${esc(r.title)}</span>
+      <span> · ${ROLE[r.role]}${r.part ? ': ' + esc(r.part) : ''}</span>
+      <span class="tag"> · earlier staging, quoted in this review</span>
+      <div class="pr"><q>${esc(r.phrase)}</q> <span class="tag">p. ${esc(r.folio || '?')}</span></div></div>`).join('')}</section>` : ''}`;
+  $('pd-x').onclick = () => $('pd').close();
+  const d = $('pd');
+  if (!d.open) d.showModal();
+  d.scrollTop = 0; $('pd-body').scrollIntoView?.({block: 'start'});
+}
+$('pd').addEventListener('click', e => {
+  const b = e.target.closest('[data-open]');
+  if (b) { const t = b.dataset.tab || tab; if (b.dataset.tab) { tab = t; role = 'all'; render(); } openPerson(b.dataset.open, t); return; }
+  if (e.target === $('pd')) $('pd').close();
+});
+
+// bar tooltips inside the pop-up
+$('pd').addEventListener('mousemove', e => {
+  const c = e.target.closest('.col[data-t]'), tip = $('tip');
+  if (!c) { tip.style.display = 'none'; return; }
+  const [h, ...rest] = c.dataset.t.split('|');
+  tip.innerHTML = `<b>${esc(h)}</b>` + rest.map(x => `<div>${esc(x)}</div>`).join('');
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, x = Math.min(e.clientX + 14, innerWidth - w - 8);
+  tip.style.left = x + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+});
+$('pd').addEventListener('mouseleave', () => $('tip').style.display = 'none');
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; role = 'all'; render(); }));
+$('q').addEventListener('input', render);
+
+fetch('designers.json').then(r => r.json()).then(d => {
+  DATA = d;
+  render();
+  $('stamp').textContent = `Data: review credits ${lab(d.review_first)}–${lab(d.review_last)}, Repertoire ${lab(d.rep_first)}–${lab(d.rep_last)}, from the research database (research.review_credit, work, person, event, performance), exported ${d.exported}.`;
+}).catch(e => { $('people').innerHTML = `<tbody><tr><td class="empty">Could not load the data (${esc(e.message)}).</td></tr></tbody>`; });
+</script>
+</body>
+</html>

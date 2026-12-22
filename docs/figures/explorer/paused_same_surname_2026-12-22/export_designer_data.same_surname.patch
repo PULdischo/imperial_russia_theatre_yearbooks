@@ -1,0 +1,72 @@
+diff --git a/docs/figures/explorer/export_designer_data.py b/docs/figures/explorer/export_designer_data.py
+index a391367..3673f2f 100644
+--- a/docs/figures/explorer/export_designer_data.py
++++ b/docs/figures/explorer/export_designer_data.py
+@@ -14,6 +14,9 @@ Rules (RG, 2026-12-22):
+ - Credits from earlier stagings quoted in a review (context_flag 'historical', or 'historical?') are shown and marked,
+   and never counted. Names in them stay unlinked by RG's rule; an unlinked name is shown under its printed form(s).
+ - Wikidata: a link in the person's detail only.
++- Same surname (RG, 2026-12-22, "Keep them unlinked" + "I'd like to do something like this"): unlinked earlier-staging
++  credits whose printed surname is that of a credited person (SAME_SURNAME) are shown on that person's entry in a section of
++  their own, "earlier staging, same surname, not linked", outside every count; they are not the person's credits.
+ 
+ usage: uv run python docs/figures/explorer/export_designer_data.py  ->  docs/figures/explorer/designers.json"""
+ import datetime, json, sys
+@@ -32,7 +35,10 @@ TAB = {r: 'design' for r in DESIGN} | {r: 'craft' for r in CRAFT}
+ 
+ # Unlinked printed forms that are plainly one surname in two cases, grouped for display only (no person record is made).
+ # Everything else unlinked is shown under its own printed form.
+-FORM_GROUPS = [('Вагнера', 'Вагнеромъ'), ('Шангина', 'Шангинымъ'), ('Шеньяна', 'Шеньяномъ')]
++FORM_GROUPS = [('Вагнера', 'Вагнеромъ')]
++# Unlinked earlier-staging printed forms shown beside the credited person of the same surname (printed form -> family name).
++# Only surnames with exactly one credited person; a different printed initial («Ф. Вальца») is not included.
++SAME_SURNAME = {'Шеньяномъ': 'Шеньянъ', 'Шеньяна': 'Шеньянъ', 'Кукановымъ': 'Кукановъ', 'Шангинымъ': 'Шангинъ', 'Шангина': 'Шангинъ'}
+ group_of = {f: ' / '.join(g) for g in FORM_GROUPS for f in g}
+ 
+ title = dict(q("SELECT work_id::VARCHAR, canonical_title FROM research.work"))
+@@ -77,13 +83,22 @@ def person_key(pid, surface, initials):
+     form = group_of.get(surface, surface)
+     return 'u:' + (f'{initials}. ' if initials else '') + form
+ 
++family = dict(q("SELECT person_id::VARCHAR, canonical_family_name FROM research.person"))
++credited_pids = {r[13] for r in rows if r[13]}
++surname_target = {}
++for form, fam in SAME_SURNAME.items():
++    hits = [pid for pid in credited_pids if family.get(pid) == fam]
++    assert len(hits) == 1, (form, hits)
++    surname_target[form] = hits[0]
++
+ credits = []
+ for cid, page, s, c, folio, wid, wsurf, part, role, rtext, phrase, surf, ini, pid, flag in rows:
+     top = parent_of.get(wid, wid) if wid else None
+     if top is not None and art.get(top) != 'ballet':
+         continue   # the one drama credit; the explorer is ballet only
+     hist = (flag or '').startswith('historical')
+-    credits.append(dict(id=cid, key=person_key(pid, surf, ini), pid=pid, surface=surf, initials=ini, season=s, city=c,
++    same = surname_target.get(surf) if hist and not pid and not ini else None
++    credits.append(dict(id=cid, key=same or person_key(pid, surf, ini), pid=pid, same_surname=bool(same), surface=surf, initials=ini, season=s, city=c,
+                         folio=folio, page=page, work=top, work_surface=wsurf, excerpt_title=title.get(wid) if wid in parent_of else None,
+                         part=part, role=role, role_text=rtext, tab=TAB[role], phrase=phrase, hist=hist, hist_uncertain=flag == 'historical?'))
+ 
+@@ -111,8 +126,12 @@ for tab in out:
+     mine = defaultdict(list)
+     for cr in credits:
+         if cr['tab'] == tab: mine[cr['key']].append(cr)
+-    for key, crs in mine.items():
++    for key, all_crs in mine.items():
+         p = people.get(key)
++        crs = [cr for cr in all_crs if not cr['same_surname']]
++        surname_rows = [dict(season=cr['season'], city=cr['city'], title=title.get(cr['work']) or cr['work_surface'], tag=tag.get(cr['work']),
++                             role=cr['role'], part=cr['part'], surface=cr['surface'], phrase=cr['phrase'], folio=cr['folio'])
++                        for cr in all_crs if cr['same_surname']]
+         # one row per production the person is credited on (season, city, ballet); quoted earlier stagings kept apart
+         prods = defaultdict(list)
+         for cr in crs:
+@@ -170,6 +189,7 @@ for tab in out:
+             n_seasons=len({r['season'] for r in counted}),
+             hist_only=not counted,
+             n_hist=sum(1 for r in timeline if r['hist']),
++            surname_rows=surname_rows, surname_forms=sorted({r['surface'] for r in surname_rows}),
+             timeline=timeline, later_rows=sorted(later_rows, key=lambda r: (r['season'], r['city'], r['title'])))
+         out[tab][key] = entry
+ 
