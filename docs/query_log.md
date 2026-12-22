@@ -31858,3 +31858,12 @@ where a.credit_summary_text is distinct from b.credit_summary_text;
 ```
 
 Result: 18 cases ruled by RG one at a time with crops (175 settled without a question): 14 raw changes (11 worn or clogged type stored as the intended letter, 3 our misreads incl. «Колэна», «Озиса»), 4 kept as printed («старшій чубдарь», «перендъ», «Иннеида», «церемовіймейстеръ»). Production vs control: 0 of 74 tables differ. Trial vs control: 6 tables differ, row counts unchanged; exactly 14 role_names change and 14 summary texts, no other column. Two scan-verified tallies needed their summary text refreshed in credit_totals_scan_verified.csv (totals unchanged); after that quality flags are identical. Alignment 25,900 / 0 shifts both. Production md5 unchanged (91dd5cb7). Not promoted.
+
+## 2026-12-22 — Role spelling rulings promotion: check production after the copy
+
+```sql
+select count(*) from analysis.person_entry_credit where role_name in (<the 14 old forms>);   -- duckdb
+select count(*) from person_performance_tally where role_name in (<the 14 old forms>);       -- research_dataset.sqlite
+```
+
+Result: production 0c0035d4 (= trial; from 91dd5cb7, md5/.wal/lsof/raw-drift checks as hard stops before the copy; backup outputs/backups/role_rulings_fix_2026-12-22). Old forms 0 in both duckdb and the local sqlite; no .wal. sqlite not republished (Andy).
