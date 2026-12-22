@@ -31959,3 +31959,19 @@ select c.credit_id, r.page_id, r.family_name, c.label, sp.season, sp.city from a
 ```
 
 Result: 252 rulings (all same); same_but_case_or_punctuation 252 accepted; every other kind pending (near_spelling 638, with_or_without_descriptor 521, numbered_or_not 39, word_order 12, word_order_and_spelling 4). Only the 33 group C statuses changed against the B trial.
+
+## 2026-12-22 — Role matching stage 3: «Рамзесъ»/«Рамзесъ II» and «Флорестанъ»/«Флорестанъ XIV» evidence; trial after the ruling
+
+```sql
+-- on the copy of c9e11973 (copy_C), after build_roles.py
+select w.canonical_title, l.printed_role, l.credits from entities.role_link l join entities.work w using(work_id)
+ where l.printed_role ilike '%флорест%' or l.printed_role ilike 'рамзе%';
+select sp.season, sp.city, r.family_name, r.first_name, c.label, c.role_name from analysis.person_entry_credit c
+ join analysis.person_entry r using(entry_id) join raw.source_pages sp on sp.page_id = r.page_id
+ where c.role_name in ('Рамзесъ','Рамзесъ II','Рамзесъ II, фараонъ','Рамзесъ II, Фараонъ','Рамзеа','Флорестанъ','Флорестанъ XIV');
+```
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_D.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_D.csv
+```
+
+Result: one king of each name per ballet. Сидоровъ (Moscow) «Рамзесъ II» 1906-07, 1908-09, «Рамзесъ» 1909-10, «Рамзесъ II, фараонъ» 1912-13; «Рамзея»/«Рамзеа» are the slave girl (other part). «Флорестанъ XIV» 23 credits / 6 dancers; «Флорестанъ» 4 credits: Гердтъ 1909-10, Сидоровъ 1908-09/1909-10, Чудиновъ 1-й 1908-09, all printed «Флорестанъ XIV» in other seasons; «Карнавалъ» has its own «Флорестанъ» (Васильевъ, Романовъ). Trial on production db10e524 (moved from c9e11973 by another session): 254 rulings; only the 2 new statuses changed.

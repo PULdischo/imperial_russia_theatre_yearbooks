@@ -143,6 +143,10 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   checked by Claude on the scan, all printed as stored («слуга негрь», «кава-лерь», «Алгвазиль», «чубдарь» 1892-93 and
   «чубдаръ» 1895-96, «Куш-каръ» heavily inked, «Флёръ» ×2, «Кристёль», «Полиѳемъ», «Карфагена»; crops in
   outputs/roles_stage3_2026-12-22/scanC). Trial on c9e11973: only these 33 changed; all 252 case/punctuation pairs ruled.
+- Numbered or not, king's numbers (2 pairs): «Рамзесъ»/«Рамзесъ II» («Дочь фараона») and «Флорестанъ»/«Флорестанъ XIV»
+  («Спящая красавица»): RG 2026-12-22 "Yes, same part" (one king of that name per ballet; the same dancers are printed
+  both ways in different seasons). «Флорестанъ» in «Карнавалъ» is another work and never paired. Trial on production
+  db10e524 (moved since c9e11973; no role data changed): only these 2 changed.
 
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
