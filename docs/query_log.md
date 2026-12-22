@@ -32425,3 +32425,11 @@ Script `docs/eval/role_matching/measure_descriptor_pairs_2026-12-22.py` on the s
 Result (group: total / FOR / AGAINST / neither): A name ± title, one longer part 340 / 232 / 0 / 108; B relational word +
 name 10 / 2 / 1 / 7; C two parts or a disguise 46 / 24 / 1 / 21; D fits several longer parts 125 / 63 / 0 / 62. Rough
 classifier, spot-checked by sampling each group; nothing ruled.
+
+## 2026-12-22 — Role matching stage 4 promoted
+
+RG: "Promote it, with the CLAUDE.md update and the message". `outputs/roles_stage4_2026-12-22/promote.sh`: production md5
+908a40a6 (unchanged since the trial was made; no .wal, not open) -> 1751e220; backup in `outputs/backups/roles_stage4_2026-12-22/`.
+Checks after: `SELECT count(*) FROM research.role` = 1,644; `count(role_id)` on person_performance_tally = 12,374;
+person links 0 shifts; local research_dataset.sqlite rebuilt (role 1,644 rows). The designers session was told first to
+rebuild any trial made from 908a40a6. Republishing the sqlite is Andy's job.

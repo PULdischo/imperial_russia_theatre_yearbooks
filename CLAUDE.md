@@ -196,10 +196,19 @@ python pipeline/build_entities.py --db outputs/<run>/imperial_theaters.duckdb
 python pipeline/validate_performance_dates.py --db outputs/<run>/imperial_theaters.duckdb
 python pipeline/link_wikidata.py --db outputs/<run>/imperial_theaters.duckdb --pilot \
     --export-review-queue outputs/<run>/wikidata_review_queue.csv
+python pipeline/build_roles.py --db outputs/<run>/imperial_theaters.duckdb
 python pipeline/build_research_model.py --db outputs/<run>/imperial_theaters.duckdb
 python pipeline/build_datasette.py --db outputs/<run>/imperial_theaters.duckdb \
     --out outputs/<run>/research_dataset.sqlite
 ```
+
+**`build_roles.py` must run before every `build_research_model.py` whose database has had raw (or
+`analysis.person_entry_credit`) change since roles were last built** (role matching stage 4, promoted 2026-12-22).
+It links each dancers'-list role credit to its work and part (`entities.role_credit`, keyed on `credit_id`, a
+position). If it is skipped after such a change, `build_research_model.py` stops with "entities.role_credit is stale"
+rather than linking the wrong part; rebuilds that touch only the review layer don't need it. Curation it reads:
+`pipeline/entity_curation/list_title_works.csv` and `role_aliases.csv`. Details: `docs/pipeline.md`, `docs/schema.md`
+(`research.role`), `docs/role_matching_plan.md`.
 
 The yearbook's printed season totals (hand-transcribed to `docs/season_stats/`) load before
 `build_research_model.py` and become `research.season_stat_*` (printed vs Repertoire counts and receipts):

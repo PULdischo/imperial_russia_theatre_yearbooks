@@ -253,7 +253,7 @@ Follow-ups noted, not done:
 `role_id` to `person_performance_tally`; its printed `label` and `role_name` stay as they are. Trial build on a copy, diff
 against production, RG's OK to promote. `docs/schema.md` and `docs/pipeline.md` get the new tables and the run order.
 
-**Built 2026-12-22 on a trial copy (RG "Build stage 4 now"; not promoted).** 942 rulings applied (766 same, 44
+**Built 2026-12-22 (RG "Build stage 4 now"); PROMOTED 2026-12-22 (RG "Promote it"), production md5 1751e220.** 942 rulings applied (766 same, 44
 different, 132 held): 2,189 folded roles become 1,644 parts in 99 works; 12,374 of 12,377 role tally rows carry
 `work_id` and `role_id` (the 3 without are «дивертиссементъ» items naming no part). Against a control rebuild of
 production, only the new tables and the two tally columns differ; every other column and table is identical, person
