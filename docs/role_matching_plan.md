@@ -218,6 +218,29 @@ B punctuation/spacing → C ё/ѳ and ъ/ь (singletons scan-checked first) → 
   note of the uncertainty"). Printed «(Массо—1, Собрино—2)»; rests on the counts only (chief Легатъ 2 + this 1 = 3
   performances; «Собрино» Гердтъ 2 + Обуховъ 1); the review calls him only «бандита». The basis column says UNCERTAIN.
 
+**PAUSED 2026-12-22 (RG "let's pause the one-by-one cases for now").** 942 rulings in `role_aliases.csv` (766 same,
+44 different, 132 held); 1,466 proposals. Production unchanged by this stage (rulings only change candidate status;
+nothing promoted). Resume list, in order:
+1. 3 near-spelling pairs still pending:
+   - Дочь фараона «Вильганъ» / «Вильсонъ»: evidence ready, put to RG, not ruled. Гердтъ 1907-08 prints «Вильганъ — 7»
+     (crop `outputs/role_scan_check_2026-12-22/crops/289_ctx.png`). He is «лордъ Вильсонъ» in his 1906-07 entry and in
+     the 1900-07 reviews. 1907-08 had 2 performances: Легатъ «Вильсонъ—1», «фараонъ» Гердтъ 1 + Солянниковъ 1. So it is
+     a slip for «Вильсонъ», and «7» is a count slip too.
+   - Робертъ и Бертрамъ / Два вора «Карлъ» (Кувакинъ 1892-94) / «Шарль» (Блохинъ 1905-08). The 1905-06 Moscow review
+     lists «Рекруты: Шарль и Аристадъ — Блохинъ и Бекль».
+   - Приказъ короля «Маркино» (Гердтъ 1891-93) / «маркизъ» (Павлова 1-я 1906-07, in Ученики Дюпре, matched to the same
+     work). No review evidence found.
+2. The 521 with_or_without_descriptor pairs, work by work. Bring the Season Reviews' cast lines
+   (research.review_assertion) as evidence: 299 of them have a dancer with a review cast line in the same work, season
+   and city (query log 2026-12-22).
+3. The held pairs (132): numbered group parts (the three options already put to RG), «Карабасъ» and «Брама»/«браминъ».
+   The last two need a per-printing override (work + form + season + city + surname), because a printed form can
+   belong to only one role.
+Follow-ups noted, not done:
+- Ширяевъ «Камъ» (spiski 1904-05) vs «Кали» (review).
+- «подруга (Сванильды» stray bracket (Лукашевичъ 1906-07 SP) for genuine_print_typos.md.
+- Display-name ties, left to the display-name audit.
+
 ### 4. Build `research.role` and link the lists
 `build_roles.py` applies `role_aliases.csv` to `entities.role`/`role_link`; `build_research_model.py` then writes
 `research.role` (role_id, work_id, display_name = most common printing, printings, first/last season) and adds `work_id` and
