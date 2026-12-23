@@ -1309,5 +1309,5 @@ Details and crops: `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.
 - 1894-95 SP caption, p. 208 (`review_1894-95_SP_ballet_p014`): «Г-жа Леньяни—въ роли Одетты (Лебединое озеро», балетъ
   Рейзингера).»: opens with a round bracket, closes with a guillemet, no opening «.
 - 1903-04 Moscow, p. 182 (`review_1903-04_MSK_ballet_p003`): «музыку для котораго написалъ А. Минъ» at a justified line end,
-  «кусъ» on the next line: ъ set where the hyphen belongs. Not yet stored as printed (we keep «Минъ-⏎кусъ»; RG to rule,
-  since as printed the credit reader loses the «Минкусъ» credit).
+  «кусъ» on the next line: ъ set where the hyphen belongs. Stored as printed since 2026-12-23 (RG: "store as printed in
+  the raw transcription"); the credit reader now sees «Минъ», linked to Минкусъ by a curated override.

@@ -224,8 +224,8 @@ pp. 130-135 are all done and filed). RG 2026-12-11: no Repertoire or spiski were
 - **Non-design audit misreads, APPLIED 2026-12-23** (RG "Yes, zoom them" / "Yes, apply them";
   `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.md`): 57 spots read twice on the scan (audit + blind); 41 rules,
   52 replacements, promoted (production bbf966f4; backup `outputs/backups/review_misreads_2026-12-23`); 3 work rulings + 1
-  credit override re-keyed; 5 new links (Сенъ-Жоржъ, Сенъ-Леонъ, Жвирблисъ, Гримальди, Коппини). Open: **M23 for RG**,
-  «А. Минъ|кусъ» (1903-04 MSK p. 182, ъ printed for the hyphen; stored as printed it loses the «Минкусъ» credit); lead, not
+  credit override re-keyed; 5 new links (Сенъ-Жоржъ, Сенъ-Леонъ, Жвирблисъ, Гримальди, Коппини). M23 «А. Минъ|кусъ» (1903-04
+  MSK p. 182, ъ printed for the hyphen) stored as printed 2026-12-23 (RG), credit kept by a curated link (production 5c471993). Lead, not
   read: 7 more «Гримальды» on pages the audit did not cover (1901-02 SP p006, 1903-04 MSK p000 ×2 and p019 ×3, 1906-07 MSK
   p010), some possibly a printed declension. sqlite not rebuilt.
 - **Small, scan-workable:** `category_credit_count_clean` keeps a final period on 135 values *(checked 11-27)*;

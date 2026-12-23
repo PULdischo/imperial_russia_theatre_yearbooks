@@ -32571,3 +32571,18 @@ EXCEPT SELECT ... FROM b.research.review_credit;   -- and the reverse
 ```
 
 Result: identical to the first rerun. Credits 2,512 both sides; 7 credit rows differ (Леньяни dropped; Шангинъ added; 6 hint recalls lose their wrongly assigned season date). before coverage 36, covered season 7 (7 with event id), undated 7; 'foreign?' 2 the only flag. raw.review_block differs only in my 4 corrected blocks (the other session's 41 already in production); review_mention 1 row («Московскомъ»); assertions, dances, review_person, person identical; 0 shift.
+
+## 2026-12-23 — M23 «Минъ|кусъ» stored as printed: copy vs production (#169)
+
+Production 2d517de4 → 5c471993 (chain from the working tree, = 2621627 + my three lines). Copy: outputs/rebuild_misreads_2026-12-23/m23.
+
+```sql
+SELECT name_surface, initials, role_category, work_surface, recall_scope, person_id FROM research.review_credit
+WHERE block_id = 'review_1903-04_MSK_ballet_p003__b002';
+-- every table in raw, analysis, entities, research: multiset compare (ids, offsets, candidate order left out), copy vs 2d517de4, then 5c471993 vs copy
+```
+
+Result: copy vs 2d517de4 differs only in that block's text (hyphen gone), its credit («Минъкусъ» → «Минъ», still Минкусъ, Л.),
+one lost «Минъкусъ» name mention (raw/entities/research review_mention), and the 7 «Робертъ и Бертрамъ» decor credits on
+1905-06 MSK p019 b001, whose curator_note is no longer cut short (the coverage-labels session's quoting fix). 5c471993 vs
+copy: 0 of 81 tables differ. person_link 25,900, 0 SHIFT.

@@ -1,6 +1,6 @@
 # Stored-text misreads from the non-design credit audit — 2026-12-23
 
-Status: **APPLIED 2026-12-23** (RG: "Yes, apply them"); production bbf966f4, backup `outputs/backups/review_misreads_2026-12-23/`. M23 held for RG's ruling.
+Status: **APPLIED 2026-12-23** (RG: "Yes, apply them"); production bbf966f4, backup `outputs/backups/review_misreads_2026-12-23/`. M23 applied separately the same day (below).
 
 RG 2026-12-23: "Yes, zoom them" (the ~40 misreads logged in `../scan_readings.csv`, column `stored_text_error`).
 
@@ -67,3 +67,13 @@ diff is these fixes only). Applier 41/41 ok. person_link 25,900, 0 SHIFT both.
   round bracket, closes with a guillemet, no opening «.
 - 1903-04 MSK ballet p. 182: «А. Минъ|кусъ», ъ printed where the line-end hyphen belongs (pending RG's M23 ruling on
   how to store it).
+
+## M23 applied 2026-12-23 (RG: "store as printed in the raw transcription")
+
+Rule «Минъ-⏎кусъ» → «Минъ⏎кусъ» (1903-04 MSK p. 182). As printed, the credit reader gives «Минъ» (initial А., music,
+«Золотая рыбка»), so the two curated rows keyed on «Минъкусъ» were re-keyed to «Минъ»: the credit override (now also
+setting person Минкусъ, Л., 4bef69bf; the print goes on «кусъ» and the same block credits «г. Минкуса») and the
+coverage-labels recall row (authorship). The «Минъкусъ» name mention is gone from review_mention; the block keeps its two
+«Минкуса» mentions. Built from the working tree on top of the coverage-labels promotion (2d517de4), tested on a copy
+(`outputs/rebuild_misreads_2026-12-23/m23/`), promoted: production 5c471993, identical to the copy in all 81 tables;
+backup `outputs/backups/review_m23_2026-12-23/`.
