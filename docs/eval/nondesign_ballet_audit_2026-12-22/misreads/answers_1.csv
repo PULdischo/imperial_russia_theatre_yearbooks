@@ -1,0 +1,18 @@
+spot,printed,confidence,crop,note
+M01.1,Приключенія,high,outputs/reviews/misreads_2026-12-23/crops/M01.1.png,"Damaged type: left stem of initial П missing, prints like ]риключенія (zoom outputs/reviews/misreads_2026-12-23/crops/M01.1_zoom.png); word ends in і-я; bold sans face"
+M04.1,Ѳ. Кони,high,outputs/reviews/misreads_2026-12-23/crops/M04.1.png,Initial is fita Ѳ (not Ф/О); colon follows after Кони
+M08.1,Bohemiennes,high,outputs/reviews/misreads_2026-12-23/crops/M08.1.png,"Italic Latin; no accent on the first e (not Bohémiennes) (zoom outputs/reviews/misreads_2026-12-23/crops/M08.1_zoom.png)"
+M11.1,Сенъ-Леона класть,high,outputs/reviews/misreads_2026-12-23/crops/M11.1.png,
+M18.1,Императорскаго Театральнаго,high,outputs/reviews/misreads_2026-12-23/crops/M18.1.png,Correctly spelled here
+M18.2,Импреаторскаго Театральнаго,high,outputs/reviews/misreads_2026-12-23/crops/M18.2_zoom.png,"Print typo: Импреаторскаго (р and е transposed), clear on zoom; compare M18.1 on same page spelled correctly"
+M21.1,праздникъ,high,outputs/reviews/misreads_2026-12-23/crops/M21.1.png,"Printed with и, not і (no dot) (zoom outputs/reviews/misreads_2026-12-23/crops/M21_zoom.png)"
+M21.2,праздникъ,high,outputs/reviews/misreads_2026-12-23/crops/M21.2.png,"Printed with и, not і; same line as M21.1"
+M24.1,Гримальди,high,outputs/reviews/misreads_2026-12-23/crops/M24.1.png,
+M25.1,Лащилинъ,high,outputs/reviews/misreads_2026-12-23/crops/M25.1_zoom.png,"щ (descender visible), not ш"
+M30.1,участіемъ,high,outputs/reviews/misreads_2026-12-23/crops/M30.1.png,
+M30.2,участіемъ,high,outputs/reviews/misreads_2026-12-23/crops/M30.2.png,
+M33.1,б),high,outputs/reviews/misreads_2026-12-23/crops/M33.1.png,Cyrillic б; no space after the preceding comma (лова‚б))
+M34.1,4) Pas d’action — г-жи Гримальди,high,outputs/reviews/misreads_2026-12-23/crops/M34.1.png,"Starts the line with 4); Pas d’action in roman Latin with apostrophe; spaced dash; г-жи Гримальди in bold"
+M42.1,участіемъ,high,outputs/reviews/misreads_2026-12-23/crops/M42.1.png,
+M45.1,Павильонъ,high,outputs/reviews/misreads_2026-12-23/crops/M45.1.png,
+M45.2,Павильйонъ,high,outputs/reviews/misreads_2026-12-23/crops/M45.2.png,"Printed Павильйонъ (ь followed by й), differs from Павильонъ in M45.1 on same page"

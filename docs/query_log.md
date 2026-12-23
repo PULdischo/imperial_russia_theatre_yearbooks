@@ -32441,3 +32441,36 @@ rebuild any trial made from 908a40a6. Republishing the sqlite is Andy's job.
   Matches: Шеньяномъ, Шеньяна → Шеньянъ; Кукановымъ ×2 → Кукановъ; Шангинымъ ×2, Шангина → Шангинъ (7 credits);
   «Ф. Вальца» → Вальцъ, Карлъ Ѳедоровичъ (different printed initial). No match for the other 13 forms. Display option
   drafted and PAUSED by RG: docs/figures/explorer/paused_same_surname_2026-12-22/README.md.
+
+## 2026-12-23 — Misreads from the non-design credit audit: trial vs baseline (#169)
+
+Production 1751e220 (unchanged). Two chains from the same snapshot: outputs/rebuild_misreads_2026-12-23/base (no text change)
+and /trial (41 proposed rules, 3 work rulings + 1 credit override re-keyed). Attached b = base, research = trial.
+
+```sql
+SELECT table_name FROM information_schema.tables WHERE table_schema='research' AND table_name LIKE 'review%';  -- counts both sides
+-- review_mention on the 30 touched pages: (block_id, mention_type, surface, person display_name / work title, link_method), EXCEPT both ways
+-- review_mention off those pages: (page_id, block_id, surface, person_id, work_id), symmetric difference
+-- review_credit: (block_id, work_surface, work title, role_category, name_surface, person, context_flag, recall_scope), multiset diff
+-- review_assertion: (block_id, role_surface, performer_surface, person, work_surface, work title, event_id), multiset diff
+```
+
+Result: review_mention 28,027 → 28,030, all on touched pages, 0 off-page differences; review_credit 2,512 both (13 rows change
+surface only, every person and work kept); review_assertion 2,990 → 2,991 (+«Флорида — г-жа Воронина 1-я», 1850 cast,
+unlinked; 5 change surface only). New links: Сенъ-Жоржа (1896-97 MSK), Сенъ-Леона (1901-02 MSK p011), Жвирблисъ → Марія,
+Гримальди (1903-04 MSK p012), Коппини, Ахиллъ; new unlinked mention «Лащилинъ». Other tables unchanged in count;
+person_link 25,900, 0 SHIFT both sides. Detail: docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.md.
+
+## 2026-12-23 — Misreads promoted: production vs tested copy (#169)
+
+Production 1751e220 → bbf966f4, chain run from a clean HEAD worktree + the 41 rules and 4 re-keys
+(outputs/rebuild_misreads_2026-12-23/promote.sh). Attached f = the tested copy (outputs/rebuild_misreads_2026-12-23/final).
+
+```sql
+-- every table in raw, analysis, entities, research: multiset compare, id/offset/candidate-order columns left out
+SELECT count(*) FROM research.review_mention;  SELECT count(*) FROM research.review_credit;  SELECT count(*) FROM research.review_assertion;
+```
+
+Result: 81 tables, 0 differing; review_mention 28,030, review_credit 2,512, review_assertion 2,991; person_link 25,900, 0 SHIFT.
+The copy vs pre-promotion production differed only on the 30 corrected pages (plus «Гримальди» dance-performer rows, the
+assertion-id watermark +3, and city/page list order in entities.review_person).

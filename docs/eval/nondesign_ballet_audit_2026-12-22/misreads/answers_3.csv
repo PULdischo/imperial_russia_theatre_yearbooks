@@ -1,0 +1,23 @@
+spot,printed,confidence,crop,note
+M03.1,и друг.,high,outputs/reviews/misreads_2026-12-23/crops/M03.1.png,abbreviation with full stop
+M07.1,(Лебединое озеро»,high,outputs/reviews/misreads_2026-12-23/crops/M07.1.png,caption opens with a round parenthesis and no opening guillemet; closes with » before the comma (mismatched punctuation as printed)
+M10.1,Сандрильон,high,outputs/reviews/misreads_2026-12-23/crops/M10.1.png,inside („Сандрильона“)
+M10.2,Сандрильон,high,outputs/reviews/misreads_2026-12-23/crops/M10.2.png,роли Сандрильоны
+M13.1,Ханъ,high,outputs/reviews/misreads_2026-12-23/crops/M13.1.png,capital Х after 5)
+M14.1,ханъ,high,outputs/reviews/misreads_2026-12-23/crops/M14.1.png,lower case at line start
+M14.2,ханъ,high,outputs/reviews/misreads_2026-12-23/crops/M14.2.png,
+M15.1,Жвирблисъ,high,outputs/reviews/misreads_2026-12-23/crops/M15.1.png,first word of the line
+M16.1,Ершъ,high,outputs/reviews/misreads_2026-12-23/crops/M16.1.png,capital Е; spaced dash follows
+M17.1,неповиновенье,high,outputs/reviews/misreads_2026-12-23/crops/M17.1.png,ends -енье with soft sign (not -еніе)
+M20.1,Паркъ Герцога,high,outputs/reviews/misreads_2026-12-23/crops/M20.1.png,in „ “ quotes
+M23.1,Минъ,high,outputs/reviews/misreads_2026-12-23/crops/M23.1.png,print has ъ at line end where a hyphen is expected (Мин-|кусъ); no hyphen printed — print slip
+M28.1,Гримальди,high,outputs/reviews/misreads_2026-12-23/crops/M28.1.png,some letters (м а л) from a lighter/mixed fount but reading is clear
+M28.2,Гримальди,high,outputs/reviews/misreads_2026-12-23/crops/M28.2.png,
+M28.3,Гримальди,high,outputs/reviews/misreads_2026-12-23/crops/M28.3.png,
+M28.4,Гримальди,high,outputs/reviews/misreads_2026-12-23/crops/M28.4.png,г-жи Гримальди (plural г-жи before)
+M28.5,Гримальди,high,outputs/reviews/misreads_2026-12-23/crops/M28.5.png,
+M32.1,Коппини,high,outputs/reviews/misreads_2026-12-23/crops/M32.1.png,
+M40.1,Сенъ-Леона,high,outputs/reviews/misreads_2026-12-23/crops/M40.1.png,
+M41.1,Горбунокъ,high,outputs/reviews/misreads_2026-12-23/crops/M41.1.png,line start; followed by “
+M44.1,поставленны,high,outputs/reviews/misreads_2026-12-23/crops/M44.1.png,double н as printed (print slip)
+M44.2,поставлены,high,outputs/reviews/misreads_2026-12-23/crops/M44.2.png,single н

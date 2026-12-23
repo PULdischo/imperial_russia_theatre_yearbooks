@@ -1295,3 +1295,19 @@ raw keeps «графъ».
 - «Царь Кандавлъ (Никія …)» (Сѣдова, 1909-10) for «Низія», which Сѣдова has 1902-03.
 - «Талисманъ (Валіо …)» (Андріановъ, 1911-12) for «Ваію», which Андріановъ has 1910-11.
 - «Ручей (Дафне …)» (Офицерова, 1904-05) for «Дадже», which Офицерова has 1903-04..1910-11 (6 seasons).
+
+## Season Reviews, ballet (found 2026-12-23 in the non-design credit audit misreads; each read twice on the scan, by the audit and blind, checked by Claude)
+
+Details and crops: `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.md`. Our transcription now stores each as printed.
+
+- 1901-02 Moscow, p. 313 (`review_1901-02_MSK_ballet_p028`): «8 воспитанницъ и 8 экст. учен. Импреаторскаго Театральнаго
+  училища»; a few lines earlier the same page prints «Императорскаго» correctly.
+- 1907-08 Moscow, p. 155 (`review_1907-08_MSK_ballet_p002`): «Танцы поставленны А. А. Горскимъ», double н; later on the
+  same page «Танцы поставлены».
+- 1907-08 SP, p. 104 (`review_1907-08_SP_ballet_p014`): «Павильйонъ Армиды» (ь then й) in the second printing on the page;
+  the first is «Павильонъ».
+- 1894-95 SP caption, p. 208 (`review_1894-95_SP_ballet_p014`): «Г-жа Леньяни—въ роли Одетты (Лебединое озеро», балетъ
+  Рейзингера).»: opens with a round bracket, closes with a guillemet, no opening «.
+- 1903-04 Moscow, p. 182 (`review_1903-04_MSK_ballet_p003`): «музыку для котораго написалъ А. Минъ» at a justified line end,
+  «кусъ» on the next line: ъ set where the hyphen belongs. Not yet stored as printed (we keep «Минъ-⏎кусъ»; RG to rule,
+  since as printed the credit reader loses the «Минкусъ» credit).

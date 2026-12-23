@@ -1,0 +1,19 @@
+spot,printed,confidence,crop,note
+M02.1,Круазетъ,high,outputs/reviews/misreads_2026-12-23/crops/M02.1.png,
+M05.1,Воронина 1-я,high,outputs/reviews/misreads_2026-12-23/crops/M05.1.png,"digit is old-style 1 (looks like small-cap I), not г; our surrounding M06.1 context reads it as г-я"
+M06.1,тасю—Діаволино,high,outputs/reviews/misreads_2026-12-23/crops/M06.1.png,"line starts after hyphen of Мон-; print has ю (no dot, joined bar), not іо; Д has і with dot after it: Діаволино"
+M09.1,Сенъ-Жоржа,high,outputs/reviews/misreads_2026-12-23/crops/M09.1.png,
+M12.1,Сенъ-Леономъ,high,outputs/reviews/misreads_2026-12-23/crops/M12.1.png,
+M19.1,Росси,high,outputs/reviews/misreads_2026-12-23/crops/M19.1.png,
+M22.1,стараго балета,high,outputs/reviews/misreads_2026-12-23/crops/M22.1.png,
+M26.1,Гримальди,high,outputs/reviews/misreads_2026-12-23/crops/M26.1.png,final letter и (not ы); followed by semicolon
+M26.2,Гримальди,high,outputs/reviews/misreads_2026-12-23/crops/M26.2.png,final letter и (not ы); followed by comma
+M27.1,Въ 3-мъ актѣ,high,outputs/reviews/misreads_2026-12-23/crops/M27.1.png,"digit is 3 (flat-top 3 of this face, same glyph as the enumerator «3)» two lines above, not 5 as in our text; ъ of Въ is damaged/broken type (looks like т,)"
+M31.1,участіемъ,high,outputs/reviews/misreads_2026-12-23/crops/M31.1.png,
+M35.1,Ѳедо-,high,outputs/reviews/misreads_2026-12-23/crops/M35.1.png,"line-end hyphenation: Ѳедо- / ровъ 2-й; initial is Ѳ (fita)"
+M36.1,Ѳедоровъ 1-й,high,outputs/reviews/misreads_2026-12-23/crops/M36.1.png,"Ѳ (fita); old-style 1; ъ slightly damaged with stray dot after it"
+M37.1,Ѳедорова 2-я,high,outputs/reviews/misreads_2026-12-23/crops/M37.1.png,Ѳ (fita)
+M37.2,Ѳедорова 2-я,high,outputs/reviews/misreads_2026-12-23/crops/M37.2.png,Ѳ (fita)
+M37.3,Ѳедорова 2-я,high,outputs/reviews/misreads_2026-12-23/crops/M37.3.png,Ѳ (fita)
+M43.1,этюдъ,high,outputs/reviews/misreads_2026-12-23/crops/M43.1.png,
+M46.1,буквальномъ,high,outputs/reviews/misreads_2026-12-23/crops/M46.1.png,

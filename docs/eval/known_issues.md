@@ -221,6 +221,13 @@ pp. 130-135 are all done and filed). RG 2026-12-11: no Repertoire or spiski were
   `historical?`, the only row changed); three joins on the corrected `research.event.date` (latent; nothing changed).
   Backup `outputs/backups/review_dates_2026-11-30/`; sqlite rebuilt, not republished.
 - **«Щимана»** music credit (1900-01, «Волшебный башмачекъ»): waits on the Шиманъ identity (#133).
+- **Non-design audit misreads, APPLIED 2026-12-23** (RG "Yes, zoom them" / "Yes, apply them";
+  `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.md`): 57 spots read twice on the scan (audit + blind); 41 rules,
+  52 replacements, promoted (production bbf966f4; backup `outputs/backups/review_misreads_2026-12-23`); 3 work rulings + 1
+  credit override re-keyed; 5 new links (Сенъ-Жоржъ, Сенъ-Леонъ, Жвирблисъ, Гримальди, Коппини). Open: **M23 for RG**,
+  «А. Минъ|кусъ» (1903-04 MSK p. 182, ъ printed for the hyphen; stored as printed it loses the «Минкусъ» credit); lead, not
+  read: 7 more «Гримальды» on pages the audit did not cover (1901-02 SP p006, 1903-04 MSK p000 ×2 and p019 ×3, 1906-07 MSK
+  p010), some possibly a printed declension. sqlite not rebuilt.
 - **Small, scan-workable:** `category_credit_count_clean` keeps a final period on 135 values *(checked 11-27)*;
   «Джентльменъ» third spelling (20) not read; duplicate «Ночное, лѣтняя сцена» rows in `art_form_by_title.csv`;
   1904-05 p032 «Ou n'oublie pas» splits from «On n'oublie pas»; Большакова 2-я tenure missing «(»; #25 Пахомова 1904-05
@@ -250,7 +257,7 @@ pp. 130-135 are all done and filed). RG 2026-12-11: no Repertoire or spiski were
   seasons, review-layer rebuilds, the 2026-11-27 review-name links and masculine-genitive fixes, the 2026-11-28 historical-cast unlinks, the
   2026-11-27/28 Musicians heading and institution fixes, ~3,385 rows; the 2026-11-28 review ordinal fix, 247 mention links, and city fix, 61; the 2026-11-29 link-fault fixes, 192; the 2026-11-30 name text corrections, 247 replacements and 55 new mentions, and 22 printed variants, 31 new mentions). Since then, also not republished: the 1911-12 p. 134 re-shoot fix, 1912-13
   lists (#166), 1912-13 Moscow ballet review (#165), 1900-01 pp. 176-177 (#167), cross-block word joins (#168), the
-  2026-12-09 doubled-word fixes and the 2026-12-21 role-word unlinks. Run `pipeline/merge_datasette_metadata.py` (event table sort).
+  2026-12-09 doubled-word fixes, the 2026-12-21 role-word unlinks and the 2026-12-23 non-design audit misreads (41 text rules). Run `pipeline/merge_datasette_metadata.py` (event table sort).
   `review_credit` credit_ids were renumbered by the «g.» rebuild.
 
 ### 6. Housekeeping
