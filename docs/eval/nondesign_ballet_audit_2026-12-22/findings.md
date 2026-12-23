@@ -77,3 +77,27 @@ change. The explorer may show them beside the person as "earlier staging, same s
 The 13 probable names keep their printed form with no person; their identification depends on sources outside the
 Yearbooks. Leads recorded in `docs/research_questions.md`, Future directions (review-only composers). No data change.
 Group C likewise stays printed-only.
+
+## Ruled: historical mentions are labelled by coverage (RG 2026-12-22)
+
+"Historical" covered two different things: a recall of a staging before the database begins (1890-91), and a later
+retelling of a staging the database itself covers (1905-06 MSK f. 213 recalling the 1891-92 «Дочь Фараона»). RG asked
+for labels that say whether the recalled performance is inside the scope assembled from the Yearbooks, not just its
+year, and chose:
+
+- **«before coverage»** — a recalled performance before the 1890-91 season;
+- **«covered season»** — a recalled performance at a theatre the Yearbooks cover, in a season the database covers
+  (1890-91 to 1912-13); where the Repertoire has the event, its event id is stored with it;
+- **«other theatre»** — a recalled performance elsewhere: abroad, a private stage, the provinces ("Yes, use «other
+  theatre»").
+- A recall with no date found yet stays **undated** until read on the scan.
+
+**Authorship is not a historical mention** ("leave authorship unlabelled"): a credit for who wrote, composed or
+arranged the work (`соч. Сень-Жоржа и Петипа`, `музыка арранжирована изъ сочиненій Шопена…`, `Балетъ Коралли и
+Теофиля Готье`) gets no label, consistent with the rule that librettos and scores were reused. Career and life facts
+in jubilees and obituaries are likewise not recalls of a performance.
+
+Approach agreed in discussion (option 2): each place stores the date or season recalled and the theatre, with its
+basis; one shared rule in the research layer turns them into the label, the same for review credits, quoted old-cast
+passages (`review_historical_passages.csv`) and jubilees/obituaries. A single cross-source table (option 3) can be
+built from these columns later if wanted. Not yet implemented.

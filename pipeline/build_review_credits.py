@@ -66,9 +66,11 @@ performers.
 `context_flag` marks credits a reader must weigh before attaching them to the
 season's production: `historical?` (the sentence names a year before the
 season: an 1855 cast, a first staging in 1835) and `foreign?` (abroad, the
-Дягилевъ company). They are hints, never filters. `historical` without the
-question mark is a curated flag, read on the scan
-(docs/eval/review_credit_flags.csv).
+Дягилевъ company). They are hints, never filters. A credit read on the scan
+as belonging to an earlier staging carries no flag but `recall_scope`
+(RG 2026-12-22): `before coverage`, `covered season` or `other theatre`
+(pipeline/coverage.py), with the date, city, theatre and Repertoire event it
+recalls (docs/eval/review_credit_recalls.csv).
 
 Usage:
     uv run python pipeline/build_review_credits.py \
@@ -87,6 +89,7 @@ from pathlib import Path
 import duckdb
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coverage import LABELS, recall_label  # noqa: E402
 from match_review_mentions import key_of, reading_text, reflow, surname_forms  # noqa: E402
 from build_review_assertions import block_continuations  # noqa: E402
 from build_review_assertions import (dates_in, first_page_skip, mask_periods,  # noqa: E402
@@ -198,6 +201,9 @@ FOREIGN = re.compile(r"за\s+границ\w*|въ\s+Париж\w*|въ\s+Лон
                      r"въ\s+Берлин\w*|Дягилев\w*|заграниц\w*", re.I)
 FLAGS = Path("docs/eval/review_credit_flags.csv")
 OVERRIDES = Path("docs/eval/review_credit_overrides.csv")
+#: curated recalls (RG 2026-12-22, #169): what an earlier-staging credit recalls -- date, theatre, the event when the
+#: Repertoire has it -- or that a 'historical' credit is authorship after all; labelled by coverage.recall_label
+RECALLS = Path("docs/eval/review_credit_recalls.csv")
 #: a divertissement on the bill: what follows it is not the preceding work (2026-11-25)
 DIVERT = re.compile(r"дивертис", re.I)
 #: named dances recorded with NO parent ballet (blank parent_work_id): a credit at one of them
@@ -1099,14 +1105,59 @@ def main() -> None:
                 uniq.append(r)
         out = sorted(uniq, key=lambda r: (r["page_id"], r["block_id"], int(r["char_start"]),
                                           r["role_category"], r["work_id"]))
+    # Curated recalls (docs/eval/review_credit_recalls.csv, RG 2026-12-22): replace the old one-word 'historical'
+    # flag. kind=recall stores what the credit recalls and its coverage label (pipeline/coverage.py); the credit is
+    # not dated to this season. kind=authorship clears the flag: who wrote or composed the work is not a recall.
+    # Same key as the overrides; every row must match, and no bare 'historical' may survive.
+    if RECALLS.exists():
+        starts = collections.defaultdict(list)
+        for r in out:
+            k = (r["block_id"], r["name_surface"])
+            if int(r["char_start"]) not in starts[k]:
+                starts[k].append(int(r["char_start"]))
+        for k in starts:
+            starts[k].sort()
+        missing = []
+        for rc in csv.DictReader(open(RECALLS, encoding="utf-8")):
+            k = (rc["block_id"], rc["name_surface"])
+            occ = int(rc["occurrence"])
+            if occ >= len(starts.get(k, [])):
+                missing.append(k)
+                continue
+            at = starts[k][occ]
+            for r in out:
+                if (r["block_id"], r["name_surface"]) != k or int(r["char_start"]) != at:
+                    continue
+                if rc["kind"] in ("authorship", "own_season"):
+                    # not a recall: authorship of the work, or the season's own production after all
+                    r["context_flag"] = ""
+                elif rc["kind"] == "recall":
+                    r["recall_scope"] = recall_label(rc["recalled_date"], rc["imperial_theatre"])
+                    r["recalled_date"] = rc["recalled_date"]
+                    r["recalled_city"] = rc["recalled_city"]
+                    r["recalled_theatre"] = rc["recalled_theatre"]
+                    r["recalled_event_id"] = rc["recalled_event_id"]
+                    r["context_flag"] = ""
+                    r["date_undate"] = ""
+                else:
+                    raise SystemExit(f"{RECALLS}: kind must be recall, authorship or own_season, got {rc['kind']!r}")
+        if missing:
+            raise SystemExit(f"{RECALLS}: {len(missing)} row(s) match no credit: {missing[:5]}")
+        left = [(r["block_id"], r["name_surface"]) for r in out if r.get("context_flag") == "historical"]
+        if left:
+            raise SystemExit(f"{RECALLS}: {len(left)} credit(s) still flagged bare 'historical': {left[:5]}")
     for i, r in enumerate(out, 1):
         r["credit_id"] = i
         r.setdefault("curator_note", "")
+        for c in ("recall_scope", "recalled_date", "recalled_city", "recalled_theatre", "recalled_event_id"):
+            r.setdefault(c, "")
+        assert r["recall_scope"] in ("",) + LABELS
     cols = ["credit_id", "page_id", "block_id", "block_type", "char_start", "season", "city",
             "printed_folio", "date_undate", "work_surface", "work_id", "work_source", "part_surface",
             "role_category", "role_text", "printed_phrase", "name_surface", "initials", "person_id",
             "person_candidates_n", "person_candidate_ids", "link_method", "mention_id",
-            "is_anonymous", "context_flag", "curator_note"]
+            "is_anonymous", "context_flag", "curator_note",
+            "recall_scope", "recalled_date", "recalled_city", "recalled_theatre", "recalled_event_id"]
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
@@ -1141,7 +1192,12 @@ def main() -> None:
             mention_id             BIGINT,
             is_anonymous           BOOLEAN,
             context_flag           VARCHAR,
-            curator_note           VARCHAR
+            curator_note           VARCHAR,
+            recall_scope           VARCHAR,
+            recalled_date          VARCHAR,
+            recalled_city          VARCHAR,
+            recalled_theatre       VARCHAR,
+            recalled_event_id      VARCHAR
         )""")
     con.execute(f"""
         INSERT INTO research.review_credit
@@ -1152,7 +1208,9 @@ def main() -> None:
                nullif(initials, ''), nullif(person_id, ''), CAST(person_candidates_n AS INTEGER),
                nullif(person_candidate_ids, ''), link_method,
                CAST(nullif(mention_id, '') AS BIGINT), CAST(is_anonymous AS BOOLEAN),
-               nullif(context_flag, ''), nullif(curator_note, '')
+               nullif(context_flag, ''), nullif(curator_note, ''),
+               nullif(recall_scope, ''), nullif(recalled_date, ''), nullif(recalled_city, ''),
+               nullif(recalled_theatre, ''), nullif(recalled_event_id, '')
         FROM read_csv('{a.out.as_posix()}', header=true, all_varchar=true)""")
     n, wp, ww = con.execute("""SELECT count(*), count(person_id), count(work_id)
                               FROM research.review_credit""").fetchone()

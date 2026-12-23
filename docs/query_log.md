@@ -32474,3 +32474,100 @@ SELECT count(*) FROM research.review_mention;  SELECT count(*) FROM research.rev
 Result: 81 tables, 0 differing; review_mention 28,030, review_credit 2,512, review_assertion 2,991; person_link 25,900, 0 SHIFT.
 The copy vs pre-promotion production differed only on the 30 corrected pages (plus «Гримальди» dance-performer rows, the
 assertion-id watermark +3, and city/page list order in entities.review_person).
+
+## 2026-12-22 — Which review credits are flagged historical, and is each staging pre- or post-1890? (RG: tell the two apart)
+
+```sql
+-- every VARCHAR column of research/entities/analysis tables: ILIKE '%historical%'  (where the flag lives)
+select r.credit_id, r.season, r.city, r.printed_folio, r.name_surface, r.role_category, w.canonical_title,
+       r.context_flag, r.curator_note
+from research.review_credit r left join research.work w on w.work_id::varchar = r.work_id
+where context_flag like 'historical%' order by context_flag, season, printed_folio;
+```
+
+Result (production 908a40a6): the flag lives in research.review_credit.context_flag only (other tables carry their own
+wording: review_dance_performer link_method «historical passage» 33, review_mention rank_reason «quoted old cast» 7).
+context_flag: 'historical' 49 (curated, read on the scan), 'historical?' 23 + 'historical? foreign?' 1 (reader hints,
+unread). Of the 49: 43 describe a staging before 1890 (1835 Сильфида … 1879 «Млада» … the 1866 Moscow «Конекъ-горбунокъ»,
+Кшесинскій's first Moscow «Робертъ и Бертрамъ»); 6 describe a staging inside the range: 1905-06 MSK f. 213, the account of
+the 1891-92 Moscow «Дочь Фараона» revival (Вальцъ ×2, Кукановъ ×2, Шеньянъ, Гроппіусъ).
+
+## 2026-12-22 — How are pre-1890 and post-1890 historical mentions tracked across the database (review credits, quoted old casts, jubilees/obituaries)? (non-design audit, #169)
+
+Production 908a40a6.
+
+```sql
+SELECT context_flag, count(*) FROM research.review_credit WHERE context_flag LIKE 'historical%' GROUP BY 1;
+-- plus a hand-classified list of the 49 'historical' rows by the staging year each recalls
+SELECT scope, event_date FROM read_csv_auto('docs/eval/review_historical_passages.csv');
+SELECT link_method, count(*) FROM research.review_dance_performer GROUP BY 1;
+SELECT rank_reason, count(*) FROM entities.review_mention WHERE rank_reason LIKE 'quoted old cast%' GROUP BY 1;
+SELECT kind, count(*) FROM research.jubilee_obituary GROUP BY 1;
+SELECT count(*) FROM research.jubilee_obituary WHERE notes ILIKE '%historical back-reference%';
+SELECT count(*) FROM research.review_assertion
+ WHERE block_id IN (SELECT block_id FROM read_csv_auto('docs/eval/review_historical_passages.csv'));
+```
+
+Result: review_credit 'historical' 49 (43 recall pre-1890 stagings, 6 recall the 1891-92 «Дочь Фараона» in 1905-06 MSK f. 213), 'historical?' 23, 'historical? foreign?' 1. review_historical_passages.csv 60 passages (whole 53, part 7); event_date 35 pre-1890, 1 in 1892 (1905-06 MSK p004 b001), 24 undated. review_dance_performer 'historical passage' 33; review_mention 'quoted old cast' 7. jubilee_obituary has no flag column; 5 rows say "historical back-reference" in notes; 132 review assertions sit in passage blocks.
+
+## 2026-12-22 — What do the unread 'historical?' review credits and the jubilee/obituary notes recall that lies outside coverage (other theatres, non-events)? (#169)
+
+Production 908a40a6.
+
+```sql
+SELECT credit_id, season, city, printed_folio, context_flag, work_surface, role_category, name_surface,
+       left(printed_phrase,90), left(curator_note,110)
+FROM research.review_credit WHERE context_flag LIKE 'historical?%' ORDER BY season, credit_id;
+SELECT kind, season, left(notes,220) FROM research.jubilee_obituary
+WHERE regexp_matches(lower(coalesce(notes,'')||' '||coalesce(evidence_english,'')),
+  'historical back-reference|abroad|private|paris|milan|provinc|foreign|before the yearbook|pre-1890');
+```
+
+Result: 24 hint credits. Read from stored text (not scans): about 9 are authorship/music credits, not recalls (e.g. «соч. Сень-Жоржа и Петипа» 115-117; music arranged from Шопена/Контскаго/Равецкаго 766-768; Коралли/Готье 2129-2130); the rest recall stagings, mostly pre-1890 imperial ones (1845, 1848, 1862, 1864, 1884); 1669 recalls the coronation gala at the Moscow Bolshoi (a covered season); 1051 is Perrot's «Маркитантка» (foreign?). Jubilee notes: 23 rows, including private Moscow stages, private ballroom teaching, provincial tours, Paris 1876, a 1908-09 article on Russian ballet abroad, and back-references (Соколова, Корсовъ, Хохловъ, Андерсонъ, Глинка).
+
+## 2026-12-22 — Coverage labels for review credits: what each flagged credit recalls, and the trial against production (#169)
+
+Production 1751e220 (role stage 4). Trial outputs/trial_recalls_2026-12-22 with docs/eval/review_credit_recalls.csv (70 rows).
+
+```sql
+-- the 1905-06 retelling's revival date vs the Repertoire
+SELECT e.event_id, e.date_undate, e.annotation FROM research.event e JOIN research.performance p USING (event_id)
+WHERE p.verbatim_title ILIKE '%фараон%' AND e.city = 'Moscow' AND e.season IN ('1891-92','1892-93');
+SELECT event_id, date_undate, annotation FROM research.event WHERE city = 'Moscow' AND date_undate = '1892-01-02';
+-- earliest Moscow «Робертъ и Бертрамъ» in the Repertoire
+SELECT e.season, count(*), min(e.date_undate) FROM research.event e JOIN research.performance p USING (event_id)
+WHERE p.verbatim_title ILIKE '%Робертъ%' AND (p.verbatim_title ILIKE '%Бертр%' OR p.verbatim_title ILIKE '%вора%') GROUP BY 1;
+-- trial vs production (attached a = production, b = trial)
+SELECT recall_scope, count(*), count(recalled_event_id) FROM b.research.review_credit GROUP BY 1;
+SELECT context_flag, count(*) FROM b.research.review_credit WHERE context_flag IS NOT NULL GROUP BY 1;
+SELECT * FROM a.research.person EXCEPT SELECT * FROM b.research.person;
+```
+
+Result: Moscow «Дочь фараона» first in the Repertoire 14 Feb 1892 (repertoire_1891-92_pair018__s035, «Бенефисъ г-жи Гейтенъ»); 2 Jan 1892 Moscow was Шашкинъ's benefit with «Корсаръ» — the 1905-06 f. 213 date (scan checked by Claude: «2-го января 1892 года») disagrees with the 1891-92 review and the Repertoire. Moscow «Робертъ и Бертрамъ»: none before 1892-93 (first 31 Mar 1893). Trial: 2,512 credits both sides; recall_scope before coverage 36, covered season 6 (all 6 with the event id), undated 7 (Робертъ, year not printed); 'historical' gone; 22 rows cleared as authorship/own season; 'historical?' left 1 (930 Леньяни, held). Mentions, assertions, dances, persons identical (candidate lists sorted; review_person differs only in list order); person attestation unchanged; 0 shift.
+
+## 2026-12-23 — Coverage labels trial, rerun with RG's rulings (Леньяни dropped, «Робертъ» undated, «Дочь фараона» event, Шангинъ added, 4 text fixes) (#169)
+
+Production 1751e220; trial outputs/trial_recalls_2026-12-22 (rerun). Tables compared with candidate lists sorted (a = production, b = trial).
+
+```sql
+SELECT recall_scope, count(*), count(recalled_event_id) FROM b.research.review_credit GROUP BY 1;
+SELECT context_flag, count(*) FROM b.research.review_credit WHERE context_flag IS NOT NULL GROUP BY 1;
+SELECT count(*) FROM b.research.review_credit WHERE name_surface = 'Пьерины Леньяни';
+SELECT recalled_date, count(*) FROM b.research.review_credit WHERE block_id = 'review_1900-01_SP_ballet_p034__b002' GROUP BY 1;
+-- and EXCEPT both ways on review_mention, review_assertion, review_dance_*, review_person, person, raw.review_block
+```
+
+Result: credits 2,512 both sides (Леньяни −1, Шангинъ «Оазисъ въ пустынѣ» +1, linked, covered season, event repertoire_1891-92_pair018__s035). recall_scope: before coverage 36, covered season 7 (all 7 with the event id), undated 7. context_flag left: 'foreign?' 2 only. Маркитантка costume credits recall 1855-12-13. raw.review_block: the 4 corrected blocks only; review_mention: 1 row («Московскому» → «Московскомъ» theatre mention); assertions, dances, review_person, person identical; 0 shift.
+
+## 2026-12-23 — Coverage labels trial rebuilt on production bbf966f4 (after the 41 transcription-slip corrections) (#169)
+
+Same comparison as the entry above, a = production bbf966f4, b = rebuilt trial.
+
+```sql
+SELECT recall_scope, count(*), count(recalled_event_id) FROM b.research.review_credit GROUP BY 1;
+SELECT block_id, char_start, role_category, work_id, name_surface, person_id, link_method, date_undate FROM a.research.review_credit
+EXCEPT SELECT ... FROM b.research.review_credit;   -- and the reverse
+-- EXCEPT both ways on review_mention, review_assertion, review_dance_*, review_person, person, raw.review_block
+```
+
+Result: identical to the first rerun. Credits 2,512 both sides; 7 credit rows differ (Леньяни dropped; Шангинъ added; 6 hint recalls lose their wrongly assigned season date). before coverage 36, covered season 7 (7 with event id), undated 7; 'foreign?' 2 the only flag. raw.review_block differs only in my 4 corrected blocks (the other session's 41 already in production); review_mention 1 row («Московскомъ»); assertions, dances, review_person, person identical; 0 shift.

@@ -26038,3 +26038,23 @@ role-mention changes from the role-titles session's committed fixes (a7acdea). T
 - Alignment 25,900 links, 0 shifts; person, work, event, performance, review_mention and review_assertion counts unchanged.
   Test copy `outputs/trial_scene_lists_2026-12-22`; backup `outputs/full_run_pre_promote_backup_2026-12-22_scene_lists`
   (DB md5 2fc4f1a3…, promoted DB ea02197f…). `research_dataset.sqlite` not rebuilt (Andy).
+
+**Coverage labels replace `historical` -- review credits PROMOTED 2026-12-23 (RG: "Yes, promote").** RG asked to tell a
+recall of a staging before the database apart from a later retelling of a staging it covers, and chose the labels
+«before coverage», «covered season» and «other theatre» (undated until a date is found); authorship is not a recall
+("leave authorship unlabelled"). Ruling and approach: `docs/eval/nondesign_ballet_audit_2026-12-22/findings.md`.
+- `research.review_credit.recall_scope` with `recalled_date`, `recalled_city`, `recalled_theatre` and `recalled_event_id`
+  (the Repertoire event when found); one rule for every source in `pipeline/coverage.py`; curated rows in
+  `docs/eval/review_credit_recalls.csv`. The 49 `historical` credits and the 24 `historical?` hints were read on the
+  zoomed scans (checked by Claude): before coverage 36, covered season 7, undated 7; 22 authorship or own-season
+  credits lost their flag. A recall carries no `date_undate` and does not count toward attested seasons.
+- Rulings: «Робертъ и Бертрамъ» 1905-06 MSK f. 228 decor list left undated with a note (no year printed; the Repertoire
+  has no Moscow performance before 31 Mar 1893); the 1905-06 f. 213 «Дочь фараона» retelling linked to the 14 Feb 1892
+  event (Гейтенъ's benefit), against its printed «2-го января 1892»; Леньяни's «staging» credit dropped (staged FOR her);
+  the missed Шангинъ «Оазисъ въ пустынѣ» credit added; 4 stored-text misreads fixed («23-го ноября 1848», «13 декабря
+  1855», «Московскомъ Большомъ» ×2).
+- Production bbf966f4 -> 2d517de4; backup `outputs/full_run_pre_promote_backup_2026-12-23_coverage_labels`; 0 shifts;
+  mentions, assertions, dances, persons unchanged. `research_dataset.sqlite` not rebuilt (Andy; new columns).
+- Still to do: the same labels for quoted old-cast passages (`review_historical_passages.csv`; its 1900-01 SP p034 date
+  reads 1855-12-15, the scan 13 Dec) and for jubilees/obituaries. The designer explorer's export
+  (`docs/figures/explorer/export_designer_data.py`) still keys on `historical`.

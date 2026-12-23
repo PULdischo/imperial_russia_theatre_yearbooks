@@ -2586,15 +2586,20 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
         # historical and does not count (RG 2026-12-22, "Link and flag them").
         # review_credit is built after this script, so this reads the one already
         # in the DB; on a first build (none yet) the text-based seasons stand.
-        if con.execute("""SELECT count(*) FROM information_schema.columns WHERE table_schema = 'research'
-                          AND table_name = 'review_credit' AND column_name = 'context_flag'""").fetchone()[0]:
-            con.execute("""
+        rc_cols = {r[0] for r in con.execute("""SELECT column_name FROM information_schema.columns
+                    WHERE table_schema = 'research' AND table_name = 'review_credit'""").fetchall()}
+        # a credit recalling an earlier staging (recall_scope, RG 2026-12-22) does not count either; a
+        # review_credit built before that column existed still marks them 'historical'
+        recall_clause = "AND recall_scope IS NULL" if "recall_scope" in rc_cols else ""
+        if "context_flag" in rc_cols:
+            con.execute(f"""
                 UPDATE research.person p
                 SET first_attested_season = c.first_s, last_attested_season = c.last_s
                 FROM (SELECT person_id, min(season) AS first_s, max(season) AS last_s
                       FROM research.review_credit
                       WHERE coalesce(person_id, '') <> ''
                         AND coalesce(context_flag, '') NOT LIKE 'historical%'
+                        {recall_clause}
                       GROUP BY person_id) c
                 WHERE p.person_source = 'review' AND CAST(p.person_id AS VARCHAR) = c.person_id
             """)

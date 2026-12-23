@@ -362,7 +362,9 @@ SCHEMAS = {
             person_id TEXT REFERENCES person(person_id),
             person_candidates_n INTEGER, person_candidate_ids TEXT,
             link_method TEXT, mention_id INTEGER, is_anonymous INTEGER,
-            context_flag TEXT, curator_note TEXT
+            context_flag TEXT, curator_note TEXT,
+            recall_scope TEXT, recalled_date TEXT, recalled_city TEXT, recalled_theatre TEXT,
+            recalled_event_id TEXT REFERENCES event(event_id)
         )""",
 }
 
