@@ -32586,3 +32586,23 @@ Result: copy vs 2d517de4 differs only in that block's text (hyphen gone), its cr
 one lost «Минъкусъ» name mention (raw/entities/research review_mention), and the 7 «Робертъ и Бертрамъ» decor credits on
 1905-06 MSK p019 b001, whose curator_note is no longer cut short (the coverage-labels session's quoting fix). 5c471993 vs
 copy: 0 of 81 tables differ. person_link 25,900, 0 SHIFT.
+
+## 2026-12-23 — Seven «Гримальды» → «Гримальди»: trial copy vs production, then promotion
+
+Trial: a copy of production 5c47199304ccaac2a4de367479febf30, built from a clean worktree at 201ab59 with the 4 rules (docs/eval/nondesign_ballet_audit_2026-12-22/misreads/grimaldi/proposed_corrections.csv) and the G7 ruling re-keyed. Promotion (RG "Yes, apply them"): the same chain on production, giving ac5a92dc0b72553dc45f6a71f29badc2 (backup outputs/backups/review_grimaldi_2026-12-23).
+
+```sql
+-- every table, both directions, after attaching a = production and b = copy (outputs/rebuild_misreads_2026-12-23/compare_dbs.py)
+SELECT count(*) FROM (SELECT * FROM a.<schema>.<table> EXCEPT ALL SELECT * FROM b.<schema>.<table>);
+SELECT page_id, surface, person_id, link_method FROM research.review_mention
+WHERE surface LIKE '%Гримальд%' AND page_id IN ('review_1901-02_SP_ballet_p006','review_1903-04_MSK_ballet_p000',
+  'review_1903-04_MSK_ballet_p019','review_1906-07_MSK_ballet_p010');
+SELECT count(*) FROM raw.review_block WHERE text LIKE '%Гримальды%';
+```
+
+Result:
+- **Text applier:** 7 replacements, no count mismatch. Alignment check: 25,900 links, 0 shift.
+- **Production vs the pre-promotion backup:** raw.review_block 7 rows, review_passage 7, review_mention 347 (mostly candidate order), review_person 4, review_assertion 10, review_dance_performer 15, review_dance_composer 3. No credit or count changed.
+- **Production vs the tested copy:** six tables differ (review_mention 266, review_person 3, review_assertion 7, dance tables 16), all in the order inside "|"-joined lists only. With those lists sorted, 0 rows differ.
+- **The seven mentions:** G1–G6 «Гримальди» linked to fe0e6870 (Гримальди, Генріетта). G7 (1906-07 MSK p010) stays unlinked by its 2026-11-03 old-cast ruling, re-keyed to «Гримальди».
+- **«Гримальды» left in the review text:** 0.

@@ -1,0 +1,8 @@
+spot,printed,confidence,crop,note
+G1,Гримальди,high,outputs/reviews/misreads_2026-12-23/grimaldi_crops/G1.png,"final letter clearly и (no ь+і pair); followed by full stop"
+G2,Гримальди,high,outputs/reviews/misreads_2026-12-23/grimaldi_crops/G2.png,"start of line, followed by comma; final и"
+G3,Гримальди,high,outputs/reviews/misreads_2026-12-23/grimaldi_crops/G3.png,"after г-жа, followed by full stop; final и"
+G4,Гримальди,high,outputs/reviews/misreads_2026-12-23/grimaldi_crops/G4.png,"after г-жа, followed by full stop; final и"
+G5,Гримальди,high,outputs/reviews/misreads_2026-12-23/grimaldi_crops/G5.png,"after и, followed by full stop; final и"
+G6,Гримальди,high,outputs/reviews/misreads_2026-12-23/grimaldi_crops/G6.png,"followed by comma, then роль; final и"
+G7,Гримальди,high,outputs/reviews/misreads_2026-12-23/grimaldi_crops/G7.png,"roman (non-bold) face, followed by (1901 г.); final и"
