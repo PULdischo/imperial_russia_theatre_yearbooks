@@ -275,3 +275,11 @@ trial only the 4 cells (raw.event_entry_performance, research.performance) and r
 (DB d0c9292f, parsed/, the 4 raw files); `trial_rep9091_g2/promote.sh`; logs `outputs/full_run/logs/*_rep9091_g2_2026-12-24.log`;
 no .wal. New production 47828fe1: identical to the trial in all 79 tables except entities.role display names (tie flips);
 production raw = trial raw; backup v new: only the 4 tables listed for the trial. Peer session told.
+
+### Repertoire 1890-91, group 3 (Малый text in four Большой cells): drafted, waiting for RG
+`apply_repertoire_1890-91_group3.py`: clears the annotation on 4 Большой cells (12, 13, 14, 16 Dec 1890, p. 14), dry
+run clean on production 47828fe1. Evidence `evidence_rep_1890-91_group3_bleed.png`: each Большой cell prints only its
+title; the stored annotation is a garbled copy of the Малый cell beside it, whose works are stored correctly.
+**New uncertain cell, for RG at the volume:** 16 Dec Малый «Утро съ сюрпризами»: at 6x the first letter has a mark
+like a crossbar, so it may print «еюрпризами» (`evidence_rep_1890-91_16Dec_syurprizami_6x.png`); both readers and
+the DB read «с». Left as stored.
