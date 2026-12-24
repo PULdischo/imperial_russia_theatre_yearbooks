@@ -61,3 +61,27 @@ scene headings, phrases saying which acts were given. A few dense prose pages we
   «проч.7) проч.7)»).
 - 1901-02 SP p025: print «Площадь Барцелоны», stored «Варцелонъ».
 - 1890-91 SP p027: list blocks b002-b018 empty; the text survives only in the caption.
+
+## Corrections (RG 2026-12-24 "Yes, draft them", then "Yes, apply them") — APPLIED 2026-12-24
+
+Promoted: production 5d649084 → 90097f28, identical to the tested copy; backup `outputs/backups/review_markers_2026-12-24`.
+
+`draft_fixes.py` writes both files from the current stored blocks.
+
+- **Six dropped headings** (`proposed_field_edits.csv`, 18 block field edits): the list item after each heading becomes a
+  paragraph that starts with the heading and writes the item's number in the text, e.g. «Въ 1-мъ дѣйствіи: 1) «Entrée»—г-жа
+  Джури;». This is how most surviving headings are stored (1893-94 SP p016 b009-b011). Printed line breaks are kept: a
+  heading on its own printed line is followed by a line break. Each edit is checked against the block's current value. The
+  applier cannot insert a block in the middle of a page, so the own-block form of 1894-95 SP p003 b006 is not used.
+  - 1902-03 SP p009 b001 also gets «Театральнаго училища.», the two words the marker runs on from (the end of p008's
+    «…восп-ки Императорскаго» sentence, printed at the top of p. 151; the gold page has them).
+- **Four find/replace rules** (`proposed_text_corrections.csv`): «—Дѣйствіе III, картина 3-я.» after item 26 and «—Картина
+  4-я.» after item 27 (1902-03 SP p009); «3-я картина. „Мельницы“» and «Дѣйствіе 3-е. Картина 4-я» (1901-02 SP p028).
+  Each find occurs once on its page.
+
+**Test** (clean worktree at d51d753, copy of production 5d649084, `outputs/rebuild_misreads_2026-12-23/markers/`): applier
+4 replacements + 18 field edits, no mismatch; alignment 0 shift. Against production, with "|" lists sorted: raw.review_block
+10 rows and review_passage 10 (the ten texts), review_mention 23 (character offsets only, in the edited blocks; every
+surface, link and method unchanged). No change to review_dance, review_credit, review_assertion or any other table.
+
+Not included: the side finds above (item numbers «3)» stored «5)» on the same p028 and others), which are separate leads.

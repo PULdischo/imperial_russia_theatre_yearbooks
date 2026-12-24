@@ -32768,3 +32768,36 @@ SELECT page_id, printed_folio FROM raw.review_page;
 Result:
 - **Pages:** 143 of 818 pages carry a numbered dance list (981 items). Only 37 of them have any numbered act/scene marker in our text.
 - **Scan reading** (4 Claude helpers, every page, every missing or altered marker checked by Claude): 167 markers printed on 75 pages; 157 stored as printed, 8 missing (6 pages), 2 altered (1901-02 SP p028, 3 read as 5), 0 invented. Detail: docs/eval/act_scene_markers_2026-12-24/README.md.
+
+## 2026-12-24 — Trial of the ten act/scene marker corrections vs production
+
+Production 5d649084a92f6a0f0d010aac0a548f88 against outputs/rebuild_misreads_2026-12-23/markers (clean worktree at d51d753 + 4 text rules + 18 block field edits).
+
+```sql
+-- every table, both directions, "|"-joined lists sorted; then review_mention again without char_start/char_end
+SELECT count(*) FROM t.raw.review_block WHERE text LIKE '%Дѣйствіе III, картина 3-я%' OR text LIKE '%Киселевъ.—Картина 4-я.%'
+  OR text LIKE '%3-я картина. „Мельницы“%' OR text LIKE '%Дѣйствіе 3-е. Картина 4-я%';
+```
+
+Result:
+- **Changed:** raw.review_block 10 rows and review_passage 10. review_mention 23 rows, character offsets only: 0 rows differ once offsets are left out.
+- **Unchanged:** every other table, including review_dance, review_credit and review_assertion.
+- **The four find/replace texts:** present (4). Alignment check: 0 shift.
+
+## 2026-12-24 — #168 follow-up: f. 360 (1895-96 MSK) and f. 106-107 (1899-00 SP) text fixes, trial v. control (RG: "let's fix these")
+
+Same trial folder and comparison as the previous entry; the trial's merged_full has 2 new `review_block_additions.csv` rows (p010 b000; p026 b000, the old p026 b006 text moved to the top of the page) and 2 `review_block_field_edits.csv` rows (p026 b006 emptied; p010 b004 «Danse d’Izouna—воспитан-»), plus the one `review_mention_links.csv` row re-keyed b006 -> b000. Both readings by Claude on the zoomed scans.
+
+Result (production 5d649084, unchanged): mentions +17 net (11 names in the restored «Pas japonais» lines, 9 linked; «Гончарова» joined; the 28 «Entrée des métaux» names moved b006 -> b000 with the same links). «Pas japonais» 3 -> 12 dancers; «Danse mousmés» (2) is now «Danse d’Izouna» (28). With the run-on fix: cast statements +16, dances +3 new, dancer rows +432 (416 linked); no assertion, dancer, credit or solo lost or relinked; no work or date changed. «3) Combat des coraux et des métaux» is still read as one cast statement keeping only its first name (Махотина): «Combat» is not in the dance-word list (pre-existing).
+
+## 2026-12-24 — Ten act/scene marker corrections promoted: production vs the tested copy
+
+RG "Yes, apply them". Same chain from the clean worktree at d51d753 on production 5d649084a92f6a0f0d010aac0a548f88 → 90097f28d9dfdd0ea91b6047c387083c (backup outputs/backups/review_markers_2026-12-24).
+
+```sql
+-- every table, both directions, "|"-joined lists sorted, production vs outputs/rebuild_misreads_2026-12-23/markers
+```
+
+Result:
+- **Applier:** 4 replacements and 18 block field edits. Alignment check: 0 shift.
+- **Production vs the tested copy:** 0 of 79 tables differ.

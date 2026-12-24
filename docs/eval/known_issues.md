@@ -186,7 +186,8 @@ pp. 130-135 are all done and filed). RG 2026-12-11: no Repertoire or spiski were
   98.3% of words (12 gold pages), captions 93.9% (131 words only). Open from it: names misread ~3x as often as other
   words, and two (Сирышинская, Прѣсникова, 1902-03 SP p009) have no mention row at all; 18 ъ→ь name spellings (137
   mentions, Легать 51); act/scene markers in dance lists COUNTED 2026-12-24 (`docs/eval/act_scene_markers_2026-12-24/README.md`): 167 printed on
-  143 list pages, 8 missing (6 pages) + 2 altered (3 read as 5), all scan-checked by Claude; not corrected, RG to decide. Captions:
+  143 list pages, 8 missing (6 pages) + 2 altered (3 read as 5), all scan-checked by Claude; all ten CORRECTED 2026-12-24 (RG "Yes,
+  apply them"; production 90097f28). Side finds (page-top lines, item numbers) in its README, not chased. Captions:
   now checked corpus-wide, see the next item.
 - **Captions audit, all 897 figure blocks scan-read 2026-11-30** (`docs/eval/captions_audit_2026-11-30/README.md`): 744 pages
   read blind (1,008 printed captions), every disagreement read blind a second time. 282 confirmed corrections (278 rules, letters only) APPLIED
