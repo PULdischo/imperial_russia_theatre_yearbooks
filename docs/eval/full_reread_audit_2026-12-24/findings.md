@@ -332,3 +332,16 @@ new: the same 9 tables as control v trial. research.event 36,262; p012__s015-s01
 no_performance. The peer session could not be told (its socket was gone and no other session was running).
 Aside: `outputs/full_run/parsed/` holds three stale " 3" copies dated 2 Nov (sync duplicates; not read by the build),
 left alone.
+
+### Repertoire 1890-91, group 5 (date-column text): drafted, waiting for RG
+`apply_repertoire_1890-91_group5.py`: 16 date rows (slip 5 said 17; the list has 16), 87 sessions on 9 pages; only
+`date_text` changes, to the printed form, on every session of the row. Dry run on production fa1111f2: 87 edited, every
+stored form found on exactly the listed positions. Each date cell zoomed on the scan by Claude
+(`evidence_rep_1890-91_group5_dates.png`, rotated date strips); all 16 confirm the readers.
+- Weekday expanded or shortened: 1 Oct «1 Пон.» (DB «1 Понед.»); 28 Dec «28 Пятница.» (DB «28 Пятн.»); 12 Feb
+  «12 Вторн.» (DB «12 Вторникъ»); 17, 18, 19 Feb «17 Воскр.», «18 Понед.», «19 Вторн.» (DB full words); 20 Dec
+  «20 Четвер.» (DB «20 Четвергъ.»; the stop is faint, at the fold); 7 Feb «7 Четвергъ.» (DB «7 Четвер.»).
+- Final «ъ» dropped by the DB: 23 Aug, 8 Nov, 14 Mar, 21 Mar «Четвергъ.»; 20 Sep «20 Четвергъ» (no stop, cell full).
+- Month taken from the running head above the table: 16 Aug «16 Четв.», 25 Jan «25 Пятница.», 14 Feb «14 Четвергъ»
+  (no stop). Each page has a row in `all_page_headers.csv`, so the date still resolves; the trial checks date_undate.
+- The weekday check matches by prefix (`validate_performance_dates._parse_dow`), so «Пон.», «Четв.», «Четвер.» parse.
