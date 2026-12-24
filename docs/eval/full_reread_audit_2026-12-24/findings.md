@@ -315,3 +315,12 @@ Of the 7 events listed under slip 4, only 3 are slips; the other 4 follow ruling
   (both halves print a dash; one closed-day session is the convention, and fu 21 names this very cell "No change");
   27 Apr 1891 Маріинскій evening, Александринскій evening, Михайловскій morning (half-dash cells: the performance half
   carries its slot, "the printed dash halves are NOT added as sessions").
+**RG 2026-12-24: "Yes, restore them".** Parser fix committed (f4fc640; pushed by the peer session with 798e2dc).
+Trial `trial_rep9091_g4/run_trial.sh` on copies of production cab55221 (after the peer's glued-joins promote), same raw,
+control = parser before f4fc640 (copy in `trial_rep9091_g4/oldparser/`, tenure-CSV path pinned), trial = f4fc640:
+production v control only role display ties; control v trial, with p012 ids s015+ mapped to s018+: raw.event_entry and
+analysis.event_entry_date_check +3 rows (the three days, dates verified); analysis.event_entry and research.event: the
+three `synthesized_gap` not-captured rows the pipeline had made for these days become the three printed closed days
+(event count unchanged, 36,262); every other p012 row identical apart from its id; performance, work_link,
+production_date, events_with_dancers unchanged after mapping; roles identical apart from display_name; person_link 0
+shift. Not promoted. `promote.sh` ready (backs up first).
