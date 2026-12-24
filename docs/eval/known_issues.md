@@ -25915,6 +25915,21 @@ with both dancers linked (Махотина, Евгенія Васильевна;
 950 → 951, review_assertion −1, nothing else changed (trial outputs/combat_dance_2026-12-24 = production 3231f974). The other
 «Combat» (1904-05 SP p002 b004) is prose and unaffected.
 
+**Six transcription slips + «г.г.» read as an honorific, PROMOTED 2026-12-24 (RG: "fix", "Fix reader, then all 6", "Yes,
+promote").** The slips found by the 2026-12-15 scan-sample of review links, each read on the scan by Claude: «Моніоліи» →
+«Монголіи» (1897-98 SP), «galor» → «galop» (1902-03 SP), stray «)» after «Кшесинской» (1913-14 SP), «участиемъ» →
+«участіемъ» ×3 (1899-00 SP f. 120, all three on the scan), «Федорова 3-я» → «Ѳедорова 3-я» (1905-06 MSK), «г-г.» → «г.г.»
+(1901-02 MSK). Curation that followed the text: the two 1905-06 MSK p015 b001 «Ѳедорова» link rows re-keyed (same people);
+«galor» → «galop» in review_dance_named.csv; its unlinked-work reason dropped («galop» is now read as a dance number).
+Correcting «г-г.» exposed a reader gap: `NON_SENTENCE_PERIOD` hid the period of «г.» only before a capital, so the printed
+plural «г.г.» (19 times in the reviews) ended the sentence. Now masked, and HON_ONLY / PERFORMER_TAIL / LIST_CLAUSE / TIE_HON
+take «г.г.». Effect: review_assertion 3,018 → 3,020 («цыганъ — г.г. Сидоровъ» kept; 1906-07 SP «гости графини — г.г.
+Прѣсняковъ 1-й», «слуги-негры — г.г. Черниковъ» new); nothing lost. Production 0cc2622d -> f5c9a14f (= tested copy), built
+from a clean d98aa09 copy + these edits; backup `outputs/full_run_pre_promote_backup_2026-12-24_six_slips`. Not read, for
+reasons other than «г.г.» (same with «гг.»): 1902-03 SP «свита принца — г.г. Обуховъ» (paired, dropped later), 1906-07 MSK
+«Друзья Колэна: г.г. …» (colon). Lead, not chased: «участиемъ» is in ~50 other review blocks, likely the same misread; each
+needs a scan read. sqlite: Andy.
+
 Addendum 2026-12-24 (doubled markers fixed: production 181d5c69 -> d799a38f, the two rows moved to block field edits, 3be6a34).
 Lead, not chased: a run-on that crosses a programme plate stored as text stops at the plate. 1899-00 SP f. 112 item 4 «Le
 rendez-vous des amoureux» ends «гг.»; pp032-033 (Сомовъ's Hermitage programme, a heading and a paragraph) are not skipped as

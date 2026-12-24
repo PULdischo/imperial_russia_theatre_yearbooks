@@ -251,7 +251,7 @@ def solo_span_end(body: str, start: int) -> int:
     return limit
 
 
-HON_ONLY = re.compile(r"^\s*(г-жа|г-жи|г-жъ|гг?\.|г-да|г-нъ|в-къ|в-ца|восп-ца|"
+HON_ONLY = re.compile(r"^\s*(г-жа|г-жи|г-жъ|г\.г\.|гг?\.|г-да|г-нъ|в-къ|в-ца|восп-ца|"
                       r"восп-цы|уч-ца|уч-къ|арт\.)\s*", re.I)
 # PAIR keeps periods out of both halves so a span cannot cross a sentence --
 # but the commonest masculine honorific is `г.`, and until 2026-10-22 that
@@ -262,7 +262,8 @@ HON_ONLY = re.compile(r"^\s*(г-жа|г-жи|г-жъ|гг?\.|г-да|г-нъ|в-
 # Covered: `г.` / `гг.` before a name, and a single-capital initial before
 # another capital (`г. Н. Легатъ`, `С. Легатъ`).
 NON_SENTENCE_PERIOD = re.compile(
-    r"(?:(?<=\bг)|(?<=\bгг)|(?<=\bГ)|(?<=\bГг)|(?<=\b[А-ЯЀ-ЏІѲѴ]))\.(?=\s*[А-ЯЀ-ЏІѲѴ])")
+    r"(?:(?<=\bг)|(?<=\bгг)|(?<=\bГ)|(?<=\bГг)|(?<=\b[А-ЯЀ-ЏІѲѴ]))\.(?=\s*[А-ЯЀ-ЏІѲѴ])|(?<=\bг)\.(?=г\.)")
+# `г.г.` (= `гг.`, 19 times in the reviews: `цыганъ—г.г. Сидоровъ, …`): its first period is not a sentence end either (2026-12-24, RG).
 MASK = "\u2024"   # one dot leader: not `.`, so PAIR's classes let it through
 
 
@@ -277,7 +278,7 @@ def mask_periods(body: str) -> str:
 # whole, its TAIL is tried -- but only a tail that opens with an honorific or an
 # initial, or follows a comma, so plain prose does not start yielding names.
 PERFORMER_TAIL = re.compile(
-    r"(?:^|(?<=[\s,]))((?:гг?\u2024|Гг?\u2024|г-нъ|г-жа|г-жи|г-да|в-къ|в-ца|в-цы|"
+    r"(?:^|(?<=[\s,]))((?:г\u2024г\u2024|гг?\u2024|Гг?\u2024|г-нъ|г-жа|г-жи|г-да|в-къ|в-ца|в-цы|"
     r"восп-ц\w*|восп-къ|воспитанниц\w*|воспитанник\w*|[А-ЯЀ-ЏІѲѴ]\u2024)\s*"
     r"(?:[А-ЯЀ-ЏІѲѴ]\u2024\s*)*[А-ЯЀ-ЏІѲѴ][^\s,]*(?:\s+\d+(?:-[йяе]\S*)?)?)\s*$")
 COMMA_TAIL = re.compile(r",\s*([^,]+?)\s*$")
@@ -361,7 +362,7 @@ def plausible_role(role: str) -> bool:
         return False
     # nor is a role with a performer inside it (`Дугминта, г. Гердтъ, солистъ
     # Его Величества`): two pairs run together, the role cannot be trusted
-    return not re.search(r"(?:^|[\s,])(?:гг?\.|г-жа|г-жи|г-нъ|г-жей|г-жою)\s*[А-ЯЀ-ЏІѲѴ]", r)
+    return not re.search(r"(?:^|[\s,])(?:г\.г\.|гг?\.|г-жа|г-жи|г-нъ|г-жей|г-жою)\s*[А-ЯЀ-ЏІѲѴ]", r)
 
 csv.field_size_limit(10_000_000)
 
@@ -518,7 +519,7 @@ def block_continuations(con) -> dict[str, str]:
 RUN_ON_ROLE = re.compile(r"[—–]\s*(?:г-ж[аиѣ]|г-нъ|гг?\.)?\s*$|(?:^|\s)(?:г-ж[аиѣ]|г-нъ|гг?\.)\s*$")
 YEAR_G = re.compile(r"\d\s*гг?\.\s*$")   # `Въ 1857 г.` is a year, not an honorific
 RUN_ON_LIST = re.compile(r"(?:,|\s[иИ])\s*$")
-LIST_CLAUSE = re.compile(r"(?:г-ж[аиі]|г-нъ|гг\.|г\.|восп|в-ц|в-к|[—–])")
+LIST_CLAUSE = re.compile(r"(?:г-ж[аиі]|г-нъ|г\.г\.|гг\.|г\.|восп|в-ц|в-к|[—–])")
 RUN_ON_STOP = re.compile(r";|\.(?=\s|$)|[—–:]|\n\s*\n")
 
 
@@ -585,7 +586,7 @@ def first_page_skip(blocks: list[tuple]) -> int:
 #      dance's own ballet that season in the company lists.
 # Anything still tied stays unlinked with its candidates listed. Pupils
 # (воспитанницы) are not in the company lists, so B never picks for them.
-TIE_HON = re.compile(r"(г-жа|г-жи|г-нъ|гг\.|г\.|в-цы|в-ца|в-ки|в-къ|"
+TIE_HON = re.compile(r"(г-жа|г-жи|г-нъ|г\.г\.|гг\.|г\.|в-цы|в-ца|в-ки|в-къ|"
                      r"воспитанниц\w*|воспитанник\w*)")
 
 

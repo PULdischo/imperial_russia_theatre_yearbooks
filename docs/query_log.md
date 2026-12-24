@@ -33134,3 +33134,8 @@ review_assertion 6/6 (+3), review_block and review_passage 9/9.
 Copy of production 0cc2622d, chain from a scratch worktree with the draft merged; compare_noids.py against production:
 8 tables differ — review_block/passage 13, review_mention 4 → 1, review_assertion 1/1, review_dance +1 (Танецъ съ
 кинжалами), review_dance_performer +2, assertion id watermark +1.
+
+## 2026-12-24 — six transcription slips (trial, outputs/six_slips_2026-12-24)
+- Question: what changes if the six scan-confirmed slips (Моніоліи, «galor», «Кшесинской);», участиемъ ×3 on 1899-00 SP f. 120, Федорова 3-я, г-г.) are corrected in the review text?
+- Query: control and trial (copies of production 833f4aa3, repo at HEAD c033ebc) through the full review chain; table-by-table EXCEPT ALL.
+- Result: 8 text replacements; 3 curation rows had to follow the text (review_mention_links: the two 1905-06 MSK p015 b001 Ѳедорова rows re-keyed, same people; review_dance_named + review_work_unlinked_reasons «galor» → «galop»; the unlinked reason becomes redundant because «galop» is now read as a dance number by itself). Effects: mention surfaces change (no link changes); «посолъ Монголіи» assertion re-numbered 2240 → 3602; «galop» dance keeps Тщетная предосторожность; 1913-14 SP p001 b002 offsets −1. One LOSS: 1901-02 MSK «цыганъ—г.г. Сидоровъ …» (assertion 2424) disappears, because NON_SENTENCE_PERIOD masks «г.» only before a capital, so «г.г.» reads as a sentence end. «г.г.» is printed 19 times in the reviews (15 blocks), so the reader already misses those (pre-existing gap).
