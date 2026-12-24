@@ -252,3 +252,6 @@ HEAD. Control v trial (`compare_control_v_trial.txt`): only the 12 cells (raw.ev
 plus the known role display-tie flips (3 roles, nondeterministic). Production v control also differs by the
 small-items session's committed but unpromoted alias folds (ccaa57a: «Джентльменъ», «Ou n'oublie pas»), so a
 promotion must be ordered with that session. Not promoted.
+**Re-run on production c04caecc (after the small-items promote).** Production v control: only entities.role display-tie
+flips (2 roles). Control v trial: the same 12 cells and 7 work folds as before, plus role display-tie flips. Clean; waiting
+for RG's "Yes, promote".
