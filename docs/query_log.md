@@ -33316,3 +33316,28 @@ entities/research.review_mention 1: 1894-95 MSK p006 b007 «Полякова» c
 Pre-check: production f6c3996d (= the test's base), merged_full/review_block.csv identical to the test's input, no .wal.
 Promote from worktree b581380 (promote_glued2.sh; backup outputs/backups/review_glued2_2026-12-24): production -> 14f4cbc3.
 compare_noids.py tested copy v. production: 79 tables, 0 differ; review_block.csv identical to the tested copy; alignment 0 shift.
+
+## 2026-12-24 — Five small scan-workable items from the status index (RG "take care of these")
+
+```sql
+-- production db3626bd
+select e.page_id, e.date_undate, e.theater, p.performance_id, p.performance_title from raw.event_entry_performance p join raw.event_entry e using(event_id)
+ where p.performance_title like '%Джентльм%нъ%' and p.performance_title not like '%Джентльмэнъ%';
+select w.canonical_title, w.art_form, count(*), min(e.date), max(e.date), string_agg(distinct e.city) from research.performance p
+ join research.work w using(work_id) join research.event e using(event_id) where w.canonical_title like 'Джентльм%' group by all;
+select ... from raw.event_entry_performance ... where performance_title like '%oublie pas%';
+select page_id, date_undate, theater, event_id, annotation from raw.event_entry where annotation like '%аведен%' and annotation not like '%заведен%';
+select event_id, time_of_day, is_free, is_student_performance from research.event where page_id='repertoire_1908-09_p033' and date='1909-02-04';
+select * from analysis.person_entry_credit where entry_id='balletartists_1904-05_SP_p003__e013';
+select (tenure_note_text like '(%'), (tenure_note_text like '%)%'), count(*) from raw.person_entry where page_id like 'balletartists%' group by all;
+```
+
+Result: «Джентльменъ» 15 printings (1899-00 Александринскій 17 Sep, 21 Jan; 1907-08 Малый 13), research.work «Джентльменъ» drama 15
+v. «Джентльмэнъ» drama 102 (1897-10-29..1908-12-30, both cities); all 15 read on the full-res scans by Claude: every one prints
+«Джентльменъ» (е), so raw is right; the other 5 of the status index's "20" were already folded by earlier audits.
+«Ou n'oublie pas» 1 printing (1904-05 p032, 24 Feb 1905 Михайловскій) v. «On n'oublie pas» 9; scan: «Ou» (turned n), raw right.
+«учебныхъ аведеній» 3 banners 1908-09 p033 (4 Feb 1909 morning, Маріинскій/Александринскій/Михайловскій); scan: the print drops «з»
+(blank where it belongs), raw right; the three events are is_free = true like the other 320 with that banner.
+Пахомова 1904-05 SP p003 e013: операхъ count 5, print «5» + raised «1» = 51 (38 + 51 = printed 89); raw JSON count 5 is ours.
+Tenure «(»: dancer-list tenure notes 6,315 with both brackets, 1,025 with «)» and no «(» (20 seasons; e.g. Пахомова 1904-05, whose scan
+prints «(съ 1»), 2,085 with neither, 2 with «(» only. Большакова 2-я is one of the 1,025, not a one-off.
