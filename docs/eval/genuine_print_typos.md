@@ -1371,3 +1371,14 @@ the work by `work_title_aliases.csv`.
 - **Маріинскій 28 Nov 1890 (p. 12):** «Эсмсральда» for «Эсмеральда»; the «с» may be an «е» that lost its crossbar.
 - **Малый 13 Feb 1891 (p. 19):** «Макбстъ» for «Макбетъ»; same caveat.
 - Also in print, already stored as printed: **Малый 4 Oct 1890 (p. 7):** «Симфонія, ксм.» (genre «ксм.» for «ком.»).
+
+Group 6 (accents and punctuation; same method; RG 2026-12-24: "Yes, as printed"):
+
+- **Михайловскій 6, 7, 9, 11 Oct 1890 (p. 7):** «Votre Fille s’il vous plait» for «plaît» (no circumflex in all four
+  cells, the only printings of the work); 11 Oct also «com» with no stop.
+- **Михайловскій 27 Dec 1890 (p. 15):** «La Dedicace» for «La Dédicace» («Député» in the same cell keeps its accents).
+- **Михайловскій 26 Feb 1891 morning (p. 21):** «Гдѣ тонко тамь и рвется» (ь for ъ).
+- **Малый 20 Feb 1891 (p. 20):** «По кровавымъ слѣдамь» (ь for ъ).
+- Comma for the genre's stop: **Михайловскій 2 Feb 1891 (p. 18)** «Ma Cousine, com,»; **Большой 25 Feb 1891 (p. 21)**
+  «Балъ-маскарадъ, оп,». Genre with no stop: **Малый 22 Feb 1891** «Рюи Блазъ, др»; **Малый 3 Dec 1890 (p. 13)**
+  «Виндзорскія проказницы, ком». Short genre: **Александринскій 4 Nov 1890 (p. 10)** «Бѣда отъ нѣжнаго сердца, в.».
