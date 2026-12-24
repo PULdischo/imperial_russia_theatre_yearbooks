@@ -161,3 +161,24 @@ are two photographs of the same spread (printed pp. 10-11, 1-20 Nov 1890); no pa
 `outputs/full_run/logs/*_list_misprints_2026-12-24.log`; no .wal. New production f6c3996d: identical to the trial in all 79
 tables; vs the backup only raw.production_entry 6, production_entry_performance 3, research.production 2,
 research.production_date 3 rows. research_dataset.sqlite not rebuilt (republishing is Andy's).
+
+### Correction, 2026-12-24: 1904-05 SP no. 29 «и. Асрейтера» — database right, finding withdrawn
+
+Re-checked by Claude at 8x with autocontrast, beside the italic «И./и» of «М. И. Петипа» (no. 30, same page): the mark is one
+u-shaped italic «и» and a period (`evidence_1904-05_SP_no29_i_8x.png`, `evidence_1904-05_SP_no30_italic_i.png`). The
+earlier «г.» was a misreading of a 3x crop (reader B's «гг.» likewise). This is RG's 2026-09-28 ruling («и.» printed, a
+slip for the initial И.; build_production_credits.py and production_creator_forms.csv already carry it). Not put to RG.
+**Revised count (lists): 10 database slips (7 silently corrected misprints, 3 changed printed forms), 9 cells where the
+database was right and both readers wrong.** The lesson stands: a 3x crop of small italic type can mislead the checker too.
+
+### RG's rulings, 2026-12-24: three correct printed forms restored ("Yes, as printed", one at a time)
+
+1911-12 MSK no. 1 «Аленькій цвѣточекъ» (title); 1908-09 SP no. 16 «нѣкоторые нумера сочинены»; 1909-10 SP no. 9 «сюжетъ
+взятъ изъ». Staged in the verified raw JSON by `apply_printed_forms_2026-12-24.py` (originals in the backup folder);
+evidence crops `evidence_*.png`. Trial build and promote together.
+**Trial build** (`trial_printed_forms/`, control = production 14f4cbc3, the other session's review promote built on
+f6c3996d; the 7 misprints verified present in it first): combined CSV `outputs/ballet_productions_all_2026-12-24b/` (= the
+2026-12-24 set with 3 entry rows changed; re-parse of 1908-11 and 1911-12 identical otherwise). Trial vs control, 79
+tables: raw.production_entry 3, research.production 3 (list_title / description_text), analysis.production_entry_credit 2
+and research.production_credit 2 (role_text carries the printed phrase: «нумера сочинены», «сюжетъ взятъ»; same person and
+role). «Аленькій» keeps work 91ca9496. Nothing else differs. Not promoted.
