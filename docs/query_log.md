@@ -33242,3 +33242,16 @@ where p.family_name ilike 'Смирнова%' and s.season = '1900-01' and s.pag
 ```
 
 Result (production 030924b6): 1900-01 Moscow Смирнова 1-я (Любовь Митрофановна), 2-я (Марія Ивановна), 3-я (Марія Владиміровна); 1903-04 Moscow Иванова 1-я (Александра Адріановна), 2-я (Наталья Евдокимовна), 3-я (Надежда Михайловна). No fifth in either. Blind scan readings of F01–F35: 34 read 3, 1 (F10) reads 5 (`docs/eval/ordinal_five_2026-12-24/README.md`).
+
+## 2026-12-24 — #169 leftovers: explorer flags, «Перро» split, «Эго» (designers thread wrap-up)
+
+```sql
+select context_flag, recall_scope, count(*) from research.review_credit where role_category in ('scenery','costume_design','machinery','props','costume_making','costumes','footwear','headwear','wigs') group by all;
+select person_id, display_name, wikidata_qid, wikidata_label from research.person where display_name like 'Перро%';
+select p.display_name, r.role_category, count(*), string_agg(distinct r.work_surface, ' | ') from research.review_credit r join research.person p using(person_id) where r.name_surface='Перро' group by all;
+select credit_id, season, city, name_surface, role_category, work_surface, p.display_name from research.review_credit r left join research.person p using(person_id) where name_surface ilike 'Пьер%' or (name_surface ilike '%Перро%' and name_surface<>'Перро');
+```
+
+Result (production fee4dad7): design/craft credits: context_flag empty for all 375; recall_scope before coverage 21, covered season 7, undated 7, none 340 -> the Designers explorer export (which read context_flag) now reads recall_scope; re-export: 35 earlier-staging credits marked and not counted as before; changes only Глазуновъ leaving the designers (his credit is music since 201ac8c), «Пипаръ» spelling, and 2 undated «Робертъ и Бертрамъ» rows marked uncertain. «Перро»: two records, Перро = Charles Perrault (Q128460), 12 credits all role source (Спящая красавица, Котъ въ сапогахъ, Синяя борода); Перро, Ж. = Jules Perrot (Q554284), 35 credits (author 8, ballet_by 25, staging 2); no crossover. «Эго представленіе» (1897-98 SP f. 251) zoomed: printed so; added to genuine_print_typos.md. «Импреаторскаго» already listed (2026-12-23).
+
+Addendum (same entry, 2026-12-24): «Домашевымъ» staging credits from the earlier query of this session (`select credit_id, ... from research.review_credit where name_surface similar to '(Домашев|...).*'`): four, 181 (1893-94 MSK), 495 (1896-97 MSK), 630 and 633 (1897-98 MSK, work blanked by override), all linked to Домашевъ, Николай Петровичъ by mention-link. «Свѣтлова» 2060, 2403, «Готшалкъ» 1427, «Лазари» 1089, «Равецкаго» 768, 1927: printed only. «Кольцо любви» credits 87-94.

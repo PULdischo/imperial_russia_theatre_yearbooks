@@ -11,8 +11,9 @@ Rules (RG, 2026-12-22):
   * possible later = full events in later seasons in that city, until a review credits that role on that ballet in that
     city again (a reading aid, not a claim that the design was still in use).
 - Shared productions: every co-credited person gets the full count; the scenes each did and the co-credited people are shown.
-- Credits from earlier stagings quoted in a review (context_flag 'historical', or 'historical?') are shown and marked,
-  and never counted. Names in them stay unlinked by RG's rule; an unlinked name is shown under its printed form(s).
+- Credits from earlier stagings recalled in a review (any recall_scope: 'before coverage', 'covered season' or
+  'undated'; 'undated' is the old 'historical?') are shown and marked, and never counted. Since 2026-12-22 the coverage
+  labels replace context_flag 'historical', which is now empty for every design/craft credit (switched 2026-12-24). Names in them stay unlinked by RG's rule; an unlinked name is shown under its printed form(s).
 - Wikidata: a link in the person's detail only.
 
 usage: uv run python docs/figures/explorer/export_designer_data.py  ->  docs/figures/explorer/designers.json"""
@@ -67,7 +68,7 @@ people = {r[0]: r for r in q("""SELECT person_id::VARCHAR, display_name, wikidat
                                        first_attested_season, last_attested_season, person_source FROM research.person""")}
 
 rows = q("""SELECT credit_id::VARCHAR, page_id, season, city, printed_folio, work_id::VARCHAR, work_surface, part_surface,
-                   role_category, role_text, printed_phrase, name_surface, initials, person_id::VARCHAR, context_flag
+                   role_category, role_text, printed_phrase, name_surface, initials, person_id::VARCHAR, recall_scope
             FROM research.review_credit
             WHERE role_category IN ('scenery','costume_design','machinery','props','costume_making','costumes','footwear','headwear','wigs')
             ORDER BY season, city, page_id, char_start""")
@@ -82,10 +83,10 @@ for cid, page, s, c, folio, wid, wsurf, part, role, rtext, phrase, surf, ini, pi
     top = parent_of.get(wid, wid) if wid else None
     if top is not None and art.get(top) != 'ballet':
         continue   # the one drama credit; the explorer is ballet only
-    hist = (flag or '').startswith('historical')
+    hist = flag is not None   # flag = recall_scope
     credits.append(dict(id=cid, key=person_key(pid, surf, ini), pid=pid, surface=surf, initials=ini, season=s, city=c,
                         folio=folio, page=page, work=top, work_surface=wsurf, excerpt_title=title.get(wid) if wid in parent_of else None,
-                        part=part, role=role, role_text=rtext, tab=TAB[role], phrase=phrase, hist=hist, hist_uncertain=flag == 'historical?'))
+                        part=part, role=role, role_text=rtext, tab=TAB[role], phrase=phrase, hist=hist, hist_uncertain=flag == 'undated'))
 
 # who did what on each production (season, city, ballet, tab): for co-credits and for ending possible-later windows
 by_prod = defaultdict(list)

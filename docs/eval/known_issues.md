@@ -106,20 +106,35 @@ own entry.**
   `outputs/review_ballet_1909-10_1911-12/NOTES.md`); trial build held (RG "Not now", 2026-12-15), then promotion. Ledger
   rows 1911-12-06 and 1911-12-13 got evidence from them 2026-12-21 (ea7d154); rulings pending. Lead: 1909-10 p. 160
   receipts 195.294 р. vs «113 т.».
-- **Designers and craftspeople (#169), promoted 2026-12-22, with follow-ups and a design/craft audit the same day; open, one at a time:**
-  «парики — г. Афанасьева» 1905-06
-  MSK f. 217: credit added UNLINKED and dancer link removed (RG 2026-12-22; probably П. И. Аѳанасьевъ, not proven;
-  `uncertain_person_identities.md`), promoted db10e524; the 1906-07 «Донъ-Кихотъ» wig credit and mention likewise unlinked (RG
-  "Unlink both, like 1905-06"), promoted fe5706b1. Explorer ready check (RG: leave historical credits out) = 4 at fe5706b1:
-  Афанасьева 1905-06, Аѳанасьева 1906-07, Пироне ×2, all by RG's decisions. All 12 stored «новыя костюмы» were
-  our misreadings of «новые» and are fixed (scan-checked by Claude; last 7 promoted e943de42). Non-design audit STARTED 2026-12-22
-  (`docs/eval/nondesign_ballet_audit_2026-12-22/`): 220 credits read on the scans, sorted in findings.md; group A (16 outside
-  composers/authors) created as review-only persons, promoted d7dc7ad1; the rest awaits RG one by one. Held: Пироне
-  (`uncertain_person_identities.md`). Text leads «Пипарь», «5-го дѣйствія» (1904-05 MSK p010) and «Оивахъ» (1891-92 MSK
-  p003/p006) read on the scan: print «Пипаръ», «3-го», «Ѳивахъ»; corrected 2026-12-24 (RG "Yes, apply them"; production
-  c4bec8b9; `misreads/leads3/README.md`). Lead, not chased: three cast-list mentions of a
-  dancer or pupil «Пономаревъ» (1903-04 SP p017 c. 516, 1904-05 SP p016 c. 1086, 1905-06 SP p010 c. 810) are linked to
-  Пономаревъ, Евгеній Петровичъ, the office artist.
+- **Designers and craftspeople (#169): thread CLOSED 2026-12-24 (RG "do the easy ones, then log the rest"); production
+  fee4dad7.** Done: 14 review-only design/craft people (promoted 2026-12-22); the design/craft audit (all 12 «новыя
+  костюмы» misreads fixed); the non-design credit audit (`docs/eval/nondesign_ballet_audit_2026-12-22/findings.md`):
+  ballet fixes, drops, misreads, 16 outside composers/authors as review-only persons, coverage labels on recalled
+  stagings (before coverage / covered season / undated), seven identity rulings 2026-12-24 (Лядовъ ×4, Конюсъ,
+  Герберъ, Золотаренко unlinked; «Н. С. Легата» -> Николай), the «Низія» and 1896 coronation names linked (Нелидова
+  unlinked), the 14 missing «Спящая» premiere-cast statements added. The Designers explorer export now reads
+  recall_scope (context_flag is empty for every credit since the coverage labels); `designers.json` re-exported
+  2026-12-24, the artifact not republished. Left open, each one at a time with RG:
+  - **Held identities** (`uncertain_person_identities.md`): «парики — г. Афанасьева» 1905-06 and 1906-07; Пироне ×2;
+    Нелидова as Низія 1897; the four composers Герберъ, Золотаренко, Лядовъ, Конюсъ (RG: revisit one by one).
+  - **Credit-audit identities not yet asked:** four «Домашевымъ» staging credits linked to Николай Петровичъ (1893-94
+    181, 1896-97 495, 1897-98 630, 633); «Свѣтлова» ×2 (В. В. or В. Я.; 2060, 2403, printed only); «Готшалкъ» (1427, printed only);
+    «Лазари» (1089, printed only).
+  - **Genre/date questions:** «Кольцо любви» (1892-93 Moscow, a волшебная сказка with dances) held as a ballet; the
+    undated first Moscow «Робертъ и Бертрамъ» staging (1905-06 MSK f. 228, credits 1919-1925).
+  - **Lead:** three cast-list «Пономаревъ» mentions (1903-04 SP p017 c. 516, 1904-05 SP p016 c. 1086, 1905-06 SP p010
+    c. 810) linked to the office artist Евгеній Петровичъ; probably a dancer or pupil.
+  - **Cast-statement follow-ups:** the 1902-03 SP «Спящая» 100th-performance cast (p019 b003, covered season) lacks
+    about ten parts, mostly those marked «(въ 100-й разъ)»/«(въ 1-й разъ)» and «Феи Канареекъ и Голубой Птички»;
+    assertion 688 («возобновленъ — балетмейстеромъ г. Богдановымъ») is a staging credit read as a cast statement;
+    44 statements dated before their review's season carry no coverage label.
+  - **Logged, not chased:** «Дочь Фараона» Libyan dance and Pas d'action printed twice (1905-06 MSK ff. 219-220,
+    possible double count); «Конекъ-Горбунокъ» «Сенъ-Леона и Минкуса» (f. 233) vs «Сенъ-Леона и Пуни» (f. 234),
+    1906-07 MSK, both as printed.
+  - **Parked:** jubilee/obituary coverage labels until the remaining scans are in; the Арендсъ and Кшесинская
+    merges in the end-of-work batch (`person_merge_candidates_batch.md`).
+  - **Checked 2026-12-24, nothing to do:** «Перро» split (Perrault = source, 12 credits; Perrot = 35); «Импреаторскаго»
+    and «Эго представленіе» are printed so (`genuine_print_typos.md`).
 
 ### 2. Needs new scans or the physical volume
 

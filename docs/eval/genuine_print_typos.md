@@ -1325,3 +1325,5 @@ Details and crops: `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.
   initial С for Г; two pages earlier the premiere notice prints «Постановка и танцы балетмейстера Н. Г. Легатъ», and Сергѣй
   Легатъ had died before this new ballet. Read on the scan by Claude 2026-12-24; stored as printed, the credit linked to
   Николай Густавовичъ (RG "Yes, link Николай").
+- 1897-98 SP, p. 251 (`review_1897-98_SP_ballet_p015`): «Эго представленіе было дано въ бенефисъ г-жи Леньяни» («Раймонда»),
+  г for т in «Это». Read on the scan by Claude 2026-12-24 (#169 leftovers); stored as printed.
