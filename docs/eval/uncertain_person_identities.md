@@ -661,3 +661,12 @@ later. I want to be conservative here."). Would resolve it: the 1903 «Золо�
 
 **Revisit (RG 2026-12-24):** the uncertain composers above (Герберъ 1894-95, Золотаренко, Лядовъ «Фея куколъ», Конюсъ) are to
 be revisited one by one later, with outside sources; until then they stay unlinked.
+
+## «г-жа Нелидова» as Низія in 1897 (SP ballet review 1900-01, f. 156, «Царь Кандавлъ») — Лидія Ричардовна? Unlinked (RG 2026-12-24)
+
+«Въ 1897 г. ее исполняла г-жа Нелидова» (scan-checked by Claude), in a covered-season succession of Низіи (Бріанца 1891,
+Горшенкова and Поллини 1893, linked). For Лидія Ричардовна: the only woman of the name in the database (rosters
+1890-91..1897-98); the Repertoire has one «Царь Кандавлъ» in 1896-97, on 9 February 1897.
+Against certainty: the BalletArtists lists give her no Низія credit, and no tallies at all for 1896-97 or 1897-98.
+
+Would resolve it: the 1896-97 SP list read on the scan for a Низія credit; a poster for 9 February 1897.

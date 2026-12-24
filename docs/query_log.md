@@ -33146,3 +33146,38 @@ Copy of production 0cc2622d, chain from a scratch worktree with the draft merged
 
 Re-test on a copy of f5c9a14f: same 8 differing tables as the draft test (review_block/passage 13, review_mention 4 → 1,
 review_assertion 1/1, review_dance +1, review_dance_performer +2). Production b4fb0fdf against the tested copy: 0 differ.
+
+## 2026-12-24 — «Низія» (1900-01 SP f. 156) and 1896 coronation «Жемчужина» (1904-05 SP f. 107) passages: names, candidates, list credits, Repertoire
+
+```sql
+select mention_id,char_start,surface,person_id,candidate_ids,link_method,link_confidence from research.review_mention where block_id in ('review_1900-01_SP_ballet_p003__b001','review_1904-05_SP_ballet_p002__b003','review_1904-05_SP_ballet_p002__b002') and mention_type='person';
+select * from research.review_assertion where block_id in ('review_1900-01_SP_ballet_p003__b001','review_1904-05_SP_ballet_p002__b003');
+select r.display_name, t.season, t.city, p.display_name, t.role_name, t.times_text from research.person_performance_tally t join research.role r using(role_id) join research.person p on p.person_id=t.person_id where r.display_name in ('Низія','бѣлая жемчужина','желтая жемчужина') order by 1,2;
+select e.season, count(*), min(e.date), max(e.date) from research.performance p join research.event e using(event_id) where p.work_id='892db0cd-dd0e-5e6c-a008-ed59ae6e4ca0' group by 1 order by 1;
+select person_id, display_name, first_attested_season, last_attested_season from research.person where display_name ilike 'Нелидова%' or display_name ilike 'Леньяни%' or display_name ilike 'Кшесинская%';
+select season, list, role_name, times_text from research.person_performance_tally where person_id='4c8daafd-6e0a-43a8-a74d-a888026ff5d8' and season in ('1896-97','1897-98');
+```
+
+Result (production 2c16db13): no statements in either block. Mentions all unlinked: Низія block 12372 Бріанца (1 cand.), 12373 Горшенкова (2: Марія Николаевна 1-я, Александра Николаевна), 12374 Поллини (1), 12375 Нелидова (3, one woman: Лидія Ричардовна); coronation block 20711 Леньяни (1), 20712 Кшесинская (5). List credits for Низія: 1891-92 Бріанца ×10, 1892-93 Горшенкова 1-я Марія ×3, 1893-94 Поллини ×3; none for Нелидова (no 1896-97/1897-98 tallies for her at all). Repertoire «Царь Кандавлъ»: 1891-92 10, 1892-93 3 (10 Jan–6 Feb 1893), 1893-94 3, 1896-97 1 (9 Feb 1897). Pearls: 1895-96 SP бѣлая — Леньяни ×2, желтая — Кшесинская 2-я ×2. Scan f. 156 read by Claude: «въ 1893 г. г-жа Горшенкова и г-жа Поллини. Въ 1897 г. ее исполняла г-жа Нелидова».
+
+## 2026-12-24 — Trial: «Низія» and coronation passage links (RG "Leave Нелидова unlinked", "Yes, link both") vs production f5c9a14f
+
+Trial built from a clean HEAD worktree carrying only these six review_mention_links.csv rows (a peer's uncommitted 1905-06 MSK p015 «Ѳедорова» rows left out), on a copy of production f5c9a14f.
+
+```sql
+-- per research table, both directions, candidate_ids sorted, row-number ids dropped
+select <cols> from a.research.<t> except all select <cols> from b.research.<t>;  -- and b minus a
+-- t in review_mention (minus mention_id), review_assertion (minus assertion_id), review_dance_performer, review_dance_composer
+```
+
+Result: review_mention 6 rows changed, all intended: Бріанца → 55de5607, Горшенкова → 3f914997 (Марія Николаевна 1-я), Поллини → 25a0f30c (1900-01 SP p003 b001), Леньяни → 8cbef624, Кшесинская → 4168294b (1904-05 SP p002 b003), all scan-verified/high; Нелидова stays unlinked (method now scan-verified). review_assertion, review_dance_performer, review_dance_composer, review_credit, person, person_appearance: 0 content differences (raw EXCEPT ALL differences were only candidate_ids order). Row counts unchanged. Alignment: 25,900 links, 0 shift blocks.
+
+## 2026-12-24 — Passage links (Низія, coronation) re-trialled on b4fb0fdf and promoted: production vs the tested copy
+
+Production moved f5c9a14f -> b4fb0fdf (a peer's promotion) before the copy, so the trial was rebuilt from a clean eb03dcb worktree carrying only the six review_mention_links.csv rows.
+
+```sql
+-- same EXCEPT ALL comparison as the previous entry, candidate_ids sorted, mention_id/assertion_id dropped
+```
+
+Result: review_mention 6 changed (Бріанца 55de5607, Горшенкова 3f914997, Поллини 25a0f30c, Леньяни 8cbef624, Кшесинская 4168294b linked; Нелидова unlinked); review_assertion, review_dance, review_dance_performer, review_solo, review_credit, review_dance_composer, person, person_appearance: 0. review_assertion.csv differs from the live file only in candidate_ids order. Promoted: b4fb0fdf -> f3a45df2 (backup outputs/full_run_pre_promote_backup_2026-12-24_passage_links); DB, review_mention.csv, review_assertion.csv cmp-identical to the trial; applier on the live review_block.csv: nothing to do, blocks identical; alignment 25,900 links, 0 shift blocks; no .wal.

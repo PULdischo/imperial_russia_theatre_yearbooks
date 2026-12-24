@@ -413,3 +413,9 @@ Found in the non-design credit audit (#169). The same Moscow conductor/arranger,
 holds 1890-91..1907-08 (Wikidata "Andrei Arends") and every review credit (1903-04..1912-13, instrumentation and music);
 e5a65fcc holds only 1912-13. No gap or second man is suggested by the lists. Ѳ/Ф is a spelling variant, not a
 different patronymic. Not yet checked on the 1912-13 scan.
+
+## Added 2026-12-24: Кшесинская 2-я, Матильда Феликсовна (4168294b, 1890-91..1911-12) / Кшесинская, Матильда Феликсовна (555020d0, 1912-13) -- for RG, NOT applied
+
+Found while linking the 1896 coronation «Жемчужина» passage (#169). Same name and patronymic; 4168294b holds 1890-91..1911-12,
+the Wikidata link (Q239246) and every review link; 555020d0 holds only 1912-13, where the record carries no ordinal. No sign of a
+second Матильда Феликсовна. Not yet checked on the 1912-13 scan.
