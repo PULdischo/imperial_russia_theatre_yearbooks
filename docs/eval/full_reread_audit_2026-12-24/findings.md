@@ -156,3 +156,8 @@ Still to put to RG: the 3 correct printed forms the database changed («Ален
 **Lead found on the way (Repertoire phase):** in `pdf/RepertoireTables/ForUpload_1890-91_Repertoire.pdf`, PDF pages 3 and 4
 are two photographs of the same spread (printed pp. 10-11, 1-20 Nov 1890); no page shows pp. 8-9 (12-31 Oct 1890), yet
 `repertoire_1890-91_pair008` holds 103 events for those dates. To trace: which scan they were read from.
+**PROMOTED 2026-12-24 (RG: "Yes, promote").** Backup `outputs/full_run_pre_promote_backup_2026-12-24_list_misprints/`
+(md5 25e25196...); `trial_misprints/promote.sh` (hard stops on md5 and open handles); logs
+`outputs/full_run/logs/*_list_misprints_2026-12-24.log`; no .wal. New production f6c3996d: identical to the trial in all 79
+tables; vs the backup only raw.production_entry 6, production_entry_performance 3, research.production 2,
+research.production_date 3 rows. research_dataset.sqlite not rebuilt (republishing is Andy's).

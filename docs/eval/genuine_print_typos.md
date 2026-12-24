@@ -1331,8 +1331,8 @@ Details and crops: `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.
 - 1897-98 SP, p. 251 (`review_1897-98_SP_ballet_p015`): «Эго представленіе было дано въ бенефисъ г-жи Леньяни» («Раймонда»),
   г for т in «Это». Read on the scan by Claude 2026-12-24 (#169 leftovers); stored as printed.
 - `balletproductions_1893-94_SP_p000` (p. 32), no. 2 «Волшебная флейта»: «**Всго**—6 разъ.» for «Всего» (е dropped). Read on
-  the scan by Claude 2026-12-24 (full re-read audit; both blind readers saw «Всго»). The database currently stores the
-  corrected «Всего»; restoring the printed form awaits RG (`docs/eval/full_reread_audit_2026-12-24/findings.md`).
+  the scan by Claude 2026-12-24 (full re-read audit; both blind readers saw «Всго»). Restored as printed and promoted
+  2026-12-24 (RG: "Keep misprints in the raw layer").
 
 ## Season Reviews, opera verse (found 2026-12-24 in the verse line-break fix; checked by Claude on the scan)
 
@@ -1342,8 +1342,8 @@ Details and crops: `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.
 
 ## Ballet productions lists (found 2026-12-24 in the full re-read audit; checked by Claude on the scan)
 
-The database currently stores the corrected form of each; restoring the printed form awaits RG
-(`docs/eval/full_reread_audit_2026-12-24/findings.md`).
+Each had been silently corrected in the raw transcription; restored as printed and promoted 2026-12-24 (RG: "Keep
+misprints in the raw layer"; `docs/eval/full_reread_audit_2026-12-24/findings.md`).
 
 - `balletproductions_1904-05_SP` (p. 139), no. 14: «**феграля**» for «февраля».
 - `balletproductions_1902-03_SP_p001` (p. 45), no. 24 «Спящая красавица»: «1903 г.—**апрѣлн** 13».
