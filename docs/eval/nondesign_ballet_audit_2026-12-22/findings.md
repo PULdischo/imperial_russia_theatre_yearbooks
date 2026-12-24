@@ -130,3 +130,14 @@ The list's three blocks (p018 b002, p019 b001, p019 b002) take «Спящая к
 `review_assertion_overrides.csv`); the reader had read «Король» (from «Король Флорестанъ XIV») or nothing as the
 work. With it, Кшесинская's «съ 17-го января 1893 года» statement reaches that day's Repertoire event
 (repertoire_1892-93_pair016__s001).
+
+## Ruled: «П. П. Золотаренко» = Петръ Петровичъ (RG 2026-12-24, "Yes, keep Петръ")
+
+The reviews print only «П. П. Золотаренко» (1892-93 MSK f. 333 «Кольцо любви»; 1893-94 MSK f. 372 «Польскій танецъ»,
+«Лезгинка»; read on the scans by Claude). Two men fit the initials: Петръ Петровичъ, капельмейстеръ of the Moscow
+ballet orchestra 1890-91..1893-94, and Павелъ Петровичъ 2-й, violinist. The four credits (88, 89, 194, 196) stay
+linked to Петръ, on the basis of his post; no ordinal or title in the reviews. No data change.
+
+**Superseded the same day (RG 2026-12-24, "Yes, unlink them"):** after ruling the Герберъ credit ("Leave unlinked. Whenever there is
+uncertainty, I'd like to follow up carefully, especially for composers"), RG unlinked the four Золотаренко credits and the two
+linked mentions; both cases are in uncertain_person_identities.md.

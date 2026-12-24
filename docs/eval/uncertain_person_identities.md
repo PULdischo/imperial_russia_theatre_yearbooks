@@ -608,3 +608,33 @@ revival naming the wig maker.
 «обувь г. Пироне, парики— г. Аѳанасьева» (with «Ѳ»; scan-checked by Claude). The credit had been linked to П. И. Аѳанасьевъ and
 the mention to the Moscow office doctor Н. Н. Афанасьевъ; both now unlinked. A little stronger for П. И. than 1905-06, since he
 had left SP service on 1 Aug 1906, before this revival; the same Moscow wig-list gap still leaves a Moscow Афанасьевъ open.
+
+## «г. Герберомъ» (Moscow ballet review 1894-95, f. 319, «Катарина») — А. Ю. Герберъ or another Герберъ? Unlinked (RG 2026-12-24)
+
+«варіаціи г-жъ Калмыковой, Грачевской 1-й и Гельцеръ — поставлены г. Хлюстинымъ; музыка этихъ варіацій сочинена
+г. Герберомъ» (scan-checked by Claude). New variations for the current dancers; no initial printed. The credit had been linked
+to «Герберъ, Ю.» (Юлий Густавович Гербер, 1831–1883, composer of «Папоротникъ», printed «Ю. Гербера» in 1892-93), who was dead
+by then; now unlinked (RG: "Leave unlinked. Whenever there is uncertainty, I'd like to follow up carefully, especially for
+composers").
+
+For А. Ю.: Александръ Юліевичъ Герберъ was Moscow «Репетиторъ балета» 1890-91..1899-00 (then acting 2nd ballet капельмейстеръ
+to 1905-06), and the reviews credit «музыка А. Гербера» for dance numbers in 1896-97 and 1897-98.
+Against certainty: the print gives no initial; another composer of the name is not excluded by the Yearbooks alone.
+
+Would resolve it: a «Катарина» 1894 Moscow score or poster naming the variations' composer; Moscow office (RGIA Fond 497) payment
+for the music.
+
+## «П. П. Золотаренко» (Moscow ballet reviews 1892-93 f. 333, 1893-94 f. 372) — Петръ Петровичъ or Павелъ Петровичъ? Unlinked (RG 2026-12-24)
+
+1892-93 «Кольцо любви»: «Музыка къ этой пьесѣ частью сочинена П. П. Золотаренко»; 1893-94 «Конекъ-горбунокъ»: «Польскій
+танецъ» and «Лезгинка», «(музыка соч. П. П. Золотаренко)» (scan-checked by Claude). No ordinal or title in any review.
+
+For Петръ Петровичъ (07ab6bd9): «Капельмейстеръ» of the Moscow ballet orchestra 1890-91..1892-93, «Второй капельмейстеръ
+балета» 1893-94 (съ 6 марта 1873) — writing dances for his own theatre fits the post. First kept linked to him (RG "Yes, keep
+Петръ"), then unlinked the same day under RG's principle for composers ("Whenever there is uncertainty, I'd like to follow
+up carefully"; "Yes, unlink them").
+Against certainty: Павелъ Петровичъ 2-й (3f67a737), Moscow violinist 1890-91..1912-13, has the same initials.
+
+Would resolve it: a «Кольцо любви» (1892) or 1893 «Конекъ-горбунокъ» score/poster; Moscow office payment for the music;
+a music dictionary entry for either brother.
+The name mention in the same sentence (linked to А. Ю. by general rule G1 of 2026-11-07) is unlinked too (RG 2026-12-24, "Yes, unlink it").

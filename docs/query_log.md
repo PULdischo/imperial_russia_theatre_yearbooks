@@ -32978,3 +32978,56 @@ both mine (1902-03 SP p009). Doubled «—Дѣйствіе III, картина 3
 outputs/reviews/merged_full/review_block.csv after the fix: 0. Production d799a38f against the tested copy: the only real
 difference is research.review_credit 308 (Герберъ, curated unlinked by another session's RG-ruled override, built in from
 the working tree); the rest is the order of "|" candidate lists.
+
+## 2026-12-24 — Identity question 1: «П. П. Золотаренко» (review credits 88, 89, 194, 196) — which П. П.?
+
+```sql
+select season, city, entity_type, heading_path, title, instrument, tenure_note_text, printed_folio
+from research.person_appearance where person_id in ('07ab6bd9-…','3f67a737-…','0d40243e-…','3f5c86dd-…') order by season;
+select page_id, block_id, printed_folio, printed_phrase from research.review_credit where credit_id in (88,89,194,196);
+```
+
+Result: Петръ Петровичъ (07ab6bd9): Moscow ballet orchestra «Капельмейстеръ» 1890-91..1892-93, «Второй капельмейстеръ балета» 1893-94 (съ 6 марта 1873). Павелъ Петровичъ 2-й (3f67a737): Moscow violinist (Скрипка / Первая скрипка) 1890-91..1912-13, съ 19 сентября 1882. Иванъ Петровичъ 1-й: trombone; Василій Петровичъ 3-й: violin from 1894. Credits: 1892-93 MSK f. 333 «Музыка къ этой пьесѣ частью сочинена П. П. Золотаренко» («Кольцо любви»); 1893-94 MSK f. 372 «Польскій танецъ» and «Лезгинка» «(музыка соч. П. П. Золотаренко)» («Конекъ-горбунокъ»). Both read «П. П.» on the scans (checked by Claude 2026-12-24). All four credits are currently linked to Петръ Петровичъ.
+
+## 2026-12-24 — Do the reviews say which «П. П. Золотаренко» (an ordinal, or a title)? (RG: "do the reviews confirm it was P.P. 1?")
+
+```sql
+-- every «Золотаренк» in outputs/reviews/merged_full/review_block.csv (text search), and:
+select pa.season, pa.printed_family_name, pa.printed_first_name, pa.printed_patronymic, p.display_name
+from research.person_appearance pa join research.person p using(person_id)
+where pa.printed_family_name ilike 'Золотаренк%' and pa.season<='1894-95' order by 1,2;
+```
+
+Result: the reviews name him three times only, always «П. П. Золотаренко» with no ordinal and no title (1892-93 MSK p002 b001; 1893-94 MSK p008 b002 ×2). In the lists the ordinals are Иванъ 1-й (trombone), Павелъ 2-й (violin), Василій 3-й (from 1894-95); Петръ Петровичъ, the капельмейстеръ, is printed with no ordinal (1890-91..1893-94).
+
+## 2026-12-24 — Identity question 2: «г. Герберомъ» (1894-95 MSK «Катарина», credit 308) — Ю. or А. Ю. Герберъ?
+
+```sql
+select credit_id, season, block_id, printed_folio, work_surface, printed_phrase, curator_note from research.review_credit where credit_id in (103,308,476,631,645);
+select display_name, wikidata_label, wikidata_description, person_source from research.person where person_id in ('297dbe39-…','512fcfa1-…','2783203c-…');
+select season, city, entity_type, heading_path, title, instrument, tenure_note_text from research.person_appearance where person_id in (same) order by season;
+```
+
+Result: 308 (1894-95 MSK f. 319) «варіаціи г-жъ Калмыковой, Грачевской 1-й и Гельцеръ — поставлены г. Хлюстинымъ; музыка этихъ варіацій сочинена г. Герберомъ» (read on the scan by Claude), currently linked to «Герберъ, Ю.» (production-list record; Wikidata Юлий Густавович Гербер, 1831–1883). 103 (1892-93 «Папоротникъ») prints «Ю. Гербера» (his ballet). 476, 631, 645 (1896-97, 1897-98) print «А. Гербера» → Александръ Юліевичъ, Moscow «Репетиторъ балета» 1890-91..1899-00, «И. об. 2-го капельмейстера балета» 1900-01..1905-06. Августъ-Генрихъ Герберъ: SP horn player.
+
+## 2026-12-24 — Review mentions of «Золотаренко» and «Герберъ»: which are linked, and by what (for RG's unlink rulings)
+
+```sql
+select * from research.review_mention where surface ilike '%Золотаренк%' or surface ilike '%Гербер%';
+select credit_id, block_id, char_start, role_category from research.review_credit where name_surface='Золотаренко' order by 2,3;
+-- and grep of docs/eval/review_mention_links.csv for Золотаренк / p005__b005,Гербер
+```
+
+Result (production 181d5c69): Золотаренко mentions 528 (1892-93, unlinked), 1533 and 1550 (1893-94 MSK p008 b002, linked to Петръ Петровичъ by the matcher, bare+ranked). Credits 88/89 share char 203 in 1892-93 p002 b001; 194, 196 are occurrences 0 and 1 in 1893-94 p008 b002. Mention 3229 «Герберомъ» (1894-95 MSK p005 b005) is linked to Александръ Юліевичъ by a curated row (review_mention_links.csv line 602: "RG 2026-11-07, general rule G1 only one candidate on that season's list"), while the credit was linked to «Герберъ, Ю.». 26 other «Гербер-» mentions 1896-97..1907-08 are linked to А. Ю. (one 1907-08 to Николай Александровичъ).
+
+## 2026-12-24 — Trial of the Золотаренко and Герберъ unlinks vs production d799a38f (RG "Yes, unlink them", "Yes, unlink it")
+
+```sql
+-- EXCEPT ALL both ways per research table (candidate ids sorted), a = outputs/full_run (d799a38f), b = trial;
+select credit_id, name_surface, person_id, link_method from b.research.review_credit where name_surface in ('Золотаренко','Герберомъ');
+select mention_id, surface, person_id, link_method from b.research.review_mention where surface in ('Золотаренко','Герберомъ');
+select dance_id, name_surface, person_id, printed_phrase from {a,b}.research.review_dance_composer where name_surface ilike '%Золотаренк%' or name_surface ilike '%Гербер%';
+```
+
+Result: review_credit 4 rows differ (88, 89, 194, 196 Золотаренко now unlinked, curated; 308 Герберомъ was already unlinked in production). review_mention 3 rows: 1533, 1550 Золотаренко (were Петръ) and 3229 Герберомъ (was А. Ю.) now unlinked. review_dance_composer 2 rows (the two 1893-94 Золотаренко dance composers, see next check). Every other table identical; review_block.csv identical; 0 shift.
+The two review_dance_composer rows are dances 84 and 86 (1893-94 «Польскій танецъ», «Лезгинка», «музыка соч. П. П. Золотаренко»), now unlinked (were Петръ), following the mentions. А. Гербера composers 334, 450 unchanged.
