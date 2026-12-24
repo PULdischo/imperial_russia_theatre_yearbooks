@@ -1538,7 +1538,10 @@ def main() -> None:
                         "performer_surface": ad["performer_surface"], "performer_person_id": pid,
                         "performer_candidates_n": "1" if pid else "0", "performer_candidate_ids": pid,
                         "link_method": "curated" if pid else "unresolved",
-                        "grammar": "bracketed later cast", "statement_kind": "cast"})
+                        # grammar column optional: blank = a bracketed later cast; the 14 premiere-cast
+                        # parts the reader missed are "premiere cast, hand-added" (RG 2026-12-24)
+                        "grammar": (ad.get("grammar") or "").strip() or "bracketed later cast",
+                        "statement_kind": "cast"})
             set_recall(row, hist_rows.get(ad["block_id"], {}), d, ad.get("recalled_event_id", "").strip())
             out.append(row)
         print(f"assertion additions: {len(adds)} rows")

@@ -33196,3 +33196,40 @@ Result (production f3a45df2): 40 hits; 5 supported by a roster fifth («Иван
 ## 2026-12-24 — verse line breaks promoted (RG "and then fix these")
 
 Six verse blocks given their printed lines plus 11 stored slips (`docs/eval/verse_line_breaks_2026-12-24/`, curation 19cecb1). Test on a copy of f3a45df2: 4 tables differ, only the 6 blocks and 3 re-keyed «рыбка» mentions. Promoted: production f3a45df2 → 030924b623ef1f33ab9f15745bfe96ab; vs the tested copy 79 tables, 0 differ; alignment 25,900 links, 0 shift blocks; no .wal.
+
+## 2026-12-24 — 1902-03 SP «Спящая красавица» cast lists (ff. 160-161): which printed parts have no statement
+
+```sql
+select assertion_id, block_id, role_surface, performer_surface, performer_person_id is not null, recall_scope, recalled_date from research.review_assertion where block_id in ('review_1902-03_SP_ballet_p018__b002','review_1902-03_SP_ballet_p019__b001','review_1902-03_SP_ballet_p019__b002') order by block_id, assertion_id;
+select role_surface, performer_surface from research.review_assertion where block_id='review_1902-03_SP_ballet_p019__b003';
+```
+
+Result (production f3a45df2): first-cast list (3 Jan 1890 premiere) prints 30 part/performer pairs; 15 have statements (all «before coverage», unlinked), 15 do not: Король Флорестанъ XIV — Кшесинскій 1; Каталабютъ — Стуколкинъ (runs across the p018/p019 break); Принцъ Дезире — Гердтъ; лакей — Орловъ; Фея Сирени — Петипа 1; Фея Віолантъ — Жукова 1; Фея Кандидъ — Недремская; Фея Флеръ де Фаринъ — Андерсонъ; Фея брилліантовъ — Іогансонъ; Бѣлая кошка — Андерсонъ; Голубая птица — Чекетти; Красная шапочка — Жукова 1; Золушка — Петипа 1; Принцъ Фортюне — Кшесинскій 2. (That is 14; the 15th is Карабоссъ? no -- recount in the message.) The bracketed later casts (12) are present from review_assertion_additions.csv. The 100th-performance list (p019 b003, covered season) has 14 statements; parts with «(въ 100-й разъ)»/«(въ 1-й разъ)» and the shared «Феи Канареекъ и Голубой Птички» are missing (logged as a tangent). Scan f. 161 read by Claude: text as stored.
+
+## 2026-12-24 — Correction to the previous entry («Спящая красавица» first-cast count)
+
+No new query; recount of the previous entry's result. The first-cast list prints 30 parts: 16 have statements (p018 b002: 1152, 1153, 2697-2700; p019 b001: 1154, 1155, 1157, 1158, 2701, 2702, 3602; p019 b002: 1159, 2704, 2705) and 14 do not, the 14 named in the previous entry. The previous entry's "15 / 15" and its parenthetical are wrong.
+
+## 2026-12-24 — Trial: 14 «Спящая красавица» premiere-cast statements (RG "Yes, add all 14") vs production f3a45df2
+
+Clean f5e31ba worktree + review_assertion_additions.csv (14 rows, new optional `grammar` column), build_review_assertions.py (reads it), docs/schema.md; on a copy of f3a45df2.
+
+```sql
+-- per research table, EXCEPT ALL both ways, candidate_ids sorted, mention_id/assertion_id dropped
+select assertion_id, block_id, printed_folio, date_undate, role_surface, performer_surface, performer_person_id, link_method, grammar, work_surface, recall_scope, recalled_date, event_id from b.research.review_assertion where grammar='premiere cast, hand-added' order by assertion_id;
+select count(*) from a.research.review_assertion a1 join b.research.review_assertion b1 using(assertion_id) where a1.role_surface<>b1.role_surface or a1.performer_surface<>b1.performer_surface;
+```
+
+Result: review_assertion 3,020 -> 3,034, 0 removed, 14 added (ids 3609-3622), all ff. 160-161, dated 1890-01-03, «before coverage», unlinked (unresolved), work «Спящей Красавицы», grammar «premiere cast, hand-added»; existing ids unchanged (0 mismatches). All other research review tables, person, person_appearance: 0 differences. Alignment 0 shift blocks. Production had moved to 030924b6 (a peer's verse-line-break promotion) during the trial, so this trial is not promotable; to be rebuilt.
+
+## 2026-12-24 — Trial rebuilt on production 030924b6: 14 «Спящая красавица» premiere-cast statements
+
+Same three files on a clean 94587de worktree; same comparison as the previous entry.
+
+Result: review_assertion 3,020 -> 3,034, 0 removed, 14 added (3609-3622, all 1890-01-03, before coverage, unlinked); existing ids unchanged; every other compared table 0 differences; alignment 0 shift blocks. Production unchanged during the run (030924b6).
+
+## 2026-12-24 — 14 «Спящая красавица» premiere-cast statements promoted: production vs the tested copy
+
+Pre-copy: production 030924b6 = the trial's base; no .wal; only fileprovider holding the file. Normalised CSV comparison (candidate_ids sorted, mention_id dropped): review_mention.csv and review_solo.csv identical to live in content (order only); review_assertion.csv +14 rows, 0 removed.
+
+Result: promoted 030924b6 -> fee4dad7 (backup outputs/full_run_pre_promote_backup_2026-12-24_sleeping_premiere); DB and the three CSVs cmp-identical to the trial; applier on the live review_block.csv: nothing to do, blocks identical; alignment 25,900 links, 0 shift blocks; no .wal.
