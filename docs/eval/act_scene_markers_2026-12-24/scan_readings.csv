@@ -1,0 +1,236 @@
+reader,page_id,printed_marker,position,in_stored_text,stored_block,confidence,note
+A,review_1890-91_MSK_ballet_p005,Дѣйствіе I. Картина 1-я,heads scenery list (first entry),yes,b005,high,"scenery list (new decorations by Вальцъ); caption reference «дѣйствіе 1-е, картина 1-я и дѣйствіе 3-е, картина 7-я» in b001 caption not counted"
+A,review_1890-91_MSK_ballet_p005,Картина 2-я,inside Дѣйствіе I entry,yes,b005,high,
+A,review_1890-91_MSK_ballet_p005,Дѣйствіе II. Картина 3-я,heads second scenery entry,yes,b006,high,
+A,review_1890-91_MSK_ballet_p005,Картина 4-я,inside Дѣйствіе II entry,yes,b006,high,
+A,review_1890-91_MSK_ballet_p005,Картина 5-я,inside Дѣйствіе II entry,yes,b006,high,
+A,review_1890-91_MSK_ballet_p005,Картина 6-я,inside Дѣйствіе II entry,yes,b006,high,
+A,review_1890-91_MSK_ballet_p005,Дѣйствіе III. Картина 7-я,heads third scenery entry,yes,b007,high,
+A,review_1890-91_MSK_ballet_p005,Картина 8-я,inside Дѣйствіе III entry,yes,b007,high,
+A,review_1891-92_SP_ballet_p011,(2-я картина 1-го дѣйствія),inside scenery item 1,yes,b002,high,parenthetical in decorations list
+A,review_1891-92_SP_ballet_p011,(3-е дѣйствіе),inside scenery item 2,yes,b003,high,
+A,review_1891-92_SP_ballet_p011,(1-я картина 4-го дѣйствія),inside scenery item 3,yes,b004,high,
+A,review_1891-92_SP_ballet_p011,(2-я картина 4-го дѣйствія),inside scenery item 4,yes,b005,high,
+A,review_1891-92_SP_ballet_p011,(дѣйствіе 1-е),inside scenery item 1 (Сильфида),yes,b013,high,
+A,review_1891-92_SP_ballet_p011,(дѣйствіе 2-е),inside scenery item 2 (Сильфида),yes,b014,high,
+A,review_1893-94_MSK_ballet_p010,Въ 1-мъ дѣйствіи:,heads dance list before item 1,missing,b007,high,printed «Въ 1-мъ дѣйствіи: 1) «Entrée»…»; stored b007 starts at «Entrée» with no heading
+A,review_1893-94_SP_ballet_p017,NONE,,,,high,only a caption reference («дѣйствіе 3-е») under the figure
+A,review_1893-94_SP_ballet_p022,NONE,,,,high,only a caption reference («дѣйствіе 3-е») under the figure
+A,review_1894-95_SP_ballet_p003,Въ 1-й картинѣ 1-го дѣйствія:,heads dance list before item 1,missing,b004,high,stored b004 begins at «Scène dansante» with no heading
+A,review_1894-95_SP_ballet_p003,Во 2-й картинѣ 1-го дѣйствія:,heads second list before item 1,yes,b006,high,
+A,review_1894-95_SP_ballet_p011,NONE,,,,high,«2-я картина 1-го дѣйствія этого балета» is prose (b004)
+A,review_1895-96_MSK_ballet_p011,NONE,,,,high,
+A,review_1895-96_SP_ballet_p014,NONE,,,,high,
+A,review_1896-97_MSK_ballet_p001,NONE,,,,high,
+A,review_1897-98_MSK_ballet_p014,NONE,,,,high,plot summary with dances; no act/scene headings on this page
+A,review_1897-98_SP_ballet_p035,2-е дѣйствіе балета,inside programme item 2 (b001),yes,b001,low,excerpt identification in the evening's programme («2-е дѣйствіе балета — «Фіаметта»»); arguably not a structural marker
+A,review_1897-98_SP_ballet_p035,2-я картина 3-го дѣйствія балета,inside programme item 3 (b001),yes,b001,low,excerpt identification («Синяя борода»); arguably not a structural marker
+A,review_1897-98_SP_ballet_p039,(въ 3-мъ дѣйствіи):,heads numbered list of inserted dances (Пахита) before item 1,yes,b010,medium,prose-embedded heading of a two-item list; other mentions on the page (1-е дѣйствіе «Дочь микадо»; 2-е дѣйствіе «Фіаметта»; 3-е дѣйствіе «Пахита») are prose and not counted
+A,review_1899-00_SP_ballet_p014,Въ третьемъ дѣйствіи:,heads list before item 1,yes,b003,high,
+A,review_1899-00_SP_ballet_p014,"Въ четвертомъ дѣйствіи, въ 1-й картинѣ:",heads list before item 1,yes,b006+b007,high,stored split over two blocks
+A,review_1899-00_SP_ballet_p014,Во 2-й картинѣ:,heads list before item 1,yes,b009,high,
+A,review_1899-00_SP_ballet_p025,NONE,,,,high,
+A,review_1899-00_SP_ballet_p030,Танцовали въ 1-мъ актѣ:,heads dance list before item 1,yes,b005,high,«(въ 2-хъ дѣйствіяхъ)» / «(въ 1 актѣ)» in b002 are descriptive and not counted
+A,review_1899-00_SP_ballet_p041,NONE,,,,high,
+A,review_1900-01_SP_ballet_p041,1-е дѣйствіе балета („Наяда и рыбакъ“),inside closing-day programme item 3,yes,b003,low,excerpt identification in programme; arguably not a structural marker. Plot-summary scene notes «(картина 1-я)» and «(Картина 2)» in b001 are prose (not counted) and are stored as printed
+A,review_1900-01_SP_ballet_p041,1-е дѣйствіе балета („Щелкунчикъ“),inside closing-day programme item 4,yes,b003,low,excerpt identification in programme; arguably not a structural marker
+A,review_1901-02_MSK_ballet_p005,NONE,,,,high,«второй актъ балета» and «въ 1-мъ актѣ» are prose
+A,review_1901-02_MSK_ballet_p027,"—Въ 4-мъ дѣйствіи, въ 8-й картинѣ:",ends item 5 / heads new list,yes,b001,high,
+A,review_1901-02_MSK_ballet_p027,"—Въ 4-мъ дѣйствіи, въ 9-й картинѣ:",heads list before item 2,yes,b001,high,
+A,review_1901-02_MSK_ballet_p027,"—Въ 5-мъ дѣйствіи, въ 10-й картинѣ:",ends item 6 / heads list before item 1,yes,b001,high,
+A,review_1901-02_SP_ballet_p020,Актъ 2-й. Картина 2-я. „Гротъ Оріона“.,ends item 8 / heads list before item 9,yes,b004,high,
+A,review_1901-02_SP_ballet_p020,Актъ 3-й. Картина 4-я. „Сельскій видъ на берегу моря“.,ends item 12 / heads list before item 13,yes,b010,high,print itself jumps Картина 2-я -> 4-я; stored as printed
+A,review_1901-02_SP_ballet_p028,3-я картина. „Мельницы“,ends item 5 / heads list before item 1,altered,b003,high,stored «5-я картина»; print has 3-я (flat-topped 3 of this face read as 5; checked on zoomed crop against the «3)» item numbers)
+A,review_1901-02_SP_ballet_p028,Дѣйствіе 3-е. Картина 4-я. „Заповѣдный лѣсъ“,ends item 5 / heads list before item 1,altered,b005,high,stored «Дѣйствіе 5-е»; print has 3-е (same 3/5 misread). Картина 4-я correct. (Also: stored item «5) Битва…» before it is printed 5); the following «5) Гигантскій паукъ» in stored b006 is printed 3) — not a marker)
+A,review_1901-02_SP_ballet_p028,5-я картина. „Садъ Дульцинеи“,ends item 3 / heads cast list,yes,b006,high,
+A,review_1901-02_SP_ballet_p037,Во второй картинѣ:,ends item 6 / heads list before item 1,yes,b001,high,
+A,review_1901-02_SP_ballet_p037,Въ третьей картинѣ:,ends item 4 / heads list before item 1,yes,b001,high,
+A,review_1902-03_MSK_ballet_p017,Въ 4-й картинѣ:,heads list before item 13,yes,b002,high,
+A,review_1902-03_MSK_ballet_p017,Въ 5-й картинѣ:,ends item 18 / heads list before item 19,yes,b002,high,
+A,review_1902-03_SP_ballet_p009,"—Дѣйствіе II, картина 2-я.","page top, continuation (before item 12)",missing,b001,high,stored b001 begins at «Danses des esclaves»; page-top «Театральнаго училища.» also absent from stored text
+A,review_1902-03_SP_ballet_p009,"—Дѣйствіе III, картина 3-я.",ends item 26,missing,b015,high,stored b015 ends «…всѣ участвующіе.»
+A,review_1902-03_SP_ballet_p009,—Картина 4-я.,ends item 27,missing,b016,high,stored b016 ends «…Прѣсниковъ и Киселевъ.»
+A,review_1903-04_MSK_ballet_p013,Во 2-мъ актѣ въ 4-й картинѣ:,heads list before item 5,yes,b002,high,
+A,review_1903-04_MSK_ballet_p013,Въ 5-й картинѣ:,ends item 9 / heads list before item 10,yes,b002,high,
+A,review_1903-04_MSK_ballet_p022,Во 2-й картинѣ—,ends item 3 / heads item 4,yes,b002,high,
+A,review_1903-04_MSK_ballet_p022,Во 2-мъ дѣйствіи въ 3-ей картинѣ.,ends item 4 / heads list before item 5,yes,b003,high,
+A,review_1903-04_MSK_ballet_p022,"Въ 3-мъ дѣйствіи, 5-й картинѣ:",ends item 11 / heads following cast,yes,b010,high,
+A,review_1903-04_SP_ballet_p016,NONE,,,,high,"school performance; sections marked II) / III) Дивертиссементъ only (programme parts, not acts)"
+A,review_1904-05_MSK_ballet_p015,"Во 2-мъ дѣйствіи, въ 3-й картинѣ:",heads list before item 6,yes,b003,high,
+A,review_1904-05_MSK_ballet_p015,"Во 2-мъ дѣйствіи, въ 4-й картинѣ:",ends item 6 / heads list before item 7,yes,b003,high,
+A,review_1904-05_MSK_ballet_p015,"Въ 3-мъ дѣйствіи, 5-й картинѣ:",ends item 7 / heads list before item 8,yes,b003,high,
+A,review_1904-05_MSK_ballet_p015,"Въ 4-мъ дѣйствіи, въ 7-й картинѣ:",ends item 9 / heads list before item 10,yes,b003,high,
+A,review_1904-05_SP_ballet_p007,NONE,,,,high,"«балетъ въ 1-мъ дѣйствіи, 2-хъ картинахъ» is descriptive"
+A,review_1904-05_SP_ballet_p015,2-й актъ („Голубой Георгины“),inside closing programme item 2,yes,b002,low,excerpt identification in programme; arguably not a structural marker
+A,review_1904-05_SP_ballet_p015,(2-е дѣйствіе) („Фіаметта“),inside closing programme item 3,yes,b002,low,excerpt identification in programme; arguably not a structural marker. «балетъ въ 1-мъ дѣйствіи» phrases are descriptive
+A,review_1905-06_MSK_ballet_p010,"Въ 3-мъ дѣйствіи, въ 4-й картинѣ:",ends item 7 / heads list before item 1,yes,b001,high,
+A,review_1905-06_MSK_ballet_p010,"Въ 3-мъ дѣйствіи, въ 5-й картинѣ:",ends item 1 / heads list before item 2,yes,b001,high,
+A,review_1905-06_MSK_ballet_p025,NONE,,,,high,repertoire list; «въ N-хъ дѣйствіяхъ… съ прологомъ» descriptive only
+A,review_1905-06_SP_ballet_p006,NONE,,,,high,"«въ одномъ дѣйствіи» / «въ 4-хъ дѣйствіяхъ и 7-ми картинахъ, съ прологомъ» descriptive only"
+A,review_1906-07_MSK_ballet_p003,Въ прологѣ исполняли:,heads list before item 1,yes,b002,high,
+A,review_1906-07_MSK_ballet_p003,"Въ 1-мъ дѣйствіи, въ 1-й картинѣ:",ends item 4 / heads list before item 1,yes,b002,high,
+A,review_1906-07_SP_ballet_p007,NONE,,,,high,«балетъ въ 2-хъ дѣйствіяхъ» descriptive only
+B,review_1890-91_SP_all_p002,"(1-е дѣйств., 1-я карт.)",inside item 1 (décor list),yes,b004,high,"parenthetical act/scene designation in a numbered list of décors (Фаустъ, opera); included as a list-structuring marker"
+B,review_1890-91_SP_all_p002,"(1-е дѣйств., 2-я карт.)",inside item 2 (décor list),yes,b005,high,"print set tight «2-якарт.»; stored «2-я карт.» — spacing only, same words and numbers"
+B,review_1890-91_SP_all_p002,"(2-е дѣйств., 3-я карт.)",inside item 3 (décor list),yes,b007,high,
+B,review_1890-91_SP_all_p002,"(3-е дѣйств., 4-я карт.)",inside item 4 (décor list),yes,b008,high,
+B,review_1890-91_SP_all_p002,"(3-е дѣйств., 5-я карт.)",inside item 5 (décor list),yes,b009,high,
+B,review_1890-91_SP_all_p002,"(3-е дѣйств., 6-я карт.)",inside item 6 (décor list),yes,b010,high,
+B,review_1890-91_SP_all_p002,"(4-е дѣйств., 7-якарт.)",inside item 7 (décor list),yes,b011,high,"marker present as printed, but b011 duplicates the fragment «7-якарт.)—академикомъ» (text-duplication glitch, not a marker change)"
+B,review_1890-91_SP_all_p002,"(4-е дѣйств., 8-якарт.)",inside item 8 (décor list),yes,b012,high,"print set tight «(4-едѣйств., 8-якарт.)»; stored «(4-е дѣйств., 8-я карт.)» — spacing only"
+B,review_1892-93_MSK_ballet_p009,NONE,,,,high,"prose only; «1-го дѣйствія оперы», «2-го дѣйствія балета» etc. describe programme excerpts, not list markers"
+B,review_1893-94_MSK_ballet_p011,Во 2-мъ дѣйствіи:,heads dance list (items 1-4) mid-page,yes,b003,high,
+B,review_1893-94_SP_ballet_p019,1-го дѣйствія—,starts item 1 (décor list),yes,b004,high,act designation opening each numbered décor item; caption «дѣйствіе 1-е» under the picture not counted (caption)
+B,review_1893-94_SP_ballet_p019,2-го дѣйствія—,starts item 2 (décor list),yes,b005,high,
+B,review_1893-94_SP_ballet_p019,3-го дѣйствія—,starts item 3 (décor list),yes,b006,high,
+B,review_1893-94_SP_ballet_p024,NONE,,,,high,list items 1-3 at page top carry no act/scene heading on this page; «3-е дѣйствіе балета» in prose only
+B,review_1894-95_SP_ballet_p004,Во 2-мъ дѣйствіи:,heads dance list after item 6,yes,b003,high,
+B,review_1894-95_SP_ballet_p004,Въ 3-мъ дѣйствіи:,heads dance list before item 1,yes,b004,high,
+B,review_1895-96_MSK_ballet_p002,NONE,,,,medium,"programme «1) прологъ, 1-я картина 1-го дѣйствія, 2-я картина 2-го дѣйствія и 5-я картина 4-го дѣйствія балета—«Брама»; 2) 2-е дѣйствіе, 1-я картина 3-го дѣйствія…» names excerpts performed (content, not headings); stored b005 matches print"
+B,review_1895-96_MSK_ballet_p012,NONE,,,,medium,"items 14-18 carry no marker; prose décor note «(1-я и 3-я картины)», «(2-я картина)» present in b006; caption «картина 2-я» present"
+B,review_1895-96_SP_ballet_p015,NONE,,,,high,items 12-21 + «Большое па»/«Финалъ»; no act/scene marker printed
+B,review_1896-97_SP_ballet_p008,Въ 4-мъ дѣйствіи:,"page top, heads dance entry",yes,b001,high,
+B,review_1896-97_SP_ballet_p008,Дѣйствіе I.,heads plot-summary paragraph (italic),yes,b007,low,"synopsis heading, not a dance/cast list; include only if synopsis headings count. Prose décor list (1-го дѣйствія, 1-й картины 2-го дѣйствія…) in b004 matches print, not counted"
+B,review_1897-98_MSK_ballet_p018,NONE,,,,medium,"synopsis end + «Апоѳеозъ. Храмъ Гименея.» (apotheosis, not act/scene; present b002); prose décor list «1-го дѣйствія… 2-го дѣйствія, 1-й картины…» and programme «1-е дѣйствіе балета «Пери»» present in b003/b005, not counted"
+B,review_1897-98_SP_ballet_p036,Во 2-мъ дѣйствіи балета «Фіаметта» исполнителями явились:,"near page foot, introduces cast list",yes,b007,low,prose lead-in to a cast list rather than a bare heading; dance items 6-10 above carry no marker
+B,review_1899-00_SP_ballet_p004,Въ первомъ дѣйствіи:,heads dance list before item 1 (narrow column beside picture),missing,b003/b004,high,printed as its own line between «…„Жизели“ танцовали:» (b003) and «1) Entrée» (b004); absent from stored text
+B,review_1899-00_SP_ballet_p016,NONE,,,,high,«Танцовали:» heads items 1-6; no act/scene marker; «комическій балетъ въ 1-мъ дѣйствіи» is descriptive
+B,review_1899-00_SP_ballet_p026,распредѣленіе ролей во 2-мъ дѣйствіи балета „Золушка“,"narrow column, introduces cast list",yes,b004,low,"prose lead-in to a cast list, not a bare heading; items 4-6 carry no marker"
+B,review_1899-00_SP_ballet_p035,Во 2-мъ актѣ:,heads list before item 6 (narrow column),missing,b001/b002,high,"printed «Во 2-мъ актѣ:» as its own line between item 5 (b001) and item 6 (b002); absent from stored text. (Separately: stored text also lacks the page-top continuation «Кякштъ, Легатъ 1-й, Горскій, Сергѣевъ, Фокинъ, Осиповъ.» before item 5 — not a marker)"
+B,review_1900-01_SP_ballet_p034,NONE,,,,high,historical 1855/56 cast + numbered dances in prose; no act/scene marker
+B,review_1901-02_MSK_ballet_p002,NONE,,,,medium,"«Клоринда» scene list divided by time-of-day headings «Утро.», «—День.», «—Вечеръ.» (not labelled act/scene; all three present in b002); caption «картина 1-я» not counted"
+B,review_1901-02_MSK_ballet_p009,Сцены и танцы въ первой картинѣ балета:,heads scene/dance list before item 1,yes,b002,high,
+B,review_1901-02_MSK_ballet_p009,Во второй картинѣ сцены и танцы слѣдующіе:,heads list before item 4,yes,b002,high,
+B,review_1901-02_MSK_ballet_p028,"—Въ 5-мъ дѣйствіи, въ 11-й картинѣ:",ends item 3 / heads item 4,yes,b001,high,
+B,review_1901-02_SP_ballet_p021,NONE,,,,medium,"run-in items 14-21; «(Temple de Diane)» after item 20 is a scene/décor name, not an act/scene number (present b001); «Апоѳеозъ» present; «третій актъ фееріи-балета» is prose"
+B,review_1901-02_SP_ballet_p029,6-я картина.,"after «Варіаціи» (narrow column), heads next scene",yes,b003,high,"«декорація 4-й картины» that follows is descriptive, not counted"
+B,review_1901-02_SP_ballet_p029,Дѣйствіе 4-е.,heads scene before item 1,yes,b003,high,
+B,review_1901-02_SP_ballet_p029,Картина 7-я.,heads list before item 1,yes,b003,high,
+B,review_1901-02_SP_ballet_p038,"Въ 3-мъ дѣйствіи, въ „Оживленномъ саду“ … участвовали",prose lead-in to participant list,yes,b002,low,"prose, not a bare heading; items 5-10 at page top carry no marker (b001 has a duplicated-text glitch «проч.6) проч.6)», «проч.7) проч.7)», not a marker issue)"
+B,review_1902-03_MSK_ballet_p019,NONE,,,,high,"items 23-29 carry no marker; caption «Картина. IX.» under picture present, caption not counted"
+B,review_1902-03_SP_ballet_p011,NONE,,,,high,"prose + run-in divertissement items; «въ 3-хъ дѣйствіяхъ, 4-хъ картинахъ» descriptive"
+B,review_1903-04_MSK_ballet_p015,"Въ 3-мъ актѣ, въ 6-й картинѣ:",ends item 10г / heads item 11 (narrow column beside picture),yes,b004,high,
+B,review_1903-04_MSK_ballet_p023,"Въ 4-мъ дѣйствіи, въ 6-й картинѣ:",ends item 16 / heads item 17,yes,b008,high,
+B,review_1903-04_SP_ballet_p017,NONE,,,,high,"school performance items 4-7 + prose; «балетъ въ 1-мъ дѣйствіи», «(1-е и 2-е дѣйствія)» descriptive"
+B,review_1904-05_SP_ballet_p004,Въ первомъ дѣйствіи исполняли:,"page top, heads dance/cast entries",yes,b001,medium,run-in lead-in to the dances of act 1 of «Пахита»
+B,review_1904-05_SP_ballet_p009,NONE,,,,high,"programme divisions «II. Дивертиссементъ», «III. 2 картины балета Брама» (part numbers of an evening, not act/scene markers; present b002/b003)"
+B,review_1904-05_SP_ballet_p016,NONE,,,,high,school performance run-in items; «балетъ въ 1-мъ дѣйствіи» descriptive
+B,review_1905-06_MSK_ballet_p013,"Въ 4-мъ дѣйствіи, въ 7-й картинѣ:",ends item 3 / heads item 4,yes,b001,high,
+B,review_1905-06_MSK_ballet_p013,"Въ 5-мъ дѣйствіи, въ 8-й картинѣ:",heads item 1 (after 5в),yes,b003,high,
+B,review_1905-06_MSK_ballet_p013,"Въ 5-мъ дѣйствіи, въ 9-й картинѣ:",ends item 1 / heads item 2,yes,b003,high,
+B,review_1905-06_SP_ballet_p003,Танцовали въ 3-мъ дѣйствіи (праздникъ колокола):,heads dance list before item 1,yes,b001,medium,"run-in lead-in; «Утро/День/Вечеръ/Ночь» inside item 1 are dance names, not markers"
+B,review_1905-06_SP_ballet_p007,NONE,,,,high,"prose + run-in «Талисманъ» items 1-6; «(2 дѣйствіе)», «2 дѣйствія балета» describe the excerpt given"
+B,review_1906-07_MSK_ballet_p004,"Во 2-мъ дѣйствіи, во 2-й картинѣ:",ends item 13 / heads item 1,yes,b002,high,
+B,review_1906-07_MSK_ballet_p004,"Во 2-мъ дѣйствіи, въ 3-й картинѣ:",ends item 5 / heads item 1,yes,b002,high,
+B,review_1906-07_SP_ballet_p010,NONE,,,,medium,"items 1-4 at top carry no marker; «Въ 3-мъ дѣйствіи 1-й картинѣ «Неву» танцовала г-жа Сѣдова» is a prose mention (present b007); «балетъ въ 1-мъ актѣ, 2-хъ картинахъ» descriptive"
+C,review_1890-91_SP_all_p027,NONE,,,,high,"rotated plate «Шествіе волшебныхъ сказокъ» (items 1-18); no act/scene markers. Stored list blocks b002-b018 are empty, text only in caption"
+C,review_1893-94_MSK_ballet_p006,Во 2-мъ дѣйствіи:,heads list of dances,yes,b003,high,
+C,review_1893-94_MSK_ballet_p006,Въ 1-й картинѣ 3-го дѣйствія:,heads list before item 1,yes,b004,high,caption «Сцена 2-го дѣйствія…» not counted (plate caption)
+C,review_1893-94_MSK_ballet_p012,NONE,,,,high,top continuation of numbered dance list (items 4-7) then prose; no markers
+C,review_1893-94_SP_ballet_p020,Въ 1-мъ дѣйствіи:,heads list before item 1,yes,b004,high,caption «дѣйствіе 2-е» not counted
+C,review_1894-95_MSK_ballet_p004,Въ 1-й картинѣ 1-го дѣйствія:,heads list (own line),yes,b002,high,
+C,review_1894-95_MSK_ballet_p004,Во 2-й картинѣ 1-го дѣйствія:,heads list (own line),yes,b006,high,
+C,review_1894-95_SP_ballet_p005,NONE,,,,medium,"benefit programme items «1) Прологъ балета—«Спящая красавица»» and «4) 3-е дѣйствіе (5-я картина) балета—«Катарина»» name excerpts given, not structural headings; stored text has both"
+C,review_1895-96_MSK_ballet_p004,NONE,,,,high,prose; «3-го дѣйствія балета» is an excerpt description
+C,review_1895-96_SP_ballet_p011,Въ 1-й картинѣ 2-го дѣйствія:,heads dance list,yes,b003,high,
+C,review_1895-96_SP_ballet_p011,Во 2-й картинѣ 2-го дѣйствія:,heads dance list,yes,b004,high,
+C,review_1895-96_SP_ballet_p017,(2-я картина 3-го дѣйствія),"page top, continuation of list of decorations",yes,b001,low,parenthetical scene label in a list of décors (not dances/cast); include-if-unsure
+C,review_1895-96_SP_ballet_p017,(3-я картина 3-го дѣйствія),"page top, list of decorations",yes,b001,low,same decor list
+C,review_1895-96_SP_ballet_p017,(4-е дѣйствіе),"page top, list of decorations",yes,b001,low,same decor list; «3) 2-е дѣйствіе балета—«Талисманъ»» lower down is an excerpt item and not counted
+C,review_1897-98_MSK_ballet_p004,NONE,,,,high,dance items б)-д) then plate and plot prose; stored b006 heading/b007 paragraph are empty but print has nothing there except the plate
+C,review_1897-98_MSK_ballet_p019,NONE,,,,high,divertissement items 1-8; «3) 2-е дѣйствіе балета—«Звѣзды»» is an excerpt item
+C,review_1897-98_SP_ballet_p037,NONE,,,,high,«Танцовали:» list 1-5; «2-я картина 3-го дѣйствія «Синей бороды» шла…» is prose about an excerpt
+C,review_1899-00_SP_ballet_p006,Во 2-мъ дѣйствіи:,heads list before item 1 (own line),yes,b006,high,
+C,review_1899-00_SP_ballet_p020,NONE,,,,high,cast list + «Танцовали:» items 1-5; no markers
+C,review_1899-00_SP_ballet_p028,NONE,,,,high,plate + items 3-5 only
+C,review_1899-00_SP_ballet_p038,NONE,,,,high,divertissement list + prose
+C,review_1900-01_SP_ballet_p039,NONE,,,,medium,"programme items «2) 2-е дѣйствіе балета „Пахита“» and «1-е дѣйствіе „Наяда и…“» are excerpt items, not headings; print numbers the latter 3) (bold 3 resembles 5), stored has 5)"
+C,review_1901-02_MSK_ballet_p003,NONE,,,,high,end of scene/dance list for a one-act ballet + «Очарованный лѣсъ» (one act) numbered scenes; no markers
+C,review_1901-02_MSK_ballet_p025,"—Въ 1-мъ дѣйствіи, во 2-й картинѣ:",ends item 10 / heads item 11,yes,b009,high,"print «—Въ 1-мъ дѣйствіи, во 2-й картинѣ:»"
+C,review_1901-02_MSK_ballet_p025,—Въ 1-мъ дѣйствіи въ 3-й картинѣ:,ends item 11 / heads item 12,yes,b010,high,
+C,review_1901-02_MSK_ballet_p025,"—Во 2-мъ дѣйствіи, въ 5-й картинѣ:",ends item 12 / heads new list item 1,yes,b011,high,
+C,review_1901-02_SP_ballet_p008,NONE,,,,high,cast end + divertissement items 1-6
+C,review_1901-02_SP_ballet_p025,Дѣйствіе 1-е. Картина 1-я.,heads list before item 1,yes,b005,high,"marker words match; following title differs: print «„Площадь Барцелоны“», stored «„Площадь Варцелонъ“» (not a marker issue); stored has comma after «1-я»"
+C,review_1901-02_SP_ballet_p030,NONE,,,,high,divertissement items 1-5 + prose
+C,review_1902-03_MSK_ballet_p015,Во второй картинѣ:,heads list before item 3,yes,b002,high,"caption «актъ IV, картина 8» not counted"
+C,review_1902-03_MSK_ballet_p020,Въ 6-й картинѣ.,inside numbered list before item 30,yes,b001,high,
+C,review_1902-03_MSK_ballet_p020,Въ 7-й картинѣ.,inside numbered list before item 31,yes,b001,high,
+C,review_1902-03_MSK_ballet_p020,"Въ 8-й картинѣ,",inside numbered list before item 33,yes,b002,high,
+C,review_1902-03_SP_ballet_p020,NONE,,,,high,prose; «Коппелія» (2-й актъ) is an excerpt description
+C,review_1903-04_MSK_ballet_p016,"Въ 4-мъ дѣйствіи, въ 7-й картинѣ:",ends item 15 / heads item 16,yes,b001,high,
+C,review_1903-04_SP_ballet_p009,Въ 4-й картинѣ:,"page top, continuation of dance list (1843 cast)",yes,b001,high,
+C,review_1903-04_SP_ballet_p009,Въ пятой картинѣ:,inside dance list (1843 cast),yes,b001,high,
+C,review_1903-04_SP_ballet_p009,"Танцовали въ 1-мъ актѣ, 1-й картинѣ:",heads list before item 1,yes,b003,high,
+C,review_1903-04_SP_ballet_p009,"Во 2-мъ актѣ, 1-й картинѣ:",after item 4 / heads new item 1,yes,b003,high,
+C,review_1903-04_SP_ballet_p009,Во 2-й картинѣ:,after item 2 / heads new item 1,yes,b003,high,
+C,review_1904-05_MSK_ballet_p007,NONE,,,,high,"«Танцовали:» list for 2-е дѣйствіе «Фіаметта» (excerpt), no markers inside"
+C,review_1904-05_SP_ballet_p005,NONE,,,,high,"prose; «Въ pas de trois (перваго дѣйствія)» is a prose aside, not a list heading"
+C,review_1904-05_SP_ballet_p010,Танцовали въ 1-й картинѣ:,heads dance list,yes,b001,high,
+C,review_1904-05_SP_ballet_p017,NONE,,,,high,divertissement + programme; «3) 3-е дѣйствіе балета „Пахита“» is an excerpt item
+C,review_1905-06_MSK_ballet_p016,въ 1-мъ дѣйствіи:,heads list before item 1 («Исполняли: въ 1-мъ дѣйствіи:»),yes,b003,high,
+C,review_1905-06_MSK_ballet_p016,Во 2-мъ дѣйствіи:,ends item 2 / heads item 3,yes,b003,high,
+C,review_1905-06_SP_ballet_p004,Танцовали въ 1-й картинѣ:,heads list before item 1 (page foot),yes,b003,high,"print «1)», stored «(1)» (item number, not marker)"
+C,review_1905-06_SP_ballet_p013,NONE,,,,high,one-act ballet «Принцъ садовникъ»; «Танцовали:» items 1-9
+C,review_1906-07_MSK_ballet_p005,"Въ 3-мъ дѣйствіи, въ 4-й картинѣ:",heads item 1,yes,b001,high,
+C,review_1906-07_MSK_ballet_p005,"Въ 3-мъ дѣйствіи, въ 5-й картинѣ:",after item 3,yes,b001,high,print continues «: — г-жи Гельцеръ и Мосолова 1-я» with no item name between; stored matches print
+C,review_1906-07_MSK_ballet_p005,"Въ 3-мъ дѣйствіи, въ 6-й картинѣ:",inside list,yes,b001,high,
+C,review_1906-07_MSK_ballet_p005,"Въ 4-мъ дѣйствіи, въ 7-й картинѣ:",heads item 1,yes,b003,high,
+C,review_1906-07_SP_ballet_p011,NONE,,,,medium,"prose only: «Во второмъ дѣйствіи Panaderos танцовала…» and «Въ 3-й картинѣ Ману исполнила…» are prose mentions, not list headings; both present in stored text"
+D,review_1890-91_SP_all_p065,Прологъ (картина 1-я),inside item 1 of list of new decorations,yes,b004,medium,"list of new opera decorations (not dances/cast); counted as programme-structuring; caption above also has «дѣйствіе 3-е, картина 4-я» (caption b001; not counted)"
+D,review_1890-91_SP_all_p065,"(дѣйствіе 1-е, картина 2-я)",inside item 2,yes,b005,medium,decorations list
+D,review_1890-91_SP_all_p065,"(дѣйствіе 2-е, картина 3-я)",inside item 3,yes,b006,medium,decorations list
+D,review_1890-91_SP_all_p065,"(дѣйствіе 3-е, картина 4-я)",inside item 4,yes,b007,medium,decorations list
+D,review_1890-91_SP_all_p065,"(дѣйствіе 3-е, картина 5-я)",inside item 5,yes,b008,medium,decorations list
+D,review_1890-91_SP_all_p065,"(дѣйствіе 4-е, картина 6-я)",inside item 6,yes,b009,medium,decorations list
+D,review_1893-94_MSK_ballet_p009,"(«Конекъ-горбунокъ», балетъ Сенъ-Леона, дѣйствіе 4-е).",closes the dance list (figure caption block) after item 6,yes,b007,medium,act line printed under the caption dance list 1-6; stored as separate paragraph
+D,review_1893-94_SP_ballet_p016,"Въ 1-мъ дѣйствіи, въ 1-й картинѣ:",heads list before item 1,missing,b005,high,b005 begins directly with «Pas de séduction»; the heading is dropped (b004 ends «...послѣдовательности:»)
+D,review_1893-94_SP_ballet_p016,Во 2-й картинѣ 1-го дѣйствія:,heads item 5,yes,b009,high,
+D,review_1893-94_SP_ballet_p016,"Во 2-мъ дѣйствіи, въ 3-й картинѣ:",heads item 6,yes,b010,high,
+D,review_1893-94_SP_ballet_p016,"Въ 3-мъ дѣйствіи, въ 5-й картинѣ:",heads new list item 1 at page foot,yes,b011,high,
+D,review_1893-94_SP_ballet_p021,Во 2-мъ дѣйствіи:,"page top, heads item 5",yes,b001,high,
+D,review_1893-94_SP_ballet_p021,Въ 3-мъ дѣйствіи—«Праздникъ колокола»:,heads item 9,yes,b002,high,
+D,review_1894-95_MSK_ballet_p006,NONE,,,,high,dance list items 3-8 with figure captions; no act/scene markers printed
+D,review_1894-95_SP_ballet_p007,NONE,,,,high,"no markers; (aside: printed lead-in «Въ танцахъ, расположенныхъ въ слѣдующемъ порядкѣ, участвовали:» is absent from stored text — not a marker)"
+D,review_1895-96_MSK_ballet_p010,Во 2-й картинѣ:,heads item 8,yes,b011,high,(aside: page-top continuation lines «Грачевская 2-я ... воспитанница Левенсонъ.» end of item 1 are absent from stored text — not a marker)
+D,review_1895-96_SP_ballet_p012,Въ 1-й картинѣ 3-го дѣйствія:,heads list before item 1,yes,b003,high,figure caption «(«Конекъ-горбунокъ»... дѣйствіе 4-е)» on a decoration picture not counted
+D,review_1895-96_SP_ballet_p012,Въ 3-й картинѣ 3-го дѣйствія:,heads dance paragraph,yes,b004,high,
+D,review_1895-96_SP_ballet_p027,NONE,,,,high,cast end + divertissement list 1-4 + troupe changes; no markers
+D,review_1897-98_MSK_ballet_p009,NONE,,,,high,unnumbered dance list («Звѣзды»); no markers
+D,review_1897-98_SP_ballet_p030,NONE,,,,high,«Раймонда» list items 1(end)-5; no markers
+D,review_1897-98_SP_ballet_p038,NONE,,,,high,one-act «Капризы бабочки» dance list 1-12; no markers
+D,review_1899-00_SP_ballet_p013,Во второмъ дѣйствіи:,page foot; heads next list (continues on next page),yes,b007,high,
+D,review_1899-00_SP_ballet_p024,NONE,,,,high,items 6-9 of a dance list; no markers (aside: printed item number «6)» is stored as «б)» in b001 — not a marker)
+D,review_1899-00_SP_ballet_p029,NONE,,,,high,«Арлекинада» list items 6-8; no markers
+D,review_1899-00_SP_ballet_p040,NONE,,,,high,«Танцовали:» list 1-5; no markers
+D,review_1900-01_SP_ballet_p040,NONE,,,,medium,inline cast/dance lists and plot summary prose; only descriptive «въ 3-хъ дѣйствіяхъ и 4-хъ картинахъ» (not counted); lower bands of plot prose read in stored text only
+D,review_1901-02_MSK_ballet_p004,NONE,,,,high,"only marker-like text is the figure caption «дѣйствіе 1-е, картина 1-я» (caption b001; not counted); item 6 and divertissement 1-3 carry no markers"
+D,review_1901-02_MSK_ballet_p026,"Во 2-мъ дѣйствіи, въ 6-й картинѣ:",inside running list; heads item 9,yes,b001,high,
+D,review_1901-02_MSK_ballet_p026,"Въ 3-мъ дѣйствіи, въ 7-й картинѣ:",after item 15; heads new list item 1,yes,b001,high,figure caption «карт. 9» not counted; print itself jumps 11) to 14)
+D,review_1901-02_SP_ballet_p019,Актъ 1-й. Картина 1-я. „Священный лѣсъ“.,heads list before item 1,yes,b002,high,descriptive «(2-й актъ)» in the decoration note not counted
+D,review_1901-02_SP_ballet_p027,2-я картина. „Испанскій кабачокъ“,ends item 13; heads new list item 1,yes,b007,high,stored at end of item-13 block b007 rather than as its own heading; wording intact
+D,review_1901-02_SP_ballet_p036,Картина 1-я:,heads list before item 1,yes,b003,high,
+D,review_1902-03_MSK_ballet_p016,въ 3-й картинѣ:—,ends item 7; heads item 8,yes,b003,high,figure caption «Картина VII. Площадь передъ Соборомъ» not counted
+D,review_1902-03_SP_ballet_p008,"Дѣйствіе I, картина 1-я. Танцы:",heads dance list before item 1,yes,b002,high,synopsis scene heading «Картина 2. Лѣсъ.» at page top is plot-summary prose (b001; not counted)
+D,review_1903-04_MSK_ballet_p012,"Танцовали въ 1-мъ актѣ, въ 1-й картинѣ:",heads list before item 1,yes,b002,high,"synopsis scene headings in b001 («Картина 5-я.—», «Дѣйствіе III, картина 6-я.—», «Дѣйствіе IV, картина 7-я.—») are plot-summary prose; not counted (all present in stored text)"
+D,review_1903-04_MSK_ballet_p012,во 2-й картинѣ:,heads item 2,yes,b002,high,
+D,review_1903-04_MSK_ballet_p012,Въ 3-й картинѣ:,heads item 4,yes,b002,high,
+D,review_1903-04_MSK_ballet_p019,NONE,,,,high,"programme prose only; «1-ое, 2-ое и 3-ье дѣйствія балета», «1-ая, 2-ая, 3-ья картины балета» name which acts were given (descriptive; not counted)"
+D,review_1903-04_SP_ballet_p010,"Въ 3-мъ актѣ, 1-й картинѣ:",after item 4; heads new item 1,yes,b001,high,
+D,review_1903-04_SP_ballet_p010,Во 2-й картинѣ:,heads new item 1 (Pas des Batelières),yes,b001,high,
+D,review_1904-05_MSK_ballet_p010,1-го дѣйствія 1-я картина „Садъ передъ дворцомъ“,inside decorations list («Декораціи—художника А. Я. Головина—»),yes,b003,medium,decorations list structured by act/scene (counted as for 1890-91 p065); not dances/cast
+D,review_1904-05_MSK_ballet_p010,2-го дѣйствія 2-я картина „Паркъ“,inside decorations list,yes,b003,medium,decorations list
+D,review_1904-05_MSK_ballet_p010,3-я картина — „Дремучій лѣсъ“,inside decorations list,yes,b003,medium,decorations list
+D,review_1904-05_MSK_ballet_p010,4-я картина—„Жилище гномовъ“,inside decorations list,yes,b003,medium,decorations list
+D,review_1904-05_MSK_ballet_p010,3-го дѣйствія 5-я картина—„Лѣсъ“,inside decorations list,yes,b003,medium,decorations list
+D,review_1904-05_MSK_ballet_p010,6-я картина—„Скалистая мѣстность“,inside decorations list,yes,b003,medium,decorations list
+D,review_1904-05_MSK_ballet_p010,4-го дѣйствія 7-я картина—„Залъ во дворцѣ“,inside decorations list,yes,b003,medium,decorations list
+D,review_1904-05_SP_ballet_p006,Во второмъ дѣйствіи танцовали:,heads dance list before item 1 («Жизель»),yes,b001,high,
+D,review_1904-05_SP_ballet_p006,Въ 3-мъ дѣйствіи исполняли:,heads dance list before «Танцы часовъ: 1)» («Коппелія»),yes,b002,high,«3-е дѣйствіе балета ... „Пахита“» names the act given (descriptive; not counted)
+D,review_1904-05_SP_ballet_p011,NONE,,,,high,inline dance lists without markers; «Далѣе шла 2-я картина» at page foot names which scene was given (descriptive; not counted; present in b003)
+D,review_1905-06_MSK_ballet_p009,"Въ 1-мъ дѣйствіи, въ 1-й картинѣ:",heads list before item 1 (after «Сцены и танцы балета.»),yes,b002,high,
+D,review_1905-06_MSK_ballet_p009,"Въ 1-мъ дѣйствіи, во 2-й картинѣ:",ends item 3; heads item 4,yes,b002,high,
+D,review_1905-06_MSK_ballet_p009,"Во 2-мъ дѣйствіи, въ 3-й картинѣ:",ends item 5; heads new item 1,yes,b002,high,
+D,review_1905-06_MSK_ballet_p017,NONE,,,,high,dance list items 5-7 and programme prose; «въ 5-ти дѣйствіяхъ и 11-ти карт.» descriptive (not counted)
+D,review_1905-06_SP_ballet_p005,Во 2-й картинѣ танцовали:,after item 6; heads Valse des flocons de neige,yes,b001,high,
+D,review_1905-06_SP_ballet_p014,NONE,,,,high,pupils' list items 10-13 + divertissement 1-4 + programme prose; only descriptive act/scene counts (not counted)
+D,review_1906-07_SP_ballet_p001,NONE,,,,high,programme prose with inline dance lists; no markers; «въ 2-хъ дѣйствіяхъ» descriptive

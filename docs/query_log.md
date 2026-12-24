@@ -32753,3 +32753,18 @@ SELECT family_name FROM raw.person_entry WHERE page_id='theaterschoolstaff_1912-
 ```
 
 Result: «Петровичъ»; «Веего» ×5; «Нарр! Авасъ» ×1; «Михайловекій». All of RG's 2026-12-21 rulings (docs/eval/scan_audit/1912-13_lists_uncertain_readings_rulings.md) are in production. The status-index entry still listing them as open is removed.
+
+## 2026-12-24 — Act/scene markers in review dance lists: which pages to read, and what our text holds
+
+Production 5d649084a92f6a0f0d010aac0a548f88 (read-only). Page selection is in docs/eval/act_scene_markers_2026-12-24/select_pages.py; the count itself was made on the scans.
+
+```sql
+SELECT page_id, block_index, block_type, enumerator, text, caption_text FROM raw.review_block
+WHERE page_id LIKE 'review_%_ballet_%' OR page_id LIKE 'review_%_all_%' ORDER BY page_id, block_index;
+-- in Python: pages with >= 3 numbered items («N)» in any block, or an enumerated_list block)
+SELECT page_id, printed_folio FROM raw.review_page;
+```
+
+Result:
+- **Pages:** 143 of 818 pages carry a numbered dance list (981 items). Only 37 of them have any numbered act/scene marker in our text.
+- **Scan reading** (4 Claude helpers, every page, every missing or altered marker checked by Claude): 167 markers printed on 75 pages; 157 stored as printed, 8 missing (6 pages), 2 altered (1901-02 SP p028, 3 read as 5), 0 invented. Detail: docs/eval/act_scene_markers_2026-12-24/README.md.
