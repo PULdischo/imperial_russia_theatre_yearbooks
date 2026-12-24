@@ -1321,3 +1321,7 @@ Details and crops: `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.
 
 - 1900-01 SP, p. 192 (`review_1900-01_SP_ballet_p039`): in the evening's programme «4) … — grande polka; 4) г-жа Петипа и
   г. Іогансонъ, … — Pas de six»: «4)» printed twice, where the second should be 5). Stored as printed.
+- 1906-07 SP, p. 152 (`review_1906-07_SP_ballet_p005`): «повтореніе балета Н. С. Легата «Котъ въ сапогахъ»»: the patronymic
+  initial С for Г; two pages earlier the premiere notice prints «Постановка и танцы балетмейстера Н. Г. Легатъ», and Сергѣй
+  Легатъ had died before this new ballet. Read on the scan by Claude 2026-12-24; stored as printed, the credit linked to
+  Николай Густавовичъ (RG "Yes, link Николай").

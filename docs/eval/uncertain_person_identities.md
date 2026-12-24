@@ -638,3 +638,26 @@ Against certainty: Павелъ Петровичъ 2-й (3f67a737), Moscow violi
 Would resolve it: a «Кольцо любви» (1892) or 1893 «Конекъ-горбунокъ» score/poster; Moscow office payment for the music;
 a music dictionary entry for either brother.
 The name mention in the same sentence (linked to А. Ю. by general rule G1 of 2026-11-07) is unlinked too (RG 2026-12-24, "Yes, unlink it").
+
+## «муз. Лядова» (SP ballet reviews 1902-03 f. 158, 1904-05 f. 112, 1906-07 f. 148; Moscow 1903-04 f. 202) — А. К. Лядовъ? Unlinked (RG 2026-12-24)
+
+«Бебе (муз. Лядова)» in «Фея куколъ» (three seasons) and «Танецъ маріонетокъ (муз. Лядова)» in a 1903-04 Moscow
+divertissement; no initial in any (scan-checked by Claude). The four credits had been linked to «Лядовъ, К.» (Константинъ,
+conductor, d. 1871), the productions lists' arranger of «Сатанилла» (1896-97 «инструментованной К. Лядовымъ», initial printed;
+that credit stays linked). Now unlinked (RG "Yes, unlink the four").
+
+For А. К. Лядовъ (Анатолій Константиновичъ, the son): composing short character pieces in these years. Against certainty: the
+Yearbooks never name him with an initial here, and the database has no record for him (only a bare «Лядовъ», 1912-13 productions
+list). Would resolve it: the «Фея куколъ» (1903) score or programme listing the interpolated numbers; the 1912-13 productions
+list entry, read on the scan, for an initial.
+
+## «муз. соч. Конюса» (Moscow ballet review 1903-04, f. 192, «Золотая рыбка» divertissement) — Г. Э. Конюсъ? Unlinked (RG 2026-12-24, was linked 2026-12-09)
+
+«9) японскій танецъ (муз. соч. Конюса)—гг. Бекъ, Орловъ…» (no initial). RG ruled Г. Э. Конюсъ on 2026-12-09 ("Yes, record the
+ruling"): composer of «Даита» (Moscow productions lists 1895-96..1897-98, «музыка Г. Э. Конюса»; on a Japanese tale; danced by
+this company 1896-98); Юлій Эдуардовичъ appears only as a Moscow viola player 1906-07..1909-10. That the dance reuses «Даита» is
+an inference. Unlinked 2026-12-24 (RG: "My sense is to unlink. BUT we will revisit each of these potential composers one by one
+later. I want to be conservative here."). Would resolve it: the 1903 «Золотая рыбка» programme or score of the divertissement.
+
+**Revisit (RG 2026-12-24):** the uncertain composers above (Герберъ 1894-95, Золотаренко, Лядовъ «Фея куколъ», Конюсъ) are to
+be revisited one by one later, with outside sources; until then they stay unlinked.

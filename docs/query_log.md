@@ -33063,3 +33063,54 @@ Production 833f4aa3 against backup 3231f974, every table, row-number ids and cha
 (`outputs/rebuild_misreads_2026-12-23/compare_noids.py`): 7 tables differ: raw.review_block 7/9, research.review_passage 3/5,
 review_mention and entities.review_mention 1/7, review_page 2/2, review_credit 1/1, review_dance 1/1. Same rows as the
 tested copy; «Combat des coraux» dance (fdb4beb) unchanged.
+
+## 2026-12-24 — Identity question 3: «Лядовъ» in the review credits — which Лядовъ?
+
+```sql
+select credit_id, season, city, printed_folio, block_id, role_category, work_surface, initials, printed_phrase, curator_note from research.review_credit where name_surface ilike 'Лядов%' order by season;
+select person_id, display_name, wikidata_label, wikidata_description, person_source, first_attested_season, last_attested_season from research.person where canonical_family_name ilike 'Лядов%' or display_name ilike 'Лядов%';
+select mention_id, block_id, surface, person_id, link_method from research.review_mention where surface ilike 'Лядов%';
+```
+
+Result (production a42cefd3): 5 credits, all linked to «Лядовъ, К.» (production-list record; Wikidata Konstantin Lyadov, conductor, 1820–1871). 483 (1896-97 MSK f. 371) «съ музыкою Бенуа и Робера, инструментованной К. Лядовымъ» («Сатанилла»), initial printed. The other four print «Лядова» with no initial (scan-checked by Claude): 1428 (1902-03 SP f. 158) and 1730 (1904-05 SP f. 112) «Бебе (муз. Лядова)» in «Фея куколъ»; 2168 (1906-07 SP f. 148) «Бебе (музыка Лядова)», «Фея Куколъ»; 1523 (1903-04 MSK f. 202) «Танецъ маріонетокъ (муз. Лядова)» in a divertissement. A second record, bare «Лядовъ» (production list 1912-13), exists. Mentions: only 6469 (the 1896-97 «К. Лядовымъ») is linked; the four «Лядова» composer mentions are unlinked.
+
+## 2026-12-24 — Identity questions 5-7: «Симонова» (1118), «А. Н. Михайлова» (2205), «Н. С. Легата» (2215)
+
+```sql
+select credit_id, season, city, printed_folio, block_id, role_category, work_surface, person_id, link_method, printed_phrase, curator_note from research.review_credit where credit_id in (1118,2205,2215);
+select person_id, display_name, first_attested_season, last_attested_season from research.person where canonical_family_name='Михайловъ' and canonical_first_name like 'А%';
+-- text search of review_block.csv for «Н. С. Легата» / «А. Н. Михайлова»; read on outputs/trial_recalls_2026-12-22 (= a42cefd3)
+```
+
+Result: 1118 (1901-02 MSK f. 313, «л) Русскій (муз. Симонова)», «Конекъ-Горбунокъ») already unlinked, curated. 2205 (1906-07 SP f. 150, «Котъ въ сапогахъ»: «Постановка и танцы балетмейстера Н. Г. Легатъ… Музыка А. Н. Михайлова») unresolved; the only А. Михайловъ on record is Алексѣй Михайловичъ (1902-03..1912-13), not А. Н. 2215 (1906-07 SP f. 152): «повтореніе балета Н. С. Легата «Котъ въ сапогахъ»», unresolved; the print reads «Н. С.» (scan-checked by Claude); the premiere notice two pages earlier prints «Н. Г. Легатъ», and Сергѣй Густавовичъ (last attested 1905-06) had died before this new ballet.
+
+## 2026-12-24 — Trial of the Лядовъ, Конюсъ and «Н. С. Легата» rulings vs production 833f4aa3
+
+```sql
+-- EXCEPT ALL both ways per research table (candidate ids sorted), a = outputs/full_run (833f4aa3), b = trial;
+select a.credit_id, a.name_surface, a.person_id, b.person_id, b.link_method from a.research.review_credit a join b.research.review_credit b using(credit_id) where a.person_id is distinct from b.person_id or a.role_category<>b.role_category;
+select b.mention_id, b.surface, a.person_id, b.person_id from a.research.review_mention a join b.research.review_mention b using(mention_id) where a.person_id is distinct from b.person_id;
+select b.dance_id, b.name_surface, a.person_id, b.person_id from a.research.review_dance_composer a join b.research.review_dance_composer b using(dance_id, position) where a.person_id is distinct from b.person_id;
+```
+
+Result: review_credit 6 rows: 1428, 1523, 1730, 2168 «Лядова» unlinked (were К. Лядовъ); 1466 «Конюса» unlinked (was Г. Э.); 2215 «Легата» → Николай Густавовичъ. review_mention 2: 17717 «Конюса» unlinked, 25544 «Легата» → Николай. review_dance_composer 1: dance 725 «Конюса» unlinked. All other tables identical; review_block.csv identical; 0 shift.
+
+## 2026-12-24 — Five stored-text misreads from the passage work: located, zoomed, and what depends on them
+
+```sql
+select assertion_id, block_id, role_surface, performer_surface, date_undate, recalled_date, recall_scope from research.review_assertion
+where block_id in ('review_1900-01_SP_ballet_p002__b004','review_1900-01_MSK_ballet_p003__b001');
+-- plus text search of outputs/reviews/merged_full/review_block.csv for each stored string, counted per page
+```
+
+Result (production 833f4aa3; scans read by Claude on crops): 1900-01 MSK f. 264 prints «до 1873 г.» / «13-го февраля 1887 г.» (stored 1875 / 15; the flat-topped old-style 3); 1900-01 SP f. 155 prints «въ 1873 г. эту роль исполняла г-жа Симская, а въ 1875 г. г-жа Ваземъ» (stored 1875 twice; the second is right); 1902-03 SP f. 161 prints «Іогансонъ» twice (stored «Югансонъ»); 1905-06 MSK f. 213 «Рамзея—г-жа Калмыкова 2-я» (stored «Рамзесъ»); 1904-05 SP f. 107 «Бѣлую жемчужину» (stored «Вѣлую»). Each stored string occurs once on its page (Югансонъ twice). Only dependent row: assertion 688 already dated 1887-02-13 by override; the SP passage (1868..1875) has no statements; no link file keys on these strings.
+
+## 2026-12-24 — Trial: seven passage text corrections + Лядовъ/Конюсъ/«Н. С. Легата» rulings vs production 833f4aa3
+
+```sql
+-- review_block.csv compared block by block; research tables compared by content (ids and mention offsets left out):
+select block_id, surface, person_id, link_method from {a,b}.research.review_mention;  -- EXCEPT ALL both ways
+select <review_credit cols except mention_id> ...;  select <review_assertion cols except assertion_id> ...;  -- EXCEPT ALL both ways
+```
+
+Result: applier 7/7 ok; 5 blocks change (1900-01 MSK p003 b001, 1900-01 SP p002 b004, 1902-03 SP p019 b001, 1904-05 SP p002 b003, 1905-06 MSK p004 b001). Credits: only 1428, 1523, 1730, 2168 «Лядова» and 1466 «Конюса» unlinked, 2215 «Легата» → Николай. Mentions: «Конюса» unlinked, «Легата» → Николай, «Рамзесъ» → «Рамзея» (cast-list, unlinked), and 2 new unlinked «Іогансонъ» mentions (the stored «Югансонъ» was not read as a name). Statements 3,017 → 3,018: «Рамзесъ» → «Рамзея» (Калмыкова 2-я, covered season 1892-02-14), and a new «Фея канареекъ — г-жа Іогансонъ» (before coverage, 1890-01-03, unlinked). Dance composer: «Конюса» unlinked. Other tables identical; 0 shift. (Raw id-based diff counts are large only because mention_id is a row number and 2 mentions were added.)
