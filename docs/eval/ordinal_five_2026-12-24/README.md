@@ -26,3 +26,14 @@ F10, if it prints 5, is the print's own slip; the transcription keeps what is pr
 
 Notes: the review JPGs crop some right margins (F07 falls off review_1900-01_MSK_ballet_p007.jpg); the full-size
 images in pdf/Reviews_Season/*.pdf were used there. Not drafted: RG decision pending.
+
+## Draft — tested 2026-12-24 (RG "Yes, draft them"), NOT promoted
+
+`draft_fixes.py` → `proposed_text_corrections.csv`: 34 rules (F10 left as stored), each the spot plus just
+enough of its context to match once on its page; in `review_text_corrections.csv`, committed 5a8ec33.
+Test from a clean worktree at 5a8ec33 on a copy of production fee4dad7: all 34 matched 1/1; 7 tables differ
+(21 blocks/passages, 29 mentions, 1 statement, 4 dances, 5 dance performers); alignment 0 shift blocks.
+11 mentions now link to a person (each the roster's 3-я that season): Ильина 3-я ×3 → Елена Ивановна (1901-02,
+1904-05 SP); Николаева 3-я ×3 → Зинаида Николаевна, Ѳедорова 3-я ×3 → Ольга Васильевна (1903-04 MSK);
+Петипа 3-я → Вѣра Маріусовна, Александрова 3-я → Александра Матвѣевна (1904-05 SP). The other 18 change
+their surface only. Of the 11 links, F24–F26 (p.195) rest on medium-confidence readings.
