@@ -1325,11 +1325,29 @@ Details and crops: `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.
   initial С for Г; two pages earlier the premiere notice prints «Постановка и танцы балетмейстера Н. Г. Легатъ», and Сергѣй
   Легатъ had died before this new ballet. Read on the scan by Claude 2026-12-24; stored as printed, the credit linked to
   Николай Густавовичъ (RG "Yes, link Николай").
+- `repertoire_1902-03_p010` (p. 12), Михайловскій, 10 Nov 1902 утро: «**Le** femmes savantes, com.» for «Les»; the same
+  column prints «Les femmes savantes, com.» on 14 Nov. Read on the scan by Claude 2026-12-24 (full-repertoire re-read
+  pilot, both blind readers saw «Le»); stored as printed.
 - 1897-98 SP, p. 251 (`review_1897-98_SP_ballet_p015`): «Эго представленіе было дано въ бенефисъ г-жи Леньяни» («Раймонда»),
   г for т in «Это». Read on the scan by Claude 2026-12-24 (#169 leftovers); stored as printed.
+- `balletproductions_1893-94_SP_p000` (p. 32), no. 2 «Волшебная флейта»: «**Всго**—6 разъ.» for «Всего» (е dropped). Read on
+  the scan by Claude 2026-12-24 (full re-read audit; both blind readers saw «Всго»). The database currently stores the
+  corrected «Всего»; restoring the printed form awaits RG (`docs/eval/full_reread_audit_2026-12-24/findings.md`).
 
 ## Season Reviews, opera verse (found 2026-12-24 in the verse line-break fix; checked by Claude on the scan)
 
 - 1894-95 Moscow opera (`review_1894-95_MSK_opera_p017`, verse block b002): «Ужъ вдостоль нагляжусь тогда» for the usual
   «вдосталь». Read on the scan by Claude 2026-12-24 (the blind helper silently normalised it to «вдосталь»); stored as
   printed. RG 2026-12-24: "Add it".
+
+## Ballet productions lists (found 2026-12-24 in the full re-read audit; checked by Claude on the scan)
+
+The database currently stores the corrected form of each; restoring the printed form awaits RG
+(`docs/eval/full_reread_audit_2026-12-24/findings.md`).
+
+- `balletproductions_1904-05_SP` (p. 139), no. 14: «**феграля**» for «февраля».
+- `balletproductions_1902-03_SP_p001` (p. 45), no. 24 «Спящая красавица»: «1903 г.—**апрѣлн** 13».
+- `balletproductions_1902-03_SP_p001` (p. 45), no. 29 «Щелкунчикъ»: «**октабря** 6» and «**Ввего**—3 раза».
+- `balletproductions_1912-13_SP_p000` (p. 69), no. 3 «Донъ-Кихотъ»: «Императорскихъ **Москвоскихъ** театровъ».
+- `balletproductions_1912-13_SP_p000` (p. 69), no. 11 «Лебединое озеро»: «Фантастическій **балатъ**» (the same slip is
+  stored as printed in the 1909-10, 1910-11 and 1911-12 lists).

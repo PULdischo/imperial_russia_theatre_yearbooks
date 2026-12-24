@@ -1,0 +1,136 @@
+# Full re-read audit: findings (running list)
+
+Every item here was found by blind readers (scan only, never the database) and then looked at on the scan by Claude.
+These are finding aids for RG, "checked by Claude", not confirmations. Fixes are applied only on RG's ruling.
+
+## Pilot, 2026-12-24 (production_entry content md5 53efa6d9…; raw.event_entry ids md5 35ccdf9a…)
+
+### Ballet lists 1891-92 (MSK p. 37, SP p. 31; 24 entries, two blind readers each)
+No disagreement with the database in any entry's number, premiere star, title, description, dates or total.
+Differences were conventions or reader slips only:
+- Convention: the French title in brackets after a Russian title («(Le Diable amoureux)», «(La Fille mal gardée)») is
+  stored at the start of `description_text`; both readers put it in the title. Not an error; brief updated.
+- Damaged type: «феврэля» (MSK no. 2), «нэября» (no. 9) read literally by one reader; the database and the other reader
+  have февраля/ноября. Broken sorts, not misprints.
+
+### Repertoire 1902-03 p010 (p. 12, 4-14 Nov 1902, 39 cells, two blind readers)
+Every date, session, receipts figure and title agrees with the database. Differences:
+- **Database slip (checked by Claude on the scan):** 14 Nov вечеръ, Михайловскій: the print has «De 1 h.**,** à 3 h.,
+  ccm.»; the database has «De 1 h. à 3 h.» (comma dropped). The 9, 10 and 12 Nov cells print no comma. Proposed fix:
+  add the comma; awaiting RG.
+- Print slip, stored correctly: 10 Nov утро «Le femmes savantes» (added to genuine_print_typos.md). «ccm.» 14 Nov and the
+  damaged «coin.» 10 Nov are stored as ccm./com.; same pattern.
+- Convention: the database drops a cell's final period («pièce», «эпизодъ», the «Спектакль для учащейся молодежи»
+  note). Not an error.
+
+### Cost calibration
+One blind read of a list page or a Repertoire page: about 80-100k tokens, 1-1.5 minutes.
+
+## Ballet lists, full run (two blind readers per season)
+
+- **1894-95** (MSK p. 30, SP pp. 24-25; 22 entries): agrees with the database in every field. Only differences: spacing
+  around «—» after «г.» in three date lines (line-wrap; minor). The print's own quirks («4 д и 8 карт.», «1894 г —»
+  without periods) are stored as printed.
+- **1890-91** (MSK p. 38, SP pp. 31-32; 22 entries). The right columns of MSK p. 38 and SP p. 32 are out of focus.
+  - SP no. 11 Фіаметта: both readers «ноября 16», database 18. **Database right:** RG read 18 in the original volume
+    (2026-09-28, ballet_productions_review.md row 10; the September checker also read 16). Two readers can share a wrong
+    guess on blurred type; RG's volume rulings override every scan reading.
+  - Reader-only splits, database agrees with one reader: MSK no. 8 «января 30» (B 20; RG's volume ruling is 30), SP no. 12
+    «6 разъ» (A «раза»), MSK no. 6 «музыка Гершеля» (B «Гертеля»; blurred column, B flagged it uncertain). The last
+    is not among RG's volume rulings: the scan cannot settle Гершеля/Гертеля. **For RG's next look at the 1890-91 volume.**
+- **1892-93** (MSK pp. 38-39, SP pp. 32-33; 31 entries): agrees in every field (one spacing difference).
+- **1893-94** (MSK p. 39, SP pp. 32-33; 26 entries): one difference. SP no. 2 total: print «**Всго**—6 разъ.» (е dropped;
+  checked by Claude at 2x on the scan), database «Всего—6 разъ.» The transcription silently corrected a print slip.
+  **Proposed fix:** store «Всго—6 разъ.» as printed (total_count 6 unchanged); add to genuine_print_typos.md. Awaiting RG.
+- **1895-96** (MSK pp. 40-41, SP pp. 33-34; 30 entries). MSK no. 6 runs across the page break; the database joins it
+  (fragment «merged»), and the diff now joins the readers' two halves the same way: they agree. One difference:
+  MSK no. 8 «въ 3 д. и 4 карт , соч.» — both readers wrote «карт.,», but the print has **no period** (checked by Claude
+  at 3x: a blank space before the comma). **Database right.** Readers fill in expected punctuation: a shared habit.
+  Otherwise only spacing around «—».
+- **1896-97** (MSK pp. 39-40, SP p. 33; 29 entries): agrees. MSK no. 5: the database stores «1896 г.--октября» where the
+  dash prints as two short strokes (both readers noted the broken dash and wrote «—»): a deliberate rendering, not an
+  error. SP no. 2 «Бернаделли» (reader B «Бернадѣлли»): the known item on RG's physical-check list (ballet_productions_review.md row 15).
+- **1897-98** (MSK pp. 39-40, SP pp. 32-33; 31 entries): agrees on every reading; the print's known oddities
+  (Дочь микадо «декабря … 38», November days out of order; Пери «1897 г.—февраля 12»; «La Filie») are stored as printed.
+  **Field-boundary inconsistency (cosmetic):** 2 of 28 French bracketed titles sit in `title` instead of at the start of
+  `description_text`: 1897-98 MSK no. 11 «Тщетная предосторожность (La Filie mal gardée)» and 1904-05 SP «Парижскій рынокъ
+  (Le Marché des innocents)». Both still link to the right work (research.production_work). Russian alternative titles
+  in brackets («Катарина (Дочь разбойника)», 10 entries) consistently stay in the title. Fix optional; for RG.
+- Mechanical check, all 694 list entries: no word mixes Latin and Cyrillic letters (title, description, dates, total).
+- **1898-99** (MSK pp. 57-58, SP pp. 48-49; 28 entries): agrees on every reading. Two both-reader differences, both
+  checked by Claude on the scan, **database right**: SP no. 17 «соч. Доберваля» (one л; both readers wrote «Добервалля»),
+  and SP no. 9 «Л е б е д и н о е о з е р о», letter-spaced with no wider word gap (readers «Лебединоеозеро»; the
+  database's «Лебединое озеро» is a fair rendering of a spacing quirk, noted for the typo list only). The print's own
+  oddities («1899 г.—г.—января», «Всего 1 разъ» without dash, «П. И Чайковскаго») are stored as printed.
+  **Pattern:** two readers can share a wrong reading (Фіаметта 16/18, «карт ,», «Доберваля»). Both-reader agreement is
+  a lead, never a finding, until checked on the scan.
+- **1899-00** (SP pp. 46-47; MSK p. 55 = the Google Books stand-in; 39 entries): agrees on every reading. Differences
+  are conventions (where a bracketed Russian alternative title goes; the database's «--» for a broken dash) and one
+  ambiguous mark: SP no. 24 «Всего—2 раза» ends in a mark that could be a comma or a tailed period (checked by Claude at
+  4x; reader A comma, reader B and the database period). Left as stored, uncertain; cf. RG's 2026-09-28 ruling on a
+  similar 1901-02 mark (kept the period).
+- **1900-01** (MSK p. 54, SP pp. 46-47; 36 entries): agrees on every reading. Checked by Claude on the scan, **database
+  right** in both: MSK no. 1 «музыка 4-го д. **Щ**имана» (Щ with its tail; both readers «Шимана») and «Балетъ въ 5 д.»
+  (a worn д; reader A «5 л.»). Minor and inconsistent across the lists: the database writes some broken dashes «--» and
+  others «—» (here 3 cells where both readers saw «--»). Cosmetic; RG may want one convention.
+  **Running count (lists): of 5 both-reader disagreements on a reading, 4 were reader errors (Фіаметта 16, «карт.,», «Добервалля», «Шимана») and 1 a database slip («Всго»).**
+- **1907-08** (MSK p. 136, SP pp. 131-132; 37 entries): agrees on every reading (bracketed alternative titles placed
+  differently by the readers; reader B typed a Latin «I.» for «І.» Байеръ). «Г⁂» on MSK no. 2 stored as RG ruled.
+- **1904-05** (SP p. 139 + MSK; diffed): two database slips and one uncertain cell, all checked by Claude on the scan.
+  SP no. 14: print «**феграля**» (б for в), database «февраля»: a silent correction like «Всго». **Proposed fix:** store
+  as printed; add to genuine_print_typos.md. SP no. 29: print «сюжетъ **г.** Асрейтера и Г. Гауль» (italic г., checked
+  at 3x; could conceivably be a squeezed «гг.», never «и.»), database «и. Асрейтера», reader B «гг.». **Proposed fix:**
+  «г.» (DB misread). SP no. 15: print «дѣйст?.» ends in a narrow, ambiguous glyph (database «дѣйств.», reader A «дѣйстт.»):
+  left as stored, uncertain, for RG. Otherwise agrees.
+- **1901-02** (MSK p. 54, SP pp. 46-47; 42 entries): agrees on every reading. Checked by Claude on the scan: SP no. 9 prints
+  «Посгавленъ» and «2 д ,» (no period): the database stores both as printed (reader B normalised «Поставленъ»). MSK no. 12
+  «?оября 7»: the first letter has a top bar like п and a faint middle bar like н (damaged type, 5x with contrast);
+  database «ноября», reader A «поября». Left as stored, uncertain. The print slips «октябри», «Ввего—1 разъ» (SP no. 16)
+  and «сентябри 9» (MSK no. 3) are already stored as printed.
+- **1902-03** (MSK p. 51, SP pp. 44-45; 40 entries): three silent corrections in the database, all checked by Claude on
+  the scan. SP no. 24 print «апрѣлн 13» (database «апрѣля»; reader A saw it). SP no. 29 print «октабря 6» (database
+  «октября»; reader B saw it) and «**Ввего**—3 раза» (database «Всего»; both readers saw it). **Proposed fix:** store all
+  three as printed; add to genuine_print_typos.md. The print's other slips («1903 г.—ноября 6», «1904 г.—апрѣля 27»,
+  «Исполненъ;», «1903—г. апрѣля 27») are already stored as printed.
+- **1903-04** (MSK p. 52, SP 3 pages; 38 entries): agrees on every reading; only spacing and one reader's rendering of «Г⁂».
+  **Pattern (database):** the transcription kept most print slips as printed («Посгавленъ», «октябри», «сентябри», the
+  out-of-season years) but silently corrected some month and «Всего» misprints: «Всго» 1893-94, «феграля» 1904-05,
+  «апрѣлн», «октабря», «Ввего» 1902-03. Five so far, all in the dates/total line. **Running count (lists): of 10 both-reader
+  disagreements with the database, 5 were reader errors and 5 database slips** (adding 1904-05 «г.» Асрейтера).
+- **1911-12** (MSK p. 69, SP pp. 63-64; 36 entries): one database slip, one database-right, both checked by Claude on the
+  scan. MSK no. 1 title: print «Аленькі**й** цвѣточекъ» (і + й, as in the 1907-08, 1908-09 and 1910-11 lists), database
+  «Аленький» (both readers saw «Аленькій»). **Proposed fix:** store as printed. (raw.event_entry_performance also carries
+  both spellings: the Repertoire phase will check which cells print «Аленький».) SP no. 14 «Исполне**ъ**: 1911 г.—ноября 29»
+  (н dropped; this italic ъ looks like в): database right, both readers wrote «Исполневъ». The print slips «балатъ» (SP no.
+  10) and «Фантастическіи» (MSK no. 6) are already stored as printed.
+- **1908-09** (SP pp. 63-65, MSK pp. 70-71; 38 entries): one database slip, one database-right, checked by Claude on the
+  scan. SP no. 16 «Пахита»: print «нѣкоторые **нумера** сочинены Минкусомъ», database «номера» (both readers saw «нумера»).
+  **Proposed fix:** store as printed (an older form, not necessarily a slip). SP no. 23: print «**Веего**—3 раза»; database
+  right, both readers normalised to «Всего». The print's «Адана» (MSK no. 4) is already stored as printed.
+- **1909-10** (SP p. 65 + 1, MSK pp. 71-72; 36 entries): one database slip, checked by Claude at 3x. SP no. 9 «Корсаръ»:
+  print «(сюжетъ **взятъ** изъ поэмы», database «взять». **Proposed fix:** «взятъ». SP no. 8 «Коненъ-горбунокъ» is a print
+  slip the database already stores as printed (reader A normalised it). «балатъ» (SP no. 10) also stored as printed.
+- **1910-11** (SP pp. 64-65, MSK p. 71; 37 entries): agrees on every reading; only one reader dropped words or misread
+  dots. The print's «балатъ», «феваля», «26,» and the unmatched «Аксакова).» are already stored as printed.
+- **1912-13** (SP pp. 69-70, MSK p. 75; 30 entries): two database slips, one database-right, one uncertain; checked by
+  Claude on the scan. SP no. 3: print «Императорскихъ **Москвоскихъ** театровъ», database «Московскихъ». SP no. 11 «Лебединое
+  озеро»: print «Фантастическій **балатъ**», database «балетъ» (the 1909-10, 1910-11 and 1911-12 lists' «балатъ» are stored as
+  printed). **Proposed fix:** both as printed. MSK no. 9 «А· К. Глазунова»: the print has a raised dot; database right.
+  MSK no. 5 total: «В?его—9 разъ»: at 6x the second letter looks like the looped «е» more than «с» (reader B «Веего»;
+  reader A and database «Всего»). Uncertain, for RG. «Летатъ» (SP no. 17) and «20,» are already stored as printed.
+
+### Ballet lists: summary (all 21 seasons, 694 entries, two blind readers each)
+
+- **Database slips found (11), all checked by Claude on the scan; each awaits RG's ruling:** «Всго» 1893-94 SP 2;
+  «феграля» and «г. Асрейтера» (database «и.») 1904-05 SP 14, 29; «апрѣлн», «октабря», «Ввего» 1902-03 SP 24, 29;
+  «Аленькій» 1911-12 MSK 1; «нумера» 1908-09 SP 16; «взятъ» 1909-10 SP 9; «Москвоскихъ», «балатъ» 1912-13 SP 3, 11.
+  Plus the 1902-03 Repertoire pilot comma (14 Nov). 7 are print slips the transcription silently corrected («Всго»,
+  «феграля», «апрѣлн», «октабря», «Ввего», «Москвоскихъ», «балатъ»); 3 are correct printed forms it changed («Аленькій»,
+  «нумера», «взятъ» — the short participle, print right); 1 is a plain misreading («и.» for «г.»).
+- **Database right, both readers wrong (8):** Фіаметта «18» 1890-91; «карт ,» 1895-96; «Доберваля» 1898-99; «Щимана», «5 д.»
+  1900-01 (one entry); «Исполнеъ» 1911-12; «Веего» 1908-09; «А·» 1912-13. Both readers agreeing is a lead, never a finding.
+- **Uncertain, for RG's look at the volume:** «Гершеля/Гертеля» 1890-91 MSK 6; «раза,/раза.» 1899-00 SP 24; «?оября»
+  1901-02 MSK 12; «дѣйст?.» 1904-05 SP 15; «В?его» 1912-13 MSK 5.
+- **Cosmetic, for RG:** 2 French bracketed titles in `title` not `description_text`; «--» vs «—» for broken dashes.
+- **No missing or extra entries** in any season once page-break fragments are joined; every printed total was checked by
+  the readers against its dates.
