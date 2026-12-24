@@ -182,3 +182,8 @@ f6c3996d; the 7 misprints verified present in it first): combined CSV `outputs/b
 tables: raw.production_entry 3, research.production 3 (list_title / description_text), analysis.production_entry_credit 2
 and research.production_credit 2 (role_text carries the printed phrase: «нумера сочинены», «сюжетъ взятъ»; same person and
 role). «Аленькій» keeps work 91ca9496. Nothing else differs. Not promoted.
+**PROMOTED 2026-12-24 (RG: "Yes, promote").** Backup `outputs/full_run_pre_promote_backup_2026-12-24_list_printed_forms/`
+(md5 14f4cbc3...); `trial_printed_forms/promote.sh`; logs `outputs/full_run/logs/*_list_printed_forms_2026-12-24.log`; no .wal.
+New production db3626bd: identical to the trial in all 79 tables; vs the backup only the 4 tables above. Ballet-list
+corrections from the audit are all applied; remaining list items are the 5 uncertain cells for RG's next look at the
+volumes and the 2 cosmetic conventions.
