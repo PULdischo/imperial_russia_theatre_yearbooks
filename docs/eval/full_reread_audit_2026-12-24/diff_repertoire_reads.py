@@ -42,13 +42,18 @@ for f in sorted(glob.glob(os.path.join(a.reads, '*__*.json'))):
 
 rows = []
 cells, rd = {}, collections.defaultdict(dict)
-for page, rr in sorted(reads.items()):
+# With --season, the database side is every page of the season (spread images feed several page ids, and some page ids
+# draw on several images), so cells are matched season-wide; without it, only the pages that were read.
+db_pages = ([p for (p,) in con.execute("select distinct page_id from raw.event_entry where season=? order by 1", [a.season]).fetchall()]
+            if a.season else sorted(reads))
+for page in db_pages:
     for (eid, dt, mt, du, tod, th, st, rc, ann) in con.execute("select event_id, date_text, month_text, date_undate::varchar, time_of_day, theater, event_status, receipts_text, annotation from raw.event_entry where page_id=? order by event_id", [page]).fetchall():
         ws = con.execute("select performance_title, genre from raw.event_entry_performance where event_id=? order by performance_order::int", [eid]).fetchall()
         mo = int(du[5:7]) if du else month_no(mt)
         k = (thkey(th), mo, day(dt), tod or 'unspecified')
         if k in cells: k = k + (eid,)
         cells[k] = dict(page=page, id=eid, date_text=norm(dt), status=st, receipts_text=norm(rc), works=works_str(ws), note=norm(ann))
+for page, rr in sorted(reads.items()):
     for r, j in rr.items():
         d = rd[r]; ph = j.get('page_header') or {}
         hl, hr = ph.get('left') or '', ph.get('right') or ''

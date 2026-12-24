@@ -612,6 +612,14 @@ LIST_DATE_PRINT_TYPOS = {
         "1898-09-02", "printed «Очарованный лѣсъ … 1898 г.—сентября 21, 27. 1899 г.—мая 2. Всего—3 раза» (SP list p. 49, "
         "scan-read 2026-11-04); 21 Sep is «Фераморсъ, оп.» alone at the Маріинскій; the Repertoire has the ballet on 2 Sep "
         "with «Капризы бабочки» and «Волшебная флейта», which the list itself dates 2 Sep; 3 = 3; «21» a slip for «2»"),
+    # RG 2026-12-24 ("Keep misprints in the raw layer"): month misprints the raw transcription had silently corrected,
+    # restored verbatim (full re-read audit, docs/eval/full_reread_audit_2026-12-24/findings.md); the month no longer
+    # parses, so the date is supplied here. («апрѣлн 13», 1902-03 SP no. 24, still parses and needs no row.)
+    "balletproductions_1902-03_SP_p001__e022__d002": (
+        "1902-10-06", "printed «Щелкунчикъ … 1902 г.—сентября 1; октабря 6; декабря 30» (SP list p. 45; scan-checked "
+        "2026-12-24, both blind readers saw «октабря»)"),
+    "balletproductions_1904-05_SP_p001__e003__d005": (
+        "1905-02-25", "printed «Конекъ-Горбунокъ … 1905 г.—января 26; феграля 25» (SP list p. 139; scan-checked 2026-12-24)"),
 }
 
 

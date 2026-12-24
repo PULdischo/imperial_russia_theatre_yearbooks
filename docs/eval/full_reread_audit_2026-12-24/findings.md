@@ -134,3 +134,25 @@ One blind read of a list page or a Repertoire page: about 80-100k tokens, 1-1.5 
 - **Cosmetic, for RG:** 2 French bracketed titles in `title` not `description_text`; «--» vs «—» for broken dashes.
 - **No missing or extra entries** in any season once page-break fragments are joined; every printed total was checked by
   the readers against its dates.
+
+### RG's ruling, 2026-12-24: "Keep misprints in the raw layer. We're treating that as the verbatim source."
+
+Applied to the 7 printer's slips the list transcription had silently corrected («Всго», «апрѣлн», «октабря», «Ввего»,
+«феграля», «Москвоскихъ», «балатъ»): scan-verified raw JSON edited by `apply_misprints_2026-12-24.py` (each edit must
+match once; originals in `outputs/full_reread_audit_2026-12-24/backup_raw_verified_2026-12-24/`), re-parsed with
+`parse_productions.py` (the 510 entries / 2,009 dates of the 16 re-parsed seasons are field-identical apart from these
+edits), new combined CSV `outputs/ballet_productions_all_2026-12-24/` = the 2026-12-10 set with 6 entry rows and 3 date
+rows changed. «октабря 6» and «феграля 25» no longer parse, as with «феваля» (1910-11): their intended dates are in
+`LIST_DATE_PRINT_TYPOS` (build_research_model.py), the research-layer home for list-date typos. Trial build first.
+Still to put to RG: the 3 correct printed forms the database changed («Аленькій», «нумера», «взятъ») and the misreading
+«и.» for «г.» (1904-05 SP no. 29).
+**Trial build** (`outputs/full_reread_audit_2026-12-24/trial_misprints/`, control = production 25e25196): load_productions
+(new CSV), build_production_credits, link_production_creators, build_research_model. The credit reader took «Императорскихъ
+Москвоскихъ» for a staging creator, so the misprinted phrase joined the STOP list beside «Императорскихъ Московскихъ
+театровъ» (as «Фантастическіи» did). Trial vs control, all 79 tables: raw.production_entry 6 rows, production_entry_performance
+3, research.production 2 (description_text), research.production_date 3 (month_printed; the two unparsed dates matched on
+1902-10-06 and 1905-02-25 with a date_correction_note); nothing else differs. Not promoted.
+
+**Lead found on the way (Repertoire phase):** in `pdf/RepertoireTables/ForUpload_1890-91_Repertoire.pdf`, PDF pages 3 and 4
+are two photographs of the same spread (printed pp. 10-11, 1-20 Nov 1890); no page shows pp. 8-9 (12-31 Oct 1890), yet
+`repertoire_1890-91_pair008` holds 103 events for those dates. To trace: which scan they were read from.
