@@ -1,0 +1,28 @@
+# Review «5-й» ordinals (2026-12-24)
+
+RG 2026-12-24: "search the other 5-й ordinals". The doubles sweep found five «Легатъ 5-й» that print 3-й
+(`../doubled_spans_2026-12-24/`): in this typeface the old-style 3 is flat-topped, like the 5.
+
+## Search
+
+`find_fives.py`: every «Name 5[-й/-я…]» in the review text and captions (production f3a45df2), checked against the
+rosters (raw.person_entry family names with an ordinal; same city, season ±1) for a fifth of that surname.
+40 hits: 5 supported («Ивановъ 5-й», a real fifth); 35 unsupported → `spots.csv` F01–F35.
+
+## Readings
+
+`worksheet_1.md`, `worksheet_2.md`: the 35 spots masked (⟦?⟧, neighbouring ordinals hidden), read **blind** on the
+scans by two Claude helpers against figures of known value on the same page (`answers_1.csv`, `answers_2.csv`);
+spot checks by Claude on the crops (F01–F02, F09, F10, F21: checked by Claude).
+
+| reading | spots |
+|---|---|
+| 3, high confidence (29) | F01–F08, F11–F20, F22, F23, F27–F35 |
+| 3, medium (5) | F09 (faint hairline; the bowl's stroke hooks up to the bar's middle, as in 3), F21 (top line out of focus), F24–F26 (1903-04 MSK p.195, low-resolution scan, match «13)» not «15)») |
+| 5, medium (1) | F10 «Смирнова 5-я», 1900-01 MSK p.268: light print, a faint upright from the bar's left end, as in «5. Сцена» |
+
+Roster check (production): 1900-01 Moscow lists only Смирнова 1-я–3-я; 1903-04 Moscow only Иванова 1-я–3-я. So
+F10, if it prints 5, is the print's own slip; the transcription keeps what is printed.
+
+Notes: the review JPGs crop some right margins (F07 falls off review_1900-01_MSK_ballet_p007.jpg); the full-size
+images in pdf/Reviews_Season/*.pdf were used there. Not drafted: RG decision pending.

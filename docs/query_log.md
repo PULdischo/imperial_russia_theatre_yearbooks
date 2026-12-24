@@ -33233,3 +33233,12 @@ Result: review_assertion 3,020 -> 3,034, 0 removed, 14 added (3609-3622, all 189
 Pre-copy: production 030924b6 = the trial's base; no .wal; only fileprovider holding the file. Normalised CSV comparison (candidate_ids sorted, mention_id dropped): review_mention.csv and review_solo.csv identical to live in content (order only); review_assertion.csv +14 rows, 0 removed.
 
 Result: promoted 030924b6 -> fee4dad7 (backup outputs/full_run_pre_promote_backup_2026-12-24_sleeping_premiere); DB and the three CSVs cmp-identical to the trial; applier on the live review_block.csv: nothing to do, blocks identical; alignment 25,900 links, 0 shift blocks; no .wal.
+
+## 2026-12-24 — «5-й» ordinals: roster check for the two doubtful spots
+
+```sql
+select s.season, s.page_id, p.family_name, p.first_name, p.patronymic from raw.person_entry p join raw.source_pages s using(page_id)
+where p.family_name ilike 'Смирнова%' and s.season = '1900-01' and s.page_id ilike '%msk%';   -- and 'Иванова%', '1903-04'
+```
+
+Result (production 030924b6): 1900-01 Moscow Смирнова 1-я (Любовь Митрофановна), 2-я (Марія Ивановна), 3-я (Марія Владиміровна); 1903-04 Moscow Иванова 1-я (Александра Адріановна), 2-я (Наталья Евдокимовна), 3-я (Надежда Михайловна). No fifth in either. Blind scan readings of F01–F35: 34 read 3, 1 (F10) reads 5 (`docs/eval/ordinal_five_2026-12-24/README.md`).
