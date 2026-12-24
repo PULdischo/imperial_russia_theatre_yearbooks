@@ -291,3 +291,27 @@ research.event: annotation cleared) plus role display ties. Not promoted.
 no .wal. New production bfcd5348: identical to the trial in all 79 tables except entities.role (5 display-name tie
 flips; every other role column identical); production raw = trial raw; backup v new: only the 4 events'
 raw.event_entry / analysis.event_entry / research.event rows, plus role ties. Peer session told.
+
+### Repertoire 1890-91, group 4 (missing «—» cells): drafted, waiting for RG
+Of the 7 events listed under slip 4, only 3 are slips; the other 4 follow rulings already made.
+- **12, 13, 14 May 1891 Александринскій (p. 26, `repertoire_1890-91_p012`): a pipeline bug, not an extraction slip.**
+  The raw already has all three cells as closed days (positions 15-17). `parse_and_validate.py`'s
+  `_REPERTOIRE_FABRICATED_SESSIONS` drops positions 15-17 of p012. That entry was written for the *old* raw of this page
+  (three fabricated "26 -" rows; known_issues, the addendum on the p012 phantom rows). Issue #70 rebuilt the page on
+  2026-09-17 (14 -> 30 sessions), the fabricated rows disappeared, but the position-keyed drop stayed and now deletes
+  three real cells. Evidence `evidence_rep_1890-91_group4_p012_alex.png`: the Александринскій row prints a dash in all
+  six cells, 7-15 May. No other position-keyed repair table has a 1890-91 entry; the only other drop table
+  (`_REPERTOIRE_DUPLICATE_SESSIONS`) does not fire on its two pages (both are column-wise-sourced, so position-keyed
+  rules are skipped).
+  Fix drafted as `group4_retire_p012_fabricated_drop.patch` (empties the table, with a comment; pipeline/ not touched
+  yet). Dry run on production raw: p012 27 -> 30 events, the three Александринскій closed days restored, nothing else
+  on the page changes.
+  **Side effect: DB event ids on p012 shift.** The parser numbers events after the drop, so the DB's p012__s015..s027
+  are raw positions 18-30; after the fix ids = raw positions again (s015-s017 = the restored days, the old s015..s027
+  become s018..s030, including the Moscow Большой ballet events 7-15 May). Every table holding these ids is rebuilt from
+  raw by the chain; no curation file, ledger or doc in the repo cites a p012 event id (grep). Artifacts built earlier
+  from the DB (Dancer Tracker etc.) would carry the old ids until regenerated.
+- **Not slips, no change (RG's earlier rulings, known_issues #151 follow-ups 20-21):** 2 Feb 1891 Александринскій
+  (both halves print a dash; one closed-day session is the convention, and fu 21 names this very cell "No change");
+  27 Apr 1891 Маріинскій evening, Александринскій evening, Михайловскій morning (half-dash cells: the performance half
+  carries its slot, "the printed dash halves are NOT added as sessions").

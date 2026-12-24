@@ -1,0 +1,22 @@
+--- a/pipeline/parse_and_validate.py	2026-12-24 16:30:15
++++ b/pipeline/parse_and_validate.py	2026-12-24 16:30:15
+@@ -1242,9 +1242,16 @@
+ # they're already `is_dark` with no content, dropping them loses no real
+ # performance data -- there's no correct date to move them to, because
+ # they were never real to begin with.
+-_REPERTOIRE_FABRICATED_SESSIONS: dict[str, set[int]] = {
+-    "repertoire_1890-91_p012": {15, 16, 17},
+-}
++#
++# RETIRED 2026-12-24 (full re-read audit, group 4): the p012 entry above went
++# stale when issue #70 rebuilt this page from single-leaf images (2026-09-17,
++# 14 -> 30 sessions). The rebuilt raw has no "26 -" rows; its positions 15-17
++# are Александринскій 12, 13, 14 May 1891, closed days whose cells print a
++# dash (checked on the scan), and the drop was silently deleting them. The
++# table is kept, empty, for any future confirmed fabrication -- but an entry
++# here is keyed by array position, so re-check it whenever its page's raw
++# is rebuilt.
++_REPERTOIRE_FABRICATED_SESSIONS: dict[str, set[int]] = {}
+ 
+ # A confirmed content/date misalignment, structurally different from every
+ # fix above -- found checking `repertoire_1897-98_p010` as one of the 4
