@@ -33290,3 +33290,7 @@ Result (production fee4dad7): 0 person mentions carry a glued join in their surf
 ## 2026-12-24 — glued joins tested on a copy of fee4dad7 (RG "Yes, read them")
 
 12 field edits (curation 30bcc41) built on a copy of production fee4dad77b0375ba3e0a16cba41029c8; compare_noids: 5 of 79 tables differ. research.review_mention rows in the affected blocks compared before/after (block_id, surface, mention_type, person/work id): 0 lost, 4 new: Крылова → 20836c4c (Крылова, Марія Ивановна; Graduates/BalletArtists 1894-95–1900-01), Шишко → ab4243b7 (Шишко, Евгенія Матвѣевна; 1896-97–1901-02), Владимірова unlinked, «Императорскаго» theater unlinked. Roster check: 1894-95 MSK BalletArtists list Крылова 1-я Александра, 2-я Лидія Ивановна only. Alignment 0 shift blocks. Not promoted.
+
+## 2026-12-24 — glued joins promoted (RG "Yes, promote")
+
+12 field edits (curation 30bcc41) promoted: production fee4dad7 → 4a05518ff3432122a18ab3d0b8f007d7; compare_noids vs the tested copy: 79 tables, 0 differ; review_block.csv identical; alignment 25,900 links, 0 shift blocks; no .wal.

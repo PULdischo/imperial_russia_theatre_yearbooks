@@ -42,3 +42,9 @@ glued text had hidden: «Крылова» (воспитанница, 1894-95 MSK
 «Шишко» (воспитанница, b007) → Шишко, Евгенія Матвѣевна (graduate 1896-97), both by the pupil rule (RG 2026-11-07);
 «Владимірова» (b003) unlinked; «Императорскаго» (1899-00 SP p035 b003) a theater mention, unlinked. No link lost;
 alignment 0 shift blocks.
+
+## APPLIED 2026-12-24 — production fee4dad7 → 4a05518f (RG "Yes, promote")
+
+Promoted from a clean worktree at 30bcc41 with hard stops (EXPECTED md5, no .wal, not open); backup
+`outputs/backups/review_glued_2026-12-24/`. Production vs the tested copy: 79 tables, 0 differ; alignment 25,900 links,
+0 shift blocks; no .wal.
