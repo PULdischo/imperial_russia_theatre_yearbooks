@@ -345,3 +345,8 @@ stored form found on exactly the listed positions. Each date cell zoomed on the 
 - Month taken from the running head above the table: 16 Aug «16 Четв.», 25 Jan «25 Пятница.», 14 Feb «14 Четвергъ»
   (no stop). Each page has a row in `all_page_headers.csv`, so the date still resolves; the trial checks date_undate.
 - The weekday check matches by prefix (`validate_performance_dates._parse_dow`), so «Пон.», «Четв.», «Четвер.» parse.
+**RG 2026-12-24: "Yes, as printed".** Trial `trial_rep9091_g5/run_trial.sh` on copies of production fa1111f2 (9 raw
+files changed, 87 edited): production v control only role display ties; control v trial only the 87 sessions' date text
+(raw.event_entry and analysis.event_entry `date_text`, research.event `date_verbatim`) plus role display ties.
+date_undate, `date`, date_confidence, the date check and every other column identical, so no date moved; person_link 0
+shift. Not promoted; `promote.sh` ready (backs up the DB, parsed/, quality flags and the 9 raw files first).
