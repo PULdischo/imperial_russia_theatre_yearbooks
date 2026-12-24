@@ -32801,3 +32801,65 @@ RG "Yes, apply them". Same chain from the clean worktree at d51d753 on productio
 Result:
 - **Applier:** 4 replacements and 18 block field edits. Alignment check: 0 shift.
 - **Production vs the tested copy:** 0 of 79 tables differ.
+
+## 2026-12-24 — Jubilees/obituaries: what is in the catalogue, ahead of coverage labels (RG: "Explain the coverage labels for the jubilees/obituaries")
+
+```sql
+select schema_name, table_name, estimated_size from duckdb_tables() where table_name ilike '%jubil%' or table_name ilike '%obit%';
+select kind, count(*) from research.jubilee_obituary group by 1 order by 2 desc;
+select count(*), count(nullif(trim(dates),'')) from research.jubilee_obituary;
+select kind, season, name_verbatim, dates, left(evidence_english,160) from research.jubilee_obituary using sample 8 (reservoir, 7);
+select season >= '1913-14', count(*) from research.jubilee_obituary group by 1;
+select count(*) from research.jubilee_obituary where regexp_matches(lower(coalesce(dates,'')||' '||coalesce(evidence_english,'')||' '||coalesce(notes,'')), 'debut|first appear|first danced|created the role|premi');
+```
+
+Result: production 5d649084. Tables raw.jubilee_obituary_entry, research.jubilee_obituary (770 rows each), entities.jubilee_obituary_person_link (717). Kinds: obituary 288, jubilee 148, death_mark 114, memorial_feature 88, farewell 55, other 31, section_heading_only 15, death_notice 11, biographical_feature 9, work_milestone 7, departure 4. 742 rows have a free-text `dates` field mixing birth, death, service spans and event days (e.g. "b. 1846; in service 15 June 1872 - 16 Nov 1874 …"; "15 Feb 1898"). Sample results and the last two counts are in the next entry.
+
+## 2026-12-24 — Jubilees/obituaries: rows from 1913-14 on, and rows naming a debut or first performance
+
+(SQL in the previous entry, last two statements.)
+
+Result: 48 of 770 rows are from season 1913-14 or later (after the database's coverage; 722 within). 23 rows mention a debut / first appearance / created role / premiere in `dates`, `evidence_english` or `notes` (a keyword screen, not read).
+
+## 2026-12-24 — Non-design audit open questions: where do «Кольцо любви» and the Равецкій «Робертъ» credit stand now? (RG: "tell me about the audit questions")
+
+```sql
+select credit_id, season, city, printed_folio, role_category, name_surface, person_id is not null, context_flag, recall_scope, recalled_date, left(curator_note,140), left(printed_phrase,100)
+from research.review_credit where name_surface ilike 'Равецк%' or (work_surface ilike 'Робертъ%' and name_surface ilike 'Кшесинск%') or work_surface ilike 'Кольцо любви%' order by credit_id;
+select w.* from research.work w join research.review_credit r on r.work_id=w.work_id where r.credit_id=87;
+select count(*) from research.performance p join research.review_credit r on r.work_id=p.work_id where r.credit_id=87;
+```
+
+Result (production 5d649084): the audit's credit 1935 is now 1927 (1905-06 MSK f. 229, music «соч. г. Равецкаго», «Робертъ и Бертрамъ», unlinked, no context_flag, no recall label). «Кольцо любви» credits 87-94 (1892-93 MSK f. 333): Крылова libretto, Золотаренко author+music (linked), sources Мендельсона, Берліоза, Делиба linked, Тома, Пуньо printed only. Work b9d1fd27 «Кольцо любви», genre printed «феерія.», art_form ballet (basis: ballet productions lists 1892-93, 1893-94), 16 Repertoire performances. No Кшесинскій staging credit on «Робертъ» was returned by this pattern.
+
+## 2026-12-24 — Non-design audit identity questions: which answer themselves? (RG: "are some of them really obvious answers?")
+
+```sql
+-- per surname pattern p in (Золотаренк, Гербер, Домашев, Ширяев, Конюс, Лядов, Глазунов, Симонов, Готшалк, Легат, Свѣтлов, Михайлов, Перро, Лазари, Арендс):
+select r.credit_id, r.season, r.city, r.role_category, r.name_surface, r.initials, coalesce(pp.display_name,'-'), r.person_candidates_n, r.link_method, r.work_surface
+from research.review_credit r left join research.person pp on pp.person_id=r.person_id where r.name_surface ilike '%<p>%' order by r.season;
+select person_id, display_name, first_attested_season, last_attested_season, person_source, wikidata_label from research.person
+where canonical_family_name ilike '<p>%' or display_name ilike '<p>%';
+select credit_id, printed_phrase, curator_note from research.review_credit where credit_id in (1438,2215,2442,2503,1118,2205,2494);
+```
+
+Result (production 5d649084):
+- Арендсъ: two records, Андрей Федоровичъ (1890-91..1907-08, all 6 credits) and Андрей Ѳедоровичъ (1912-13 only).
+- Ширяевъ: 1438 (1902-03 SP «Гарлемскій Тюльпанъ», «помощникомъ балетмейстера г. Ширяевымъ») unresolved; 2025 (same work, 1905-06) linked to Александръ Викторовичъ.
+- Легатъ: Сергѣй Густавовичъ last attested 1905-06; 2442 (1910-11 «балетмейстеромъ Легатъ», «Синяя борода») and 2503 (1913-14 «Талисманъ») unresolved; 2215 «балета Н. С. Легата» («Котъ въ сапогахъ», 1906-07) unresolved; 2202/2203 same work linked to Николай Густавовичъ.
+- Домашевъ: 4 staging credits 1893-94..1897-98, all Николай Петровичъ; Федоръ Петровичъ first attested 1900-01.
+- Глазуновъ: all credits linked to А. К.; 2494 (1912-13 SP «Конекъ-Горбунокъ», «„Восточный“—А. К. Глазунова») has role_category scenery though the phrase is a music credit.
+- Перро: source credits (Синяя борода, Спящая красавица, Котъ въ сапогахъ) → «Перро» = Charles Perrault; ballet_by/author/staging → «Перро, Ж.» = Jules Perrot.
+- Готшалкъ (1427), Свѣтловъ (2060, 2403), «Лазари» (1089): printed-only, no person record.
+- Not settled by the data: Золотаренко П. П. (Петръ Петровичъ 1890-91..1893-94 and Павелъ Петровичъ 2-й 1890-91..1912-13 both П. П.); Герберъ 308 (no initial, linked to Ю., the 1892-93 production-list composer, beside Александръ Юліевичъ 1890-91..1905-06); Лядовъ («Фея куколъ» 1730, 2168 linked to «Лядовъ, К.» = Konstantin; a bare «Лядовъ» 1912-13 record also exists); Конюсъ 1466 (no initial, linked Г. Э.; Юлій Эдуардовичъ in rosters 1906-07..1910-11); Симонова 1118 (curated unlinked; Симонъ, Антонъ Юльевичъ in rosters 1898-99..1907-08); Михайлова 2205 «А. Н.» (12 candidates).
+
+## 2026-12-24 — Obvious-identity credit fixes (Ширяевъ, Легатъ ×2, Глазуновъ role): trial vs production 90097f28 (RG "Yes, on a trial")
+
+```sql
+-- a = outputs/full_run (90097f28), b = outputs/trial_recalls_2026-12-22: EXCEPT ALL both ways per research table, *_candidate_ids sorted;
+select credit_id, name_surface, role_category, person_id, link_method from {a,b}.research.review_credit where credit_id in (1438,2442,2503,2494);
+select credit_id, name_surface, role_category, link_method from b.research.review_credit except select ... from a.research.review_credit;
+select count(*) from (select person_id, count(*) from a.research.person_appearance group by 1 except select person_id, count(*) from b.research.person_appearance group by 1);
+```
+
+Result: review_credit differs in exactly 4 rows: 1438 «Ширяевымъ» → Ширяевъ, Александръ Викторовичъ (curated); 2442 «Легатъ» and 2503 «Легатомъ» → Легатъ, Николай Густавовичъ (curated); 2494 «Глазунова» role scenery → music (person unchanged). Every other research table identical once candidate-id order is ignored (review_assertion, review_mention, review_dance_performer, review_dance_composer); person, person_appearance identical; alignment 0 shift.

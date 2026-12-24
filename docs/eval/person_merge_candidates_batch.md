@@ -406,3 +406,10 @@ checked by Claude, crops outputs/surname_check_2026-12-22/q_smiryagina_*.png), s
 tenure_note_text and service_periods. With name and date corrected in raw, build_entities merged abdc409c into 9ac5e11b
 by itself (merge log: same_name / confirmed_duplicate / shared_start_date), so the merge survives rebuilds. 9ac5e11b now
 1890-91..1899-00, 10 appearances, tenure start 13 July 1880 consistent. Promoted (md5 78bd0211...).
+
+## Added 2026-12-24: Арендсъ, Андрей Федоровичъ (bedb704a, 1890-91..1907-08) / Арендсъ, Андрей Ѳедоровичъ (e5a65fcc, 1912-13) -- for RG, NOT applied
+
+Found in the non-design credit audit (#169). The same Moscow conductor/arranger, spelled with Ф and with Ѳ: bedb704a
+holds 1890-91..1907-08 (Wikidata "Andrei Arends") and every review credit (1903-04..1912-13, instrumentation and music);
+e5a65fcc holds only 1912-13. No gap or second man is suggested by the lists. Ѳ/Ф is a spelling variant, not a
+different patronymic. Not yet checked on the 1912-13 scan.
