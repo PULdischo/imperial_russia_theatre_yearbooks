@@ -32863,3 +32863,21 @@ select count(*) from (select person_id, count(*) from a.research.person_appearan
 ```
 
 Result: review_credit differs in exactly 4 rows: 1438 «Ширяевымъ» → Ширяевъ, Александръ Викторовичъ (curated); 2442 «Легатъ» and 2503 «Легатомъ» → Легатъ, Николай Густавовичъ (curated); 2494 «Глазунова» role scenery → music (person unchanged). Every other research table identical once candidate-id order is ignored (review_assertion, review_mention, review_dance_performer, review_dance_composer); person, person_appearance identical; alignment 0 shift.
+
+## 2026-12-24 — Side finds of the marker count: stored text at each spot
+
+Production 3ce3419b01505a4b1581579dc4f3042b (read-only). Readings were made on the scans; see docs/eval/act_scene_markers_2026-12-24/README.md, "Side finds read on the scan".
+
+```sql
+SELECT block_index, block_type, enumerator, text, caption_text FROM raw.review_block WHERE page_id = ? ORDER BY block_index;
+-- for 1899-00 SP p031/p035, 1895-96 MSK p009/p010, 1894-95 SP p006/p007, 1901-02 SP p025/p028/p038, 1900-01 SP p039, 1899-00 SP p024, 1890-91 SP p002/p027
+SELECT page_id, block_index FROM raw.review_block WHERE (text LIKE '%Центерова%' OR caption_text LIKE '%Центерова%') AND page_id LIKE 'review_1895-96_MSK%';
+SELECT count(*) FROM raw.review_block WHERE text LIKE '%Горскій, Сергѣевъ, Фокинъ, Осиповъ%' AND page_id LIKE 'review_1899-00_SP%';
+```
+
+Result:
+- **Lost lines:** the p. 113 and p. 360 page-top continuations and the p. 201 lead-in are stored nowhere. The «Центерова» hit on 1895-96 MSK p009 b006 is the picture caption, and the only «Осиповъ» line belongs to item 3 on p. 112.
+- **Item numbers:** stored «5)» on 1899-00 SP p031 b004, 1900-01 SP p039 b007 and 1901-02 SP p028 b006; stored «б)» on 1899-00 SP p024 b001.
+- **Doubled words:** 1890-91 SP p002 b011 and 1901-02 SP p038 b001.
+- **«Варцелонъ»:** 1901-02 SP p025 b005.
+- **1890-91 SP p027:** b001-b018 are empty; the whole list is in the b019 caption.

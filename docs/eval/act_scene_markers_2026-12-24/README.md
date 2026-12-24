@@ -85,3 +85,25 @@ Promoted: production 5d649084 → 90097f28, identical to the tested copy; backup
 surface, link and method unchanged). No change to review_dance, review_credit, review_assertion or any other table.
 
 Not included: the side finds above (item numbers «3)» stored «5)» on the same p028 and others), which are separate leads.
+
+## Side finds read on the scan (RG 2026-12-24 "zoom the side finds")
+
+Each read by Claude on a crop (`outputs/act_scene_markers_2026-12-24/crops/claude/side_*.png` and `*_ov.jpg`). Checked by
+Claude; RG has not read these. Not corrected.
+
+| # | Page | Printed | Stored | Kind |
+|---|---|---|---|---|
+| S1 | 1899-00 SP p035, p. 113 | page top «Кякштъ, Легатъ 1-й, Горскій, Сергѣевъ, Фокинъ, Осиповъ.» ending item 4 (which ends «гг.» on p. 112) | missing (b001 starts at «5) La batte») | lost line |
+| S2 | 1899-00 SP p031, p. 112 | «3) La sérénade» (flat-topped 3, before «4) Le rendez-vous») | enumerator «5)» (b004) | 3 read as 5; found while checking S1 |
+| S3 | 1895-96 MSK p010, p. 360 | page top «Грачевская 2-я, Центерова, Егорова, Васильева, Панова 2-я, Морозова, Тимоѳеева, Гейтенъ и воспитанница Левенсонъ.» ending item 1 | missing (b002 starts at «2) Pas des mousmés»; the p009 picture caption names the same dancers, the body line is not stored) | lost lines |
+| S4 | 1894-95 SP p007, p. 201 | first line «Въ танцахъ, расположенныхъ въ слѣдующемъ порядкѣ, участвовали:» | missing (b001 starts at «1) «Danse de Diane»») | lost line |
+| S5 | 1901-02 SP p028, p. 194 | «3) Гигантскій паукъ» | enumerator «5)» (b006) | 3 read as 5 |
+| S6 | 1900-01 SP p039, p. 192 | «3) 1-е дѣйствіе „Наяда и…“» | enumerator «5)» (b007) | 3 read as 5 |
+| S7 | 1899-00 SP p024, p. 105 | «6) Странствующая труппа» | enumerator «б)» (b001) | 6 read as б |
+| S8 | 1890-91 SP p002, p. 121 | «(4-е дѣйств., 7-якарт.)—академикомъ М. И. Бочаровымъ» once | «7-якарт.)—академикомъ» twice (b011) | doubled words |
+| S9 | 1901-02 SP p038, p. 204 | «и проч. 6) Entrée…», «и проч. 7) Grand pas…» once each | «проч.6) проч.6)», «проч.7) проч.7)» (b001) | doubled words |
+| S10 | 1901-02 SP p025, p. 191 | «„Площадь Бар-\|целоны“» | «„Площадь Варцелонъ“» (b005) | misread name |
+| S11 | 1890-91 SP p027 (plate spread) | the «Шествіе волшебныхъ сказокъ» list, printed inside the picture frame | all 18 items in the figure caption (b019); b001-b018 are empty shells | no text lost |
+
+Print slip, stored correctly: 1900-01 SP p. 192 numbers «Pas de six» «4)», a second «4)» after «4) … grande polka»
+(logged in `genuine_print_typos.md`).

@@ -1311,3 +1311,8 @@ Details and crops: `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.
 - 1903-04 Moscow, p. 182 (`review_1903-04_MSK_ballet_p003`): «музыку для котораго написалъ А. Минъ» at a justified line end,
   «кусъ» on the next line: ъ set where the hyphen belongs. Stored as printed since 2026-12-23 (RG: "store as printed in
   the raw transcription"); the credit reader now sees «Минъ», linked to Минкусъ by a curated override.
+
+## Season Reviews, ballet (found 2026-12-24 while checking the act/scene marker side finds; checked by Claude on a crop)
+
+- 1900-01 SP, p. 192 (`review_1900-01_SP_ballet_p039`): in the evening's programme «4) … — grande polka; 4) г-жа Петипа и
+  г. Іогансонъ, … — Pas de six»: «4)» printed twice, where the second should be 5). Stored as printed.
