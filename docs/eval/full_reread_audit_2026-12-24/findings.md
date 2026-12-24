@@ -374,3 +374,9 @@ aa891509. Each cell zoomed on the scan by Claude (`evidence_rep_1890-91_group6.p
 - **Convention question, not drafted:** genre-less titles printed with a final stop: «Гимнъ.» (26 Feb + 2 Mar, 17
   cells; corpus-wide the DB has «Гимнъ» 150, «Гимнъ.» 14) and «Un Crâne sous une Tempête.» (22 Apr). Changing only the
   audited cells would make the corpus less consistent; for RG's ruling separately.
+**RG 2026-12-24: "Yes, as printed".** Aliases + print-typos entries committed (39e564f). Trial `trial_rep9091_g6/run_trial.sh`
+on copies of production aa891509 (6 raw files, 13 edited): production v control only role display ties; control v trial
+only the 12 performances (raw.event_entry_performance, research.performance), the work «Votre Fille s’il vous plait»
+(entities/research.work title) and title notes on the 3 aliased works (research.work); every performance keeps its
+work id, research.work 3,098 both; roles identical apart from display_name; person_link 0 shift. Not promoted;
+`promote.sh` ready (backs up the DB, parsed/, quality flags and the 6 raw files first).
