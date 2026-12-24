@@ -324,3 +324,11 @@ three `synthesized_gap` not-captured rows the pipeline had made for these days b
 (event count unchanged, 36,262); every other p012 row identical apart from its id; performance, work_link,
 production_date, events_with_dancers unchanged after mapping; roles identical apart from display_name; person_link 0
 shift. Not promoted. `promote.sh` ready (backs up first).
+**PROMOTED 2026-12-24 (RG: "Yes, promote").** Backup `outputs/full_run_pre_promote_backup_2026-12-24_rep9091_g4/`
+(DB cab55221, parsed/, quality_flags.csv; raw unchanged); `trial_rep9091_g4/promote.sh`; logs
+`outputs/full_run/logs/*_rep9091_g4_2026-12-24.log`; no .wal; person_link 0 shift. New production fa1111f2: identical to
+the trial in all 79 tables except entities.role (6 display-name tie flips; every other role column identical); backup v
+new: the same 9 tables as control v trial. research.event 36,262; p012__s015-s017 = Александринскій 12-14 May,
+no_performance. The peer session could not be told (its socket was gone and no other session was running).
+Aside: `outputs/full_run/parsed/` holds three stale " 3" copies dated 2 Nov (sync duplicates; not read by the build),
+left alone.
