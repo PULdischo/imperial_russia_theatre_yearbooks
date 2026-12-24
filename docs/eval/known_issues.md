@@ -25908,6 +25908,12 @@ step ran with find/replace off: two 2026-12-24 act/scene-marker rows (1902-03 SP
 doubled in production (reported to their session). Still open: «3) Combat des coraux et des métaux» is read as one cast
 statement keeping only Махотина («Combat» is not a dance word); the new f. 360 block has no translation. sqlite: Andy.
 
+Addendum 2026-12-24 (doubled markers fixed: production 181d5c69 -> d799a38f, the two rows moved to block field edits, 3be6a34).
+Lead, not chased: a run-on that crosses a programme plate stored as text stops at the plate. 1899-00 SP f. 112 item 4 «Le
+rendez-vous des amoureux» ends «гг.»; pp032-033 (Сомовъ's Hermitage programme, a heading and a paragraph) are not skipped as
+a plate page, so the cast's last six names on f. 113 (lost text, side find S1, `docs/eval/act_scene_markers_2026-12-24/`)
+would not join the statement even once restored.
+
 ## Issue #169: designers and craftspeople in the reviews -- 14 review-only people, PROMOTED 2026-12-22 (RG: "Yes, promote")
 
 **Scope (RG 2026-12-22).** "I am interested in the designers and craftspeople [who] contributed to the ballets in the

@@ -33031,3 +33031,11 @@ select dance_id, name_surface, person_id, printed_phrase from {a,b}.research.rev
 
 Result: review_credit 4 rows differ (88, 89, 194, 196 Золотаренко now unlinked, curated; 308 Герберомъ was already unlinked in production). review_mention 3 rows: 1533, 1550 Золотаренко (were Петръ) and 3229 Герберомъ (was А. Ю.) now unlinked. review_dance_composer 2 rows (the two 1893-94 Золотаренко dance composers, see next check). Every other table identical; review_block.csv identical; 0 shift.
 The two review_dance_composer rows are dances 84 and 86 (1893-94 «Польскій танецъ», «Лезгинка», «музыка соч. П. П. Золотаренко»), now unlinked (were Петръ), following the mentions. А. Гербера composers 334, 450 unchanged.
+
+## 2026-12-24 — side-find corrections S1-S10 tested on a copy (RG "Yes, draft them")
+
+Copy of production a42cefd3, built from the working tree with the four proposed files merged in. Compared every review
+table with production, leaving out mention_id/credit_id/assertion_id/dance_id/char offsets and sorting "|" lists:
+research.review_mention +6 (S1 persons) and 1 re-keyed (S10); review_credit 1 (S10 surfaces only); review_dance 1 (p038);
+review_page 2; review_passage +2; raw.review_block 7 + 2 new. Pages 1899-00 SP p030-p036 checked for why item 4's cast
+did not pick up the restored lines: p032-p033 are a programme plate stored as heading + paragraph.

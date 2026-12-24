@@ -1,0 +1,6 @@
+block_id,page_id,block_index,block_type,enumerator,figure_subtype,caption_vertical,footnote_marker,manuscript,column,text,caption_text,evidence
+review_1899-00_SP_ballet_p035__b000,review_1899-00_SP_ballet_p035,0,paragraph,,,False,,False,,"Кякштъ, Легатъ
+1-й, Горскій,
+Сергѣевъ, Фо-
+кинъ, Осиповъ.",,"Side find of the act/scene marker count (docs/eval/act_scene_markers_2026-12-24/README.md, S1): p. 113 opens with these lines, the end of item 4 «Le rendez-vous des amoureux» (p. 112 ends «гг.»); missing from the stored text; read on a crop by Claude. RG approval pending."
+review_1894-95_SP_ballet_p007__b000,review_1894-95_SP_ballet_p007,0,paragraph,,,False,,False,,"Въ танцахъ, расположенныхъ въ слѣдующемъ порядкѣ, участвовали:",,"Side find of the act/scene marker count (docs/eval/act_scene_markers_2026-12-24/README.md, S4): p. 201 opens with this lead-in to the numbered dances; missing from the stored text; read on a crop by Claude. RG approval pending."

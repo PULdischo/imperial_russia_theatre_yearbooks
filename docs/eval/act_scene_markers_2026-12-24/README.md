@@ -116,3 +116,31 @@ Claude; RG has not read these. Not corrected.
 
 Print slip, stored correctly: 1900-01 SP p. 192 numbers «Pas de six» «4)», a second «4)» after «4) … grande polka»
 (logged in `genuine_print_typos.md`).
+
+## Side-find corrections — DRAFTED and tested 2026-12-24 (RG "Yes, draft them"), not applied
+
+`draft_side_fixes.py` writes four files; every row is checked against the current stored value, and every text rule is
+checked not to survive its own replace.
+
+- **S1, S4 — lost page-top text** (`proposed_side_block_additions.csv`): a paragraph block 0 at the top of 1899-00 SP p035
+  (f. 113, «Кякштъ, Легатъ / 1-й, Горскій, / Сергѣевъ, Фо- / кинъ, Осиповъ.») and 1894-95 SP p007 (f. 201, «Въ танцахъ,
+  расположенныхъ въ слѣдующемъ порядкѣ, участвовали:»).
+- **S3 dropped**: the #168 session restored the same four lines of 1895-96 MSK f. 360 as p010 b000 (530153e).
+- **S2, S5, S6, S7 — item numbers** (`proposed_side_field_edits.csv`): «5)» → «3)» ×3 (flat-topped 3), «б)» → «6)».
+- **S8, S9 — doubled fragments; S10 — misread name** (`proposed_side_text_corrections.csv`, 4 rules). S10 «Площадь
+  Варцелонъ» → «Площадь Барцелоны» (printed «Бар-|целоны», re-checked on the crop by Claude; the 2026-10-26 worklist
+  quoted «Барцелонъ», a reader's normalisation).
+- **S10 follow-on** (`proposed_side_work_link_rekeys.csv`): the RG-ruled link of that scene to «Донъ-Кихотъ» (2026-10-26) is
+  keyed on the misread surface; without a re-key the matcher stops. Only the surface changes.
+
+**Test** (working tree, copy of production a42cefd3, `outputs/rebuild_misreads_2026-12-23/side/`): applier 4 replacements
+(10 written in all, counting the live rules' re-check) + 2 blocks + 4 field edits, no mismatch; alignment 0 shift. Against
+production, ids and offsets left out and "|" lists sorted: raw.review_block 7 changed + 2 new; review_passage +2;
+review_page n_passages +1 on the two pages; research.review_mention +6 person mentions in S1 (Кякштъ, Горскій, Фокинъ,
+Осиповъ linked; Легатъ and Сергѣевъ left unlinked as ties, «1-й» sits on the next line), the S10 work mention re-keyed
+(same work); review_credit: the Головинъ scenery credit keeps its person and work, only its surfaces change;
+review_dance: p038 item 6 text loses «проч.7) проч.7)». No other row changes.
+
+**Not gained:** the six S1 dancers do not join item 4 «Le rendez-vous des amoureux» in the cast tables. The run-on step
+(#168) reads from f. 112 into pp032-033, Сомовъ's Hermitage programme plate, which is stored as a heading and a
+paragraph, so it is not skipped as a plate page. Logged as a lead, not chased.
