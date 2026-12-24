@@ -283,3 +283,6 @@ title; the stored annotation is a garbled copy of the Малый cell beside it,
 **New uncertain cell, for RG at the volume:** 16 Dec Малый «Утро съ сюрпризами»: at 6x the first letter has a mark
 like a crossbar, so it may print «еюрпризами» (`evidence_rep_1890-91_16Dec_syurprizami_6x.png`); both readers and
 the DB read «с». Left as stored.
+**RG 2026-12-24: "Yes, clear them".** Trial `trial_rep9091_g3/run_trial.sh` on copies of production 47828fe1:
+production v control only role display ties; control v trial only the 4 events (raw.event_entry, analysis.event_entry,
+research.event: annotation cleared) plus role display ties. Not promoted.
