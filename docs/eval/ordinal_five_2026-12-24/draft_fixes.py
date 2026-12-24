@@ -12,7 +12,7 @@ A = {}
 for n in (1, 2):
     A.update({r['spot']: r for r in csv.DictReader(open(HERE / f'answers_{n}.csv', encoding='utf-8'))})
 EV = ('«5-й» ordinals check {spot} (docs/eval/ordinal_five_2026-12-24/README.md): prints «{fig}», a flat-topped '
-      'old-style 3; read blind on the scan by a Claude helper ({conf}), checked by Claude. RG 2026-12-24: "Yes, draft them".')
+      'old-style 3; read blind on the scan by a Claude helper ({conf}), checked by Claude. RG 2026-12-24: "Yes, draft them", then "Yes, apply them".')
 def page_count(scope, s):
     return sum((b[f] or '').count(s) for b in B if b['page_id'] == scope for f in ('text', 'caption_text'))
 rows = []
