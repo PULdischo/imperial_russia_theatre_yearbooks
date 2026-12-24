@@ -33302,3 +33302,11 @@ Result (production fee4dad7): 0 person mentions carry a glued join in their surf
 ## 2026-12-24 — What is still open in review transcription slips? (RG)
 
 Production review_block.csv (25e25196): «Легать» 0, «Легатъ» 357; «Сирышинск» 0 (restored to «Спрышинская» 2026-11-30); «Прѣсниковъ» 1902-03 SP p009 b016 present, research.review_mention row present, unlinked. Honorific glued to a name, regex `(г-жи|г-жа|гг\.|г\.)[А-ЯѢІѲ]`: 11 spots (2 read on the scan today as printed glued: «г-жиКрылова», «г-жаЛень-»; 9 unread). «и» glued to «воспитанни-/г-жи/гг.»: 1 left.
+
+## 2026-12-24 — glued joins round 2 tested on a copy of f6c3996d (RG "Yes, read them", "Change the applier")
+
+Chain from clean worktree at b581380 (outputs/rebuild_misreads_2026-12-23/test_glued2.sh, compare_noids.py production v. copy):
+block field edits 9 applied (4 of them chained after round-1 rows), 0 text-rule mismatches; person_link alignment 0 shift.
+79 tables, 5 differ: raw.review_block 9, research.review_passage 9, research.review_dance 1 (1899-00 SP p029 «г. Кякштъ»),
+entities/research.review_mention 1: 1894-95 MSK p006 b007 «Полякова» chars 147-155 -> 148-156, link_method bare -> bare+pupil-list
+(evidence «восп-цы»), candidates 8 -> 6, still unlinked. No link gained or lost.
