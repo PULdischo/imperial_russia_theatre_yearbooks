@@ -1,6 +1,6 @@
 # Small scan-workable items from the status index (2026-12-24)
 
-**Status: DRAFTED, trial pending, not promoted.** RG: "take care of these" (five items from the status index's
+**Status: TRIAL CLEAN 2026-12-24 (control v. trial on copies of db3626bd: 9 tables differ, all expected; see the query log), not promoted.** RG: "take care of these" (five items from the status index's
 "Small, scan-workable" line), then "Yes, draft them". Every spot read on the full-resolution scans by Claude
 (crops in `outputs/fiveitems_2026-12-24/`, gitignored); queries in `docs/query_log.md` (2026-12-24, "Five small
 scan-workable items").
@@ -14,5 +14,9 @@ scan-workable items").
 | Большакова 2-я tenure missing «(» | the print has «(съ 1 іюня 1911 г.)» | NOT fixed here: 1,025 dancer-list tenure notes (20 seasons) store «)» with no «(»; a separate question for RG |
 
 The status index's "20" «Джентльменъ» was stale: 5 had been folded into «Джентльмэнъ» by earlier audits (they printed
-«Джентльмэнъ»). The 5 years of the 15 that remain all print «е»; neither pair is referred to by a review, production or
+«Джентльмэнъ»). All 15 that remain print «е»; neither pair is referred to by a review, production or
 credit row, so the merges touch only research.work / research.performance.
+
+Lead, not chased: `entities.role` display names with `display_tie = true` flip between rebuilds (1 row production v.
+control, 3 rows control v. trial, no input change behind them): the tie-break between two printed forms of a part is not
+deterministic. Belongs to the display-name audit RG has deferred.

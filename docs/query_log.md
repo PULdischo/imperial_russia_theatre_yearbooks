@@ -33341,3 +33341,15 @@ v. «Джентльмэнъ» drama 102 (1897-10-29..1908-12-30, both cities); a
 Пахомова 1904-05 SP p003 e013: операхъ count 5, print «5» + raised «1» = 51 (38 + 51 = printed 89); raw JSON count 5 is ours.
 Tenure «(»: dancer-list tenure notes 6,315 with both brackets, 1,025 with «)» and no «(» (20 seasons; e.g. Пахомова 1904-05, whose scan
 prints «(съ 1»), 2,085 with neither, 2 with «(» only. Большакова 2-я is one of the 1,025, not a one-off.
+
+## 2026-12-24 — Small status-index items: control v. trial on copies of production db3626bd (RG "Yes, draft them")
+
+outputs/small_items_2026-12-24/trial.sh: control = code ccaa57a~1 + production raw; trial = code ccaa57a + raw with Пахомова 51
+(1 raw file differs). Full chain (parse ... build_roles, build_research_model) on a copy of production each; compare_noids.py.
+Production v. control: 79 tables, 1 differs: entities.role «донъ-Пепино» / «донъ Пепино» display (display_tie = true).
+Control v. trial: 9 differ: raw/analysis person_entry_credit 1 (Пахомова операхъ 5 -> 51), research.person_performance_tally 1
+(times 51); entities/research.work 4 -> 2 («Джентльменъ» into «Джентльмэнъ», now 117 performances 1897-10-29..1908-12-30; «Ou n'oublie
+pas» into «On n'oublie pas», now 10), entities.work_id_crosswalk +2, work_link 16, research.performance 16 (re-keyed work_id);
+entities.role 3 display_name flips, all display_tie = true (Одетта—Одиллія, флеръ-де Фаринъ, онъ же/онъ-же) -- the same tie-break
+nondeterminism as production v. control, not from these changes. Raw titles unchanged («Джентльменъ», «Ou n’oublie pas»).
+person_link alignment 0 shift in both.
