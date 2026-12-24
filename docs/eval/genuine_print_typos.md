@@ -1327,3 +1327,9 @@ Details and crops: `docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.
   Николай Густавовичъ (RG "Yes, link Николай").
 - 1897-98 SP, p. 251 (`review_1897-98_SP_ballet_p015`): «Эго представленіе было дано въ бенефисъ г-жи Леньяни» («Раймонда»),
   г for т in «Это». Read on the scan by Claude 2026-12-24 (#169 leftovers); stored as printed.
+
+## Season Reviews, opera verse (found 2026-12-24 in the verse line-break fix; checked by Claude on the scan)
+
+- 1894-95 Moscow opera (`review_1894-95_MSK_opera_p017`, verse block b002): «Ужъ вдостоль нагляжусь тогда» for the usual
+  «вдосталь». Read on the scan by Claude 2026-12-24 (the blind helper silently normalised it to «вдосталь»); stored as
+  printed. RG 2026-12-24: "Add it".
