@@ -33294,3 +33294,7 @@ Result (production fee4dad7): 0 person mentions carry a glued join in their surf
 ## 2026-12-24 — glued joins promoted (RG "Yes, promote")
 
 12 field edits (curation 30bcc41) promoted: production fee4dad7 → 4a05518ff3432122a18ab3d0b8f007d7; compare_noids vs the tested copy: 79 tables, 0 differ; review_block.csv identical; alignment 25,900 links, 0 shift blocks; no .wal.
+
+## 2026-12-24 — «5-й» ordinals promoted (RG "Yes, apply them")
+
+35 rules (curation c41c6b9, fold 5044e05) tested on a copy of 4a05518ff3432122a18ab3d0b8f007d7: 35/35 matched 1/1, compare_noids 7 of 79 tables differ; review_mention person rows with an ordinal before/after: 11 newly linked, 0 lost. Promoted: production 4a05518f → 25e25196d9bc4d4fb163809caae01ac2; vs the tested copy 79 tables, 0 differ; review_block.csv identical; alignment 25,900 links, 0 shift blocks; no .wal.

@@ -38,5 +38,15 @@ Test from a clean worktree at 5a8ec33 on a copy of production fee4dad7: all 34 m
 Петипа 3-я → Вѣра Маріусовна, Александрова 3-я → Александра Матвѣевна (1904-05 SP). The other 18 change
 their surface only. Of the 11 links, F24–F26 (p.195) rest on medium-confidence readings.
 
-**HELD 2026-12-24** (RG "Wait for my look"): the 34 rules were taken back out of the live curation (3bf1268) and stay
+**HELD 2026-12-24, then APPLIED (below)** (RG "Wait for my look"): the 34 rules were taken back out of the live curation (3bf1268) and stay
 only in `proposed_text_corrections.csv` until RG has looked at F09, F10, F21 and F24–F26.
+
+## RG's readings and APPLIED 2026-12-24 — production 4a05518f → 25e25196 (RG "Yes, apply them")
+
+RG read the six doubtful spots on the crops herself (`rg_readings.csv`): F09, F10, F21, F24, F25, F26 all print 3. F10,
+read 5 by the helper, is therefore corrected too (no Смирнова 5-я on any roster). 35 rules (`proposed_text_corrections.csv`)
+in `review_text_corrections.csv` (c41c6b9; af14069 had only rewritten the draft file's line endings). A first test stopped
+on two chained field edits on 1899-00 SP p035 b002 (folded, 5044e05). Re-test from a clean worktree at 5044e05 on a copy
+of 4a05518f: 35/35 rules 1/1; 7 tables differ; 11 mentions newly linked (as in the first test), none lost. Promoted with
+hard stops; backup `outputs/backups/review_ordinals_2026-12-24/`. Production vs the tested copy: 79 tables, 0 differ;
+alignment 25,900 links, 0 shift blocks; no .wal.
