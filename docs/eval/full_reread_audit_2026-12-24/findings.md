@@ -237,3 +237,10 @@ straight vs curly apostrophes.
 
 **Not checked cell by cell:** about 37 date rows and 20 title cells where only a final
 stop differs.
+
+### Repertoire 1890-91, group 1 (wrong or cut titles): drafted, waiting for RG
+`apply_repertoire_1890-91_group1.py`: 12 cells on 6 pages, dry run clean against `outputs/full_run/raw` (title string
+only; `_fix_note` added). Evidence: `evidence_rep_1890-91_group1_titles.png` (one tile per cell) and, for tile 7,
+`evidence_rep_1890-91_24Oct_obolstitel_8x.png`: at the sheet's zoom the vowel looks like «а», at 8x it is «и».
+Every corrected form but «Старое старится молодое ростетъ» already occurs elsewhere in raw. Same wrong forms outside
+1890-91, for those seasons' audits: «Горячія письма» 1893-10-06, «Случайно случившийся случай» 1891-12-26.
