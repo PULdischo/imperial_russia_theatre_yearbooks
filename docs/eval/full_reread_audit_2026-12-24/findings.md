@@ -255,3 +255,8 @@ promotion must be ordered with that session. Not promoted.
 **Re-run on production c04caecc (after the small-items promote).** Production v control: only entities.role display-tie
 flips (2 roles). Control v trial: the same 12 cells and 7 work folds as before, plus role display-tie flips. Clean; waiting
 for RG's "Yes, promote".
+**PROMOTED 2026-12-24 (RG: "Yes, promote").** Backup `outputs/full_run_pre_promote_backup_2026-12-24_rep9091_g1/`
+(DB c04caecc, parsed/, the 6 raw files); `trial_rep9091_g1/promote.sh` (hard stops on md5, lsof, dirty pipeline/);
+logs `outputs/full_run/logs/*_rep9091_g1_2026-12-24.log`; no .wal. New production d0c9292f: identical to the trial in
+all 79 tables except entities.role display names (tie flips; every other role column identical); production raw =
+trial raw. Backup v new: the 8 tables listed for the trial. Peer session told.
