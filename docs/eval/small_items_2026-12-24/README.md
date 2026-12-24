@@ -1,6 +1,6 @@
 # Small scan-workable items from the status index (2026-12-24)
 
-**Status: first trial clean 2026-12-24 (count only); re-trial with the text «51» pending; not promoted.** RG: "take care of these" (five items from the status index's
+**Status: TRIAL CLEAN 2026-12-24 (control v. trial on copies of db3626bd, re-run with the text «51»: 12 tables differ, all expected; query log), not promoted.** RG: "take care of these" (five items from the status index's
 "Small, scan-workable" line), then "Yes, draft them". Every spot read on the full-resolution scans by Claude
 (crops in `outputs/fiveitems_2026-12-24/`, gitignored); queries in `docs/query_log.md` (2026-12-24, "Five small
 scan-workable items").

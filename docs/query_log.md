@@ -33353,3 +33353,11 @@ pas» into «On n'oublie pas», now 10), entities.work_id_crosswalk +2, work_lin
 entities.role 3 display_name flips, all display_tie = true (Одетта—Одиллія, флеръ-де Фаринъ, онъ же/онъ-же) -- the same tie-break
 nondeterminism as production v. control, not from these changes. Raw titles unchanged («Джентльменъ», «Ou n’oublie pas»).
 person_link alignment 0 shift in both.
+
+## 2026-12-24 — Small items re-trial: Пахомова text «51» as well as count (RG: "it's actually a poorly printed number ... the arithmetic tells us")
+
+outputs/small_items_2026-12-24/trial2.sh (code ae4617b; control reused, production still db3626bd); compare_noids.py control v. trial:
+12 tables differ = the first trial's 9 + raw/analysis.person_entry 1 and research.person_appearance 1 (credit_summary_text
+«…въ 11 операхъ—51. Всего—89 разъ.»). entities.role: 6 rows, display_name only, all display_tie = true (графъ де Кастро,
+Коломба де-Гальфонтенъ, Алоиза-де-Гондолорье, флеръ де Фаринъ, Одетта Одиллія, донъ Германдесъ) -- the tie-break flips again,
+no input behind them. No superscript digit left in any credit_summary_text. Alignment 0 shift.
