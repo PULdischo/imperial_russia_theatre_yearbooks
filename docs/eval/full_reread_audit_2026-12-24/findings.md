@@ -244,3 +244,11 @@ only; `_fix_note` added). Evidence: `evidence_rep_1890-91_group1_titles.png` (on
 `evidence_rep_1890-91_24Oct_obolstitel_8x.png`: at the sheet's zoom the vowel looks like «а», at 8x it is «и».
 Every corrected form but «Старое старится молодое ростетъ» already occurs elsewhere in raw. Same wrong forms outside
 1890-91, for those seasons' audits: «Горячія письма» 1893-10-06, «Случайно случившийся случай» 1891-12-26.
+**RG 2026-12-24: "Yes, as printed".** Trial `outputs/full_reread_audit_2026-12-24/trial_rep9091_g1/run_trial.sh`: control
+(production raw) and trial (raw + the 12 fixes), both full chains on copies of production db3626bd, pipeline/ clean at
+HEAD. Control v trial (`compare_control_v_trial.txt`): only the 12 cells (raw.event_entry_performance, research.performance
+12 each); 7 stray works fold into their printed forms with crosswalk rows (Русскій цирюльникъ, Лейденскій, Жена,
+Первое декабря или именинникъ, Разлука также наука, Вѣда…, Севильскій обольстатель); «ростетъ» keeps work id 460f866b;
+plus the known role display-tie flips (3 roles, nondeterministic). Production v control also differs by the
+small-items session's committed but unpromoted alias folds (ccaa57a: «Джентльменъ», «Ou n'oublie pas»), so a
+promotion must be ordered with that session. Not promoted.
