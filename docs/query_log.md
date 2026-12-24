@@ -33369,3 +33369,16 @@ outputs/small_items_2026-12-24/promote.sh from worktree 9c4cf33 (backup outputs/
 the raw page, parsed/): apply_pakhomova.py on outputs/full_run/raw (raw == trial), then the full chain on production -> c04caecc.
 compare_noids.py trial v. production: 79 tables, 1 differs: entities.role 3 display_name, all display_tie = true. Production:
 Пахомова «…въ 11 операхъ—51. Всего—89 разъ.»; research.work «Джентльмэнъ» 117, «On n'oublie pas» 10; alignment 0 shift; no .wal.
+
+## 2026-12-24 — Does the dropped tenure «(» affect anything? (RG "does this need to be done?")
+
+```sql
+-- production c04caecc
+with e as (select entry_id, (tenure_note_text like '(%') opens from raw.person_entry
+ where page_id like 'balletartists%' and tenure_note_text like '%)%' and tenure_note_text like '%съ %')
+select opens, count(*), count(s.entry_id), count(s.start_date_text)
+from e left join (select entry_id, any_value(start_date_text) start_date_text from raw.person_entry_service group by 1) s using(entry_id) group by 1;
+```
+
+Result: without «(» 1,025, all 1,025 have a service row with a start date; with «(» 6,310, all 6,310 likewise. The bracket is
+only in the verbatim tenure_note_text; dates and tenure come from the service rows either way.
