@@ -32970,3 +32970,11 @@ Result:
 - **Run-on lists (trial):** 101 joins. Cast statements 3,002 -> 3,018 (+16, 15 linked). Dances 947 -> 950 (+3 read for the first time). Dancer rows 3,202 -> 3,625 (+423, 405 linked): 29 dances gain 360 dancers, the 3 new ones have 63. Nothing lost: no assertion, dance, dancer, solo or credit removed or relinked; no work or date changed. Control = production except tied-candidate order.
 - **Side effect:** `mention_id` (a row number) shifts for 25,933 mentions after the 7 new ones; `dance_id` likewise. No curation file keys on either.
 - **Scan checks (Claude):** 6 joins confirmed on the scans (Гюльнара, Комета, негръ, Падмана, Египетскія дѣвушки, 1895-96 MSK f. 360). On f. 360 the stored «Danse mousmés— ница Шарпантье» is a misread of «3) Danse d'Izouna — воспитанница Шарпантье», and the page's first lines («Грачевская 2-я … и воспитанница Левенсонъ», end of «Pas japonais») are missing from the stored text.
+
+## 2026-12-24 — doubled act/scene markers in production (non-idempotent text rules), fixed
+
+Check: rules in docs/eval/review_text_corrections.csv whose find text survives inside its own replace (1,181 rules): 2,
+both mine (1902-03 SP p009). Doubled «—Дѣйствіе III, картина 3-я.—Дѣйствіе III» left in
+outputs/reviews/merged_full/review_block.csv after the fix: 0. Production d799a38f against the tested copy: the only real
+difference is research.review_credit 308 (Герберъ, curated unlinked by another session's RG-ruled override, built in from
+the working tree); the rest is the order of "|" candidate lists.

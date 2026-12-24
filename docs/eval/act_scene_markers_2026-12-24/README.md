@@ -84,6 +84,15 @@ Promoted: production 5d649084 → 90097f28, identical to the tested copy; backup
 10 rows and review_passage 10 (the ten texts), review_mention 23 (character offsets only, in the edited blocks; every
 surface, link and method unchanged). No change to review_dance, review_credit, review_assertion or any other table.
 
+**Bug found after promotion, fixed 2026-12-24.** The two p009 find/replace rules were not idempotent: each find
+(«…всѣ участвующіе.», «…Прѣсниковъ и Киселевъ.») survives inside its own replace, so every later run of the applier added
+the marker again. A promotion by another session re-ran it and doubled both markers in production. My check in
+`draft_fixes.py` was wrong. Fix: the two rules were replaced by block field edits (b015, b016 in
+`review_block_field_edits.csv`), the doubled text in `merged_full/review_block.csv` was collapsed once, and the chain was
+re-run from the working tree. Production 181d5c69 → d799a38f; backup `outputs/backups/review_undouble_2026-12-24`. Test
+copy vs production before: raw.review_block 2 rows and review_passage 2 rows (the two texts), nothing else. All 1,181 text
+rules were checked: no other find survives in its replace. `draft_side_fixes.py` now asserts this for every rule it writes.
+
 Not included: the side finds above (item numbers «3)» stored «5)» on the same p028 and others), which are separate leads.
 
 ## Side finds read on the scan (RG 2026-12-24 "zoom the side finds")
