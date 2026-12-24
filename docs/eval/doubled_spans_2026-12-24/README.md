@@ -72,7 +72,11 @@ performer.
 
 Not corrected. RG has not read these.
 
-## Corrections of the doubles — DRAFTED and tested 2026-12-24 (RG "Yes, draft them"), not applied
+## Corrections of the doubles (RG 2026-12-24 "Yes, draft them", then "Yes, apply them") — APPLIED 2026-12-24
+
+Re-tested on a copy of f5c9a14f (after the six-slips promotion, 94e5cff) with the same eight table differences, then
+promoted from a clean worktree at dec27c8: production f5c9a14f → b4fb0fdf, identical to the tested copy; backup
+`outputs/backups/review_doubles_2026-12-24`; alignment 0 shift.
 
 `draft_fixes.py` writes three files; each rule matches once on its page and does not survive its own replace.
 
