@@ -1,0 +1,38 @@
+spot,print_join,confidence,other_differences,note
+G01,none,medium,,"Print «Хлюстинъ;Селикъ» on one line; gap after «;» is no wider than letter spacing (at most a hair space), much narrower than the line's justified word spaces"
+G02,linebreak,high,,"«Граціенко,» ends the line; «Панова 2-я» starts the next"
+G03,linebreak,high,,"«Ячменева 2-я,» ends the full-width line; «Крылова 1-я,» starts the narrow column beside the picture"
+G04,linebreak,high,,"«Крылова 1-я,» and «Бакина 1-я,» are separate narrow lines"
+G05,linebreak,high,,"«Бакина 1-я,» / «Крылова 2-я,» on separate lines"
+G06,linebreak,high,,"«Крылова 2-я,» / «Тимоѳеева и» on separate lines"
+G07,linebreak,high,Stored «ивоспитанницы» is also glued: print has «и» at the end of the line «Тимоѳеева и» and «воспитанницы» on the next line,«воспитанницы» / «Крылова и» on separate lines
+G08,linebreak,high,Stored «Крылова иВладимірова»: «и» ends the line «Крылова и» in print. «Владимірова» (with і) matches,«Владимірова.» on its own line
+G09,linebreak,high,Print «тонцы»—г-жи» with no spaces around the dash (stored «» — г-жи»); «Бре-» / «тонцы» is a line-end hyphenation (stored keeps «Бре-тонцы» with the hyphen). «Бакеркина» is letter-spaced in print,"«г-жи» ends the line; «Бакеркина,» on the next"
+G10,linebreak,high,«Бакеркина» letter-spaced in print,"«Бакеркина,» is alone on its line; «Чернявская,» begins the next, full-width line"
+G11,linebreak,high,"«Си-» / «доровъ,» is hyphenated across lines in print; «Чумаковъ» is printed letter-spaced and hyphenated «Ч у м а-» / «к о в ъ,» (stored dehyphenated)","«доровъ,» own line; «Чума-» starts the next"
+G12,linebreak,high,"«Чумаковъ» letter-spaced and hyphenated «Чума-/ковъ,»; «Степановъ» letter-spaced and hyphenated «Степа-» / «новъ 2-й,» (stored dehyphenated)","«ковъ,» own line; «Степа-» starts the next"
+G13,linebreak,high,"«Степа-/новъ 2-й,» hyphenated and letter-spaced in print","«новъ 2-й,» own line; «Бониславскій и Вернеръ.» on the next, full-width line"
+G14,linebreak,high,,«воспитанницы» ends the line; «Шишко и Грекова» starts the next
+G15,linebreak,high,,"«Калишевская,» ends the line; «Копьева,» starts the next"
+G16,linebreak,high,,"«Бочкина,» ends the line; «Хомякова,» starts the next"
+G17,none,high,"«ицкая,» is letter-spaced in print (и ц к а я,)","Print line reads «2-я,Тро-» with no space"
+G18,linebreak,high,,"«Мосолова,» ends the line; «Дьякъ,» starts the next"
+G19,linebreak,high,,"«Чумакова,» ends the line; «Егорова,» starts the next"
+G20,linebreak,high,,"«Тимоѳеева,» ends the line; «Гейтенъ,» starts the next"
+G21,linebreak,high,,"«Ячменева 2-я,» ends the line; «Ячменева 3-я,» starts the next"
+G22,linebreak,high,,"«Шишко,» ends the line; «Некрасова,» starts the next"
+G23,linebreak,high,,"«Домашевъ,» ends the line; «Тихомировъ,» starts the next"
+G24,none,medium,,"Print «Чумакова,Ѳе-» on one line; the gap after the comma is a hair, clearly narrower than after «Дмитріева,»"
+G25,none,medium,«тирольки» is italic in print,"Print «г-жиКрылова» on one line, gap at most a hair space, narrower than a normal word space"
+G26,other,high,Stored text interleaves left and right column fragments around a picture,"Not adjacent in print. Row 1: «цовщицы и воспитанницы» (left) ... «Императорскаго Мо-» (right); row 2: «сковскаго театральнаго» ... «училища). Графъ»; row 3: «восхищеннымъ взоромъ» ... «окидываетъ тан-». Reading order is «...воспитанницы Императорскаго Мо-сковскаго театральнаго училища). Графъ восхищеннымъ взоромъ окидываетъ тан-цующихъ...»; «Императорскаго» belongs after «воспитанницы», not after «взоромъ»"
+G27,none,high,The preceding «сецъграфа» is also glued in print («сецъграфаАль-»),Print line reads «сецъграфаАль-»
+G28,linebreak,high,«Pas de six» letter-spaced in print,"«г-жи» ends the line; «Кшесинская 2-я,» starts the next"
+G29,linebreak,high,Print «polonaise—г-жа» has no spaces around the dash (stored «polonaise — г-жа»). «Петипа» letter-spaced,"«г-жа» ends the line; «Петипа 1-я, г.» starts the next"
+G30,linebreak,high,«Polo-/naise» letter-spaced in print,"«naise: г-жи» ends the line; «Кшесинская 2-я,» starts the next"
+G31,linebreak,high,«Преображен-» letter-spaced,"«Кшесинская 2-я,» own line; «Преображен-» starts the next"
+G32,linebreak,high,Stored «ивоспитанники» is also glued: print «питанницы и» ends the line and «воспитанники» (letter-spaced) is the next line,«воспитанники» own line; «Императорскаго» on the next
+G33,linebreak,high,,«Императорскаго» own line; «Театральнаго» (letter-spaced) on the next
+G34,linebreak,high,,«Театральнаго» own line; «Училища.» on the next
+G35,linebreak,high,,"«г-жи» ends the full-width line; «Павлова 2-я,» starts the next"
+G36,linebreak,high,,"«Ваганова,» ends the line; «Матвѣева 3-я,» starts the next"
+G37,none,high,"Print «Царь - дѣ-» (spaced hyphen, letter-spaced) and «в и ц а —» with a space before the dash (stored «вица—»)",Print line reads «г-жаЛень-»

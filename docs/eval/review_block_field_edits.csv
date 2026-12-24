@@ -878,3 +878,102 @@ review_1903-04_MSK_ballet_p008__b001,text,"Отвѣчаетъ золотая р�
 Воротись, поклонися рыбкѣ:
 Не хочу быть черной крестьянкой,
 Хочу быть столбовою дворянкой“.","Verse line breaks 2026-12-24 (docs/eval/verse_line_breaks_2026-12-24/): 36 printed lines stood glued without breaks; read blind on the scan by a Claude helper, checked by Claude on the crop; stored slips corrected on the crop: «простофилья» -> «простофиля»; «Помутилось» -> «Помутилося»; «Смилуясь» -> «Смилуйся»; «просить» -> «проситъ»; «свѣть» -> «свѣтъ». RG 2026-12-24: ""and then fix these""."
+review_1894-95_MSK_ballet_p006__b002,text,"«Испанцы» — г-жи Самойлова, Черепова 2-я, Смирнова 4-я, Михайлова 2-я, Новикова 2-я, Гейтенъ, Смирнова 1-я, Граціенко,Панова 2-я и воспитанница Домашева.","«Испанцы» — г-жи Самойлова, Черепова 2-я, Смирнова 4-я, Михайлова 2-я, Новикова 2-я, Гейтенъ, Смирнова 1-я, Граціенко, Панова 2-я и воспитанница Домашева.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G02: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1894-95_MSK_ballet_p006__b003,text,"«Поляки» — г-жи Подруцкая, Скворцова, Панова 3-я, Грачевская 2-я, Ячменева 2-я,Крылова 1-я,Бакина 1-я,Крылова 2-я,Тимоѳеева ивоспитанницыКрылова иВладимірова.","«Поляки» — г-жи Подруцкая, Скворцова, Панова 3-я, Грачевская 2-я, Ячменева 2-я, Крылова 1-я, Бакина 1-я, Крылова 2-я, Тимоѳеева и воспитанницы Крылова и Владимірова.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G03, G04, G05, G06, G07, G08 + «и|воспитанни-»: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1894-95_MSK_ballet_p006__b005,text,"«Бре-тонцы» — г-жиБакеркина,Чернявская, Центерова, Чумакова, воспи-танницы Некрасова, Васильева, гг. Бекъ, Сидоровъ,Чумаковъ,Степановъ 2-й,Бониславскій и Вернеръ.","«Бре-тонцы» — г-жи Бакеркина, Чернявская, Центерова, Чумакова, воспи-танницы Некрасова, Васильева, гг. Бекъ, Сидоровъ, Чумаковъ, Степановъ 2-й, Бониславскій и Вернеръ.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G09, G10, G11, G12, G13: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1894-95_MSK_ballet_p006__b007,text,"«Швейцарцы» — воспитанницыШишко и Грекова, г-жи Калишевская,Копьева, Лузина 2-я, Ѳедорова, Кудрявцева, Свѣтинская, Ѳеоктистова 2-я ивоспитанница Полякова.","«Швейцарцы» — воспитанницы Шишко и Грекова, г-жи Калишевская, Копьева, Лузина 2-я, Ѳедорова, Кудрявцева, Свѣтинская, Ѳеоктистова 2-я ивоспитанница Полякова.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G14, G15: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1894-95_MSK_ballet_p006__b008,text,"«Черногорцы» — г-жи Бочкина,Хомякова, Бакина 2-я, Пукирева 3-я, гг.Свѣтинскій 1-й, Евлановъ 1-й, Бѣловъ и Ширяевъ.","«Черногорцы» — г-жи Бочкина, Хомякова, Бакина 2-я, Пукирева 3-я, гг.Свѣтинскій 1-й, Евлановъ 1-й, Бѣловъ и Ширяевъ.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G16: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1895-96_MSK_ballet_p011__b002,text,"Scène de l'animation des idoles—г-жи Джури
+(Рославлева), Грачевская 1-я, Гельцеръ, Мосолова,Дьякъ, Бакеркина, Чернявская, Бакина 1-я, Кры-
+лова 1-я, Иванова 3-я, Крылова 3-я, Чумакова,Егорова, Смирнова 3-я, Панова 2-я, Центерова, Ва-
+сильева, Михайлова 2-я, Панова 3-я, Тимоѳеева,Гейтенъ, Морозова, Граціенко, Бюхнеръ, Смирнова
+4-я, Грачевская 2-я, Горшкова, Панова 1-я, Свѣ-
+тинская, Иванова 1-я, Кудрявцева, Ячменева 2-я,Ячменева 3-я, Ѳедорова, Даумъ, Смирнова 1-я,
+Смирнова 2-я, воспитанницы Домашева 1-я, Шишко,Некрасова, Полякова, Владими́рова, Примакова, Ле-
+венсонъ, гг. Манохинъ (Хлюстинъ), Домашевъ,Тихомировъ, Бекъ, Кувакинъ и прочіе кордебалет-
+ные танцовщицы и
+танцовщики и воспи-
+танницы Императо-
+рскаго театральнаго училища.","Scène de l'animation des idoles—г-жи Джури
+(Рославлева), Грачевская 1-я, Гельцеръ, Мосолова,
+Дьякъ, Бакеркина, Чернявская, Бакина 1-я, Кры-
+лова 1-я, Иванова 3-я, Крылова 3-я, Чумакова,
+Егорова, Смирнова 3-я, Панова 2-я, Центерова, Ва-
+сильева, Михайлова 2-я, Панова 3-я, Тимоѳеева,
+Гейтенъ, Морозова, Граціенко, Бюхнеръ, Смирнова
+4-я, Грачевская 2-я, Горшкова, Панова 1-я, Свѣ-
+тинская, Иванова 1-я, Кудрявцева, Ячменева 2-я,
+Ячменева 3-я, Ѳедорова, Даумъ, Смирнова 1-я,
+Смирнова 2-я, воспитанницы Домашева 1-я, Шишко,
+Некрасова, Полякова, Владими́рова, Примакова, Ле-
+венсонъ, гг. Манохинъ (Хлюстинъ), Домашевъ,
+Тихомировъ, Бекъ, Кувакинъ и прочіе кордебалет-
+ные танцовщицы и
+танцовщики и воспи-
+танницы Императо-
+рскаго театральнаго училища.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G18, G19, G20, G21, G22, G23: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1899-00_SP_ballet_p014__b005,text,"Pas de six — г-жиКшесинская 2-я, Бѣлинская,
+Гордова, Ваганова, Макарова-
+Юнева и г. Гердтъ (сочиненіе
+солиста Его Величества, ба-
+летмейстера М. Петипа, му-
+зыка Р. Дриго).","Pas de six — г-жи
+Кшесинская 2-я, Бѣлинская,
+Гордова, Ваганова, Макарова-
+Юнева и г. Гердтъ (сочиненіе
+солиста Его Величества, ба-
+летмейстера М. Петипа, му-
+зыка Р. Дриго).","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G28: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1899-00_SP_ballet_p029__b003,text,"Danse
+polonaise — г-жаПетипа 1-я, г.
+Кшесинскій 2-й;
+г-жи Рубцова,
+Кшесинская 1-я,
+Бакеркина, Слан-
+цова, Лицъ, Пав-
+лова 1-я, Ва-
+сильева, Леонова
+2-я, Каса ткина,
+Радина, Рябо-
+Ниманъ, Всево-
+лодская, Яков-
+лева 2-я, Сазо-","Danse
+polonaise — г-жа
+Петипа 1-я, г.
+Кшесинскій 2-й;
+г-жи Рубцова,
+Кшесинская 1-я,
+Бакеркина, Слан-
+цова, Лицъ, Пав-
+лова 1-я, Ва-
+сильева, Леонова
+2-я, Каса ткина,
+Радина, Рябо-
+Ниманъ, Всево-
+лодская, Яков-
+лева 2-я, Сазо-","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G29: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1899-00_SP_ballet_p035__b002,text,"Во 2-мъ актѣ:
+6) Polo-
+naise: г-жиКшесинская 2-я,Преображен-
+ская; г. Кякштъ и всѣ участвую-
+щіе.","Во 2-мъ актѣ:
+6) Polo-
+naise: г-жи
+Кшесинская 2-я,
+Преображен-
+ская; г. Кякштъ и всѣ участвую-
+щіе.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G30, G31: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1899-00_SP_ballet_p035__b003,text,"Arle-
+quinade: вос-
+питанницы ивоспитанникиИмператорскагоТеатральнагоУчилища.","Arle-
+quinade: вос-
+питанницы и
+воспитанники
+Императорскаго
+Театральнаго
+Училища.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G32, G33, G34 + «и|воспитанни-»: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1899-00_SP_ballet_p035__b005,text,"L a r é-
+conciliationPierrot et Pierrette: г-жа Преображенская; г. Лукьяновъ; г-жиПавлова 2-я, Сѣдова, Егорова 2-я, Гордова.","L a r é-
+conciliationPierrot et Pierrette: г-жа Преображенская; г. Лукьяновъ; г-жи
+Павлова 2-я, Сѣдова, Егорова 2-я, Гордова.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G35: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
+review_1899-00_SP_ballet_p035__b006,text,"La chasse aux alouettes: г-жа Кшесинская 2-я; г. Кякштъ;г-жи Эрлеръ 2-я, Борхардтъ, Чумакова, Фонарева, Макарова, Ваганова,Матвѣева 3-я, Бѣлинская, Андріанова, Групильонъ, Эльпе и Рѣпина.","La chasse aux alouettes: г-жа Кшесинская 2-я; г. Кякштъ;г-жи Эрлеръ 2-я, Борхардтъ, Чумакова, Фонарева, Макарова, Ваганова, Матвѣева 3-я, Бѣлинская, Андріанова, Групильонъ, Эльпе и Рѣпина.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G36: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
