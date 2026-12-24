@@ -65,7 +65,7 @@ performer.
 ## Leads, not chased
 
 - **Verse with its line breaks lost** (glued, nothing doubled): 1894-95 SP opera p008 b002, p011 b003; MSK opera p017
-  b002; 1901-02 MSK ballet p020 b002; 1903-04 MSK ballet p008 b001 («Сказка о рыбакѣ и рыбкѣ», 20 glued lines).
+  b002; 1901-02 MSK ballet p020 b002; 1903-04 MSK ballet p008 b001 («Сказка о рыбакѣ и рыбкѣ», 36 printed lines on the scan). **CORRECTED 2026-12-24**, production 030924b6 (`../verse_line_breaks_2026-12-24/README.md`).
 - **Missing spaces in name lists:** 1894-95 MSK ballet p006 b003, b005 («Ячменева 2-я,Крылова 1-я», «ивоспитанницыКрылова»).
 - **«5-й»/«5-я» corpus-wide:** a figure 5 in a performer's ordinal where the rosters have no fifth of the name is likely a
   flat-topped 3; not searched beyond Легатъ.

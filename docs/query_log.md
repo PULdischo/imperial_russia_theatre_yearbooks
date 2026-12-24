@@ -33181,3 +33181,18 @@ Production moved f5c9a14f -> b4fb0fdf (a peer's promotion) before the copy, so t
 ```
 
 Result: review_mention 6 changed (Бріанца 55de5607, Горшенкова 3f914997, Поллини 25a0f30c, Леньяни 8cbef624, Кшесинская 4168294b linked; Нелидова unlinked); review_assertion, review_dance, review_dance_performer, review_solo, review_credit, review_dance_composer, person, person_appearance: 0. review_assertion.csv differs from the live file only in candidate_ids order. Promoted: b4fb0fdf -> f3a45df2 (backup outputs/full_run_pre_promote_backup_2026-12-24_passage_links); DB, review_mention.csv, review_assertion.csv cmp-identical to the trial; applier on the live review_block.csv: nothing to do, blocks identical; alignment 25,900 links, 0 shift blocks; no .wal.
+
+## 2026-12-24 — Review «5-й» ordinals vs the rosters (RG "search the other 5-й ordinals")
+
+`docs/eval/ordinal_five_2026-12-24/find_fives.py`: every review «Name 5[-й/-я…]» in production review_block.csv (text and caption_text), checked against raw.person_entry family names carrying an ordinal (` [0-9]-`), same city, season ±1, for a fifth of that surname:
+
+```sql
+select s.season, case when s.page_id like '%MSK%' or s.page_id ilike '%moscow%' then 'Moscow' else 'SP' end city, p.family_name
+from raw.person_entry p join raw.source_pages s using(page_id) where regexp_matches(p.family_name, ' [0-9]-');
+```
+
+Result (production f3a45df2): 40 hits; 5 supported by a roster fifth («Ивановъ 5-й»); 35 unsupported (spots F01–F35), sent to blind scan readings.
+
+## 2026-12-24 — verse line breaks promoted (RG "and then fix these")
+
+Six verse blocks given their printed lines plus 11 stored slips (`docs/eval/verse_line_breaks_2026-12-24/`, curation 19cecb1). Test on a copy of f3a45df2: 4 tables differ, only the 6 blocks and 3 re-keyed «рыбка» mentions. Promoted: production f3a45df2 → 030924b623ef1f33ab9f15745bfe96ab; vs the tested copy 79 tables, 0 differ; alignment 25,900 links, 0 shift blocks; no .wal.
