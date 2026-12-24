@@ -32635,3 +32635,108 @@ Result:
 - **Applier:** 4 replacements. Alignment check: 0 shift.
 - **Production vs the tested copy:** 0 of 79 tables differ.
 - **«Пипарь» or «Оивахъ» left in the review text:** 0.
+
+## 2026-12-23 — After the M23 promotion (5c471993): are the «Робертъ» notes whole and the coverage labels intact? (#169)
+
+```sql
+SELECT count(*) FILTER (WHERE curator_note LIKE '%leave it undated with a note%Stays unlinked.%own season%')
+FROM research.review_credit WHERE block_id = 'review_1905-06_MSK_ballet_p019__b001' AND recall_scope = 'undated';
+SELECT recall_scope, count(*), count(recalled_event_id) FROM research.review_credit GROUP BY 1;
+```
+
+Result: production 5c471993. All 7 «Робертъ» decor credits now carry the whole note (an earlier pattern ending at «Stays unlinked.» matched 0 because the note continues). Labels intact: before coverage 36, covered season 7 (7 with event), undated 7.
+
+## 2026-12-23 — Passages labelled by coverage: identities of the dated «Спящая» brackets, rows in passage blocks, the 17 Jan 1893 event
+
+Production 5c47199304ccaac2a4de367479febf30, read-only.
+
+```sql
+SELECT dance_id, dance_surface, printed_text, source, date_undate FROM research.review_dance
+WHERE block_id = 'review_1892-93_SP_ballet_p004__b003';
+SELECT person_id, display_name, first_attested_season, last_attested_season FROM research.person
+WHERE display_name ILIKE '%Эра%' OR display_name ILIKE 'Кшесинская%';
+SELECT block_id, surface, char_start, person_id, link_method FROM research.review_mention
+WHERE block_id LIKE 'review_1902-03_SP_ballet_p01%' AND (surface ILIKE '%Эра%' OR surface ILIKE '%Кшесинск%');
+-- rows per passage scope (passages file loaded as temp table p)
+SELECT p.scope, count(*) FROM research.review_assertion x JOIN p USING (block_id) GROUP BY 1;  -- and review_dance, review_solo
+SELECT e.event_id, e.date, e.city, list(w.canonical_title) FROM research.event e JOIN research.performance p USING (event_id)
+JOIN research.work w USING (work_id) WHERE e.date IN ('1893-01-17', '1892-02-14') GROUP BY ALL;
+SELECT assertion_id, block_id, role_surface, performer_surface, grammar, link_method FROM research.review_assertion
+WHERE block_id IN ('review_1902-03_SP_ballet_p018__b002', 'review_1902-03_SP_ballet_p019__b001', 'review_1902-03_SP_ballet_p019__b002', 'review_1902-03_SP_ballet_p019__b003');
+```
+
+Result: dances 19–22 in the «Пахита» block are the 1847 numbers, and 22 is the «Pas de manteaux» that has survived to the present. One Дель-Эра in the database (857ca53a, 1892-93). Кшесинская: 4168294b «2-я, Матильда» 1890-91..1911-12, 2e294782 «1-я, Юлія» 1890-91..1901-02, 555020d0 «Матильда» 1912-13 only. The p018 b002 mention «Кшесинская 2-я» (char 234) is unlinked, and «Дель Эра» is not read as a mention at all. Passage rows: assertions 65 part / 67 whole, dances 3 / 20, solos 2 / 0. Most succession blocks hold no statements. 17 Jan 1893 SP: repertoire_1892-93_pair016__s001, «Спящая красавица»; 14 Feb 1892 Moscow «Дочь фараона» = s035. The «Спящая» list blocks hold 15 first-cast statements. Parts like «лакей», «Фея Віолантъ», «Бѣлая кошка», «Голубая птица», «Красная шапочка» and «Принцъ Фортюне» (in «Волшебныя сказки») have no first-cast statement either.
+
+## 2026-12-23 — Do the dancers' lists credit the 12 bracketed «Спящая красавица» parts to these dancers?
+
+Production 5c47199304ccaac2a4de367479febf30, read-only.
+
+```sql
+SELECT sp.season, sp.city, pe.family_name, pe.first_name, p.display_name, pec.label, pec.role_name, r.display_name AS role_disp
+FROM raw.person_entry_credit pec JOIN raw.person_entry pe USING (entry_id) JOIN raw.source_pages sp USING (page_id)
+LEFT JOIN entities.person_link pl USING (entry_id) LEFT JOIN research.person p ON p.person_id = pl.person_id
+LEFT JOIN entities.role_credit rc USING (credit_id) LEFT JOIN research.role r USING (role_id)
+WHERE (rc.work_id = '83d93e9c-e3b2-5a38-ba1a-611177c52c02' OR pec.label ILIKE '%Спящ%')
+  AND regexp_matches(pe.family_name, '^(Дель|Кшесинск|Бѣлов|Белов|Рыхляков|Преображенск|Легат|Жуков|Облаков)')
+ORDER BY pe.family_name, pe.first_name, sp.season;
+SELECT ... WHERE (pec.role_name ILIKE '%кошк%' OR pec.label ILIKE '%кошк%') AND sp.season < '1903';
+SELECT DISTINCT pe.family_name, pe.first_name, sp.season FROM raw.person_entry pe JOIN raw.source_pages sp USING (page_id)
+WHERE pe.family_name LIKE 'Рыхлякова%' AND sp.season < '1903';   -- and Преображенская% before 1893
+```
+
+Result: 11 of the 12 bracketed parts are credited in the SP BalletArtists lists.
+- Бѣловъ, Андрей: лакей, 1890-91 and 1891-92.
+- Рыхлякова 1-я, Варвара: Фея Віолантъ 1890-91 and on; Фея Флеръ де-фаринъ and Бѣлая кошка, 1890-91.
+- Кшесинская 2-я, Матильда: Фея Кандидъ 1890-91 and 1891-92; Красная шапочка 1890-91; Аврора 1892-93 and on.
+- Легатъ, Николай: Голубая птица, 1890-91.
+- Жукова 2-я, Александра: красная шапочка, 1890-91.
+- Облаковъ, Александръ: принцъ Фортюне (сказка), 1890-91.
+- Дель-Эра, Антоніетта: Аврора, 1892-93.
+
+Not found: Преображенская, Ольга as Бѣлая кошка. She has no «Спящая» credit in 1890-91 at all; in 1891-92 and later she is credited with other fairies. The only Бѣлая кошка credits before 1903 are Андерсонъ (first cast) and Рыхлякова, both 1890-91. Рыхлякова 2-я, Наталья (from 1891-92) has none of these parts.
+
+## 2026-12-23 — Trial of the passage coverage labels and the 12 «Спящая» brackets vs production
+
+Production 5c47199304ccaac2a4de367479febf30 (a) against the trial outputs/trial_recalls_2026-12-22 (b), attached read-only. The query compares each research.review_* table with EXCEPT ALL in both directions over the shared columns (scratchpad diff.py), then lists the new, removed and changed review_assertion rows, the review_mention person_id changes, and the review_dance date changes. Candidate lists are compared after list_sort(string_split(candidate_ids, '|')).
+
+```sql
+SELECT b.assertion_id, b.block_id, b.role_surface, b.performer_surface, b.date_undate, b.event_id, b.recall_scope, b.recalled_date
+FROM b.research.review_assertion b WHERE b.assertion_id NOT IN (SELECT assertion_id FROM a.research.review_assertion);
+SELECT x.block_id, x.surface, x.person_id, y.person_id FROM a.research.review_mention x
+JOIN b.research.review_mention y USING (block_id, char_start, mention_type)
+WHERE coalesce(x.person_id::varchar, '') <> coalesce(y.person_id::varchar, '');
+SELECT assertion_id, work_id, work_surface, event_match_note FROM b.research.review_assertion WHERE assertion_id IN (3575, 1153);
+SELECT recall_scope, count(*) FROM b.research.review_assertion GROUP BY 1;   -- and review_dance, review_solo
+```
+
+Result:
+- **review_assertion:** 2,991 -> 3,002. Assertion 1552 «г. Вальца» is excluded; 3574-3585 are new (11 covered season and linked, 1 undated = Преображенская). 29 rows are re-dated: 1887-02-13 (688), 1855-12-13 (5), 1890-01-03 (15 first-cast «Спящая»), and 1892-02-14 (8 rows of the 1905-06 «Дочь фараона», now linked to their people and to event s035).
+- **Labels:** before coverage 68, covered season 19, undated 1.
+- **review_dance:** 19-21 dated 1847-09-26, 593 dated 1855-12-13; 22 stays unlabelled. 19 dances are before coverage.
+- **Unchanged:** review_solo (no recalls), review_credit.
+- **review_mention:** exactly 19 person links changed (10 «Спящая», 9 «Дочь фараона»). 190 other rows differ only in candidate order; review_dance_performer likewise (15).
+- **The work problem:** 3575 (Кшесинская from 1893-01-17) is NOT linked to an event. The note reads "the statement has no work": the «Спящая» list blocks carry work_surface «Король» or none, with no work_id. This is the reader's existing error, inherited by the additions.
+- **Alignment check:** 0 shift.
+
+## 2026-12-23 — Trial rerun on production ac5a92dc (after the «Гримальди» promotion) with the «Спящая красавица» work set on the three list blocks (RG "Yes, set the work")
+
+```sql
+-- a = outputs/full_run (ac5a92dc), b = outputs/trial_recalls_2026-12-22; per research table:
+select count(*) from (select <common cols> from a.research.<t> except all select <common cols> from b.research.<t>);  -- and b-a
+select block_id, work_surface, work_id, work_source, count(*), count(event_id) from b.research.review_assertion
+ where block_id in ('review_1902-03_SP_ballet_p018__b002','review_1902-03_SP_ballet_p019__b001','review_1902-03_SP_ballet_p019__b002') group by all;
+select assertion_id, date_undate, event_id, event_match_note, recall_scope from b.research.review_assertion where assertion_id=3575;
+select count(*) from (select mention_id, person_id from a.research.review_mention except all select mention_id, person_id from b.research.review_mention);
+-- candidate_ids compared with list_sort(string_split(..,'|')) for review_dance_composer, review_dance_performer, review_mention
+```
+
+Result: review_assertion 2,991 → 3,002 (a-b 37, b-a 48); the three blocks' 27 statements now carry work «Спящей Красавицы» / 83d93e9c… (work_source curated); assertion 3575 (Аврора, 1893-01-17) linked to repertoire_1892-93_pair016__s001 ("the only performed event that day in this city with this work"); cast statements linked to an event 564 → 565. review_mention: exactly 19 person_id changes; review_dance 4 rows (re-dated); review_solo, review_credit, person, person_appearance identical; review_dance_composer and review_dance_performer differ only in candidate order. Alignment 0 shift.
+
+## 2026-12-24 — Trial rerun on production c4bec8b9 (after the four review-text fixes) vs production
+
+```sql
+-- same comparison as the 2026-12-23 entry: EXCEPT ALL both ways per research table, candidate_ids sorted;
+select event_id from b.research.review_assertion where assertion_id=3575;
+```
+
+Result: identical to the run on ac5a92dc except that review_assertion a-b/b-a is 36/47 (was 37/48; the peer's text fix is now in both copies). 3,002 statements; 19 mention person links changed; 3575 → repertoire_1892-93_pair016__s001; 565 cast statements linked to events; review_credit, review_solo, person, person_appearance identical; dance tables differ only in the 4 re-dated numbers and candidate order; 0 shift.

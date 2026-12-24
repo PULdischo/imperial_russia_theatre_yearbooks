@@ -101,3 +101,32 @@ Approach agreed in discussion (option 2): each place stores the date or season r
 basis; one shared rule in the research layer turns them into the label, the same for review credits, quoted old-cast
 passages (`review_historical_passages.csv`) and jubilees/obituaries. A single cross-source table (option 3) can be
 built from these columns later if wanted. Not yet implemented.
+
+## Ruled: a passage that runs into coverage is split by date (RG 2026-12-23, "Split it by date")
+
+Some quoted old-cast passages list a succession of casts across years that straddle the start of coverage: the 1902-03
+SP «Спящая красавица» list («При первомъ и послѣдующихъ представленіяхъ…»: the first-named cast is the 3 Jan 1890
+premiere, the bracketed names later casts, some dated «(1892 г.)», «(съ 17-го января 1893 года)»). Each statement
+takes the date of the cast it belongs to: the premiere cast is «before coverage» and stays unlinked; later casts inside
+coverage are «covered season», linked and flagged like a later retelling; an undated bracket stays undated.
+
+## Ruled: before coverage wins over the place (RG 2026-12-23, "Before coverage")
+
+A pre-1890 performance at a place the Yearbooks do not cover (the 1886 «Жертвы Амуру» on Ольгинъ островъ, Петергофъ;
+«Маркитантка» in Paris, 1851) is «before coverage»; its city and theatre are still stored. «Other theatre» is for a
+performance elsewhere during the covered years (a private stage, the provinces, abroad).
+
+## Ruled: the «Спящая красавица» bracketed casts (RG 2026-12-23, "Add all 12", "Yes, date and link", "Yes, set the work")
+
+The reader made no statement from the 12 bracketed later casts in the 1902-03 SP list; they are added by hand in
+`docs/eval/review_assertion_additions.csv`. The dancers' lists were checked for each part, first in the database and
+then on the scans (checked by Claude 2026-12-23): 11 of the 12 dancers are credited with that very part in a covered
+season, mostly 1890-91 (1890-91 pp. 60, 63, 65, 66; 1892-93 pp. 57-58: Дель-Эра «Аврора—8», joined 1 Nov 1892,
+left 6 Feb 1893; Кшесинская 2-я «Аврора—7»). Those 11 are dated by the list's season (or the printed date), labelled
+«covered season» and linked. О. Преображенская as Бѣлая кошка is in none of her scanned lists (1890-91 p. 62, 1891-92
+p. 53, 1892-93 p. 59), so that statement stays undated and unlinked.
+
+The list's three blocks (p018 b002, p019 b001, p019 b002) take «Спящая красавица» as their work (`set_work` in
+`review_assertion_overrides.csv`); the reader had read «Король» (from «Король Флорестанъ XIV») or nothing as the
+work. With it, Кшесинская's «съ 17-го января 1893 года» statement reaches that day's Repertoire event
+(repertoire_1892-93_pair016__s001).

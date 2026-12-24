@@ -298,7 +298,9 @@ SCHEMAS = {
             performer_candidates_n INTEGER, performer_candidate_ids TEXT,
             link_method TEXT, grammar TEXT,
             work_surface TEXT, work_id TEXT REFERENCES work(work_id),
-            work_source TEXT, event_id TEXT REFERENCES event(event_id), event_match_note TEXT
+            work_source TEXT, event_id TEXT REFERENCES event(event_id), event_match_note TEXT,
+            recall_scope TEXT, recalled_date TEXT, recalled_city TEXT, recalled_theatre TEXT,
+            recalled_event_id TEXT REFERENCES event(event_id)
         )""",
     # Instrument solos named in the reviews (`на арфѣ — г. Омъ`), RG
     # 2026-10-22: their own kind of statement, not a cast role. Same shape
@@ -312,7 +314,9 @@ SCHEMAS = {
             printed_folio TEXT, date_undate TEXT,
             dance_surface TEXT, printed_text TEXT, source TEXT,
             work_surface TEXT, work_id TEXT REFERENCES work(work_id),
-            work_source TEXT, n_performers INTEGER
+            work_source TEXT, n_performers INTEGER,
+            recall_scope TEXT, recalled_date TEXT, recalled_city TEXT, recalled_theatre TEXT,
+            recalled_event_id TEXT REFERENCES event(event_id)
         )""",
     "review_dance_performer": """
         CREATE TABLE review_dance_performer (
@@ -344,7 +348,9 @@ SCHEMAS = {
             performer_candidates_n INTEGER, performer_candidate_ids TEXT,
             link_method TEXT,
             work_surface TEXT, work_id TEXT REFERENCES work(work_id),
-            work_source TEXT
+            work_source TEXT,
+            recall_scope TEXT, recalled_date TEXT, recalled_city TEXT, recalled_theatre TEXT,
+            recalled_event_id TEXT REFERENCES event(event_id)
         )""",
     # Creator and craft credits read from the ballet reviews (RG 2026-10-26:
     # one table for music, authorship, libretto, source, staging and design,

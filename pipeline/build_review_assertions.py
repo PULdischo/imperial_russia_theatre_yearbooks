@@ -51,6 +51,7 @@ from pathlib import Path
 import duckdb
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from coverage import recall_label  # noqa: E402
 from match_review_mentions import (HONORIFIC, build_lexicon,  # noqa: E402
                                    canon_gender, key_of, person_gender, reading_text, reflow, surname_forms,
                                    surface_gender)
@@ -1336,17 +1337,42 @@ def main() -> None:
     # Passages quoting an earlier year's cast (RG 2026-11-03, the 1875 «Голубая Георгина» cast in the 1904-05 review):
     # their rows take the quoted date, and their dancers are left unlinked (person mentions there are unlinked in
     # docs/eval/review_mention_links.csv). One row per block, in docs/eval/review_historical_passages.csv.
+    # Each passage stores what it recalls -- recalled_date (a day, a month, a year, or a range 'a..b' for a succession of
+    # casts), city, theatre, imperial_theatre, and the Repertoire event where there is one -- and coverage.recall_label
+    # turns that into recall_scope: «before coverage» / «covered season» / «other theatre» / «undated» (RG 2026-12-23,
+    # option 2; the same rule as review_credit). A row takes date_undate only from a full day.
     hist_path = Path("docs/eval/review_historical_passages.csv")
-    historical = ({r["block_id"]: r["event_date"] for r in csv.DictReader(open(hist_path, encoding="utf-8"))
-                   if r.get("scope", "whole") != "part"}
-                  if hist_path.exists() else {})
+    hist_rows = ({r["block_id"]: r for r in csv.DictReader(open(hist_path, encoding="utf-8"))}
+                 if hist_path.exists() else {})
+    historical = {b: r for b, r in hist_rows.items() if r.get("scope", "whole") != "part"}
+    full_day = re.compile(r"\d{4}-\d\d-\d\d$")
+
+    def set_recall(x: dict, h: dict, d: str, event_id: str = "") -> None:
+        x["recalled_date"] = d
+        x["recalled_city"] = h.get("recalled_city", "")
+        x["recalled_theatre"] = h.get("recalled_theatre", "")
+        x["recalled_event_id"] = event_id
+        x["recall_scope"] = recall_label(d, h.get("imperial_theatre", ""))
+
     seen_hist = set()
     for r in out:
         if r["block_id"] in historical:
-            r["date_undate"] = historical[r["block_id"]]; seen_hist.add(r["block_id"])
+            h = historical[r["block_id"]]
+            r["date_undate"] = h["recalled_date"] if full_day.match(h["recalled_date"]) else ""
+            set_recall(r, h, h["recalled_date"], h.get("recalled_event_id", ""))
+            seen_hist.add(r["block_id"])
     for x in dances:
         if x["block_id"] in historical:
-            x["date_undate"] = historical[x["block_id"]]; x["historical"] = True; seen_hist.add(x["block_id"])
+            h = historical[x["block_id"]]
+            x["date_undate"] = h["recalled_date"] if full_day.match(h["recalled_date"]) else ""
+            set_recall(x, h, h["recalled_date"], h.get("recalled_event_id", ""))
+            x["historical"] = True; seen_hist.add(x["block_id"])
+    for x in solos:
+        if x["block_id"] in historical:
+            h = historical[x["block_id"]]
+            x["date_undate"] = h["recalled_date"] if full_day.match(h["recalled_date"]) else ""
+            set_recall(x, h, h["recalled_date"], h.get("recalled_event_id", ""))
+            seen_hist.add(x["block_id"])
     print(f"historical passages: {len(historical)} listed, {len(seen_hist)} with rows here")
 
     cp_missing = [(b, r["role_surface"]) for b, rs in caption_pairings.items() for r in rs
@@ -1360,18 +1386,49 @@ def main() -> None:
     # role_surface and performer_surface ('*' = any). action set_date: the row takes `value` as its date (a block holding two
     # performances of different years, or a cast dated from a première mentioned in passing); action exclude: drop a row that
     # is not a role assertion (a misparsed sentence); action unlink_performer: keep the row, no performer link.
+    # action recall_date (RG 2026-12-23, "Split it by date"): the row recalls a cast of its own date inside a passage
+    # (`value`: a day, month, year or 'a..b'; 'none' = not a recall at all, e.g. a number said to survive to the present).
+    # A role_surface 'dance:<name>' targets review_dance rows of that name instead, performer_surface '#n' the n-th such
+    # number in the block. action set_work (RG 2026-12-23, "Yes, set the work"): `value` is 'work_id|printed title'; the
+    # row takes that work (work_source 'curated'), for a list block whose own reading took a part name for the work.
     # Every override must match at least one row.
+    def recall_override(r: dict, v: str) -> None:
+        if v == "none":
+            r["date_undate"] = ""
+            for c_ in ("recall_scope", "recalled_date", "recalled_city", "recalled_theatre", "recalled_event_id"):
+                r[c_] = ""
+        else:
+            r["date_undate"] = v if full_day.match(v) else ""
+            set_recall(r, hist_rows.get(r["block_id"], {}), v)
+
     ov_path = Path("docs/eval/review_assertion_overrides.csv")
     if ov_path.exists():
         ovs = list(csv.DictReader(open(ov_path, encoding="utf-8")))
         hit = [0] * len(ovs); drop = set()
         for k, o in enumerate(ovs):
+            if o["role_surface"].startswith("dance:"):
+                same = sorted((x for x in dances if x["block_id"] == o["block_id"]
+                               and x["dance_surface"] == o["role_surface"][6:]), key=lambda x: x["span"][0])
+                for n_, x in enumerate(same, 1):
+                    if o["performer_surface"] in ("*", f"#{n_}"):
+                        hit[k] += 1
+                        if o["action"] != "recall_date":
+                            raise SystemExit(f"{ov_path}: dance rows take only recall_date, not {o['action']!r}")
+                        recall_override(x, o["value"])
+                continue
             for i, r in enumerate(out):
                 if (r["block_id"] == o["block_id"] and o["role_surface"] in ("*", r["role_surface"])
                         and o["performer_surface"] in ("*", r["performer_surface"])):
                     hit[k] += 1
                     if o["action"] == "set_date":
                         r["date_undate"] = o["value"]
+                        if r.get("recall_scope"):
+                            set_recall(r, hist_rows.get(r["block_id"], {}), o["value"])
+                    elif o["action"] == "recall_date":
+                        recall_override(r, o["value"])
+                    elif o["action"] == "set_work":
+                        wid, _, wsurf = o["value"].partition("|")
+                        r["work_id"], r["work_surface"], r["work_source"] = wid, wsurf, "curated"
                     elif o["action"] == "exclude":
                         drop.add(i)
                     elif o["action"] == "unlink_performer":
@@ -1386,11 +1443,51 @@ def main() -> None:
         out = [r for i, r in enumerate(out) if i not in drop]
         print(f"assertion overrides: {len(ovs)} rows, {sum(hit)} assertions touched, {len(drop)} dropped")
 
+    # Statements the reader cannot make, added by hand (RG 2026-12-23, "Add all 12"): the bracketed later casts of the
+    # 1902-03 «Спящая красавица» list («При первомъ и послѣдующихъ представленіяхъ…», «Бріанца (г-жа Дель Эра (1892 г.)
+    # …»). docs/eval/review_assertion_additions.csv; each takes page, season and work from the block's other statements,
+    # its own recalled_date (blank = undated), and a performer only where the date makes the identity certain.
+    add_path = Path("docs/eval/review_assertion_additions.csv")
+    if add_path.exists():
+        adds = list(csv.DictReader(open(add_path, encoding="utf-8")))
+        for ad in adds:
+            tmpl = next((r for r in out if r["block_id"] == ad["block_id"] and r["statement_kind"] == "cast"), None)
+            if tmpl is None:
+                raise SystemExit(f"{add_path}: no statement in {ad['block_id']} to take page and work from")
+            d, pid = ad["recalled_date"].strip(), ad["performer_person_id"].strip()
+            row = {k: tmpl[k] for k in ("page_id", "block_id", "season", "city", "printed_folio",
+                                        "work_surface", "work_id", "work_source")}
+            row.update({"date_undate": d if full_day.match(d) else "", "role_surface": ad["role_surface"],
+                        "performer_surface": ad["performer_surface"], "performer_person_id": pid,
+                        "performer_candidates_n": "1" if pid else "0", "performer_candidate_ids": pid,
+                        "link_method": "curated" if pid else "unresolved",
+                        "grammar": "bracketed later cast", "statement_kind": "cast"})
+            set_recall(row, hist_rows.get(ad["block_id"], {}), d, ad.get("recalled_event_id", "").strip())
+            out.append(row)
+        print(f"assertion additions: {len(adds)} rows")
+
+    # A row in a passage only partly quoting an old cast (scope 'part') is a recall when its date falls before the
+    # review's season; it takes the passage's place. Whole-passage rows were labelled above.
+    def season_start(s: str) -> str:
+        return f"{s[:4]}-08-01"
+    n_part = 0
+    for rows_ in (out, dances, solos):
+        for r in rows_:
+            h = hist_rows.get(r["block_id"])
+            if (h and not r.get("recall_scope") and h.get("scope") == "part" and r.get("date_undate")
+                    and r["date_undate"] < season_start(r["season"])):
+                set_recall(r, h, r["date_undate"]); n_part += 1
+    early = [r for rows_ in (out, dances, solos) for r in rows_
+             if r.get("date_undate") and r["date_undate"] < season_start(r["season"]) and not r.get("recall_scope")]
+    print(f"recall labels: {sum(1 for rows_ in (out, dances, solos) for r in rows_ if r.get('recall_scope')):,} rows "
+          f"({n_part} from partial passages); {len(early)} dated before their review's season with no label")
+
     a.out.parent.mkdir(parents=True, exist_ok=True)
     cols = ["page_id", "block_id", "season", "city", "printed_folio", "date_undate",
             "role_surface", "performer_surface", "performer_person_id",
             "performer_candidates_n", "performer_candidate_ids", "link_method",
-            "grammar", "work_surface", "work_id", "work_source", "statement_kind"]
+            "grammar", "work_surface", "work_id", "work_source", "statement_kind",
+            "recall_scope", "recalled_date", "recalled_city", "recalled_theatre", "recalled_event_id"]
 
     # Ids are kept stable across rebuilds: a row that was already in the table
     # (same block, role, performer, grammar) keeps its assertion_id, and new
@@ -1453,7 +1550,7 @@ def main() -> None:
                     [max(prev_max, fresh), "highest review_assertion.assertion_id ever issued; "
                      "new rows are numbered above it (build_review_assertions.py)"])
     with open(a.out, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["assertion_id"] + cols)
+        w = csv.DictWriter(f, fieldnames=["assertion_id"] + cols, restval="")
         w.writeheader()
         w.writerows(out)
 
@@ -1478,7 +1575,12 @@ def main() -> None:
             work_id                 VARCHAR,
             work_source             VARCHAR,
             event_id                VARCHAR,
-            event_match_note        VARCHAR
+            event_match_note        VARCHAR,
+            recall_scope            VARCHAR,
+            recalled_date           VARCHAR,
+            recalled_city           VARCHAR,
+            recalled_theatre        VARCHAR,
+            recalled_event_id       VARCHAR
         )
     """)
     con.execute(f"""
@@ -1492,7 +1594,8 @@ def main() -> None:
                  CAST(performer_candidates_n AS INTEGER),
                  nullif(performer_candidate_ids, ''), link_method, grammar,
                  nullif(work_surface, ''), nullif(work_id, ''),
-                 nullif(work_source, ''), NULL AS event_id, NULL AS event_match_note, statement_kind
+                 nullif(work_source, ''), NULL AS event_id, NULL AS event_match_note,
+                 nullif(recall_scope, ''), nullif(recalled_date, ''), nullif(recalled_city, ''), nullif(recalled_theatre, ''), nullif(recalled_event_id, ''), statement_kind
           FROM read_csv('{a.out.as_posix()}', header=true, all_varchar=true))
         WHERE statement_kind = 'cast'
     """)
@@ -1536,9 +1639,9 @@ def main() -> None:
                  "date_undate", "instrument_surface", "performer_surface",
                  "printed_text", "performer_person_id", "performer_candidates_n",
                  "performer_candidate_ids", "link_method", "work_surface",
-                 "work_id", "work_source"]
+                 "work_id", "work_source", "recall_scope", "recalled_date", "recalled_city", "recalled_theatre", "recalled_event_id"]
     with open(solo_csv, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=solo_cols)
+        w = csv.DictWriter(f, fieldnames=solo_cols, restval="", extrasaction="ignore")
         w.writeheader()
         w.writerows(solos)
     con.execute("DROP TABLE IF EXISTS research.review_solo")
@@ -1560,7 +1663,12 @@ def main() -> None:
             link_method             VARCHAR,
             work_surface            VARCHAR,
             work_id                 VARCHAR,
-            work_source             VARCHAR
+            work_source             VARCHAR,
+            recall_scope            VARCHAR,
+            recalled_date           VARCHAR,
+            recalled_city           VARCHAR,
+            recalled_theatre        VARCHAR,
+            recalled_event_id       VARCHAR
         )
     """)
     con.execute(f"""
@@ -1573,7 +1681,8 @@ def main() -> None:
                CAST(nullif(performer_candidates_n, '') AS INTEGER),
                nullif(performer_candidate_ids, ''), link_method,
                nullif(work_surface, ''), nullif(work_id, ''),
-               nullif(work_source, '')
+               nullif(work_source, ''),
+               nullif(recall_scope, ''), nullif(recalled_date, ''), nullif(recalled_city, ''), nullif(recalled_theatre, ''), nullif(recalled_event_id, '')
         FROM read_csv('{solo_csv.as_posix()}', header=true, all_varchar=true)
     """)
     n_solo, n_solo_linked = con.execute("""SELECT count(*),
@@ -1598,7 +1707,12 @@ def main() -> None:
             work_surface    VARCHAR,
             work_id         VARCHAR,
             work_source     VARCHAR,
-            n_performers    INTEGER
+            n_performers    INTEGER,
+            recall_scope      VARCHAR,
+            recalled_date     VARCHAR,
+            recalled_city     VARCHAR,
+            recalled_theatre  VARCHAR,
+            recalled_event_id VARCHAR
         )""")
     con.execute("""
         CREATE TABLE research.review_dance_performer (
@@ -1620,13 +1734,15 @@ def main() -> None:
                       x["printed_folio"] or None, x["date_undate"] or None,
                       x["dance_surface"], x["printed_text"] or x["dance_surface"],
                       x["source"], x["work_surface"] or None, x["work_id"] or None,
-                      x["work_source"] or None, len(x["dancers"])))
+                      x["work_source"] or None, len(x["dancers"]),
+                      *[x.get(c_) or None for c_ in ("recall_scope", "recalled_date", "recalled_city",
+                                                     "recalled_theatre", "recalled_event_id")]))
         for j, dn in enumerate(x["dancers"], 1):
             prows.append((i, j, dn["surface"], dn["entity"] or None,
                           int(dn["cand_n"]) if str(dn["cand_n"] or "").isdigit() else None,
                           dn["cand_ids"] or None, dn["alternate"], dn["method"] or None))
     if drows:
-        con.executemany("INSERT INTO research.review_dance VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", drows)
+        con.executemany("INSERT INTO research.review_dance VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", drows)
     if prows:
         con.executemany("INSERT INTO research.review_dance_performer VALUES (?,?,?,?,?,?,?,?)", prows)
     # composers (and arrangers) of the numbers, as the review prints them
