@@ -193,24 +193,36 @@ def main() -> int:
     # page. Each row names the block, the field, the value it must have now and the new value. A row
     # whose block already holds the new value is skipped (re-runs are no-ops); any other value stops
     # the run, like a COUNT MISMATCH: the text moved under the edit, so re-check the scan.
+    # CHAINS (glued joins round 2, 2026-12-24, RG "Change the applier"): a later audit may edit a block
+    # an earlier row already edited. Rows for one block+field form a chain in file order; each row's
+    # old_value must be the previous row's new_value. Because the block file is edited in place, the
+    # current value may be any link of the chain: the rows after the last link it matches are applied,
+    # so a re-run is still a no-op and an earlier row never has to be rewritten.
     n_edits, edit_fail = 0, []
     if a.block_field_edits.exists():
         by_id = {r["block_id"]: r for r in rows}
+        chains = {}
         for e in load(a.block_field_edits):
-            r = by_id.get(e["block_id"])
-            fld = e["field"]
+            chains.setdefault((e["block_id"], e["field"]), []).append(e)
+        for (bid, fld), chain in chains.items():
+            r = by_id.get(bid)
             if r is None or fld not in cols or fld in ("block_id", "page_id", "block_index"):
-                edit_fail.append((e["block_id"], fld, "no such block or field"))
+                edit_fail.append((bid, fld, "no such block or field"))
+                continue
+            broken = [i for i in range(1, len(chain)) if chain[i]["old_value"] != chain[i - 1]["new_value"]]
+            if broken:
+                edit_fail.append((bid, fld, f"chain broken: row {broken[0] + 1}'s old_value is not row {broken[0]}'s new_value"))
                 continue
             cur = r.get(fld) or ""
-            if cur == e["new_value"]:
+            done = max((i + 1 for i, e in enumerate(chain) if e["new_value"] == cur), default=0)
+            if done == 0 and cur != chain[0]["old_value"]:
+                edit_fail.append((bid, fld, "current value is neither old_value nor any new_value"))
                 continue
-            if cur != e["old_value"]:
-                edit_fail.append((e["block_id"], fld, "current value is neither old_value nor new_value"))
+            if done == len(chain):
                 continue
             if not a.dry_run:
-                r[fld] = e["new_value"]
-            n_edits += 1
+                r[fld] = chain[-1]["new_value"]
+            n_edits += len(chain) - done
         total += n_edits
     print(f"  block field edits: {n_edits} applied" + ("" if n_edits else " (ALREADY APPLIED or none)"))
     if edit_fail:

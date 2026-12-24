@@ -1,0 +1,13 @@
+spot,print_join,confidence,other_differences,note
+H01,space,medium,,"«фея—г. Чекетти» on one line. Gap from the period of «г.» to «Ч» is about 17 px; letter gaps on the line are 10 px or less and word spaces 28-39 px. So a thin space, about half a word space, but clearly wider than a hair space. Not glued"
+H02,linebreak,high,,"«…Пукирева 3-я, гг.» ends the line; «Свѣтинскій 1-й, Евлановъ 1-й, Бѣловъ» starts the next"
+H03,linebreak,high,"print sets «Бедуины» — г-жа with spaces round the dash (stored «Бедуины»—г-жа); minor","«…г-жа Даумъ и г.» ends the line; «Воронцовъ.» starts the next"
+H04,none,medium,"print reads «Марселльи» (double л, one word: not «Марсель и»); stored «Марсельи». Print also has a wide blank (about 56 px) between «Марселльи» and «г.» where the other roles on the line have a dash; nothing visible printed there","«г.Ѳедотовъ»: gap from the period to «Ѳ» about 10 px, in the range of letter gaps on this bold line (4-10 px); the same line sets «— г. Музиль» at 20 px and «—г. Яковлевъ» at 17 px, and the next line «—г. Ѳедоровъ» at 26 px"
+H05,space,high,,"«Жермэнъ—г. Ѳедоровъ» with a full space (about 26 px) after «г.», the same as word spaces on the line"
+H06,none,high,"honorific is really «г.» (lower-case г with a period, not «г-жа»), even though Соколова is a feminine surname: print «апрѣля—г.Со-»","«г.» runs straight into «Со-» with letter spacing only (about 5 px); word spaces in this narrow column are 25-31 px"
+H07,none,high,"print also has no space after the semicolon: «Гиллертъ;офи-» (stored «Гиллертъ; офи-»)","«Судья—г.Гиллертъ;офи-»: gap after «г.» about 4 px, while the line above sets «—г. Булгаковъ» at 32 px"
+H08,linebreak,high,"print «Кякштъ;г-жи Ма-» has at most a hair space after the semicolon (stored «Кякштъ; г-жи»); minor","«типа 3-я и г.» ends the line; «Кякштъ;» starts the next"
+H09,none,high,"print «Гиллертъ;Данилы—» has only a hair space after the semicolon (stored «Гиллертъ; Данилы—»); minor","«Петра—г.Гиллертъ»: gap after «г.» about 9 px, the same as letter gaps; the next line sets «г. Лукьяновъ» at 37 px"
+H10,linebreak,high,,"«…Ѳеоктистова 2-я и» ends the line; «воспитанница Полякова.» starts the next"
+H11,linebreak,high,,"Letterspaced title beside the picture caption: «La ré-» / «conciliation» / «Pierrot et Pierrette:» are three separate printed lines; «Pierrot» starts a new line"
+H12,linebreak,high,,"«…г-жа Кшесинская 2-я; г. Кякштъ;» ends the line; «г-жи Эрлеръ 2-я,» starts the next"
