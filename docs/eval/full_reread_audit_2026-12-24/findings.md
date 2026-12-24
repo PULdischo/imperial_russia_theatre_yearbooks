@@ -260,3 +260,10 @@ for RG's "Yes, promote".
 logs `outputs/full_run/logs/*_rep9091_g1_2026-12-24.log`; no .wal. New production d0c9292f: identical to the trial in
 all 79 tables except entities.role display names (tie flips; every other role column identical); production raw =
 trial raw. Backup v new: the 8 tables listed for the trial. Peer session told.
+
+### Repertoire 1890-91, group 2 (misprints the extraction corrected): drafted, waiting for RG
+`apply_repertoire_1890-91_group2.py`: 4 cells, dry run clean on production raw (d0c9292f). Evidence
+`evidence_rep_1890-91_group2_misprints.png`: 23 Jan Алекс. «Ревиаоръ»; 17 Oct Мих. «Картинка съ патуры»; 28 Nov Мар.
+«Эсмсральда» (reader B only); 13 Feb Малый «Макбстъ» (reader B only). The «с» in the last two has no crossbar at all,
+so it could be a damaged «е» rather than a wrong sort; as printed it reads «с». Each needs a matching-only row in
+`work_title_aliases.csv` so the performance stays with its work.
