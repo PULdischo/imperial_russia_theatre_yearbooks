@@ -1,6 +1,6 @@
 # Glued joins, round 3 (2026-12-24)
 
-**Status: TESTED 2026-12-24 on a copy of 47828fe1 (5 tables differ: the 6 blocks, their passages, 1 dance, 1 mention offset; plus 4 stale unlinked «Жена» work mentions dropped, left over from the Repertoire 1890-91 work folds), not promoted.**
+**Status: APPLIED 2026-12-24 (RG "go ahead and promote, commit and push"): production bfcd5348 -> cab55221, = the tested copy (0 of 79 tables differ). The test (first on 47828fe1, again on bfcd5348) changed 5 tables: the 6 blocks, their passages, 1 dance, 1 mention offset; plus 4 stale unlinked «Жена» work mentions dropped, left over from the Repertoire 1890-91 work folds.**
 
 RG: "search for the missed glued joins". Rounds 1-2 found joins marked by a capital letter. Round 3 looks for the rest:
 `find_round3.py` (rare words that split into two common ones; punctuation with no space after it) and `filter_round3.py`

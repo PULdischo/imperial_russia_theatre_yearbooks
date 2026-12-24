@@ -33405,3 +33405,11 @@ select work_id, canonical_title, appearance_count from research.work where canon
 ```
 Result: the work «Жена» (2) exists in db3626bd and is gone in 47828fe1 (folded by the Repertoire 1890-91 group 1 promote, d53cff3),
 whose chain does not re-match review mentions; production's 4 «Жена» mentions are stale, and any review rebuild drops them.
+
+## 2026-12-24 — glued joins round 3 promoted (RG "go ahead and promote, commit and push")
+
+Re-test on a copy of production bfcd5348 from a clean worktree at 8e71ace (after the peer's 1890-91 group 3 promote): the same 5
+tables differ as the first test. Promote (outputs/rebuild_misreads_2026-12-23/promote_glued3.sh, backup
+outputs/backups/review_glued3_2026-12-24): production bfcd5348 -> cab552219bab522900ca0296a46e27a1; person_link alignment 25,900
+checked, 0 shift; no .wal; merged_full/review_block.csv identical to the test's; compare_noids.py test copy v. production: 79 tables,
+0 differ.
