@@ -1,6 +1,8 @@
 # Small scan-workable items from the status index (2026-12-24)
 
-**Status: TRIAL CLEAN 2026-12-24 (control v. trial on copies of db3626bd, re-run with the text «51»: 12 tables differ, all expected; query log), not promoted.** RG: "take care of these" (five items from the status index's
+**Status: APPLIED 2026-12-24 (RG "Yes, promote"), production db3626bd -> c04caecc.** Trial (control v. trial on copies of
+db3626bd, re-run with the text «51»): 12 tables differ, all expected. Production after the promote = the trial except 3
+`entities.role` display-tie flips; alignment 0 shift; backup `outputs/backups/small_items_2026-12-24`. RG: "take care of these" (five items from the status index's
 "Small, scan-workable" line), then "Yes, draft them". Every spot read on the full-resolution scans by Claude
 (crops in `outputs/fiveitems_2026-12-24/`, gitignored); queries in `docs/query_log.md` (2026-12-24, "Five small
 scan-workable items").
