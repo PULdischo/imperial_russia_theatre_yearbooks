@@ -117,7 +117,11 @@ Claude; RG has not read these. Not corrected.
 Print slip, stored correctly: 1900-01 SP p. 192 numbers «Pas de six» «4)», a second «4)» after «4) … grande polka»
 (logged in `genuine_print_typos.md`).
 
-## Side-find corrections — DRAFTED and tested 2026-12-24 (RG "Yes, draft them"), not applied
+## Side-find corrections (RG 2026-12-24 "Yes, draft them", then "Yes, apply them") — APPLIED 2026-12-24
+
+Promoted from a clean worktree at 5c245b3: production 3231f974 → 833f4aa3; backup `outputs/backups/review_side_finds_2026-12-24`.
+Production against the backup, ids and offsets left out: the same rows as the test below (7 blocks changed + 2 new,
++6 mentions, the S10 re-key, 1 credit's surfaces, the p038 dance text, 2 page passage counts); alignment 0 shift.
 
 `draft_side_fixes.py` writes four files; every row is checked against the current stored value, and every text rule is
 checked not to survive its own replace.

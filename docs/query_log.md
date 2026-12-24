@@ -33056,3 +33056,10 @@ select season, city, heading_path, instrument, tenure_note_text from research.pe
 ```
 
 Result: 384 (1895-96 MSK f. 354) «Даита … музыка Г. Э. Конюса» (initials printed). 1466 (1903-04 MSK f. 192) «9) японскій танецъ (муз. соч. Конюса)» in the «Золотая рыбка» divertissement, no initial; credit and mention 17711 linked to «Конюсъ, Г. Э.». The mention link is a curated row from RG's ruling of 2026-12-09 ("Yes, record the ruling"): «Даита» is on a Japanese tale and was danced by this company 1896-98; Юлій Эдуардовичъ appears only as a Moscow viola player 1906-07..1909-10 (left 1 Sept 1909); the row notes that reuse of «Даита» is an inference.
+
+## 2026-12-24 — side-find corrections S1-S10 promoted (RG "Yes, apply them")
+
+Production 833f4aa3 against backup 3231f974, every table, row-number ids and char offsets left out, "|" lists sorted
+(`outputs/rebuild_misreads_2026-12-23/compare_noids.py`): 7 tables differ: raw.review_block 7/9, research.review_passage 3/5,
+review_mention and entities.review_mention 1/7, review_page 2/2, review_credit 1/1, review_dance 1/1. Same rows as the
+tested copy; «Combat des coraux» dance (fdb4beb) unchanged.
