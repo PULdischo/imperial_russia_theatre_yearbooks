@@ -286,3 +286,8 @@ the DB read «с». Left as stored.
 **RG 2026-12-24: "Yes, clear them".** Trial `trial_rep9091_g3/run_trial.sh` on copies of production 47828fe1:
 production v control only role display ties; control v trial only the 4 events (raw.event_entry, analysis.event_entry,
 research.event: annotation cleared) plus role display ties. Not promoted.
+**PROMOTED 2026-12-24 (RG: "Yes, promote").** Backup `outputs/full_run_pre_promote_backup_2026-12-24_rep9091_g3/`
+(DB 47828fe1, parsed/, the touched raw file); `trial_rep9091_g3/promote.sh`; logs `outputs/full_run/logs/*_rep9091_g3_2026-12-24.log`;
+no .wal. New production bfcd5348: identical to the trial in all 79 tables except entities.role (5 display-name tie
+flips; every other role column identical); production raw = trial raw; backup v new: only the 4 events'
+raw.event_entry / analysis.event_entry / research.event rows, plus role ties. Peer session told.
