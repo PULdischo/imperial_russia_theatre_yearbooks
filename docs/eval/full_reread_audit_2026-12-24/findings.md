@@ -356,3 +356,21 @@ shift. Not promoted; `promote.sh` ready (backs up the DB, parsed/, quality flags
 the trial in all 79 tables except entities.role (7 display-name tie flips; every other role column identical);
 production raw = trial raw; backup v new: only the 87 events' date text (raw/analysis event_entry, research.event),
 plus role ties. No other session was running, so no peer was told.
+
+### Repertoire 1890-91, group 6 (accents and punctuation inside titles): drafted, waiting for RG
+`apply_repertoire_1890-91_group6.py`: 13 edits on 6 pages (one field of one work each); dry run clean on production
+aa891509. Each cell zoomed on the scan by Claude (`evidence_rep_1890-91_group6.png`).
+- **Titles as printed (5 works, 8 cells):** «Votre Fille s’il vous plait» (6, 7, 9, 11 Oct; the work is never printed
+  with «plaît», so its title becomes «plait», no alias); «La Dedicace» (27 Dec; «Député» in the same cell keeps its
+  accents); «Гдѣ тонко тамь и рвется» (26 Feb утро, ь at 8x); «По кровавымъ слѣдамь» (20 Feb). The last three keep
+  their works through 3 alias rows drafted in `group6_aliases_pending.csv` (appended to work_title_aliases.csv only
+  on RG's yes, as in group 2).
+- **Genres as printed (6 cells):** «в.» (4 Nov Алекс. веч., Бѣда отъ нѣжнаго сердца), «com,» (2 Feb Мих., Ma Cousine),
+  «оп,» (25 Feb Большой веч., Балъ-маскарадъ), «др» (22 Feb Малый, Рюи Блазъ), «ком» (3 Dec Малый, Виндзорскія
+  проказницы), «com» (11 Oct, Votre Fille). Each form already occurs elsewhere in raw. Work identity keys on art form +
+  script (`build_entities._identity_genre`), so «в.»/«вод.» and «com,»/«com.» stay one work.
+- **Held, uncertain at 8x (for RG at the volume):** 21 Dec Мих. «Са́моруковы» (a mark over the а: stress mark or
+  speck; reader A only); 23 Nov Мих. «Цѣпи, др» (a faint dot where the stop would be; reader A only).
+- **Convention question, not drafted:** genre-less titles printed with a final stop: «Гимнъ.» (26 Feb + 2 Mar, 17
+  cells; corpus-wide the DB has «Гимнъ» 150, «Гимнъ.» 14) and «Un Crâne sous une Tempête.» (22 Apr). Changing only the
+  audited cells would make the corpus less consistent; for RG's ruling separately.
