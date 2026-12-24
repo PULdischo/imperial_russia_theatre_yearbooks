@@ -33382,3 +33382,13 @@ from e left join (select entry_id, any_value(start_date_text) start_date_text fr
 
 Result: without «(» 1,025, all 1,025 have a service row with a start date; with «(» 6,310, all 6,310 likewise. The bracket is
 only in the verbatim tenure_note_text; dates and tenure come from the service rows either way.
+
+## 2026-12-24 — Glued joins round 3: joins with no capital letter (RG "search for the missed glued joins")
+
+Production review_block.csv (production d0c9292f; review text unchanged since c04caecc). docs/eval/glued_joins_2026-12-24/round3/:
+find_round3.py (rare words that split into two common ones: 557 candidates, mostly real words such as «забыли» = за|были;
+punctuation with no space after it: 17) and filter_round3.py (tight rules, hyphen-break pieces left out: A an inner ъ before
+anything but е/ю/я/ѣ/ё 39; B и/а glued to a word 20; C a 100+ word glued to a 10+ word 4). Triage: 15 likely glued joins
+(spots.csv J01-J15; 5 on 1894-95 MSK opera p021, 3 on 1897-98 MSK ballet p008), sent to a helper to read on the scans.
+Side finds, not chased: «объщ-» 20 v. «обѣщ-» 34 and «объи-» 3 v. «обѣи-» 6 (ѣ stored as ъ?); «настъкомыхъ», «Силъвія»,
+«открываютъся», «Патрикъѳвъ», «расъзмака» (garbled passage); punctuation with no space after it: 17 spots, unread.
