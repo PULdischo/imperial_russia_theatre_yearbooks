@@ -11,6 +11,7 @@ import pymupdf
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
 OUT = pathlib.Path('outputs/full_reread_audit_2026-12-24/repertoire/images'); OUT.mkdir(parents=True, exist_ok=True)
+EXTRA_JPEGS = {'1890-91': {'repertoire_1890-91_pair008': 'ForUpload_1890-91_Repertoire_002a.jpg'}}
 man = {r['page_id']: r for r in csv.DictReader(open('outputs/full_run/manifest.csv', encoding='utf-8')) if r['page_id'].startswith('repertoire_')}
 for season in sys.argv[1:]:
     by_idx = collections.defaultdict(list)
@@ -31,3 +32,8 @@ for season in sys.argv[1:]:
             out = im.rotate(-90, expand=True) if spread else im
             out.save(OUT / f'{pid}.jpg', quality=92); print(pid, 'pdf', i, out.size)
     print(season, 'pdf pages', doc.page_count, 'mapped', sum(len(v) for v in by_idx.values()))
+    # Pages photographed later and never added to the PDF (found 2026-12-24): the PDF's page for this id is another photo
+    # of a different spread, so the separate JPEG replaces it. 1890-91: PDF pages 3 and 4 are both pp. 10-11; pp. 8-9
+    # (12-31 Oct 1890) are RG's 2026-09-28 photo ForUpload_1890-91_Repertoire_002a.jpg (issues #48, #97).
+    for pid, jpg in EXTRA_JPEGS.get(season, {}).items():
+        Image.open(f'pdf/RepertoireTables/{jpg}').convert('L').save(OUT / f'{pid}.jpg', quality=92); print(pid, 'from', jpg)

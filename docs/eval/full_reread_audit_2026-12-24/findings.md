@@ -187,3 +187,53 @@ role). «Аленькій» keeps work 91ca9496. Nothing else differs. Not promo
 New production db3626bd: identical to the trial in all 79 tables; vs the backup only the 4 tables above. Ballet-list
 corrections from the audit are all applied; remaining list items are the 5 uncertain cells for RG's next look at the
 volumes and the 2 cosmetic conventions.
+
+## Repertoire 1890-91 (all 13 images, 1,276 reader cells per reader, two blind readers; DB 1,269 events)
+
+**Scan provenance (issue #97 again).** The For Upload 1890-91 Repertoire PDF has no pp. 8-9 (12-31 Oct 1890): PDF
+pages 3 and 4 are both photos of pp. 10-11. pp. 8-9 exist only as `ForUpload_1890-91_Repertoire_002a.jpg`.
+`render_repertoire_pages.py` now swaps that JPEG in as `pair008`; the two reads of the duplicate are kept in
+`repertoire/reads_excluded/`. Lead for RG: the PDF itself was not changed.
+
+Diff: `outputs/full_reread_audit_2026-12-24/repertoire/diff_1890-91.csv` (season-wide keys; theater, month, day, session).
+pp. 8-9 matched the DB except two cells (17 + 24 Oct, below). Every non-trivial disagreement was zoomed on the scan by
+Claude (finding aids, not RG's reading).
+
+**DB slips, print confirmed (both readers right unless said):**
+1. Wrong or cut title text: 18 Jan Большой «Русскій цирюльникъ» -> print «Севильскій цирюльникъ»; 14 Dec Большой
+   «Лейденскій» -> «Іоаннъ Лейденскій»; 22 + 24 Jan Малый «Жена, эт.» -> «Женя, эт.»; 17 Feb Алекс. «Первое декабря
+   или именинникъ» -> «или я именинникъ»; 18 Feb Мих. «Вѣда» -> «Бѣда»; 24 Oct Малый «обольстатель» -> «обольститель»;
+   12 + 17 Sep Мих. «Разлука также наука» -> «таже»; 21 Nov Мих. «Горячія» -> «Горящія»; 16 Jan Алекс. «ростеть» ->
+   «ростетъ»; 21 Dec Малый «случившийся» (modern й) -> «случившійся».
+2. Misprints the DB silently corrected (RG's raw-layer ruling says keep them): 23 Jan Алекс. «Ревиаоръ»; 17 Oct Мих.
+   «Картинка съ патуры» (12 + 15 Oct print «натуры»); 28 Nov Мар. «Эсмсральда» (reader B only); 13 Feb Малый «Макбстъ»
+   (reader B only).
+3. Bleed from the next cell: 12, 13, 14, 16 Dec Большой carry the Малый cell's titles in `annotation`; the Большой
+   cells print only their own title.
+4. Missing «—» (no performance) cells, 7 events: 12, 13, 14 May Алекс.; 2 Feb Алекс. (DB has one unspecified event,
+   print has утро and веч. dashes); 27 Apr Мар. веч., Алекс. веч., Мих. утро.
+5. Date column (17 date rows x 5 theatres): the DB expands or shortens the weekday, or adds the margin month. Print:
+   16 Aug «16 Четв.», 23 Aug «23 Четвергъ.», 20 Sep «20 Четвергъ», 1 Oct «1 Пон.», 8 Nov «8 Четвергъ.», 20 Dec «20 Четвер.»,
+   28 Dec «28 Пятница.», 25 Jan «25 Пятница.», 7 Feb «7 Четвергъ.», 12 Feb «12 Вторн.», 14 Feb «14 Четвергъ», 17 Feb
+   «17 Воскр.», 18 Feb «18 Понед.», 19 Feb «19 Вторн.», 14 Mar «14 Четвергъ.», 21 Mar «21 Четвергъ.».
+6. Accents and punctuation inside titles: 6, 7, 9, 11 Oct Мих. «plaît» -> «plait» (11 Oct also «com» without stop);
+   27 Dec Мих. «La Dédicace» -> «La Dedicace»; 21 Dec Мих. stress mark «Са́моруковы» (reader A only); 4 Nov Алекс.
+   «вод.» -> «в.»; 2 Feb Мих. «Ma Cousine, com.» -> «com,»; 25 Feb Большой «оп.» -> «оп,»; 26 Feb Мих. «тамъ» -> «тамь»;
+   20 Feb Малый «слѣдамъ» -> «слѣдамь»; 22 Feb Малый «др.» -> «др»; 23 Nov Мих. «Цѣпи, др.» -> «др» (reader A only);
+   3 Dec Малый «ком.» -> «ком»; 22 Apr Мих. «Tempête» -> «Tempête.» (reader A only); anthem cells 26 Feb + 2 Mar print
+   «Гимнъ.» with a stop, the DB has «Гимнъ».
+
+**Database right, readers wrong (zoomed):** 4 Oct Малый «Симфонія, ксм.» (a real misprint); 16 Jan Мар. «Фауетъ»
+(the letter reads as е at 4x); 28 Apr Алекс. + 29 Apr Малый full stops; 19 Sep Мар. «3-й актъ бал. Катарина.» (readers
+split act from title).
+
+**Convention, not slips (questions for RG only if she wants them):** 8 Sep Большой + Малый: second half of the split
+cell has no label, the DB calls it evening (cf. "unlabelled two-session cells stay as printed"); acts of works kept in
+the title by the DB («1-й актъ др. Псковитянка», «Актъ бал. Фіаметта», «4-й актъ оп. Жидовка»); 17-21 Mar concerts
+in the DB annotation, not as works; «Сцена г. Вейнберга/Горбунова» as a work; banner placement on 14 Nov and 26 Feb;
+straight vs curly apostrophes.
+
+**Uncertain, for RG at the volume:** 7 May date «7 Вторникъ.» vs «Вторпикъ.» (reader A; damaged н or п at 3x).
+
+**Not checked cell by cell:** about 37 date rows and 20 title cells where only a final
+stop differs.

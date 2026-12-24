@@ -29,7 +29,7 @@ def month_no(s):
     for i, m in enumerate(MON):
         if re.search(m.replace('мая', 'ма[яй]'), t): return i + 1
     return None
-SESS = {'утро': 'morning', 'веч': 'evening', 'вечер': 'evening', 'утромъ': 'morning', 'вечеръ': 'evening', 'вечеромъ': 'evening', None: 'unspecified', '': 'unspecified'}
+SESS = {'утро': 'morning', 'утр': 'morning', 'веч': 'evening', 'вечер': 'evening', 'утромъ': 'morning', 'вечеръ': 'evening', 'вечеромъ': 'evening', None: 'unspecified', '': 'unspecified'}
 def works_str(ws): return ' | '.join(norm(t) + (', ' + norm(g) if g else '') for t, g in ws)
 
 con = duckdb.connect(a.db, read_only=True)
@@ -56,6 +56,7 @@ for page in db_pages:
 for page, rr in sorted(reads.items()):
     for r, j in rr.items():
         d = rd[r]; ph = j.get('page_header') or {}
+        if not isinstance(ph, dict): ph = {}  # some reads give the header as free text; cells carry their own month
         hl, hr = ph.get('left') or '', ph.get('right') or ''
         ml, mr = month_no(hl), month_no(hr)
         dl = int(day(hl)) if day(hl).isdigit() else 0
