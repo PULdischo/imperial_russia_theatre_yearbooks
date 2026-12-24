@@ -33122,3 +33122,9 @@ stored twice in a row, 60 pages. 21 genuine by form; 51 read blind on the scans 
 plus 4 verse blocks with repeated line-start words. Production research.review_mention on 1900-01 SP p031: 3 «Легатъ 5-й»
 mentions unlinked (honorific-list), 5 «Легатъ 3-й» linked to Сергѣй Густавовичъ; review_block.csv holds 5 «Легатъ 5-й»
 (p021 ×2, p030, p031 ×2), all printing «3-й».
+
+## 2026-12-24 — doubles side finds promoted (RG "then fix these")
+
+Production 0cc2622d against the tested copy, every table (compare_noids.py): 0 differ. Tested copy against 2c16db13:
+review_mention 7/7 (5 «Легатъ 3-й» now person 714fcaca = Легатъ, Сергѣй Густавовичъ; Ледъ; the re-keyed quote),
+review_assertion 6/6 (+3), review_block and review_passage 9/9.

@@ -49,6 +49,12 @@ has four or eight plain lines (readings in `readings.csv`). SP p010 also has «�
 
 ## Side finds (read on the scan, checked by Claude)
 
+**CORRECTED 2026-12-24 (RG "then fix these"):** `draft_side_fixes.py` → 9 text rules + the «Глоккера…нѣтъ» unlinked-reason
+row re-keyed; promoted from a clean worktree, production 2c16db13 → 0cc2622d (= tested copy; backup
+`outputs/backups/review_doubles_side_2026-12-24`; alignment 0 shift). Effect: the five «Легатъ 3-й» now link to Легатъ,
+Сергѣй Густавовичъ; cast statements +3 (сильфъ, Тритонъ — Легатъ 3-й; Ледъ — Вилль), three re-read with the right
+performer.
+
 - **«Легатъ 5-й» ×5, 1900-01 SP** (p021 b002, b005; p030 b006; p031 b006, b007): every one prints **«Легатъ 3-й»**
   (flat-topped old-style 3, compared with the page's own 3 and 5 in sequence; crops `doubles_crops/legat/`). Production
   holds them as «Легатъ 5-й», no such dancer, so they are unlinked or wrongly ranked; the same misreading was corrected
