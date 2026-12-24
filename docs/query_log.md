@@ -33392,3 +33392,16 @@ anything but е/ю/я/ѣ/ё 39; B и/а glued to a word 20; C a 100+ word glued 
 (spots.csv J01-J15; 5 on 1894-95 MSK opera p021, 3 on 1897-98 MSK ballet p008), sent to a helper to read on the scans.
 Side finds, not chased: «объщ-» 20 v. «обѣщ-» 34 and «объи-» 3 v. «обѣи-» 6 (ѣ stored as ъ?); «настъкомыхъ», «Силъвія»,
 «открываютъся», «Патрикъѳвъ», «расъзмака» (garbled passage); punctuation with no space after it: 17 spots, unread.
+
+## 2026-12-24 — glued joins round 3 tested on a copy of 47828fe1 (RG "search for the missed glued joins")
+
+Chain from clean worktree at cbbd02b (outputs/rebuild_misreads_2026-12-23/test_glued3.sh, compare_noids.py production v. copy):
+block field edits 6 applied (19 separators), 0 mismatches; person_link alignment 0 shift. 79 tables, 5 differ: raw.review_block 6,
+research.review_passage 6, research.review_dance 1, entities/research.review_mention 5 v. 1: «Панова 3-я» (1897-98 MSK p008 b001)
+char 178 -> 181, same person and method; and 4 unlinked «Жена» work mentions dropped (1896-97 MSK p010 b005, p011 b001; 1897-98 SP
+p011 b003; 1900-01 SP p032 b002), none in an edited block.
+```sql
+select work_id, canonical_title, appearance_count from research.work where canonical_title like 'Жена%';  -- db3626bd backup, 47828fe1, copy
+```
+Result: the work «Жена» (2) exists in db3626bd and is gone in 47828fe1 (folded by the Repertoire 1890-91 group 1 promote, d53cff3),
+whose chain does not re-match review mentions; production's 4 «Жена» mentions are stale, and any review rebuild drops them.

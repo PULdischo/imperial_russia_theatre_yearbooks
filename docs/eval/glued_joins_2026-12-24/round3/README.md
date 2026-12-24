@@ -1,6 +1,6 @@
 # Glued joins, round 3 (2026-12-24)
 
-**Status: DRAFTED, in the live curation, not yet tested or promoted.**
+**Status: TESTED 2026-12-24 on a copy of 47828fe1 (5 tables differ: the 6 blocks, their passages, 1 dance, 1 mention offset; plus 4 stale unlinked «Жена» work mentions dropped, left over from the Repertoire 1890-91 work folds), not promoted.**
 
 RG: "search for the missed glued joins". Rounds 1-2 found joins marked by a capital letter. Round 3 looks for the rest:
 `find_round3.py` (rare words that split into two common ones; punctuation with no space after it) and `filter_round3.py`
