@@ -32606,3 +32606,32 @@ Result:
 - **Production vs the tested copy:** six tables differ (review_mention 266, review_person 3, review_assertion 7, dance tables 16), all in the order inside "|"-joined lists only. With those lists sorted, 0 rows differ.
 - **The seven mentions:** G1–G6 «Гримальди» linked to fe0e6870 (Гримальди, Генріетта). G7 (1906-07 MSK p010) stays unlinked by its 2026-11-03 old-cast ruling, re-keyed to «Гримальди».
 - **«Гримальды» left in the review text:** 0.
+
+## 2026-12-23 — Three review text leads (Пипарь, 5-го дѣйствія, Оивахъ): occurrences and trial vs production
+
+Production ac5a92dc0b72553dc45f6a71f29badc2 against the trial outputs/rebuild_misreads_2026-12-23/leads3 (clean worktree at e6165d6 + 4 rules + 1 re-key).
+
+```sql
+SELECT block_id, text FROM raw.review_block WHERE page_id IN ('review_1904-05_MSK_ballet_p010','review_1891-92_MSK_ballet_p003','review_1891-92_MSK_ballet_p006')
+  AND (text LIKE '%Пипар%' OR text LIKE '%го дѣйств%' OR text LIKE '%ивах%');
+SELECT credit_id, name_surface, person_id FROM research.review_credit WHERE name_surface LIKE '%Пипар%';
+-- every table, both directions, "|"-joined lists sorted before comparing
+```
+
+Result:
+- **Occurrences:** «Пипарь» and «5-го дѣйствія» once each on 1904-05 MSK p010 b003. «Оивахъ» once each on 1891-92 MSK p003 b002 and p006 b002. Credit 1640 «Пипарь» is linked to 65fd5c8d (department-other-city).
+- **Trial vs production:** raw.review_block 3, review_passage 3, review_mention 2 (surfaces only), review_credit 4 (context text only). No link, statement or dance changed. Alignment check: 0 shift.
+
+## 2026-12-24 — Three review text leads promoted: production vs the tested copy
+
+RG "Yes, apply them". Same chain from the clean worktree at e6165d6 on production ac5a92dc0b72553dc45f6a71f29badc2 → c4bec8b9fac03b81efcc96a0d09cf85c (backup outputs/backups/review_leads3_2026-12-24).
+
+```sql
+-- every table, both directions, "|"-joined lists sorted, production vs outputs/rebuild_misreads_2026-12-23/leads3
+SELECT count(*) FROM raw.review_block WHERE text LIKE '%Пипарь%' OR text LIKE '%Оивахъ%';
+```
+
+Result:
+- **Applier:** 4 replacements. Alignment check: 0 shift.
+- **Production vs the tested copy:** 0 of 79 tables differ.
+- **«Пипарь» or «Оивахъ» left in the review text:** 0.

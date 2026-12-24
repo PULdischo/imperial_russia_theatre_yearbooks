@@ -119,8 +119,9 @@ own entry.**
   our misreadings of «новые» and are fixed (scan-checked by Claude; last 7 promoted e943de42). Non-design audit STARTED 2026-12-22
   (`docs/eval/nondesign_ballet_audit_2026-12-22/`): 220 credits read on the scans, sorted in findings.md; group A (16 outside
   composers/authors) created as review-only persons, promoted d7dc7ad1; the rest awaits RG one by one. Held: Пироне
-  (`uncertain_person_identities.md`). Unchecked text leads: «Пипарь» (scan possibly «Пипаръ») and «5-го дѣйствія» (reader saw
-  «3-го»), 1904-05 MSK p010; «Оивахъ» for «Ѳивахъ», 1891-92 MSK p003/p006. Lead, not chased: three cast-list mentions of a
+  (`uncertain_person_identities.md`). Text leads «Пипарь», «5-го дѣйствія» (1904-05 MSK p010) and «Оивахъ» (1891-92 MSK
+  p003/p006) read on the scan: print «Пипаръ», «3-го», «Ѳивахъ»; corrected 2026-12-24 (RG "Yes, apply them"; production
+  c4bec8b9; `misreads/leads3/README.md`). Lead, not chased: three cast-list mentions of a
   dancer or pupil «Пономаревъ» (1903-04 SP p017 c. 516, 1904-05 SP p016 c. 1086, 1905-06 SP p010 c. 810) are linked to
   Пономаревъ, Евгеній Петровичъ, the office artist.
 
