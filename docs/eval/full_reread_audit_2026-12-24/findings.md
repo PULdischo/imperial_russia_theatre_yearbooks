@@ -271,3 +271,7 @@ so it could be a damaged «е» rather than a wrong sort; as printed it reads «
 `trial_rep9091_g2/run_trial.sh` on copies of production d0c9292f: production v control only role display ties; control v
 trial only the 4 cells (raw.event_entry_performance, research.performance) and research.work.title_note on the 4 works
 («printed «…» on 1 performance(s), read as this work»); every performance keeps its work id. Not promoted.
+**PROMOTED 2026-12-24 (RG: "Yes, promote").** Backup `outputs/full_run_pre_promote_backup_2026-12-24_rep9091_g2/`
+(DB d0c9292f, parsed/, the 4 raw files); `trial_rep9091_g2/promote.sh`; logs `outputs/full_run/logs/*_rep9091_g2_2026-12-24.log`;
+no .wal. New production 47828fe1: identical to the trial in all 79 tables except entities.role display names (tie flips);
+production raw = trial raw; backup v new: only the 4 tables listed for the trial. Peer session told.
