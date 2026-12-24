@@ -350,3 +350,9 @@ files changed, 87 edited): production v control only role display ties; control 
 (raw.event_entry and analysis.event_entry `date_text`, research.event `date_verbatim`) plus role display ties.
 date_undate, `date`, date_confidence, the date check and every other column identical, so no date moved; person_link 0
 shift. Not promoted; `promote.sh` ready (backs up the DB, parsed/, quality flags and the 9 raw files first).
+**PROMOTED 2026-12-24 (RG: "Yes, promote").** Backup `outputs/full_run_pre_promote_backup_2026-12-24_rep9091_g5/`
+(DB fa1111f2, parsed/, quality_flags.csv, the 9 raw files); `trial_rep9091_g5/promote.sh`; logs
+`outputs/full_run/logs/*_rep9091_g5_2026-12-24.log`; no .wal; person_link 0 shift. New production aa891509: identical to
+the trial in all 79 tables except entities.role (7 display-name tie flips; every other role column identical);
+production raw = trial raw; backup v new: only the 87 events' date text (raw/analysis event_entry, research.event),
+plus role ties. No other session was running, so no peer was told.
