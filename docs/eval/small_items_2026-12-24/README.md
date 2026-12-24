@@ -13,7 +13,7 @@ scan-workable items").
 | «Ou n'oublie pas», 1904-05 p032, 24 Feb 1905 | «Ou», a turned n | raw right; folded into «On n'oublie pas» (9) by an alias row; `genuine_print_typos.md` |
 | «учебныхъ аведеній», 1908-09 p033 banner, 4 Feb 1909 | з dropped, blank where it belongs | raw right; the 3 events are already is_free; `genuine_print_typos.md` |
 | Пахомова 1904-05 SP p003 no. 78, stored «въ 11 операхъ—5¹» | 5 + a poorly printed second digit (a short stroke at the top of the line); 38 + 51 = printed 89 | RG: "it's actually a poorly printed number. I can't tell if it's 1 or not, but the arithmetic tells us." Poorly printed type is stored as intended: text «51» and credit count 51 (`apply_pakhomova.py`); not a print typo |
-| Большакова 2-я tenure missing «(» | the print has «(съ 1 іюня 1911 г.)» | NOT fixed here: 1,025 dancer-list tenure notes (20 seasons) store «)» with no «(»; a separate question for RG |
+| Большакова 2-я tenure missing «(» | the print has «(съ 1 іюня 1911 г.)» | NOT fixed: 1,025 dancer-list tenure notes (20 seasons) store «)» with no «(». Cosmetic (all 1,025 keep their service start date); RG 2026-12-24: "drop it from the open list. we can always revisit it later if it ends up mattering" |
 
 The status index's "20" «Джентльменъ» was stale: 5 had been folded into «Джентльмэнъ» by earlier audits (they printed
 «Джентльмэнъ»). All 15 that remain print «е»; neither pair is referred to by a review, production or

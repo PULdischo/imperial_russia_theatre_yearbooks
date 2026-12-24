@@ -243,11 +243,12 @@ pp. 130-135 are all done and filed). RG 2026-12-11: no Repertoire or spiski were
   «Гримальды» (1901-02 SP p006, 1903-04 MSK p000 ×2 and p019 ×3, 1906-07 MSK p010) all print «Гримальди»: corrected
   2026-12-23 (RG "Yes, apply them"; production ac5a92dc; `misreads/grimaldi/README.md`). sqlite not rebuilt.
 - **Small, scan-workable:** `category_credit_count_clean` keeps a final period on 135 values *(checked 11-27)*;
-  duplicate «Ночное, лѣтняя сцена» rows in `art_form_by_title.csv`; tenure «(» dropped on 1,025 dancer-list notes (20
-  seasons; the print has it, e.g. Большакова 2-я, Пахомова 1904-05) -- for RG; 41 divertissements with no company, cells
+  duplicate «Ночное, лѣтняя сцена» rows in `art_form_by_title.csv`; 41 divertissements with no company, cells
   not read; 4 Feb 1909 Большой and Малый mornings; DONE 2026-12-24 (`docs/eval/small_items_2026-12-24/`, production
   c04caecc): «Джентльменъ» (15, all print е) and «Ou n'oublie pas» (turned n) folded by alias, Пахомова «51» (poorly printed
-  digit, RG), «учебныхъ аведеній» p033 a print slip (genuine_print_typos.md); #150 credit-summary residue (203 rows, 33 unbalanced parentheses; no
+  digit, RG), «учебныхъ аведеній» p033 a print slip (genuine_print_typos.md); tenure «(» dropped on 1,025 dancer-list notes (the
+  print has it) CLOSED as cosmetic 2026-12-24 (RG: "drop it from the open list. we can always revisit it later if it ends up
+  mattering"; every one still has its service start date); #150 credit-summary residue (203 rows, 33 unbalanced parentheses; no
   research table affected); #30 the 40 parenthesised aliases in name fields; #40/#42 start-date conflicts with no avenue
   left (Тивольская, Леонтьевъ, Поливановъ).
 
