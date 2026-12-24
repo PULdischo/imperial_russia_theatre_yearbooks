@@ -32740,3 +32740,16 @@ select event_id from b.research.review_assertion where assertion_id=3575;
 ```
 
 Result: identical to the run on ac5a92dc except that review_assertion a-b/b-a is 36/47 (was 37/48; the peer's text fix is now in both copies). 3,002 statements; 19 mention person links changed; 3575 → repertoire_1892-93_pair016__s001; 565 cast statements linked to events; review_credit, review_solo, person, person_appearance identical; dance tables differ only in the 4 re-dated numbers and candidate order; 0 shift.
+
+## 2026-12-24 — Are the 1912-13 list rulings of 2026-12-21 in production? (stale status-index entry)
+
+Production 5d649084a92f6a0f0d010aac0a548f88.
+
+```sql
+SELECT family_name, patronymic FROM raw.person_entry WHERE page_id='balletartists_1912-13_MSK_p008' AND family_name LIKE 'Фроман%';
+SELECT count(*) FROM raw.person_entry WHERE page_id LIKE 'balletartists_1912-13%' AND credit_summary_text LIKE '%Веего%';
+SELECT count(*) FROM raw.person_entry WHERE page_id LIKE 'balletartists_1912-13%' AND credit_summary_text LIKE '%Нарр! Авасъ%';
+SELECT family_name FROM raw.person_entry WHERE page_id='theaterschoolstaff_1912-13_p004' AND family_name LIKE 'Михайлов%';
+```
+
+Result: «Петровичъ»; «Веего» ×5; «Нарр! Авасъ» ×1; «Михайловекій». All of RG's 2026-12-21 rulings (docs/eval/scan_audit/1912-13_lists_uncertain_readings_rulings.md) are in production. The status-index entry still listing them as open is removed.

@@ -98,10 +98,6 @@ own entry.**
   full-house lead (1912-13-06). The 1897-98 Moscow ballet +2,743.80 detail is in the superseded index below.
 
 - **1912-13 Moscow ballet review (#165), 2026-12-09:** promoted; «Павловой» unlinked (RG, two women); open, one at a time with RG: Федорова 2, Мосолова 1, Мендесъ unlinked; the «г-жей» honorific gap (160 in production), month-first dates and prose casts not read (pipeline changes, RG to decide).
-- **1912-13 lists (#166), promoted 2026-12-10; uncertain readings, one at a time, zoom first:** Монаховъ «Михаиловичъ»,
-  «Веего» for Всего (stored Всего), Фроманъ «Петрояичъ», Чудиновъ 1-й «вснгерскій», Жуковъ «Наррі Авасъ», Ферстратенъ
-  first name vs patronymic, «М: Петипа», Тарасовъ's death date. Also 1911-12 p. 130 no. 56 «принцъ Зигфридъ», possibly
-  printed «иринцъ» (stored «принцъ», from the 2026-12-11 re-shoot).
 - **Ballet lists vs Repertoire, leads RG has not read:** 1912-13 A24 (Études, Moscow, 13 Jan 1913), A25 (Щелкунчикъ SP,
   27 Nov), E-1912-13-1 (Moscow list omits «Спящая красавица», 7 Repertoire events); 1911-12 SP A17-A23 (list dates
   26-29 Dec, 1 Jan, 19 Feb with no ballet in the Repertoire), which waited for the 1911-12 Season Review
