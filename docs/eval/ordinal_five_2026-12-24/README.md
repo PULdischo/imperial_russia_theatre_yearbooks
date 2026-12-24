@@ -37,3 +37,6 @@ Test from a clean worktree at 5a8ec33 on a copy of production fee4dad7: all 34 m
 1904-05 SP); Николаева 3-я ×3 → Зинаида Николаевна, Ѳедорова 3-я ×3 → Ольга Васильевна (1903-04 MSK);
 Петипа 3-я → Вѣра Маріусовна, Александрова 3-я → Александра Матвѣевна (1904-05 SP). The other 18 change
 their surface only. Of the 11 links, F24–F26 (p.195) rest on medium-confidence readings.
+
+**HELD 2026-12-24** (RG "Wait for my look"): the 34 rules were taken back out of the live curation (3bf1268) and stay
+only in `proposed_text_corrections.csv` until RG has looked at F09, F10, F21 and F24–F26.
