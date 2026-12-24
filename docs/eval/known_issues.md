@@ -25908,6 +25908,13 @@ step ran with find/replace off: two 2026-12-24 act/scene-marker rows (1902-03 SP
 doubled in production (reported to their session). Still open: «3) Combat des coraux et des métaux» is read as one cast
 statement keeping only Махотина («Combat» is not a dance word); the new f. 360 block has no translation. sqlite: Andy.
 
+**«Combat» read as a dance, PROMOTED 2026-12-24 (RG: "let's fix the Combat des coraux dance", "Yes, promote").**
+`build_review_assertions.DANCE_ROLE` now also takes a role starting «Combat». Effect: 1899-00 SP «Жемчужина» review (p025 b010),
+«3) Combat des coraux et des métaux — г-жи Махотина, Гончарова», was cast statement 633 with Махотина only; it is now a dance
+with both dancers linked (Махотина, Евгенія Васильевна; Гончарова, Елена Ивановна, chosen from 3 candidates). review_dance
+950 → 951, review_assertion −1, nothing else changed (trial outputs/combat_dance_2026-12-24 = production 3231f974). The other
+«Combat» (1904-05 SP p002 b004) is prose and unaffected.
+
 Addendum 2026-12-24 (doubled markers fixed: production 181d5c69 -> d799a38f, the two rows moved to block field edits, 3be6a34).
 Lead, not chased: a run-on that crosses a programme plate stored as text stops at the plate. 1899-00 SP f. 112 item 4 «Le
 rendez-vous des amoureux» ends «гг.»; pp032-033 (Сомовъ's Hermitage programme, a heading and a paragraph) are not skipped as

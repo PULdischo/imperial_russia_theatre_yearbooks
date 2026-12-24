@@ -170,6 +170,7 @@ SOLO_NOT_END = re.compile(r"(?:^|\s)(?:гг?|г-нъ|г-жа|[А-ЯЀ-ЏІѲѴA-
 # the same number is decided later, with the production worksheets). Built
 # from the 330 role strings of review_assertion: pas / variation / adagio /
 # valse / mazurka / танецъ / пляска / named national dances / entrée / solo ...
+# «Combat …» (2026-12-24, RG): the 1899-00 SP «Жемчужина» list's «3) Combat des coraux et des métaux — г-жи …», a danced number.
 DANCE_ROLE = re.compile(
     r"(\bpas\b|^pas|variation|варія|варьяц|adag|адаж|\bcoda\b|^кода|valse|вальс|"
     r"mazur|мазурк|polka|польк|танецъ|танц[ыуа]\b|^танец|пляск|плясковиц|danse|"
@@ -178,7 +179,7 @@ DANCE_ROLE = re.compile(
     r"entrée|entrées|ensemble|ballabile|баллабиле|pizzicato|пиццикато|farandol|"
     r"sarabande|courante|musette|passepied|gigue|жига|matelote|bourrée|contredanse|"
     r"écossaise|кадриль|quadrille|казачок|гопак|краковяк|scène dansante|"
-    r"сцена съ танцами|сцена\s+съ\s+танцами|^final\b|finale)", re.I)
+    r"сцена съ танцами|сцена\s+съ\s+танцами|^final\b|finale|^combat\b)", re.I)
 # role strings the vocabulary catches that are not dances
 DANCE_NOT = re.compile(r"(^солор|соловей|апоѳеоз|постановк)", re.I)
 # where a dance's list of dancers ends, on the period-masked text

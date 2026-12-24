@@ -33039,3 +33039,20 @@ table with production, leaving out mention_id/credit_id/assertion_id/dance_id/ch
 research.review_mention +6 (S1 persons) and 1 re-keyed (S10); review_credit 1 (S10 surfaces only); review_dance 1 (p038);
 review_page 2; review_passage +2; raw.review_block 7 + 2 new. Pages 1899-00 SP p030-p036 checked for why item 4's cast
 did not pick up the restored lines: p032-p033 are a programme plate stored as heading + paragraph.
+
+## 2026-12-24 — «Combat des coraux» as a dance (trial, outputs/combat_dance_2026-12-24)
+- Question: what changes if review cast statements whose role starts «Combat» are read as dances?
+- Query: trial vs control (both copies of production a42cefd3) compared table by table, review_dance/performer matched on (block_id, dance_surface) since dance_id is positional.
+- Result: research.review_assertion −1 (assertion 633, 1899-00 SP p025 b010, «Combat des coraux et des métaux» — г-жи Махотина); review_dance 950 → 951 (new: same number, 2 dancers: Махотина → Махотина, Евгенія Васильевна; Гончарова → Гончарова, Елена Ивановна, chosen from 3 candidates); nothing else changed apart from dance_id renumbering.
+- Promoted 2026-12-24 (RG "Yes, promote"): short chain (assertions → credits → research_b → alignment, 0 shift blocks) on production a42cefd3 → 3231f974; production equals the trial in every table. Backup: outputs/full_run_pre_promote_backup_2026-12-24_combat.
+
+## 2026-12-24 — Identity question 4: «Конюса» (1903-04 MSK «Золотая рыбка», credit 1466)
+
+```sql
+select credit_id, season, city, printed_folio, block_id, role_category, work_surface, initials, printed_phrase, curator_note from research.review_credit where name_surface ilike 'Конюс%';
+select mention_id, block_id, surface, person_id, link_method from research.review_mention where surface ilike 'Конюс%';
+select season, city, heading_path, instrument, tenure_note_text from research.person_appearance where person_id='35a3fe15-…' order by 1;
+-- read on outputs/trial_recalls_2026-12-22 (= production a42cefd3): production was locked by another process's build_research_model.py
+```
+
+Result: 384 (1895-96 MSK f. 354) «Даита … музыка Г. Э. Конюса» (initials printed). 1466 (1903-04 MSK f. 192) «9) японскій танецъ (муз. соч. Конюса)» in the «Золотая рыбка» divertissement, no initial; credit and mention 17711 linked to «Конюсъ, Г. Э.». The mention link is a curated row from RG's ruling of 2026-12-09 ("Yes, record the ruling"): «Даита» is on a Japanese tale and was danced by this company 1896-98; Юлій Эдуардовичъ appears only as a Moscow viola player 1906-07..1909-10 (left 1 Sept 1909); the row notes that reuse of «Даита» is an inference.
