@@ -32881,3 +32881,92 @@ Result:
 - **Doubled words:** 1890-91 SP p002 b011 and 1901-02 SP p038 b001.
 - **«Варцелонъ»:** 1901-02 SP p025 b005.
 - **1890-91 SP p027:** b001-b018 are empty; the whole list is in the b019 caption.
+
+## 2026-12-15 — bilingual text for 1900-01 SP ballet pp. 176-177 (#167): untranslated and stale blocks
+
+`outputs/reviews/merged_full/review_block.csv` (blocks with a body) against `outputs/reviews/translations.csv`;
+a fresh `build_bilingual.py` build into scratch compared row by row with `outputs/reviews/bilingual/` (built 2026-11-25).
+
+Result: 4,766 blocks with text, 4,725 translations (34 for blocks no longer present). Untranslated 75: 1912-13 MSK ballet 65,
+1900-01 SP ballet 8 (the new pp. 176-177), 1893-94 SP ballet 2 (p009 b002 paragraph, b003 caption). Stale (Russian
+corrected since the English was made): 509 blocks in 42 files; most common changes ь->ъ (126), «1.»->«г.» (25).
+Translated now (qwen-plus, 26,036 tokens): the 8 new + the 38 stale in 1900-01 SP ballet; `1900-01_SP_Ballet.md`
+rebuilt (0 empty English cells). Backup `outputs/backups/bilingual_2026-12-15/`. Other 41 files not rebuilt.
+
+## 2026-12-15 — the review person links that changed when 1912-13 people were promoted (#167 side effect)
+
+```sql
+-- a = backup production before #167 (outputs/backups/review_1900-01_pp176-177_2026-12-10), b = the #167 control
+SELECT a.block_id, a.char_start, a.surface, a.person_id, b.person_id, b.link_method, b.candidates_n
+FROM a.research.review_mention a JOIN b.research.review_mention b USING (block_id, char_start, char_end, mention_type)
+WHERE a.person_id IS DISTINCT FROM b.person_id;
+```
+
+Result: 105 mentions (not 74; the earlier count was of person-link rows in another table). Current production holds the
+same 105 as the control. Lost a link 70, gained 25, moved 10. Causes: (A) 1912-13 records not merged with the existing
+person: Преображенская Ольга Іосифовна 878b50c6 and Кшесинская Матильда Феликсовна 555020d0 (1912-13 list «Танцовали
+на Петербургской сценѣ», no start date, so no merge candidate was made), Арендсъ Андрей Ѳедоровичъ e5a65fcc,
+Кандаурова, Большакова, Литавкинъ Сергѣй Сергѣевичъ, Обуховъ Анатолій x2 (the last four pending in
+entities.person_candidate). (B) a person first listed in 1912-13 now competes for a mention years earlier:
+Обуховъ Михаилъ 42 mentions 1901-02..1912-13 unlinked (Обуховъ Анатолій), Обухова Евгенія 2 (Обухова (Алексне) Наталья),
+Стремлянова Евгенія 4 (Лидія, start 1 June 1912; one 1905-06 mention now linked to Лидія), Ильина 1, Шереръ 1,
+Каржавина 4 (Коржавина 53c0d911), Лядовъ 6 (a second «Лядовъ» from the 1912-13 production list). (C) wrong new link:
+1906-07 MSK p010 b001 «воспит. О. Николаева» (an 1850s pupil, historical passage) x2 -> Николаевъ Осипъ.
+(D) gains in the 1912-13 reviews: Гельцеръ 10, Карсавина 7, Кшесинская 5 and Преображенская 6 (both to the duplicate
+records), Мендесъ, Мосолова, Смирнова, Рождественская, Кандаурова. Full list: scratchpad shifted_now.csv. Nothing changed.
+
+## 2026-12-15 — season-active tie-break for review names: trial v. control (RG: "Go with option 1, trial first")
+
+Control = production 69dd1794 re-run unchanged (equal to production: 0 link differences); trial = the same with
+`season_active_pick()` in `pipeline/match_review_mentions.py`. Compared with `outputs/season_tiebreak_2026-12-15/compare.py`
+(review_mention joined on block_id, mention_type, char_start, surface; person_id compared).
+
+Eight trial rounds. Round 1: 403 new links, including wrong ones (a feminine «Соколовой» to a man; pupils; production
+team, teachers, an administrator for «Поляковъ:» a dance; «Л. Иванова» creator credits). Narrowed in steps: ballet company
+only, the review's own city, no pupils (pupil words in the clause, «в-кі», «экст. учен.»), no creator or orchestra cue,
+no 1800-1889 year earlier in the block or «первыхъ исполнителей», a bare «-ова/-ина» with no honorific skipped,
+honorific outranks a printed ordinal, honorific v. unambiguous ending conflict skipped, printed initials need a first name.
+Independent reader (subagent, round 5, 272 links): 256 OK, 6 DOUBT, 10 WRONG; the guards above remove 9 WRONG and 5 DOUBT.
+
+Final round 8: research.review_mention 27,933 both; 263 new person links, 0 lost, 0 moved; 24 statements gain a
+performer link; credits, dances, solos, performances, events, persons, works, person_link unchanged; 0 shift blocks.
+255 of the 263 were read OK by the reader, 8 (Фокинъ x6 «г. Фокина», «гг. … Лукьянова», «г. Тихомирова») read OK by
+Claude. Left: 1 WRONG (1895-96 SP p005 «Л. Ивановъ» in the 1864 «Конекъ-Горбунокъ» cast, second block) and
+1 DOUBT (1892-93 SP «г. Волковъ (1 января 1893 г.)» in a dated staff-change list). 46 of the 67 links lost on 12-10 are
+back (Обуховъ Михаилъ 31, Преображенская 11 — to the unmerged 1912-13 record). Lists: `new_links_r5.csv`,
+`reader_verdicts.csv`, `changes_r8.pkl` in the trial folder.
+
+## 2026-12-15 — season-active tie-break: split into two parts, then a random scan sample (RG: "Split it and scan-check a sample")
+
+Split of the 263 trial links (round 8), per mention: (a) the linked person is the only gender-compatible candidate
+on ANY of the review city's lists that season or a neighbouring one: 84 (28 of them listed only in a neighbouring
+season, mostly 1913-14 where the lists stop at 1912-13); (b) needs the ballet-company preference over a listed
+namesake: 179 (Ширяевъ 69 v. Василій Петровичъ, помощникъ декоратора; Александровъ 36; Орловъ 21; Пономаревъ 17;
+Облаковъ 10; Смирновъ 5; Волковъ 3; Гавриловъ 3 ...). `outputs/season_tiebreak_2026-12-15/split.pkl`.
+
+Random sample (seed 1215): 6 of (a) neighbour-only, 9 of (a) same-season, 15 of (b): `scan_sample.csv`. Each read on
+the page image by a reader subagent (checked by Claude, not RG): `scan_check_{1,2,3}.csv`. Result: 30 of 30 CONFIRMED;
+every listed namesake in (b) is a decorator's assistant, musician, librarian, clerk or administrator, not a dancer.
+(Reader 3 also read research.person_appearance in production, read-only, for the namesakes' entries; reader 2 read
+their headings in outputs/full_run/raw.) With 0 errors in 30, the error rate is below about 10% at 95% (rule of
+three); per part (15 each) below about 20%. Transcription slips seen near the names (not fixed): «Моніоліи» for
+«Монголіи» (1897-98 SP p004), «galor» for «galop» (1902-03 SP p019), «Кшесинской);» extra «)» (1913-14 SP p001),
+«участиемъ» for «участіемъ» (1899-00 SP p042), «Федорова 3-я» for «Ѳедорова 3-я» (1905-06 MSK p015), «г-г.» for
+«г.г.» (1901-02 MSK p007).
+
+## 2026-12-24 — #168 run-on lists: where do cast and dance lists break across a page or picture, and what does joining them change? (RG: "let's fix these")
+
+Production 5d649084a92f6a0f0d010aac0a548f88, read from a copy. Breaks: every pair of consecutive text blocks of one review (`raw.review_block` ordered by page_id, block_index; figures/captions skipped) whose first block ends without sentence-final punctuation; classified in Python (`scratchpad runon/find.py`, `classify.py`). Trial v. control: `outputs/crossblock_lists_2026-12-24/compare.py` (+ the by-key dance comparison in the same folder), both DBs rebuilt by `chain.sh` from production copies.
+
+```sql
+SELECT block_id, page_id, block_index, block_type, text FROM raw.review_block ORDER BY page_id, block_index;
+SELECT block_id, continuation FROM entities.review_block_continuation;
+-- trial v. control, dances matched on (block_id, dance_surface, k = row_number() over (partition by block_id, dance_surface order by dance_id))
+```
+
+Result:
+- **Breaks:** 666 mid-sentence breaks (456 in ballet reviews); in ballet, 42 end on a role dash or honorific, 58 inside a name list, 21 in a broken word, 6 before a running head or folio taken for text.
+- **Unjoined broken words:** 28 more joined once plates and running heads are passed over (e.g. «Пахо-|мова», «Ура-|кова», «Ѳедо-|рова 3-я»): +7 name mentions (5 linked).
+- **Run-on lists (trial):** 101 joins. Cast statements 3,002 -> 3,018 (+16, 15 linked). Dances 947 -> 950 (+3 read for the first time). Dancer rows 3,202 -> 3,625 (+423, 405 linked): 29 dances gain 360 dancers, the 3 new ones have 63. Nothing lost: no assertion, dance, dancer, solo or credit removed or relinked; no work or date changed. Control = production except tied-candidate order.
+- **Side effect:** `mention_id` (a row number) shifts for 25,933 mentions after the 7 new ones; `dance_id` likewise. No curation file keys on either.
+- **Scan checks (Claude):** 6 joins confirmed on the scans (Гюльнара, Комета, негръ, Падмана, Египетскія дѣвушки, 1895-96 MSK f. 360). On f. 360 the stored «Danse mousmés— ница Шарпантье» is a misread of «3) Danse d'Izouna — воспитанница Шарпантье», and the page's first lines («Грачевская 2-я … и воспитанница Левенсонъ», end of «Pas japonais») are missing from the stored text.

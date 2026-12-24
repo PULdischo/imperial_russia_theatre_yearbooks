@@ -748,3 +748,13 @@ review_1902-03_SP_ballet_p009__b001,text,"Danses des esclaves —
 г-жи Трефилова, Кякштъ, Карсавина.","Act/scene marker count 2026-12-24 (docs/eval/act_scene_markers_2026-12-24/README.md): printed «Театральнаго училища.—Дѣйствіе II, картина 2-я.» p. 151, page-top line ending the previous page's sentence, before item 12 (with the two words «Театральнаго училища.» that the marker runs on from) is missing from the stored text; read on the scan by a Claude helper and checked on a crop by Claude. RG 2026-12-24: ""Yes, apply them""."
 review_1902-03_SP_ballet_p009__b001,enumerator,12),,"Act/scene marker count 2026-12-24 (docs/eval/act_scene_markers_2026-12-24/README.md): printed «Театральнаго училища.—Дѣйствіе II, картина 2-я.» p. 151, page-top line ending the previous page's sentence, before item 12 (with the two words «Театральнаго училища.» that the marker runs on from) is missing from the stored text; read on the scan by a Claude helper and checked on a crop by Claude. RG 2026-12-24: ""Yes, apply them""."
 review_1902-03_SP_ballet_p009__b001,block_type,enumerated_list,paragraph,"Act/scene marker count 2026-12-24 (docs/eval/act_scene_markers_2026-12-24/README.md): printed «Театральнаго училища.—Дѣйствіе II, картина 2-я.» p. 151, page-top line ending the previous page's sentence, before item 12 (with the two words «Театральнаго училища.» that the marker runs on from) is missing from the stored text; read on the scan by a Claude helper and checked on a crop by Claude. RG 2026-12-24: ""Yes, apply them""."
+review_1899-00_SP_ballet_p026__b006,text,"рова и проч. танцовщицы. Entrée des métaux: Желѣзо: гг. Кусовъ,
+Александровъ, Аслинъ, Барышистовъ, Ивановъ 2-й, Медалинскій и Яков-
+левъ. Бронза: гг. Ваильевъ, Бершадскій, Кристерсонъ, Левенсонъ, Смир-
+новъ 1-й, Огневъ и Федуловъ. Серебро: г-жи Астафьева, Голубева 1-я, До-
+рина, Радина, Штихлингъ, Ильина 2-я, Петерсъ. Золото: г-жи Леонова
+1-я, Облакова, Рубцова, Уракова, Пороховникова, Групильонъ, Его-
+рова 1-я.",,#168 follow-up 2026-12-24: text moved unchanged to review_1899-00_SP_ballet_p026__b000 (reading order; see review_block_additions.csv).
+review_1895-96_MSK_ballet_p010__b004,text,"Danse mousmés—
+ница Шарпантье, г-жи Востокова,","Danse d’Izouna—воспитан-
+ница Шарпантье, г-жи Востокова,","#168 follow-up 2026-12-24 (RG: ""let's fix these""): f. 360 prints «3) Danse d’Izouna—воспитан-|ница Шарпантье, г-жи Востокова,»; extraction read «Danse mousmés—» and dropped «воспитан-». Read by Claude on the zoomed scan."

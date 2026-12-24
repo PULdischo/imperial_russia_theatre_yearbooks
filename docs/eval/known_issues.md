@@ -25890,6 +25890,24 @@ left unlinked; the matcher picked Лядовъ, К., a man; no female Лядов
 keeps those names apart from the role or dance on the page before. `research_dataset.sqlite`: rebuilt locally only;
 republish is Andy's. Backup: `outputs/backups/crossblock_join_2026-12-10/`.
 
+**Run-on lists, PROMOTED 2026-12-24 (RG: "let's fix these", "Yes, promote").** (1) `match_review_mentions.next_text_blocks()`
+now passes over a running head or folio read as text (`RUNNING_HEAD`) and a page of plates with no text, so 28 more broken
+words join («Пахо-|мова», «Ура-|кова», «Ѳедо-|рова 3-я»). (2) `build_review_assertions.run_on()`: a block that ends open
+(on a dash, a bare honorific, or `,` / ` и` inside a list clause) reads on, for reading only, to the end of the list item in
+the next text block (its first `;` or sentence-ending period), with the person mentions there; the next block then leaves
+them out. Nothing is joined when the head names no person, starts a new item (dash or colon first), or follows a year
+(«Въ 1857 г.»). 102 joins. (3) Two scan fixes found on the way: 1895-96 MSK f. 360, the missing first lines «Грачевская 2-я …
+и воспитанница Левенсонъ» (end of «Pas japonais», new block p010 b000) and «Danse mousmés— ница» read as «Danse d’Izouna—
+воспитанница»; 1899-00 SP f. 107, the top paragraph «рова и проч. танцовщицы. Entrée des métaux…» moved from p026 b006 to a
+new b000 (reading order), so «Гонча-|рова» joins (`review_block_additions.csv`, `review_block_field_edits.csv`; the one
+`review_mention_links.csv` row re-keyed). Effect: mentions 28,029 -> 28,046; cast statements 3,002 -> 3,018; dances 947 -> 950;
+dancer rows 3,202 -> 3,634 (416 of the 432 new linked); nothing lost or relinked, no work or date changed; `mention_id` and
+`dance_id` (row numbers) shift. Scan checks by Claude: 6 joins confirmed. Production 3ce3419b -> 181d5c69 (= tested copy);
+backup `outputs/full_run_pre_promote_backup_2026-12-24_runon_lists`; trial `outputs/crossblock_lists_2026-12-24/`. The apply
+step ran with find/replace off: two 2026-12-24 act/scene-marker rows (1902-03 SP p009 b015/b016) are not idempotent and are
+doubled in production (reported to their session). Still open: «3) Combat des coraux et des métaux» is read as one cast
+statement keeping only Махотина («Combat» is not a dance word); the new f. 360 block has no translation. sqlite: Andy.
+
 ## Issue #169: designers and craftspeople in the reviews -- 14 review-only people, PROMOTED 2026-12-22 (RG: "Yes, promote")
 
 **Scope (RG 2026-12-22).** "I am interested in the designers and craftspeople [who] contributed to the ballets in the

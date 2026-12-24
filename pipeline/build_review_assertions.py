@@ -53,8 +53,8 @@ import duckdb
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coverage import recall_label  # noqa: E402
 from match_review_mentions import (HONORIFIC, build_lexicon,  # noqa: E402
-                                   canon_gender, key_of, person_gender, reading_text, reflow, surname_forms,
-                                   surface_gender)
+                                   canon_gender, key_of, next_text_blocks, person_gender, reading_text,
+                                   reflow, surname_forms, surface_gender)
 
 # The cast-list grammar, `X—Y`, where ONE side is a role and the other a
 # performer. Which is which is decided by surname membership rather than by
@@ -506,6 +506,52 @@ def block_continuations(con) -> dict[str, str]:
     return dict(con.execute("SELECT block_id, continuation FROM entities.review_block_continuation").fetchall())
 
 
+# A cast or dance list that runs on past the foot of a page or a picture (#168, 2026-12-24): `Комета— | г-жа
+# Самойлова; Марсъ—…`, `Сатиры — | гг. Ширяевъ, Горскій;`, `Pas — г-жи Парфентьева, Трефилова, | Васильева,
+# Борхардтъ…;`. The block that breaks off open reads on, for READING only, to the end of the list item in the next
+# text block (its first `;` or sentence-ending period), and the person mentions there are read with it; the next
+# block then leaves them out, so no name is read twice. Open = it ends on a dash (with or without an honorific),
+# on a bare honorific, or on `,` / ` и` inside a list that has an honorific or a dash in its current clause. Nothing
+# is joined when the head names no person, or reaches a dash or a colon first: `Ермолова, | цыганъ—г. Домашевъ` begins a new
+# item, and `Б и В — Pas de trois` belongs to the dance after the break.
+RUN_ON_ROLE = re.compile(r"[—–]\s*(?:г-ж[аиѣ]|г-нъ|гг?\.)?\s*$|(?:^|\s)(?:г-ж[аиѣ]|г-нъ|гг?\.)\s*$")
+YEAR_G = re.compile(r"\d\s*гг?\.\s*$")   # `Въ 1857 г.` is a year, not an honorific
+RUN_ON_LIST = re.compile(r"(?:,|\s[иИ])\s*$")
+LIST_CLAUSE = re.compile(r"(?:г-ж[аиі]|г-нъ|гг\.|г\.|восп|в-ц|в-к|[—–])")
+RUN_ON_STOP = re.compile(r";|\.(?=\s|$)|[—–:]|\n\s*\n")
+
+
+def run_on(a_body: str, b_text: str, cont: str) -> tuple[int, int] | None:
+    """(start, end) of the head of the next block's reflowed text that completes the list item `a_body` breaks off,
+    or None. With a word already joined (`cont`), the head starts after that word."""
+    b = reflow(b_text)
+    start = len(cont) if cont else 0
+    if cont:
+        nxt = b[start:].lstrip()
+        if not (nxt.startswith(",") or re.match(r"[иИ]\s", nxt)):
+            return None
+        clause = re.split(r"[;]|\.(?=\s)", mask_periods(a_body))[-1]
+        if not LIST_CLAUSE.search(clause):
+            return None
+    else:
+        tail = a_body.rstrip()
+        if YEAR_G.search(tail):
+            return None
+        if not RUN_ON_ROLE.search(tail):
+            if not RUN_ON_LIST.search(tail):
+                return None
+            clause = re.split(r"[;]|\.(?=\s)", mask_periods(tail))[-1]
+            if not LIST_CLAUSE.search(clause):
+                return None
+    stop = RUN_ON_STOP.search(mask_periods(b), start)
+    if stop and stop.group(0) in "—–:":
+        return None
+    end = stop.start() if stop else len(b)
+    if end - start > 600 or not b[start:end].strip(" ,"):
+        return None
+    return start, end
+
+
 def first_page_skip(blocks: list[tuple]) -> int:
     """`block_index` of the review's own section heading on its first page.
 
@@ -753,6 +799,31 @@ def main() -> None:
 
     inherited = skipped_foreign = 0
     conts = block_continuations(con)
+    # lists that run on into the next text block (run_on above)
+    text_of = {b[0]: b[4] for b in blocks}
+    borrowed: dict[str, tuple[str, list]] = {}
+    hidden: dict[str, set[int]] = collections.defaultdict(set)
+    n_runon = 0
+    for a_id, b_id in next_text_blocks(a.reviews_dir).items():
+        if not text_of.get(a_id) or not text_of.get(b_id):
+            continue
+        cont = conts.get(a_id, "")
+        a_body = reading_text(text_of[a_id], cont)
+        span = run_on(a_body, text_of[b_id], cont)
+        if not span:
+            continue
+        st, en = span
+        b_flow = reflow(text_of[b_id])
+        append = ("" if cont else " ") + b_flow[st:en].rstrip()
+        shift = len(a_body) - st + (0 if cont else 1)
+        got = [m for m in mentions.get(b_id, []) if m[1] == "person" and m[2] >= st and m[3] <= en]
+        if not got:
+            continue   # no name in the head (`Шаджа—г-нъ | groise)`, a reading-order slip): nothing to read on for
+        borrowed[a_id] = (append, [(m[0], m[1], m[2] + shift, m[3] + shift) + tuple(m[4:]) for m in got])
+        hidden[b_id] |= {m[2] for m in got}
+        n_runon += 1
+    print(f"lists run on into the next block: {n_runon:,} joins, "
+          f"{sum(len(v[1]) for v in borrowed.values()):,} names read with the block before")
     for block_id, page_id, _bidx, _btype, text, caption in blocks:
         if _bidx < skip_before.get(page_id, 0):
             skipped_foreign += 1
@@ -763,7 +834,11 @@ def main() -> None:
         body = reading_text(text, conts.get(block_id, "")) if text else reflow(caption or "")
         if not body:
             continue
-        ms = mentions.get(block_id, [])
+        ms = [m for m in mentions.get(block_id, [])
+              if not (m[1] == "person" and m[2] in hidden.get(block_id, ()))]
+        if text and block_id in borrowed:
+            body += borrowed[block_id][0]
+            ms = ms + borrowed[block_id][1]
         works_here = [m for m in ms if m[1] == "work" and str(m[5] or "") not in non_governing]
 
         def govern(at: int) -> tuple[str, str, str, bool]:

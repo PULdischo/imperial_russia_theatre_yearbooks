@@ -124,9 +124,16 @@ BROKEN_END = re.compile(r"[^\W\d_]-$")
 CONT_HEAD = re.compile(r"^([а-яёѣіѳѵъьa-zà-ÿ][^\W\d_]*(?:\s+\d+-(?:я|й|ой|ая))?)")
 
 
-def cross_block_continuations(reviews_dir: Path) -> dict[str, tuple[str, str]]:
-    """block_id -> (the continuation of the word its text breaks off, the block it comes from), read from the next text block of the same review
-    (later on the page, past figures and captions, else the first text block of the next page)."""
+# A block that is only a running head or a folio the reader took for text (`ЕЖЕГОДНИКЪ ИМП. Т. 1895—1896 ГГ.`,
+# `— 253 —`, `16`) sits between a broken word or list and its continuation: 6 such in the ballet reviews (#168,
+# 2026-12-24). It is passed over, as is a page of plates with no text at all (`Пахо-` p007 / plate p008 /
+# `мова` p009: 20 words in the ballet reviews were not joined for that reason).
+RUNNING_HEAD = re.compile(r"^(?:[—–-]\s*\d{1,3}\s*[—–-]|\d{1,3}|ЕЖЕГОДНИКЪ\s+ИМП\..*)$")
+
+
+def next_text_blocks(reviews_dir: Path) -> dict[str, str]:
+    """block_id -> the next text block of the same review: later on the page, past figures, captions and running
+    heads, else the first text block of the next page that has text (a page of plates in between is passed over)."""
     by_page: dict[str, list[dict]] = collections.defaultdict(list)
     with open(reviews_dir / "review_block.csv", encoding="utf-8") as f:
         for b in csv.DictReader(f):
@@ -141,17 +148,31 @@ def cross_block_continuations(reviews_dir: Path) -> dict[str, tuple[str, str]]:
     for pid in sorted(by_page, key=key):
         seq += sorted(by_page[pid], key=lambda b: int(b["block_index"]))
     texts = [b for b in seq if b["block_type"] in CONT_SOURCE_TYPES and (b["text"] or "").strip()
-             and b["block_id"] not in foreign]
-    out: dict[str, tuple[str, str]] = {}
+             and b["block_id"] not in foreign and not RUNNING_HEAD.match(reflow(b["text"]))]
+    out: dict[str, str] = {}
     for a, b in zip(texts, texts[1:]):
         (ra, na), (rb, nb) = key(a["page_id"]), key(b["page_id"])
-        if ra != rb or nb - na > 1:
+        if ra != rb:
             continue
-        if not BROKEN_END.search(reflow(a["text"])):
+        # every page in between must exist and hold no text (plates), else a page is missing and nothing is joined
+        if nb - na > 1 and not all(f"{ra}_p{k:03d}" in by_page for k in range(na + 1, nb)):
             continue
-        m = CONT_HEAD.match(reflow(b["text"]))
+        out[a["block_id"]] = b["block_id"]
+    return out
+
+
+def cross_block_continuations(reviews_dir: Path) -> dict[str, tuple[str, str]]:
+    """block_id -> (the continuation of the word its text breaks off, the block it comes from), read from the next
+    text block of the same review (next_text_blocks)."""
+    with open(reviews_dir / "review_block.csv", encoding="utf-8") as f:
+        text = {b["block_id"]: b["text"] or "" for b in csv.DictReader(f)}
+    out: dict[str, tuple[str, str]] = {}
+    for a, b in next_text_blocks(reviews_dir).items():
+        if not BROKEN_END.search(reflow(text[a])):
+            continue
+        m = CONT_HEAD.match(reflow(text[b]))
         if m:
-            out[a["block_id"]] = (m.group(1), b["block_id"])
+            out[a] = (m.group(1), b)
     return out
 
 
