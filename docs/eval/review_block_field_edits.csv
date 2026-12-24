@@ -737,9 +737,11 @@ naise: г-жиКшесинская 2-я,Преображен-
 ская; г. Кякштъ и всѣ участвую-
 щіе.","Во 2-мъ актѣ:
 6) Polo-
-naise: г-жиКшесинская 2-я,Преображен-
+naise: г-жи
+Кшесинская 2-я,
+Преображен-
 ская; г. Кякштъ и всѣ участвую-
-щіе.","Act/scene marker count 2026-12-24 (docs/eval/act_scene_markers_2026-12-24/README.md): printed «Во 2-мъ актѣ:» p. 113, own line between items 5 and 6 (narrow column) is missing from the stored text; read on the scan by a Claude helper and checked on a crop by Claude. RG 2026-12-24: ""Yes, apply them""."
+щіе.","Act/scene marker count 2026-12-24 (docs/eval/act_scene_markers_2026-12-24/README.md): printed «Во 2-мъ актѣ:» p. 113, own line between items 5 and 6 (narrow column) is missing from the stored text; read on the scan by a Claude helper and checked on a crop by Claude. RG 2026-12-24: ""Yes, apply them"". Folded in 2026-12-24: the glued-join line breaks (docs/eval/glued_joins_2026-12-24/README.md, «г-жи|Кшесинская», «2-я,|Преображен-»; RG ""Yes, read them"", then ""Yes, promote""), so this block has one text edit, not two chained ones."
 review_1899-00_SP_ballet_p035__b002,enumerator,6),,"Act/scene marker count 2026-12-24 (docs/eval/act_scene_markers_2026-12-24/README.md): printed «Во 2-мъ актѣ:» p. 113, own line between items 5 and 6 (narrow column) is missing from the stored text; read on the scan by a Claude helper and checked on a crop by Claude. RG 2026-12-24: ""Yes, apply them""."
 review_1899-00_SP_ballet_p035__b002,block_type,enumerated_list,paragraph,"Act/scene marker count 2026-12-24 (docs/eval/act_scene_markers_2026-12-24/README.md): printed «Во 2-мъ актѣ:» p. 113, own line between items 5 and 6 (narrow column) is missing from the stored text; read on the scan by a Claude helper and checked on a crop by Claude. RG 2026-12-24: ""Yes, apply them""."
 review_1902-03_SP_ballet_p009__b001,text,"Danses des esclaves —
@@ -952,17 +954,6 @@ polonaise — г-жа
 Ниманъ, Всево-
 лодская, Яков-
 лева 2-я, Сазо-","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G29: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
-review_1899-00_SP_ballet_p035__b002,text,"Во 2-мъ актѣ:
-6) Polo-
-naise: г-жиКшесинская 2-я,Преображен-
-ская; г. Кякштъ и всѣ участвую-
-щіе.","Во 2-мъ актѣ:
-6) Polo-
-naise: г-жи
-Кшесинская 2-я,
-Преображен-
-ская; г. Кякштъ и всѣ участвую-
-щіе.","Glued joins 2026-12-24 (docs/eval/glued_joins_2026-12-24/README.md): G30, G31: the print breaks the line where the stored text ran the words together; read on the scan by a Claude helper, checked by Claude on the crops. RG 2026-12-24: ""Yes, read them""."
 review_1899-00_SP_ballet_p035__b003,text,"Arle-
 quinade: вос-
 питанницы ивоспитанникиИмператорскагоТеатральнагоУчилища.","Arle-

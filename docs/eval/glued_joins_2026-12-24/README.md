@@ -48,3 +48,7 @@ alignment 0 shift blocks.
 Promoted from a clean worktree at 30bcc41 with hard stops (EXPECTED md5, no .wal, not open); backup
 `outputs/backups/review_glued_2026-12-24/`. Production vs the tested copy: 79 tables, 0 differ; alignment 25,900 links,
 0 shift blocks; no .wal.
+
+**Note 2026-12-24:** 1899-00 SP p035 b002 already had an act/scene-marker text edit; two chained edits on one block
+stop a re-run, so the glued-join line breaks were folded into that row (one edit, stored text → final text) and the
+separate row removed (`proposed_field_edits.csv` keeps it as drafted).
