@@ -1,6 +1,8 @@
 # Glued joins, round 2 (2026-12-24)
 
-**Status: DRAFTED, in the live curation, not yet tested or promoted.** Production was f6c3996d when drafted.
+**Status: APPLIED 2026-12-24 (RG "Yes, promote"), production f6c3996d -> 14f4cbc3.** Test on a copy: 5 of 79 tables
+differ (9 blocks, 9 passages, 1 dance row, 1 mention re-read as a pupils list, still unlinked); no link gained or lost;
+production after the promote = the tested copy (0 of 79 differ), person_link alignment 0 shift.
 
 Round 1 (`../README.md`, APPLIED 4a05518f) fixed lowercase words glued at a line join. RG asked what was still open
 ("what's still open in transcription slips/errors?"), then "Yes, read them" for the rest:

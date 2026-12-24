@@ -33310,3 +33310,9 @@ block field edits 9 applied (4 of them chained after round-1 rows), 0 text-rule 
 79 tables, 5 differ: raw.review_block 9, research.review_passage 9, research.review_dance 1 (1899-00 SP p029 «г. Кякштъ»),
 entities/research.review_mention 1: 1894-95 MSK p006 b007 «Полякова» chars 147-155 -> 148-156, link_method bare -> bare+pupil-list
 (evidence «восп-цы»), candidates 8 -> 6, still unlinked. No link gained or lost.
+
+## 2026-12-24 — glued joins round 2 promoted (RG "Yes, promote")
+
+Pre-check: production f6c3996d (= the test's base), merged_full/review_block.csv identical to the test's input, no .wal.
+Promote from worktree b581380 (promote_glued2.sh; backup outputs/backups/review_glued2_2026-12-24): production -> 14f4cbc3.
+compare_noids.py tested copy v. production: 79 tables, 0 differ; review_block.csv identical to the tested copy; alignment 0 shift.
