@@ -1,0 +1,109 @@
+cand_id,group,page_id,block_id,n_words,doubled
+D001,genuine_by_form,review_1890-91_SP_all_p065,review_1890-91_SP_all_p065__b010,1,"Ромео
+(«Ромео"
+D002,read,review_1891-92_SP_ballet_p003,review_1891-92_SP_ballet_p003__b002,1,танцы. Танцы
+D003,read,review_1892-93_SP_ballet_p016,review_1892-93_SP_ballet_p016__b003,1,"жена», жена"
+D004,genuine_by_form,review_1892-93_SP_opera_p001,review_1892-93_SP_opera_p001__b004,1,"Риголетто
+(«Риголетто»,"
+D005,read,review_1892-93_SP_opera_p006,review_1892-93_SP_opera_p006__b002,1,"отвергла!»—восклицаетъ
+отвергла!»—восклицаетъ"
+D006,read,review_1892-93_SP_opera_p020,review_1892-93_SP_opera_p020__b003,1,"пляска», «Пляска"
+D007,read,review_1892-93_SP_opera_p036,review_1892-93_SP_opera_p036__b003,1,"«Погибнетъ, погибнетъ...»"
+D008,genuine_by_form,review_1892-93_SP_opera_p050,review_1892-93_SP_opera_p050__b003,1,"Ромео
+(«Ромео"
+D009,genuine_by_form,review_1893-94_MSK_ballet_p012,review_1893-94_MSK_ballet_p012__b001,2,"1-я, Смирнова
+1-я, Смирнова"
+D010,genuine_by_form,review_1893-94_SP_ballet_p006,review_1893-94_SP_ballet_p006__b003,2,"3-я, Матвѣева 3-я,
+Матвѣева"
+D011,read,review_1893-94_SP_ballet_p014,review_1893-94_SP_ballet_p014__b004,1,"сосѣдка—воспитанница
+сосѣдка—воспитанница"
+D012,read,review_1893-94_SP_opera_p010,review_1893-94_SP_opera_p010__b002,1,"(«Чуетъ,
+чуетъ"
+D013,genuine_by_form,review_1893-94_SP_opera_p017,review_1893-94_SP_opera_p017__b003,1,"Манонъ
+(«Манонъ»,"
+D014,genuine_by_form,review_1893-94_SP_opera_p018,review_1893-94_SP_opera_p018__b002,1,"Ромео
+(«Ромео"
+D015,genuine_by_form,review_1893-94_SP_opera_p021,review_1893-94_SP_opera_p021__b005,1,"Джамилэ
+(«Джамилэ»,"
+D016,genuine_by_form,review_1893-94_SP_opera_p024,review_1893-94_SP_opera_p024__b002,1,"Карменъ
+(«Карменъ»,"
+D017,read,review_1893-94_SP_opera_p034,review_1893-94_SP_opera_p034__b002,1,«Подвязки»— «Подвязки»—
+D018,genuine_by_form,review_1894-95_MSK_ballet_p005,review_1894-95_MSK_ballet_p005__b002,2,"1-я, Крылова 1-я, Крылова"
+D019,read,review_1894-95_SP_ballet_p000,review_1894-95_SP_ballet_p000__b007,1,1894—1895 1894—1895
+D020,verse,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b003,1,"подозрѣнійБудемъ
+подозрѣнійБудемъ"
+D021,verse,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b003,1,"жить,Мы
+жить,Мы"
+D022,verse,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b003,1,"сомнѣнійСтанемъ
+сомнѣнійСтанемъ"
+D023,verse,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b007,1,"забавахъНе
+забавахъНе"
+D024,verse,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b007,1,"тобой.Въ
+тобой.Въ"
+D025,read,review_1894-95_SP_opera_p006,review_1894-95_SP_opera_p006__b001,1,писаря» писаря»
+D026,read,review_1894-95_SP_opera_p009,review_1894-95_SP_opera_p009__b002,1,«Вонъ... вонъ
+D027,verse,review_1894-95_SP_opera_p010,review_1894-95_SP_opera_p010__b003,1,"родная,Скорѣй
+родная,Скорѣй"
+D028,verse,review_1894-95_SP_opera_p010,review_1894-95_SP_opera_p010__b003,1,"грудиИ,
+грудиИ,"
+D029,verse,review_1894-95_SP_opera_p015,review_1894-95_SP_opera_p015__b002,1,"нынѣМое
+нынѣМое"
+D030,verse,review_1894-95_SP_opera_p015,review_1894-95_SP_opera_p015__b002,1,"рай!Къ
+рай!Къ"
+D031,verse,review_1894-95_SP_opera_p015,review_1894-95_SP_opera_p015__b002,1,"святынѣ,Моихъ
+святынѣ,Моихъ"
+D032,genuine_by_form,review_1895-96_MSK_ballet_p010,review_1895-96_MSK_ballet_p010__b010,2,"1-я,
+Денисова 1-я, Денисова"
+D033,read,review_1896-97_SP_ballet_p019,review_1896-97_SP_ballet_p019__b002,2,"и проч., и проч."
+D034,read,review_1896-97_SP_ballet_p021,review_1896-97_SP_ballet_p021__b003,1,"скорѣе, скорѣе!»"
+D035,read,review_1896-97_SP_ballet_p023,review_1896-97_SP_ballet_p023__b001,1,"прости,
+прости"
+D036,read,review_1897-98_MSK_ballet_p003,review_1897-98_MSK_ballet_p003__b004,2,"ближе и ближе,
+и,"
+D037,genuine_by_form,review_1897-98_MSK_ballet_p011,review_1897-98_MSK_ballet_p011__b004,1,"звѣзды
+(«Звѣзды»,"
+D038,read,review_1897-98_SP_ballet_p035,review_1897-98_SP_ballet_p035__b007,1,"«Улане, улане,"
+D039,genuine_by_form,review_1899-00_MSK_all_p015,review_1899-00_MSK_all_p015__b002,1,Ромео („Ромео
+D040,genuine_by_form,review_1899-00_MSK_all_p018,review_1899-00_MSK_all_p018__b001,1,«Эгмонтъ». (Эгмонтъ).
+D041,read,review_1899-00_SP_ballet_p036,review_1899-00_SP_ballet_p036__b005,1,Зима: Зима—
+D042,genuine_by_form,review_1899-00_SP_ballet_p036,review_1899-00_SP_ballet_p036__b005,2,"2-я, Степанова
+2-я, Степанова"
+D043,genuine_by_form,review_1900-01_MSK_ballet_p007,review_1900-01_MSK_ballet_p007__b001,2,"1-я, Токарева 1-я, Токарева"
+D044,read,review_1900-01_SP_ballet_p031,review_1900-01_SP_ballet_p031__b006,1,"(лѣто), лѣто—"
+D045,read,review_1900-01_SP_ballet_p037,review_1900-01_SP_ballet_p037__b002,2,"и
+проч. и проч.,"
+D046,read,review_1900-01_MSK_opera_p006,review_1900-01_MSK_opera_p006__b001,1,"„Нѣтъ, нѣтъ!"
+D047,read,review_1900-01_MSK_opera_p009,review_1900-01_MSK_opera_p009__b001,1,"Судьба, судьба!.."
+D048,read,review_1900-01_MSK_opera_p021,review_1900-01_MSK_opera_p021__b004,2,„Борисъ Годуновъ“. „Борисъ Годуновъ“
+D049,read,review_1901-02_MSK_ballet_p000,review_1901-02_MSK_ballet_p000__b004,1,"Глоккера!
+Глоккера!"
+D050,read,review_1901-02_MSK_ballet_p000,review_1901-02_MSK_ballet_p000__b004,1,пера“.—„Да пера“.—„Да
+D051,read,review_1901-02_MSK_ballet_p022,review_1901-02_MSK_ballet_p022__b005,1,"труппѣ, труппѣ,"
+D052,read,review_1901-02_SP_ballet_p027,review_1901-02_SP_ballet_p027__b002,1,"кинжалами—г-жа
+кинжалами—г-жа"
+D053,read,review_1902-03_MSK_ballet_p015,review_1902-03_MSK_ballet_p015__b001,1,Эсмеральда. Эсмеральда
+D054,read,review_1902-03_SP_ballet_p018,review_1902-03_SP_ballet_p018__b001,1,огорченнымъ. Огорченнымъ
+D055,read,review_1902-03_MSK_opera_p015,review_1902-03_MSK_opera_p015__b001,1,"(Сквозникъ-Дмухановскій)
+(Сквозникъ-Дмухановскій)"
+D056,read,review_1902-03_MSK_opera_p015,review_1902-03_MSK_opera_p015__b001,1,"Горскимъ)
+Горскимъ)"
+D057,read,review_1902-03_MSK_opera_p015,review_1902-03_MSK_opera_p015__b001,1,"Горскимъ)—г-жа
+Горскимъ)—г-жа"
+D058,read,review_1902-03_SP_opera_p006,review_1902-03_SP_opera_p006__b002,1,"«Пожарь, пожарь!"
+D059,read,review_1902-03_SP_opera_p028,review_1902-03_SP_opera_p028__b002,1,"ничто, ничто"
+D060,genuine_by_form,review_1902-03_SP_opera_p033,review_1902-03_SP_opera_p033__b001,2,"2, Смирновъ 2, Смирновъ"
+D061,read,review_1903-04_MSK_ballet_p007,review_1903-04_MSK_ballet_p007__b001,1,"откупалась:
+Откупалась,"
+D062,genuine_by_form,review_1903-04_MSK_ballet_p016,review_1903-04_MSK_ballet_p016__b001,2,"2-й, Царманъ 2-й, Царманъ"
+D063,read,review_1903-04_SP_ballet_p002,review_1903-04_SP_ballet_p002__b003,1,Ураковой(фея) Ураковой(фея)
+D064,read,review_1903-04_SP_ballet_p002,review_1903-04_SP_ballet_p002__b003,1,"Виль(бабочка), Виль(бабочка),"
+D065,read,review_1903-04_SP_ballet_p012,review_1903-04_SP_ballet_p012__b001,1,"Петипа, Петипа"
+D066,genuine_by_form,review_1904-05_MSK_ballet_p015,review_1904-05_MSK_ballet_p015__b003,2,"2,
+Некрасова 2, Некрасова"
+D067,read,review_1904-05_SP_ballet_p013,review_1904-05_SP_ballet_p013__b002,2,г. Петипа. Г. Петипа
+D068,read,review_1905-06_SP_ballet_p007,review_1905-06_SP_ballet_p007__b002,1,Rose. Rose
+D069,read,review_1905-06_SP_ballet_p008,review_1905-06_SP_ballet_p008__b007,3,"А. Ф. Бекефи.
+А. Ф. Бекефи"
+D070,genuine_by_form,review_1906-07_MSK_ballet_p004,review_1906-07_MSK_ballet_p004__b002,1,"пановъ, Пановъ,"
+D071,genuine_by_form,review_1906-07_MSK_ballet_p006,review_1906-07_MSK_ballet_p006__b001,2,"2-й, Смирновъ 2-й, Смирновъ"
+D072,read,review_1906-07_SP_ballet_p006,review_1906-07_SP_ballet_p006__b002,1,«Зима»: Зима—

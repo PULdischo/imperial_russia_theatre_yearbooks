@@ -1,0 +1,113 @@
+cand_id,page_id,block_id,stored,printed,confidence,verdict,checked_by_claude,note
+D001,review_1890-91_SP_all_p065,review_1890-91_SP_all_p065__b010,"Ромео
+(«Ромео",,,"genuine (by form, not read)",,
+D002,review_1891-92_SP_ballet_p003,review_1891-92_SP_ballet_p003__b002,танцы. Танцы,танцы. Танцы,high,genuine: printed twice,,print reads 'игры и⏎танцы. Танцы съ палицей(«La pel-' -- no visible space before («
+D003,review_1892-93_SP_ballet_p016,review_1892-93_SP_ballet_p016__b003,"жена», жена","жена», жена",high,genuine: printed twice,,"Our text omits the printed line break: «Своенравная⏎жена», жена хана."
+D004,review_1892-93_SP_opera_p001,review_1892-93_SP_opera_p001__b004,"Риголетто
+(«Риголетто»,",,,"genuine (by form, not read)",,
+D005,review_1892-93_SP_opera_p006,review_1892-93_SP_opera_p006__b002,"отвергла!»—восклицаетъ
+отвергла!»—восклицаетъ",отвер-⏎гла!»—,high,slip: printed once,yes,a small stray mark (dot/hyphen) printed between » and — before восклицаетъ
+D006,review_1892-93_SP_opera_p020,review_1892-93_SP_opera_p020__b003,"пляска», «Пляска","пляска», «Пляска",high,genuine: printed twice,,
+D007,review_1892-93_SP_opera_p036,review_1892-93_SP_opera_p036__b003,"«Погибнетъ, погибнетъ...»","«Погибнетъ, погибнетъ...»",high,genuine: printed twice,,"After the quote the line ends, then «Декораціи» starts the next line."
+D008,review_1892-93_SP_opera_p050,review_1892-93_SP_opera_p050__b003,"Ромео
+(«Ромео",,,"genuine (by form, not read)",,
+D009,review_1893-94_MSK_ballet_p012,review_1893-94_MSK_ballet_p012__b001,"1-я, Смирнова
+1-я, Смирнова",,,"genuine (by form, not read)",,
+D010,review_1893-94_SP_ballet_p006,review_1893-94_SP_ballet_p006__b003,"3-я, Матвѣева 3-я,
+Матвѣева",,,"genuine (by form, not read)",,
+D011,review_1893-94_SP_ballet_p014,review_1893-94_SP_ballet_p014__b004,"сосѣдка—воспитанница
+сосѣдка—воспитанница",сосѣдка—воспитан-⏎ница,high,slip: printed once,yes,
+D012,review_1893-94_SP_opera_p010,review_1893-94_SP_opera_p010__b002,"(«Чуетъ,
+чуетъ","(«Чуетъ,⏎чуетъ",high,genuine: printed twice,,
+D013,review_1893-94_SP_opera_p017,review_1893-94_SP_opera_p017__b003,"Манонъ
+(«Манонъ»,",,,"genuine (by form, not read)",,
+D014,review_1893-94_SP_opera_p018,review_1893-94_SP_opera_p018__b002,"Ромео
+(«Ромео",,,"genuine (by form, not read)",,
+D015,review_1893-94_SP_opera_p021,review_1893-94_SP_opera_p021__b005,"Джамилэ
+(«Джамилэ»,",,,"genuine (by form, not read)",,
+D016,review_1893-94_SP_opera_p024,review_1893-94_SP_opera_p024__b002,"Карменъ
+(«Карменъ»,",,,"genuine (by form, not read)",,
+D017,review_1893-94_SP_opera_p034,review_1893-94_SP_opera_p034__b002,«Подвязки»— «Подвязки»—,«Подвязки» —⏎,high,slip: printed once,yes,Line breaks after the dash; «лицо безъ рѣчей» starts the next line.
+D018,review_1894-95_MSK_ballet_p005,review_1894-95_MSK_ballet_p005__b002,"1-я, Крылова 1-я, Крылова",,,"genuine (by form, not read)",,
+D019,review_1894-95_SP_ballet_p000,review_1894-95_SP_ballet_p000__b007,1894—1895 1894—1895,,high,slip: printed once,yes,nothing printed between сезона and 1894; print has spaces round the dash: 1894 — 1895
+D020,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b003,"подозрѣнійБудемъ
+подозрѣнійБудемъ",,,"slip (verse block, see VERSE rows)",,
+D021,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b003,"жить,Мы
+жить,Мы",,,"slip (verse block, see VERSE rows)",,
+D022,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b003,"сомнѣнійСтанемъ
+сомнѣнійСтанемъ",,,"slip (verse block, see VERSE rows)",,
+D023,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b007,"забавахъНе
+забавахъНе",,,"slip (verse block, see VERSE rows)",,
+D024,review_1894-95_MSK_opera_p009,review_1894-95_MSK_opera_p009__b007,"тобой.Въ
+тобой.Въ",,,"slip (verse block, see VERSE rows)",,
+D025,review_1894-95_SP_opera_p006,review_1894-95_SP_opera_p006__b001,писаря» писаря»,писаря»,medium,slip: printed once,yes,"spot is at page start; p.172 first line begins 'писаря» (декорація 2-й картины...' -- printed whole on this page, no hyphen fragment visible here"
+D026,review_1894-95_SP_opera_p009,review_1894-95_SP_opera_p009__b002,«Вонъ... вонъ,«Вонъ... вонъ,high,genuine: printed twice,,Printed: «Вонъ... вонъ отсюда!»—вскрикиваетъ боль-⏎ной.
+D027,review_1894-95_SP_opera_p010,review_1894-95_SP_opera_p010__b003,"родная,Скорѣй
+родная,Скорѣй",,,"slip (verse block, see VERSE rows)",,
+D028,review_1894-95_SP_opera_p010,review_1894-95_SP_opera_p010__b003,"грудиИ,
+грудиИ,",,,"slip (verse block, see VERSE rows)",,
+D029,review_1894-95_SP_opera_p015,review_1894-95_SP_opera_p015__b002,"нынѣМое
+нынѣМое",,,"slip (verse block, see VERSE rows)",,
+D030,review_1894-95_SP_opera_p015,review_1894-95_SP_opera_p015__b002,"рай!Къ
+рай!Къ",,,"slip (verse block, see VERSE rows)",,
+D031,review_1894-95_SP_opera_p015,review_1894-95_SP_opera_p015__b002,"святынѣ,Моихъ
+святынѣ,Моихъ",,,"slip (verse block, see VERSE rows)",,
+D032,review_1895-96_MSK_ballet_p010,review_1895-96_MSK_ballet_p010__b010,"1-я,
+Денисова 1-я, Денисова",,,"genuine (by form, not read)",,
+D033,review_1896-97_SP_ballet_p019,review_1896-97_SP_ballet_p019__b002,"и проч., и проч.","и проч., и проч.",high,genuine: printed twice,,«и проч.» genuinely printed twice; line ends after the second «проч.»
+D034,review_1896-97_SP_ballet_p021,review_1896-97_SP_ballet_p021__b003,"скорѣе, скорѣе!»","скорѣе, скорѣе!»",high,genuine: printed twice,,preceded by 'сюда!...' as in our text
+D035,review_1896-97_SP_ballet_p023,review_1896-97_SP_ballet_p023__b001,"прости,
+прости","прости,⏎прости",high,genuine: printed twice,,"Printed: «О, прости,⏎прости меня!..."
+D036,review_1897-98_MSK_ballet_p003,review_1897-98_MSK_ballet_p003__b004,"ближе и ближе,
+и,","ближе и ближе,⏎и,",high,genuine: printed twice,,
+D037,review_1897-98_MSK_ballet_p011,review_1897-98_MSK_ballet_p011__b004,"звѣзды
+(«Звѣзды»,",,,"genuine (by form, not read)",,
+D038,review_1897-98_SP_ballet_p035,review_1897-98_SP_ballet_p035__b007,"«Улане, улане,","«Улане, улане,",high,genuine: printed twice,,italic; next line italic 'дѣти»' (in our text 'дѣти»' ok)
+D039,review_1899-00_MSK_all_p015,review_1899-00_MSK_all_p015__b002,Ромео („Ромео,,,"genuine (by form, not read)",,
+D040,review_1899-00_MSK_all_p018,review_1899-00_MSK_all_p018__b001,«Эгмонтъ». (Эгмонтъ).,,,"genuine (by form, not read)",,
+D041,review_1899-00_SP_ballet_p036,review_1899-00_SP_ballet_p036__b005,Зима: Зима—,Зима: Зима—,high,genuine: printed twice,,"Narrow side column. «Зима: Зима—» is a line of its own, then «г. Булгаковъ;». The print shows «Иней- -г-жа» (a broken dash) and «Ледъ —»."
+D042,review_1899-00_SP_ballet_p036,review_1899-00_SP_ballet_p036__b005,"2-я, Степанова
+2-я, Степанова",,,"genuine (by form, not read)",,
+D043,review_1900-01_MSK_ballet_p007,review_1900-01_MSK_ballet_p007__b001,"1-я, Токарева 1-я, Токарева",,,"genuine (by form, not read)",,
+D044,review_1900-01_SP_ballet_p031,review_1900-01_SP_ballet_p031__b006,"(лѣто), лѣто—","(лѣто), лѣто—",high,genuine: printed twice,,next line prints «3-й;» not «5-й;» after Легатъ
+D045,review_1900-01_SP_ballet_p037,review_1900-01_SP_ballet_p037__b002,"и
+проч. и проч.,","и⏎проч. и проч.,",high,genuine: printed twice,,'и' ends the line after Амосова
+D046,review_1900-01_MSK_opera_p006,review_1900-01_MSK_opera_p006__b001,"„Нѣтъ, нѣтъ!","„Нѣтъ, нѣтъ!",high,genuine: printed twice,,
+D047,review_1900-01_MSK_opera_p009,review_1900-01_MSK_opera_p009__b001,"Судьба, судьба!..","Судьба, судьба!..",high,genuine: printed twice,,
+D048,review_1900-01_MSK_opera_p021,review_1900-01_MSK_opera_p021__b004,„Борисъ Годуновъ“. „Борисъ Годуновъ“,⏎„Борисъ Годуновъ“. „Борисъ Годуновъ“,high,genuine: printed twice,,The line breaks after «Мусоргскаго».
+D049,review_1901-02_MSK_ballet_p000,review_1901-02_MSK_ballet_p000__b004,"Глоккера!
+Глоккера!",Глок-⏎кера!,high,slip: printed once,yes,Printed «Глок-⏎кера!» with a hyphen at the line break and no closing quote before «отвѣчаетъ». Our text has «нѣть»; the print reads «нѣтъ».
+D050,review_1901-02_MSK_ballet_p000,review_1901-02_MSK_ballet_p000__b004,пера“.—„Да пера“.—„Да,пера“.—„Да,high,slip: printed once,yes,"Printed: «орлинаго⏎пера“.—„Да развѣ ты забылъ, говоритъ». Our text has «говорить»; the print has «говоритъ»."
+D051,review_1901-02_MSK_ballet_p022,review_1901-02_MSK_ballet_p022__b005,"труппѣ, труппѣ,","труппѣ, труппѣ,",high,genuine: printed twice,,«труппѣ» genuinely printed twice
+D052,review_1901-02_SP_ballet_p027,review_1901-02_SP_ballet_p027__b002,"кинжалами—г-жа
+кинжалами—г-жа",кинжала-⏎ми—г-жа,high,slip: printed once,yes,"narrow left column, letterspaced 'к и н ж а л а -'"
+D053,review_1902-03_MSK_ballet_p015,review_1902-03_MSK_ballet_p015__b001,Эсмеральда. Эсмеральда,Эсмеральда. Эсмеральда,high,genuine: printed twice,,Printed: «пляшущая⏎Эсмеральда. Эсмеральда⏎скрывается».
+D054,review_1902-03_SP_ballet_p018,review_1902-03_SP_ballet_p018__b001,огорченнымъ. Огорченнымъ,огорченнымъ. Огорченнымъ,high,genuine: printed twice,,
+D055,review_1902-03_MSK_opera_p015,review_1902-03_MSK_opera_p015__b001,"(Сквозникъ-Дмухановскій)
+(Сквозникъ-Дмухановскій)",(Сквозникъ-⏎Дмухановскій),high,slip: printed once,yes,
+D056,review_1902-03_MSK_opera_p015,review_1902-03_MSK_opera_p015__b001,"Горскимъ)
+Горскимъ)",Гор-⏎скимъ),high,slip: printed once,yes,no dash printed after «скимъ)» here (unlike D057)
+D057,review_1902-03_MSK_opera_p015,review_1902-03_MSK_opera_p015__b001,"Горскимъ)—г-жа
+Горскимъ)—г-жа",Гор-⏎скимъ)—г-жа,high,slip: printed once,yes,
+D058,review_1902-03_SP_opera_p006,review_1902-03_SP_opera_p006__b002,"«Пожарь, пожарь!","«Пожаръ, пожаръ!",high,genuine: printed twice,,"Printed: «на сцену рабовъ: «Пожаръ, пожаръ! горитъ библіотека!»» (start of a printed line)."
+D059,review_1902-03_SP_opera_p028,review_1902-03_SP_opera_p028__b002,"ничто, ничто","ничто, ничто",high,genuine: printed twice,,«ничто» genuinely printed twice
+D060,review_1902-03_SP_opera_p033,review_1902-03_SP_opera_p033__b001,"2, Смирновъ 2, Смирновъ",,,"genuine (by form, not read)",,
+D061,review_1903-04_MSK_ballet_p007,review_1903-04_MSK_ballet_p007__b001,"откупалась:
+Откупалась,","откупалась:⏎Откупалась,",high,genuine: printed twice,,
+D062,review_1903-04_MSK_ballet_p016,review_1903-04_MSK_ballet_p016__b001,"2-й, Царманъ 2-й, Царманъ",,,"genuine (by form, not read)",,
+D063,review_1903-04_SP_ballet_p002,review_1903-04_SP_ballet_p002__b003,Ураковой(фея) Ураковой(фея),Ураковой (фея),high,slip: printed once,yes,"Printed once, with a space before the parenthesis. Our text has «Виль(бабочка), Виль(бабочка)» but the print has «Виль (бабочка)» once, followed by «, въ⏎которомъ»."
+D064,review_1903-04_SP_ballet_p002,review_1903-04_SP_ballet_p002__b003,"Виль(бабочка), Виль(бабочка),","Виль (бабочка),",high,slip: printed once,yes,"Printed once, with a space before the parenthesis. Our before-text doubles «Ураковой(фея)», but the print has it once. The line breaks after «въ»."
+D065,review_1903-04_SP_ballet_p012,review_1903-04_SP_ballet_p012__b001,"Петипа, Петипа","Петипа, Петипа",high,genuine: printed twice,,"«Петипа» genuinely printed twice (М. Петипа, Петипа 2)"
+D066,review_1904-05_MSK_ballet_p015,review_1904-05_MSK_ballet_p015__b003,"2,
+Некрасова 2, Некрасова",,,"genuine (by form, not read)",,
+D067,review_1904-05_SP_ballet_p013,review_1904-05_SP_ballet_p013__b002,г. Петипа. Г. Петипа,г. Петипа. Г. Петипа,high,genuine: printed twice,,
+D068,review_1905-06_SP_ballet_p007,review_1905-06_SP_ballet_p007__b002,Rose. Rose,Rose. Rose,high,genuine: printed twice,,Printed: «5) La Rose. Rose de Bengale—г-жа Преображен-⏎ская».
+D069,review_1905-06_SP_ballet_p008,review_1905-06_SP_ballet_p008__b007,"А. Ф. Бекефи.
+А. Ф. Бекефи",А. Ф. Бекефи.⏎А. Ф. Бекефи,high,genuine: printed twice,,"initial printed Ф, not Ѳ; name printed twice across the sentence break"
+D070,review_1906-07_MSK_ballet_p004,review_1906-07_MSK_ballet_p004__b002,"пановъ, Пановъ,",,,"genuine (by form, not read)",,
+D071,review_1906-07_MSK_ballet_p006,review_1906-07_MSK_ballet_p006__b001,"2-й, Смирновъ 2-й, Смирновъ",,,"genuine (by form, not read)",,
+D072,review_1906-07_SP_ballet_p006,review_1906-07_SP_ballet_p006__b002,«Зима»: Зима—,«Зима»: Зима —,high,genuine: printed twice,,"print has 'Ледъ' (hard sign), our text 'Ледь'"
+VERSE review_1894-95_MSK_opera_p009__b003,,review_1894-95_MSK_opera_p009__b003,,"Всегда безъ подозрѣній⏎Будемъ мы дружно жить,⏎Мы безъ горькихъ сомнѣній⏎Станемъ другъ друга любить...",high,slip: verse lines glued and their first words repeated,yes,followed by prose 'и обѣщаетъ обра-'
+VERSE review_1894-95_MSK_opera_p009__b007,,review_1894-95_MSK_opera_p009__b007,,"Дѣтьми, въ ученьи и въ забавахъ⏎Не разлучались мы съ тобой.⏎Въ Святой Землѣ, въ бояхъ кровавыхъ⏎Всегда мы шли рука съ рукой.",high,slip: verse lines glued and their first words repeated,yes,last lines on p.289; verse may continue on p.290 (not checked)
+VERSE review_1894-95_SP_opera_p010__b003,,review_1894-95_SP_opera_p010__b003,,"О, дай мнѣ забвенье, родная,⏎Скорѣй у себя на груди⏎И, дѣтскіе сны навѣвая,⏎Дай прежнее счастье найти!⏎Истерзанъ я страшною мукой....⏎Взгляни, какъ обиженъ людьми....⏎Ты снова меня убаюкай,⏎Страданія лаской уйми!...",high,slip: verse lines glued and their first words repeated,yes,"four dots after мукой and людьми; last lines of p.176, may continue on p.177 (not checked)"
+VERSE review_1894-95_SP_opera_p015__b002,,review_1894-95_SP_opera_p015__b002,,"Иду скорѣй туда, гдѣ нынѣ⏎Мое блаженство, счастье, рай!⏎Къ моей красѣ, моей святынѣ,⏎Моихъ мечтаній дивный край!—",high,slip: verse lines glued and their first words repeated,yes,

@@ -33114,3 +33114,11 @@ select <review_credit cols except mention_id> ...;  select <review_assertion col
 ```
 
 Result: applier 7/7 ok; 5 blocks change (1900-01 MSK p003 b001, 1900-01 SP p002 b004, 1902-03 SP p019 b001, 1904-05 SP p002 b003, 1905-06 MSK p004 b001). Credits: only 1428, 1523, 1730, 2168 «Лядова» and 1466 «Конюса» unlinked, 2215 «Легата» → Николай. Mentions: «Конюса» unlinked, «Легата» → Николай, «Рамзесъ» → «Рамзея» (cast-list, unlinked), and 2 new unlinked «Іогансонъ» mentions (the stored «Югансонъ» was not read as a name). Statements 3,017 → 3,018: «Рамзесъ» → «Рамзея» (Калмыкова 2-я, covered season 1892-02-14), and a new «Фея канареекъ — г-жа Іогансонъ» (before coverage, 1890-01-03, unlinked). Dance composer: «Конюса» unlinked. Other tables identical; 0 shift. (Raw id-based diff counts are large only because mention_id is a row number and 2 mentions were added.)
+
+## 2026-12-24 — doubled spans in the review text (RG "Search the doubles")
+
+`docs/eval/doubled_spans_2026-12-24/find_doubles.py` on production review_block.csv (2c16db13): 72 spans of 1-15 words
+stored twice in a row, 60 pages. 21 genuine by form; 51 read blind on the scans (3 helpers): 28 printed twice, 13 slips,
+plus 4 verse blocks with repeated line-start words. Production research.review_mention on 1900-01 SP p031: 3 «Легатъ 5-й»
+mentions unlinked (honorific-list), 5 «Легатъ 3-й» linked to Сергѣй Густавовичъ; review_block.csv holds 5 «Легатъ 5-й»
+(p021 ×2, p030, p031 ×2), all printing «3-й».

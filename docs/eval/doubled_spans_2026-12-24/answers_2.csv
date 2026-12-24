@@ -1,0 +1,15 @@
+spot,printed,confidence,note
+D003,"жена», жена",high,"Our text omits the printed line break: «Своенравная⏎жена», жена хана."
+D007,"«Погибнетъ, погибнетъ...»",high,"After the quote the line ends, then «Декораціи» starts the next line."
+D017,«Подвязки» —⏎,high,Line breaks after the dash; «лицо безъ рѣчей» starts the next line.
+D026,«Вонъ... вонъ,high,Printed: «Вонъ... вонъ отсюда!»—вскрикиваетъ боль-⏎ной.
+D035,"прости,⏎прости",high,"Printed: «О, прости,⏎прости меня!..."
+D041,Зима: Зима—,high,"Narrow side column. «Зима: Зима—» is a line of its own, then «г. Булгаковъ;». The print shows «Иней- -г-жа» (a broken dash) and «Ледъ —»."
+D048,⏎„Борисъ Годуновъ“. „Борисъ Годуновъ“,high,The line breaks after «Мусоргскаго».
+D049,Глок-⏎кера!,high,Printed «Глок-⏎кера!» with a hyphen at the line break and no closing quote before «отвѣчаетъ». Our text has «нѣть»; the print reads «нѣтъ».
+D050,пера“.—„Да,high,"Printed: «орлинаго⏎пера“.—„Да развѣ ты забылъ, говоритъ». Our text has «говорить»; the print has «говоритъ»."
+D053,Эсмеральда. Эсмеральда,high,Printed: «пляшущая⏎Эсмеральда. Эсмеральда⏎скрывается».
+D058,"«Пожаръ, пожаръ!",high,"Printed: «на сцену рабовъ: «Пожаръ, пожаръ! горитъ библіотека!»» (start of a printed line)."
+D063,Ураковой (фея),high,"Printed once, with a space before the parenthesis. Our text has «Виль(бабочка), Виль(бабочка)» but the print has «Виль (бабочка)» once, followed by «, въ⏎которомъ»."
+D064,"Виль (бабочка),",high,"Printed once, with a space before the parenthesis. Our before-text doubles «Ураковой(фея)», but the print has it once. The line breaks after «въ»."
+D068,Rose. Rose,high,Printed: «5) La Rose. Rose de Bengale—г-жа Преображен-⏎ская».
