@@ -1359,3 +1359,15 @@ misprints in the raw layer"; `docs/eval/full_reread_audit_2026-12-24/findings.md
   research layer matches it to «On n'oublie pas» (work_title_aliases.csv).
 - `repertoire_1908-09_p033` (p. 34), banner over 4 Feb 1909 (all three SP theatres): «Безплатные спектакли для воспитанниковъ
   учебныхъ **аведеній**.»: the з is missing, with a blank where it belongs (a dropped sort). Stored as printed.
+
+## Repertoire 1890-91, full re-read audit (added 2026-12-24)
+
+Read by two blind readers and zoomed on the scan by Claude (`docs/eval/full_reread_audit_2026-12-24/`); the
+extraction had silently corrected each one. Restored as printed in raw (RG 2026-12-24: "Yes, as printed"), matched to
+the work by `work_title_aliases.csv`.
+
+- **Александринскій 23 Jan 1891 (p. 17):** «Ревиаоръ» for «Ревизоръ» (а for з).
+- **Михайловскій 17 Oct 1890 (p. 8):** «Картинка съ патуры» for «натуры» (п for н); 12 and 15 Oct print «натуры».
+- **Маріинскій 28 Nov 1890 (p. 12):** «Эсмсральда» for «Эсмеральда»; the «с» may be an «е» that lost its crossbar.
+- **Малый 13 Feb 1891 (p. 19):** «Макбстъ» for «Макбетъ»; same caveat.
+- Also in print, already stored as printed: **Малый 4 Oct 1890 (p. 7):** «Симфонія, ксм.» (genre «ксм.» for «ком.»).
