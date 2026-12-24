@@ -1352,12 +1352,10 @@ misprints in the raw layer"; `docs/eval/full_reread_audit_2026-12-24/findings.md
 - `balletproductions_1912-13_SP_p000` (p. 69), no. 11 «Лебединое озеро»: «Фантастическій **балатъ**» (the same slip is
   stored as printed in the 1909-10, 1910-11 and 1911-12 lists).
 
-## Repertoire and dancers' lists (found 2026-12-24 while clearing the status index's small items; checked by Claude on the full-res scans)
+## Repertoire (found 2026-12-24 while clearing the status index's small items; checked by Claude on the full-res scans)
 
 - `repertoire_1904-05_p032` (p. 122), Михайловскій, 24 Feb 1905 утро: «**Ou** n'oublie pas, pièce nouv.» for «On»: a turned n,
   the same shape as the u of «nouv.» in that line; the play is printed «On n'oublie pas» nine times. Stored as printed; the
   research layer matches it to «On n'oublie pas» (work_title_aliases.csv).
 - `repertoire_1908-09_p033` (p. 34), banner over 4 Feb 1909 (all three SP theatres): «Безплатные спектакли для воспитанниковъ
   учебныхъ **аведеній**.»: the з is missing, with a blank where it belongs (a dropped sort). Stored as printed.
-- `balletartists_1904-05_SP_p003` (p. 19), no. 78 Пахомова: «въ 11 операхъ—5'», the second digit 1 printed small and raised;
-  38 + 51 = the printed «Всего—89». The text is stored as «5¹»; the count is 51.

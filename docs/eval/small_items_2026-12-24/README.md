@@ -1,6 +1,6 @@
 # Small scan-workable items from the status index (2026-12-24)
 
-**Status: TRIAL CLEAN 2026-12-24 (control v. trial on copies of db3626bd: 9 tables differ, all expected; see the query log), not promoted.** RG: "take care of these" (five items from the status index's
+**Status: first trial clean 2026-12-24 (count only); re-trial with the text «51» pending; not promoted.** RG: "take care of these" (five items from the status index's
 "Small, scan-workable" line), then "Yes, draft them". Every spot read on the full-resolution scans by Claude
 (crops in `outputs/fiveitems_2026-12-24/`, gitignored); queries in `docs/query_log.md` (2026-12-24, "Five small
 scan-workable items").
@@ -10,7 +10,7 @@ scan-workable items").
 | «Джентльменъ», 15 printings (1899-00 Александринскій 2, 1907-08 Малый 13) | «Джентльменъ» in all 15 (е) | raw right; research work folded into «Джентльмэнъ» (102) by a `work_title_aliases.csv` row |
 | «Ou n'oublie pas», 1904-05 p032, 24 Feb 1905 | «Ou», a turned n | raw right; folded into «On n'oublie pas» (9) by an alias row; `genuine_print_typos.md` |
 | «учебныхъ аведеній», 1908-09 p033 banner, 4 Feb 1909 | з dropped, blank where it belongs | raw right; the 3 events are already is_free; `genuine_print_typos.md` |
-| Пахомова 1904-05 SP p003 no. 78, «въ 11 операхъ—5¹» | 5 + a small raised 1 = 51 (38 + 51 = printed 89) | raw JSON credit count 5 → 51 (`apply_pakhomova.py`); text keeps «5¹»; `genuine_print_typos.md` |
+| Пахомова 1904-05 SP p003 no. 78, stored «въ 11 операхъ—5¹» | 5 + a poorly printed second digit (a short stroke at the top of the line); 38 + 51 = printed 89 | RG: "it's actually a poorly printed number. I can't tell if it's 1 or not, but the arithmetic tells us." Poorly printed type is stored as intended: text «51» and credit count 51 (`apply_pakhomova.py`); not a print typo |
 | Большакова 2-я tenure missing «(» | the print has «(съ 1 іюня 1911 г.)» | NOT fixed here: 1,025 dancer-list tenure notes (20 seasons) store «)» with no «(»; a separate question for RG |
 
 The status index's "20" «Джентльменъ» was stale: 5 had been folded into «Джентльмэнъ» by earlier audits (they printed
