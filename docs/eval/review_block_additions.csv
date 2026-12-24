@@ -39,3 +39,8 @@ review_1899-00_SP_ballet_p026__b000,review_1899-00_SP_ballet_p026,0,paragraph,,,
 рина, Радина, Штихлингъ, Ильина 2-я, Петерсъ. Золото: г-жи Леонова
 1-я, Облакова, Рубцова, Уракова, Пороховникова, Групильонъ, Его-
 рова 1-я.",,"#168 follow-up 2026-12-24 (RG: ""let's fix these""): reading order. On f. 107 this full-width paragraph («рова и проч. танцовщицы. Entrée des métaux…») is printed at the TOP of the page, above the narrow column «4) Pas de deux … Генріетта, его жена —» (which runs on to f. 108); it completes «3) Combat des coraux et des métaux — г-жи Махотина, Гонча-» at the foot of f. 106. Extraction stored it as p026 b006, after the column and the figure. Moved here unchanged (text identical to the old b006, which is emptied in review_block_field_edits.csv). Checked by Claude on the scan."
+review_1899-00_SP_ballet_p035__b000,review_1899-00_SP_ballet_p035,0,paragraph,,,False,,False,,"Кякштъ, Легатъ
+1-й, Горскій,
+Сергѣевъ, Фо-
+кинъ, Осиповъ.",,"Side find of the act/scene marker count (docs/eval/act_scene_markers_2026-12-24/README.md, S1): p. 113 opens with these lines, the end of item 4 «Le rendez-vous des amoureux» (p. 112 ends «гг.»); missing from the stored text; read on a crop by Claude. RG 2026-12-24: ""Yes, apply them""."
+review_1894-95_SP_ballet_p007__b000,review_1894-95_SP_ballet_p007,0,paragraph,,,False,,False,,"Въ танцахъ, расположенныхъ въ слѣдующемъ порядкѣ, участвовали:",,"Side find of the act/scene marker count (docs/eval/act_scene_markers_2026-12-24/README.md, S4): p. 201 opens with this lead-in to the numbered dances; missing from the stored text; read on a crop by Claude. RG 2026-12-24: ""Yes, apply them""."
