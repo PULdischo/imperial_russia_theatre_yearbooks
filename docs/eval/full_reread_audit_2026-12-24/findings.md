@@ -267,3 +267,7 @@ trial raw. Backup v new: the 8 tables listed for the trial. Peer session told.
 «Эсмсральда» (reader B only); 13 Feb Малый «Макбстъ» (reader B only). The «с» in the last two has no crossbar at all,
 so it could be a damaged «е» rather than a wrong sort; as printed it reads «с». Each needs a matching-only row in
 `work_title_aliases.csv` so the performance stays with its work.
+**RG 2026-12-24: "Yes, as printed".** Aliases + print-typos entries committed (5c927de). Trial
+`trial_rep9091_g2/run_trial.sh` on copies of production d0c9292f: production v control only role display ties; control v
+trial only the 4 cells (raw.event_entry_performance, research.performance) and research.work.title_note on the 4 works
+(«printed «…» on 1 performance(s), read as this work»); every performance keeps its work id. Not promoted.
