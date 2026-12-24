@@ -198,9 +198,9 @@ pp. 130-135 are all done and filed). RG 2026-12-11: no Repertoire or spiski were
   rulings (1-й → Николай, 3-й → Сергѣй, 1899-00 SP) made and applied 2026-11-29. Also: Люкомъ, Елена
   has two person records (merge); «Ю. Перро» linked to the Charles Perrault record.
 - **Review text measured on production, 2026-11-28** (`docs/eval/review_text_measurement_2026-11-28/README.md`): body
-  98.3% of words (12 gold pages), captions 93.9% (131 words only). Open from it: names misread ~3x as often as other
-  words, and two (Сирышинская, Прѣсникова, 1902-03 SP p009) have no mention row at all; 18 ъ→ь name spellings (137
-  mentions, Легать 51); act/scene markers in dance lists COUNTED 2026-12-24 (`docs/eval/act_scene_markers_2026-12-24/README.md`): 167 printed on
+  98.3% of words (12 gold pages), captions 93.9% (131 words only). From it (re-checked 2026-12-24): the misread names
+  and ъ→ь spellings were corrected by the 2026-11-30 scan reading (next items; «Легать» 0 left, «Спрышинская» restored,
+  «Прѣсниковъ» now a mention row, unlinked); act/scene markers in dance lists COUNTED 2026-12-24 (`docs/eval/act_scene_markers_2026-12-24/README.md`): 167 printed on
   143 list pages, 8 missing (6 pages) + 2 altered (3 read as 5), all scan-checked by Claude; all ten CORRECTED 2026-12-24 (RG "Yes,
   apply them"; production 90097f28). Side finds: 10 slips read on the scan, 9 corrected 2026-12-24 (RG "Yes, apply them"; production 833f4aa3), the tenth (1895-96 MSK f. 360) already restored by #168. Captions:
   now checked corpus-wide, see the next item.
