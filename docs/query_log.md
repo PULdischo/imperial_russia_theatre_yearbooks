@@ -33259,3 +33259,34 @@ Addendum (same entry, 2026-12-24): «Домашевымъ» staging credits from
 ## 2026-12-24 — «5-й» ordinal rules tested on a copy of fee4dad7 (RG "Yes, draft them")
 
 34 rules (curation 5a8ec33) built on a copy of production fee4dad77b0375ba3e0a16cba41029c8 from a clean worktree; compare_noids vs production: 7 of 79 tables differ. research.review_mention person rows with an ordinal compared before/after (block_id, char_start, surface, person_id): 11 newly linked (Ильина 3-я ×3 Елена Ивановна; Николаева 3-я ×3 Зинаида Николаевна; Ѳедорова 3-я ×3 Ольга Васильевна; Петипа 3-я Вѣра Маріусовна; Александрова 3-я Александра Матвѣевна), none unlinked. Alignment 25,900 links, 0 shift blocks. Not promoted.
+
+## 2026-12-24 — Is there ever a «Смирнова 5-я» in the rosters? (RG, about F10)
+
+```sql
+select regexp_extract(p.family_name,' ([0-9])-',1) ord, min(s.season), max(s.season), count(*)
+from raw.person_entry p join raw.source_pages s using(page_id) where p.family_name ilike 'Смирнова%' group by 1 order by 1;
+```
+
+Result (production fee4dad7): ordinals 1-я (Moscow 1890-91–1905-06, 16), 2-я (16), 3-я (Moscow 1890-91–1900-01, 11), 4-я (Moscow 1894-95–1898-99, 5); no 5-я anywhere, in either city. Moscow 1900-01: 1-я Любовь Митрофановна, 2-я Марія Ивановна, 3-я Марія Владиміровна; 1901-02 only 1-я, 2-я.
+
+## 2026-12-24 — Moscow rosters for the doubtful ordinal spots F09, F21, F24–F26
+
+```sql
+select p.family_name, p.first_name, p.patronymic from raw.person_entry p join raw.source_pages s using(page_id)
+where p.family_name ilike ? and s.season = ? and s.page_id ilike '%msk%' order by 1;   -- Ячменева 1900-01; Иванова, Ѳедорова, Николаева 1903-04
+```
+
+Result (production fee4dad7): each has exactly 1-я–3-я. Ячменева 1900-01: Марія, Софія, Надежда Сергѣевна. Иванова 1903-04: Александра Адріановна, Наталья Евдокимовна, Надежда Михайловна. Ѳедорова 1903-04: Екатерина Никифоровна, Софія Васильевна, Ольга Васильевна. Николаева 1903-04: Марія Алексѣевна, Анна Михайловна, Зинаида Николаевна.
+
+## 2026-12-24 — Review text: words glued without a space (missing space at a line or name join)
+
+Regex `[а-яѣіъьй][,;]?[А-ЯѢІѲ][а-яѣіъ]` over production review_block.csv text (verse blocks left out): 37 hits on 11 pages, 15 of them on 1894-95 MSK ballet p006 (narrow column beside a picture; each name on its own printed line). Then:
+
+```sql
+select surface, person_id is not null from research.review_mention where mention_type='person' and regexp_matches(surface,'[а-яѣіъ][А-ЯѢІѲ]');
+```
+Result (production fee4dad7): 0 person mentions carry a glued join in their surface; the matcher already reads «г-жиКшесинская» and «Чумакова,Егорова» as separate names.
+
+## 2026-12-24 — glued joins tested on a copy of fee4dad7 (RG "Yes, read them")
+
+12 field edits (curation 30bcc41) built on a copy of production fee4dad77b0375ba3e0a16cba41029c8; compare_noids: 5 of 79 tables differ. research.review_mention rows in the affected blocks compared before/after (block_id, surface, mention_type, person/work id): 0 lost, 4 new: Крылова → 20836c4c (Крылова, Марія Ивановна; Graduates/BalletArtists 1894-95–1900-01), Шишко → ab4243b7 (Шишко, Евгенія Матвѣевна; 1896-97–1901-02), Владимірова unlinked, «Императорскаго» theater unlinked. Roster check: 1894-95 MSK BalletArtists list Крылова 1-я Александра, 2-я Лидія Ивановна only. Alignment 0 shift blocks. Not promoted.
