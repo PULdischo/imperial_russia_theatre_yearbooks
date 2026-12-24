@@ -33128,3 +33128,9 @@ mentions unlinked (honorific-list), 5 «Легатъ 3-й» linked to Сергѣ
 Production 0cc2622d against the tested copy, every table (compare_noids.py): 0 differ. Tested copy against 2c16db13:
 review_mention 7/7 (5 «Легатъ 3-й» now person 714fcaca = Легатъ, Сергѣй Густавовичъ; Ледъ; the re-keyed quote),
 review_assertion 6/6 (+3), review_block and review_passage 9/9.
+
+## 2026-12-24 — doubles draft tested on a copy (RG "Yes, draft them")
+
+Copy of production 0cc2622d, chain from a scratch worktree with the draft merged; compare_noids.py against production:
+8 tables differ — review_block/passage 13, review_mention 4 → 1, review_assertion 1/1, review_dance +1 (Танецъ съ
+кинжалами), review_dance_performer +2, assertion id watermark +1.

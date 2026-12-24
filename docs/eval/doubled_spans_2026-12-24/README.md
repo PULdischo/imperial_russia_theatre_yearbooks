@@ -71,3 +71,23 @@ performer.
   flat-topped 3; not searched beyond Легатъ.
 
 Not corrected. RG has not read these.
+
+## Corrections of the doubles — DRAFTED and tested 2026-12-24 (RG "Yes, draft them"), not applied
+
+`draft_fixes.py` writes three files; each rule matches once on its page and does not survive its own replace.
+
+- **12 text rules** (`proposed_text_corrections.csv`) for the 13 slips (D063 and D064 are one rule): each double collapses
+  to the printed form. Where the print breaks the word at a line end, the hyphen and line break are restored as printed
+  («кинжала-⏎ми», «Гор-⏎скимъ», «Глок-⏎кера!», «воспитан-⏎ница», «отвер-⏎гла!», «(Сквозникъ-⏎Дмухановскій)»), as
+  elsewhere in the stored text; «Ураковой (фея)», «Виль (бабочка)» get the printed space.
+- **4 verse field edits** (`proposed_field_edits.csv`): the printed lines replace the glued ones; the script checks that
+  the new text carries exactly the stored letters once the repeated line-start words are dropped.
+- **2 unlinked-reason rows** (`proposed_reason_edits.csv`): «Да пера» removed (a quote made by the D050 repetition); the
+  «На вершину Глоккера!…» quote re-keyed to its surface without the repeated «Глоккера!».
+
+**Test** (scratch worktree at d98aa09 + the draft, copy of production 0cc2622d, `outputs/rebuild_misreads_2026-12-23/doubles/`):
+12 replacements + 4 field edits, no mismatch; alignment 0 shift. Against production, ids and offsets left out:
+raw.review_block and review_passage 13 rows (the texts); review_mention −3 (the repeated «Ураковой», «Виль», the
+«Да пера» quote) and the «Глоккера» quote re-keyed; review_assertion 1 re-read: «сосѣдка — воспитанница Фонарева»
+(was «воспитанница сосѣдка»); **review_dance +1: «Танецъ съ кинжалами» — Преображенская, Бекефи** (1901-02 SP f. 193,
+hidden by the double). The «Горскимъ», «Глоккера» and «Дмухановскій» words still read whole (hyphen joins). Nothing else changes.
