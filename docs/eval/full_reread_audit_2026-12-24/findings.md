@@ -385,3 +385,60 @@ work id, research.work 3,098 both; roles identical apart from display_name; pers
 are byte-identical to trial_raw. New production v trial: only entities.role display ties (roles identical apart from
 display_name). Backup v new production: entities.work 1, research.work 4, raw.event_entry_performance 12,
 research.performance 12, entities.role 2 (display ties) — as the trial predicted.
+
+## Repertoire 1891-92 (12 spread images, pp. 2-25; two blind readers each; read 2026-12-25)
+`p003` (pp. 3, 30 Aug-10 Sep) has no PDF page of its own in the manifest (#73 hand transcription); it is the lower half
+of the `pair002` image, so it was read with it. Diff `outputs/full_reread_audit_2026-12-24/repertoire/diff_1891-92.csv`:
+276 rows (DB 1,238 cells; readers 1,242 each). Every both-reader difference below was zoomed on the scan by Claude
+(checked by Claude, finding aids for RG). Production c5209bc3. No receipts are printed this season.
+
+### Group 1 (titles misread; 5 of them split a work) — `evidence_rep_1891-92_group1_titles.png`
+- **23 Oct Александринскій: third work missing.** Print «Ваалъ, ком. / Бѣда отъ нѣжнаго сердца, вод. /
+  Фотографъ-любитель, ш.»; DB has only the first two (pair006 s055).
+- **Splits a work** (the DB form is its own research.work):
+  - «Шато-икемъ» 8 + 22 Oct Малый (DB «Шато-нѣмъ», work 80754a60; the printed form joins «Шато-Икемъ», 9b8f863e).
+  - «Эсклармонда» 26 + 31 Jan, 6 + 9 Feb Маріинскій (DB «Эскларманда», work 61896c60 v «Эсклармонда» 3d8a2a96).
+    DB has 5 more «Эскларманда» cells in 1892-93..1896-97: lead for those seasons' re-reads.
+  - «Замшевые люди» 28 + 30 Oct, 4 Nov Михайловскій (DB «Замшевыя»; the 25 Oct + 12 Nov cells already «Замшевые»).
+  - «Гамлетъ Сидоровичъ и Офелія Кузминишна» 29 Dec Александринскій (DB «Офеля Кузьминишна»; the з is broken, prints
+    like а; the 5 other cells of this title are «Офелія Кузминишна»).
+  - «Не все коту масляница» 30 Sep, 4 + 7 Oct Александринскій (DB «масленица»). Note: «масленица» (39 cells,
+    1891-92..1909-10) and «масляница» (4) are two research.works; whether other seasons print «масленица» is unchecked.
+- **Same work, letters only:** «Василиса Мелентьева» 16 Oct Александринскій (DB «Мѣлентьева»; the print has е with a dot
+  above it, stress mark or speck, like group 6's held «Саморуковы»); «Уголокъ Москвы» 6 Dec (DB «Уголок»); «Евгеній
+  Онѣгинъ» 17 Nov Большой (DB «Евгений»); «Случайно случившійся случай» 26 Dec Малый (DB «-ийся»); «Фотографъ-любитель»
+  27 Apr (DB no hyphen; the hyphen prints as a broken dot); note «Bénéfice de M-lle Balletta.» 6 Apr (DB «Balietta»).
+
+### Group 2 (genres and punctuation as printed)
+- Genre missing in DB: «Виндзорскія проказницы, ком.» 9 Dec, «Семь бѣдъ—одинъ отвѣтъ, ком.» 13 Dec, «Заварила кашу—
+  расхлебывай, фарсъ.» 17 Dec (all Малый).
+- «фарсъ.» where DB has «фарс.»: 26 Sep, 13 Feb, 14 Feb Малый.
+- «Въ такую ночь!...,» (three dots) 29 Jan Михайловскій and 4 Feb Александринскій; 23 + 31 Jan print «!..,» as stored.
+- «Лѣтнія грезы, ком» 16 Feb (no stop); «Die Ehre, Schausp,» 20 Mar (comma).
+
+### Group 3 (misprints silently corrected; keep as printed per RG's raw-layer rule)
+- 27 Feb Михайловскій «On ne badine pas avee l'amour» (DB «avec»; the a of «badine» is broken too).
+- 19 Apr Михайловскій «Les Ou riers» (a blank where the v should be; DB «Ouvriers»). How to store a dropped letter is
+  RG's call («Les Ouriers», «Les Ou riers», or keep «Ouvriers» and note it).
+
+### Group 4 (date-column text): 18 rows, 93 sessions, all confirmed on rotated strips
+Month from the running head: 16 Aug «16 Пятн.», 17 Nov «17 Воскрес.», 30 Dec «30 Понед.», 7 Apr «7 Вторникъ.»,
+15 Apr «15 Среда.» (1 session). Final «ъ»: 3 Oct, 14 Nov, 21 Nov, 28 Nov «Четвергъ.». Weekday form: 8 Sep «8 Воскрес.»
+(DB «Воскресъ.»), 8 Mar «8 Воскрес.» (DB «Воскр.»), 22 Mar «22 Воскрес.» and 3 May «3 Воскрес.» (DB «Воскресенье»).
+No final stop printed: 10 Sep, 10 Mar, 17 Mar, 24 Mar «Вторникъ»; 30 Jan «30 Четвергъ».
+
+### Group 5 (sessions and a banner)
+- 1 Oct Александринскій: one unlabelled cell; DB `morning` (pair004 s002). Should be unspecified.
+- 13-16 Feb: «Безплатные утренніе спектакли для воспитанниковъ учебныхъ заведеній.» prints once, as a band above the
+  13 Feb утро row, over the split 13-16 Feb block. DB has it on no cell (the 14 Nov band is stored on that day's утро
+  cells). Scope (13 Feb only, or every утро 13-16 Feb) is a reading; RG's call.
+- Not proposed (#151 fu20-21 convention, dash halves not added): 28 Dec Маріинскій/Большой/Малый and 4 Jan Большой
+  evening dashes are absent, as the convention says; but the DB does hold the 28 Dec and 4 Jan Александринскій and
+  4 Jan Малый evening dashes. Inconsistent, harmless; for RG only if she wants one rule applied everywhere.
+
+### Cleared (reader-only or convention)
+Unlabelled split cells (26-29 Dec, 30 Dec-4 Jan, 9-10 Feb) keep morning/evening as stored (RG 2026-10-29, rule-separated
+cells). Reader A's missing French final stops (19 Sep-6 Oct, 10 cells) are reader slips (B and DB agree). Straight v
+curly apostrophes mix in the DB (cosmetic). «Сцена г. Горбунова.» is a work on some days, a note on 2 Oct and 9 Jan
+(inconsistent, cosmetic). Reader-only damaged-type readings («Бспышка», «Зпмняя», «отцевь», «Amoureusc», «com,» 25 Apr)
+are broken sorts; DB keeps the intended letters, as in earlier seasons.
