@@ -442,3 +442,15 @@ cells). Reader A's missing French final stops (19 Sep-6 Oct, 10 cells) are reade
 curly apostrophes mix in the DB (cosmetic). «Сцена г. Горбунова.» is a work on some days, a note on 2 Oct and 9 Jan
 (inconsistent, cosmetic). Reader-only damaged-type readings («Бспышка», «Зпмняя», «отцевь», «Amoureusc», «com,» 25 Apr)
 are broken sorts; DB keeps the intended letters, as in earlier seasons.
+**RG 2026-12-25: "Do all Group 1-5 items that don't require my input and ask me about what does."** Applied
+(`apply_repertoire_1891-92.py`, 125 edits on 13 pages: 93 date cells, 29 title/genre fields, the missing 23 Oct work,
+the Balletta note, 1 Oct session -> unspecified; «avee» alias 0d1e223). Trial `trial_rep9192/run_trial.sh` on copies of
+c5209bc3: production v control only role display ties; control v trial only these cells, plus three splits closed
+(Шато-нѣмъ -> Шато-Икемъ, Замшевыя -> Замшевые люди, «Офеля Кузьминишна» -> «Офелія Кузминишна», all in
+entities.work_id_crosswalk); research.work 3,098 -> 3,095. Эскларманда (5 cells in later seasons) and «масленица»
+(other seasons) keep their works. Side effect: the «Въ такую ночь» work's canonical title becomes «Въ такую ночь...»
+(the 1893-94 form now prints 4 times v «!..» 3, «!...» 2; same work id). Roles identical apart from display_name;
+person_link 0 shift. **PROMOTED 2026-12-25:** c5209bc3 -> 016d26d1; backup
+`outputs/full_run_pre_promote_backup_2026-12-25_rep9192/`; no .wal; new production = trial apart from role display ties;
+production raw = trial raw. No other session was running.
+**RG 2026-12-25 on 19 Apr: «Les Ou riers» (gap).** Not yet applied (next batch, with an alias).
