@@ -1382,3 +1382,13 @@ Group 6 (accents and punctuation; same method; RG 2026-12-24: "Yes, as printed")
 - Comma for the genre's stop: **Михайловскій 2 Feb 1891 (p. 18)** «Ma Cousine, com,»; **Большой 25 Feb 1891 (p. 21)**
   «Балъ-маскарадъ, оп,». Genre with no stop: **Малый 22 Feb 1891** «Рюи Блазъ, др»; **Малый 3 Dec 1890 (p. 13)**
   «Виндзорскія проказницы, ком». Short genre: **Александринскій 4 Nov 1890 (p. 10)** «Бѣда отъ нѣжнаго сердца, в.».
+
+Repertoire 1891-92 (full re-read audit 2026-12-25, two blind readers + scan zoom by Claude; applied under RG's
+2026-12-25 "Do all Group 1-5 items that don't require my input"):
+
+- **Михайловскій 27 Feb 1892 (p. 19):** «On ne badine pas avee l'amour» for «avec» (the a of «badine» is a broken sort).
+- **Михайловскій 19 Apr 1892 (p. 23):** «Les Ou riers» — a blank where the v should be (dropped sort); how to store it
+  is waiting for RG.
+- Punctuation: **Александринскій 20 Mar 1892 (p. 21)** «Die Ehre, Schausp,»; **Александринскій 16 Feb 1892 (p. 18)**
+  «Лѣтнія грезы, ком» (no stop); **Михайловскій 14 Nov 1891 (p. 9)** session label «ВКЧЕРЪ.» for «ВЕЧЕРЪ.» (labels are
+  not stored verbatim).
