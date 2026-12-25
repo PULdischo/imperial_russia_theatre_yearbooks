@@ -380,3 +380,8 @@ only the 12 performances (raw.event_entry_performance, research.performance), th
 (entities/research.work title) and title notes on the 3 aliased works (research.work); every performance keeps its
 work id, research.work 3,098 both; roles identical apart from display_name; person_link 0 shift. Not promoted;
 `promote.sh` ready (backs up the DB, parsed/, quality flags and the 6 raw files first).
+**PROMOTED 2026-12-25 (RG "Yes, promote"):** production aa891509 -> c5209bc3. Backup
+`outputs/full_run_pre_promote_backup_2026-12-24_rep9091_g6/`. No .wal; person_link 0 shift; the 6 production raw files
+are byte-identical to trial_raw. New production v trial: only entities.role display ties (roles identical apart from
+display_name). Backup v new production: entities.work 1, research.work 4, raw.event_entry_performance 12,
+research.performance 12, entities.role 2 (display ties) — as the trial predicted.
