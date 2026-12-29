@@ -9,12 +9,14 @@ p012 (printed p. 26, 4-14 May 1897; the render's `pdf012_UNMAPPED.jpg`). Misprin
 «Я имепинникъ», «Венеціанскій купепъ», «Везчестные». Receipts: 6 Oct Малый 1238 -> 1208 р., 26 Nov Большой 884 -> 894 р.
 (broken digits, checked against the same digits on the page).
 
+«е» printed with a faint bar («Рсне» 6 Sept, «Дандснъ» 4 Feb, «вессло» 11 Feb): stored as е (RG 2026-12-29 "intended
+letter e; the crossbars are faint"); 4 + 11 Feb edited here, 6 Sept already «Рене».
+
 NOT edited here:
 - Held for RG's final-stop question: stops after bare titles and scope lines.
 - Apostrophe glyphs (’ v '): cosmetic, left as stored (as in earlier seasons).
 - Scope lines stay in the title («1-е, 2-е, 3-е и 4-е д. оп. Африканка», «1-е д. оп. Орлеанская дѣва», «2-е д. бал. Золушка»).
 - Unlabelled split cells (2, 16, 17 Feb) keep morning/evening as stored (RG 2026-10-29, rule-separated cells).
-- For RG: «е» printed without its bar («Рсне» 6 Sept, «Дандснъ» 4 Feb, «вессло» 11 Feb): stored forms unchanged.
 - Low confidence, volume check: «Brèvets» 12 Dec accent; «оп[.]» 3 Feb; 23 Apr Малый «Гимнъ» mark; 7 Feb, 21 Nov date stops.
 
 uv run python docs/eval/full_reread_audit_2026-12-24/apply_repertoire_1896-97.py [--raw-dir DIR] [--write]"""
@@ -116,6 +118,9 @@ WORKS = [
     ('pair020', 2, 'Венеціанскій купецъ', 'work_title', 'Венеціанскій купецъ', 'Венеціанскій купепъ'),  # 18 Feb Алекс.: «п» printed, no descender (misprint), checked by Claude
     ('pair018', 7, 'Я именинникъ', 'work_title', 'Я именинникъ', 'Я имениниикъ'),  # 2 Feb Малый evening: misprint, checked by Claude (as on 2 Jan)
     ('pair024', 13, 'Фромонъ младшій и Рислеръ старшій', 'genre', 'пьеса', 'пьеса.'),  # 17 Apr Алекс.: stop after the genre printed
+    # RG 2026-12-29 "intended letter e; the crossbars are faint": «е» with an unprinted bar stored as е (6 Sept «Рене» already so)
+    ('pair018', 27, 'Жоржъ Дандснъ', 'work_title', 'Жоржъ Дандснъ', 'Жоржъ Данденъ'),  # 4 Feb Малый
+    ('pair018', 75, 'Кому вессло живется', 'work_title', 'Кому вессло живется', 'Кому весело живется'),  # 11 Feb Малый
 ]
 
 REMOVE = [
