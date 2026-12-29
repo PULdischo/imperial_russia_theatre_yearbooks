@@ -470,3 +470,64 @@ production raw = trial raw. No other session was running.
 - Trial result: +22 events in raw/analysis/research (all no_performance, 0 works, no receipts, date verified), nothing else changed (role display ties aside); research.event 36,266 -> 36,288; 0 person-link shift.
 - **PROMOTED 2026-12-29** (RG "Yes, promote all 22", which covers the 2 closed mornings and the 6 Dec 1903 Большой cell): production 349f2d39 -> 84a8b388; backup `outputs/full_run_pre_promote_backup_2026-12-29_halves` (DB + the 13 raw pages). No .wal; 0 SHIFT; production raw == trial raw; new production v trial: entities.role display ties only (other role columns identical); backup v new production: exactly the 22 events. research.event 36,288.
 - Tangents noted, not chased: the rendered 1894-95 and 1895-96 PDFs each have one page the database does not map (`..._UNMAPPED.jpg`); for the re-read of those seasons.
+
+## Repertoire 1892-93 (12 spread images, pp. 2-25; two blind readers each; read 2026-12-29)
+RG 2026-12-29: "Yes, start 1892-93". Diff `outputs/full_reread_audit_2026-12-24/repertoire/diff_1892-93.csv`: 663 rows,
+run on a copy of the reads with the readers' fold-hidden day numbers mapped («[2]7» -> 27 etc.; 50 presence rows -> 0).
+Every both-reader difference and every reader split was zoomed on the scan by Claude (checked by Claude, finding aids
+for RG). Production 84a8b388. Fold-hidden receipts: all 32 equal RG's Binding Fold Log readings.
+
+### No-ruling items: `apply_repertoire_1892-93.py` (bf81af8), 468 edits on 12 pages
+- **Dates (393 sessions, 66 rows):** the running-head month was written into date_text on 24 rows (16 Aug-1 Sep,
+  24 Oct-12 Nov, 6 Feb, 2 Apr, 3 May: «16 Августа. Воскр.» -> «16 Воскр.»); the rest are the printed weekday form
+  («Четвергъ.» for «Четверг.», «Воскрес.» for «Воскресенье», stops present/absent as printed).
+- **Receipts (29):** digits 25 Sep Мих. 1425 (DB 1495), 4 Oct Большой 2322 (2332), 22 Oct Малый 36 к. (30), 26 Oct
+  Малый 852 (853), 28 Nov Мих. 50 к. (59), 18 Dec Алекс. 44 к. (41), 4 Jan Малый 982 (582), 12 Jan Мар. 90 к. (50),
+  28 Dec Мар. 2946 (2916; a broken 4), 17 Sep Мар. «70 к.» missing; «1660 р.», «1672 р.» (DB «— к.»); misprint
+  «2334 р. 95 н.»; the rest stops as printed; 11 Apr Малый «783 р 9 к.» as on RG's fold-log card.
+- **Titles that joined the right work (8 works folded, research.work 3,094 -> 3,086):** «Шато-икемъ» (DB «-инкемъ»,
+  «-нисемъ», «-иксемъ»), «Эсклармонда» x4, «Ирэнъ» x7 (DB «Иренъ», «Иранъ»), «Сѣти Фенизы» x3 (DB «Фенины»),
+  «Отъ преступленія къ преступленію» x2 (DB «въ»), «Послѣдній день Бельсаруссура» (DB «Вельсаруссура»), «Tête-à-tête»
+  (DB «Тэте-а-тэте»), «Лоэнгринъ» (DB «Лозигринъ»), «Графъ де Ризооръ» (Sardou's Rysoor; DB «Ризоръ»), «Женихъ изъ
+  долговаго отдѣленія».
+- **Wrong work:** 21 Apr Малый second work is «Предложеніе, ш.» (DB «Шато-иксемъ, ком.»).
+- **Missing works (appended at the end of the cell):** 3 Nov Малый «Перекати-поле, карт.» (printed first); 15 Jan Мих.
+  «Женитьба, ком.» (printed first); 4 Apr Алекс. утро «Дивертис.» (was inside Трактирщица's genre «ком. Дивертис.»).
+- **Misprints kept (aliases keep the works):** «Дочь фараопа.», «монстою», «raisonable» (visible above the fold;
+  RG's fold-log card types «raisonnable»), «Benéfice de M-r Andrieu.», «95 н.».
+- **Expansions undone:** «Уверт. и 3-е д. оп. Русланъ и Людмила» (DB «Увертюра»), «опер.» (DB «оперетта»),
+  «репетиція» (DB modern «репетиция»), «прол.» (DB «пров.»), «Азъ и фертъ», «Не бывать бы счастью...», dashes without
+  spaces («Заварила кашу—расхлебывай», «Свои люди—сочтемся», «Перемелется—мука будетъ»), «монетой» (4 Feb).
+- **Genres/notes as printed:** «фарсъ.» x6, «феерія.» x3, «драм. легенда.» x2, «com -vaud.»; no stop on «ком» x3,
+  «оп», «др», «бал», «сц», «вод»; note stops (Dumény., Bruck., Joumard., Josset., Lagrange.; Deshayes without);
+  27 Jan Малый note «Бенефисъ г. Садовскаго» added (lower half in the fold; stop unseen).
+- Aliases (6 rows, bf81af8) and one code line (807aedd: «Уверт.» is excerpt vocabulary, like «увертюра»; the only
+  such cell in the corpus) keep every cell in its work and discipline.
+
+### Trial (`outputs/full_reread_audit_2026-12-24/trial_rep9293`, third run; first two in first_run/, second_run/)
+Second run: production v control role display ties only. Third run (with the receipts row below): the control chain
+stopped at build_research_model because the row matched no production entry, so production v trial was compared
+directly (production = control apart from role display ties); the 12 differing tables and their row counts match the
+second run's control v trial exactly. Control v trial: only 1892-93 rows, plus the canonical genre of the
+«Заварила кашу—расхлебывай» work («фарсъ.» now outnumbers «ф.»), which rewrites discipline_basis text on 21 cells in
+other seasons (discipline unchanged). research.work 3,094 -> 3,086 (8 folds, 0 new); research.performance +3; events
+unchanged (36,288); no discipline or company changes; season_stat_check 1892-93 receipts: SP 919,364.11 -> 919,325.15 р.,
+Moscow 469,210.78 -> 469,599.84 р. Roles identical apart from display ties; person_link 0 SHIFT.
+8 Sep 1892 Мар. «2334 р. 95 н.» (s091): the raw edit restores the printed «н.», which the parser would read as 2334 р.;
+a receipts_print_typos row keeps 2334.95 in the research layer (trial: 233495, corrected_print_typo). The row waits in
+`receipts_print_typos_1892-93_pending.csv` and is appended to `pipeline/research_corrections/receipts_print_typos.csv`
+at promotion, because the build rejects a row that matches no entry.
+
+### Not changed
+- **RG's call:** 26 Aug and 11 Apr date_text (month added, weekday end in the fold: «26 Ср…», «11 Вос…»;
+  `evidence_rep_1892-93_fold_dates.png`); 16 Mar Мих. «Les Amants l gitimes» (`evidence_rep_1892-93_16Mar_legitimes.png`).
+- **Final-stop question (RG "Not now", 1890-91):** stops after bare titles and scope lines («Гимнъ.» x9, «Сцена г.
+  Горбунова.», «...Зорайя.», «...Дочь фараона.», «...Бригадиръ.», «Симфоническій концертъ.», «...поэмѣ.»).
+- **Volume-check list:** 6 Dec Малый «Синичкинъ» or «Сиппчкинъ»; 14 Dec Мих. 1221 or 1224 р. (same broken glyph as
+  28 Dec's 2946); 3 Jan Алекс. «Ісаннъ» and 14 Dec Большой «Іоаннъ» (broken о?); 27 Oct date stop; 18 Mar Мих.
+  «640 р. 37 к» stop; 31 Mar «ком» stop; 20 Sep «Паяда»; 30 Sep «Перекати поле» hyphen.
+- **Fold-hidden, kept:** 20 Feb Мих. «La Soucoupe» and 11 Apr Малый «Чудовище» (letter tops consistent); 20 Feb Алекс.
+  third work (RG's card: "missing third production"; nothing visible).
+- Representation, not errors: readers normalising scope lines; «Гимнъ» stored as a work on some days and a note on
+  others (as in 1891-92); straight v curly apostrophes; «Конекъ-горбунокъ. бал.» and «Робертъ и Бертрамъ бал.»
+  (punctuation the title + genre fields cannot hold).

@@ -1392,3 +1392,18 @@ Repertoire 1891-92 (full re-read audit 2026-12-25, two blind readers + scan zoom
 - Punctuation: **Александринскій 20 Mar 1892 (p. 21)** «Die Ehre, Schausp,»; **Александринскій 16 Feb 1892 (p. 18)**
   «Лѣтнія грезы, ком» (no stop); **Михайловскій 14 Nov 1891 (p. 9)** session label «ВКЧЕРЪ.» for «ВЕЧЕРЪ.» (labels are
   not stored verbatim).
+
+Repertoire 1892-93 (full re-read audit 2026-12-29, two blind readers + scan zoom by Claude; stored as printed under
+RG's 2026-12-24 raw-layer rule; trial only, promotion pending RG):
+
+- **Маріинскій 1 Nov 1892 (pp. 8-9):** «1-я к. 3-го д. бал. Дочь фараопа.» (п for н; the same slip as 1891-92 MSK
+  BalletArtists no. 35). Alias keeps the work.
+- **Александринскій 20 Jan 1893 (pp. 16-17):** «Плата тою же монстою» (с for е); 4 Feb prints «монетой». Aliases keep
+  both in «Плата тою же монетою».
+- **Михайловскій 13 Mar 1893 (pp. 20-21):** «L'Anglais ou le Fou raisonable» (one n; 16 + 18 Mar print «raisonnable»).
+- **Михайловскій 9 Jan 1893:** note «Benéfice de M-r Andrieu.» (no accent on the first e).
+- **Маріинскій 8 Sep 1892:** receipts «2334 р. 95 н.» (н for к).
+- **Михайловскій 16 Mar 1893:** «Les Amants l gitimes» (é missing, a faint speck). How to store it is RG's call
+  (cf. «Les Ou riers»); not yet changed.
+- Punctuation the title + genre fields cannot hold: **Большой 31 Jan 1893 утро** «Конекъ-горбунокъ. бал.» (stop for the
+  comma); **Большой 25 Apr 1893** «Робертъ и Бертрамъ бал.» (no comma). Stored with the comma.
