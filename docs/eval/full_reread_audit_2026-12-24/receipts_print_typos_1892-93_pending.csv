@@ -1,0 +1,2 @@
+page_id,date_text,theater,time_of_day,receipts_text_verbatim,corrected_rubles,corrected_kopecks,corrected_total_kopecks,raw_parsed_total_kopecks,basis,confirmed
+repertoire_1892-93_pair002,8 Вторникъ.,Маріинскій,unspecified,2334 р. 95 н.,2334,95,233495,233400,н. printed where the kopecks marker к. belongs (raw parse dropped the kopecks),print confirmed on the scan by Claude and two blind readers (full re-read audit 2026-12-29; docs/eval/genuine_print_typos.md); raw restored to the print
