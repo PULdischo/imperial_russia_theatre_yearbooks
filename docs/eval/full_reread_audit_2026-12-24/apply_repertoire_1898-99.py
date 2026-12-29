@@ -10,7 +10,10 @@ Structural fixes: raw titles that had swallowed their genre («Двѣ судьб
 Людмила.» 27 Nov Мар.; «Разгромъ,» Малый; scope lines «2-е д. оп. Риголетто», «Балъ изъ бал. Пахита», «2-е д. бал.
 Конекъ-Горбунокъ», «1-е д. бал. Спящая красавица», «Евгеній Онѣгинъ (Письмо Татьяны)», «Русалка, 1-я сцена»,
 «Корчма на Литовской границѣ изъ траг. Борисъ Годуновъ»). p005 theatre headings «театр.» -> «театръ» as printed.
-Михайловскій 2 May 1899: printed dash cell the page lacked, appended.
+Михайловскій 2 May 1899: printed dash cell the page lacked, appended. Маріинскій 3 Apr 1899
+(Пушкинскій вечеръ): only the first two lines are banner type; the five bill lines become works, appended in printed
+order (RG 2026-12-29 "Yes, as proposed"); «Цыгане, сц. изъ оп. Евгеній Онѣгинъ» kept whole (one item or two is unclear).
+«Разгромъ» and «Евгеній Онѣгинъ (Письмо Татьяны)»: no genre printed; art form left pending (RG 2026-12-29).
 
 Misprints confirmed on the scan (checked by Claude where one reader or a medium call): «Руслапъ и Людмила» (11 Sep Мар.),
 «Хѳть тресни, а женись!» (7 Oct Мих.), «Волшебпая сказка» (2 Oct Малый), «Опричпикъ» (4 Nov Мар.), «Соломонія и Елепа»
@@ -28,7 +31,6 @@ NOT edited here:
 - Lone «—» in dash cells (stored dark) and scope words the readers put in the note: not notes.
 - «Жевская чепуха»? (14 Feb Малый): в or a damaged н, left as «Женская»; flagged uncertain.
 - 29 Nov Мар. morning receipts «2?65»: broken digit, left as stored (2165).
-- 3 Apr Мар. Пушкинскій вечеръ: programme stored in the note only, no works (question for RG).
 - Split cells 27-30 Dec Малый/Новый and 31 Jan Алекс. («ЕВЧ.»): stored morning/evening kept (rule + label in the row).
 
 uv run python docs/eval/full_reread_audit_2026-12-24/apply_repertoire_1898-99.py [--raw-dir DIR] [--write]"""
@@ -458,6 +460,11 @@ REMOVE = [
 ]
 
 APPEND = [
+    ('p034', 22, [], {'work_title': 'Пиръ во время чумы', 'genre': 'др. сц.'}),  # 3 Apr Мар. Пушкинскій вечеръ, bill line in regular type (RG 2026-12-29 "Yes, as proposed")
+    ('p034', 22, ['Пиръ во время чумы'], {'work_title': 'Сцена изъ траг. Борисъ Годуновъ', 'genre': None}),  # 3 Apr Мар. Пушкинскій вечеръ, bill line in regular type (RG 2026-12-29 "Yes, as proposed")
+    ('p034', 22, ['Пиръ во время чумы', 'Сцена изъ траг. Борисъ Годуновъ'], {'work_title': 'Цыгане, сц. изъ оп. Евгеній Онѣгинъ', 'genre': None}),  # 3 Apr Мар. Пушкинскій вечеръ, bill line in regular type (RG 2026-12-29 "Yes, as proposed")
+    ('p034', 22, ['Пиръ во время чумы', 'Сцена изъ траг. Борисъ Годуновъ', 'Цыгане, сц. изъ оп. Евгеній Онѣгинъ'], {'work_title': 'Декламаціонное и музыкальное отдѣленіе', 'genre': None}),  # 3 Apr Мар. Пушкинскій вечеръ, bill line in regular type (RG 2026-12-29 "Yes, as proposed")
+    ('p034', 22, ['Пиръ во время чумы', 'Сцена изъ траг. Борисъ Годуновъ', 'Цыгане, сц. изъ оп. Евгеній Онѣгинъ', 'Декламаціонное и музыкальное отдѣленіе'], {'work_title': 'Апоѳеозъ', 'genre': None}),  # 3 Apr Мар. Пушкинскій вечеръ, bill line in regular type (RG 2026-12-29 "Yes, as proposed")
 ]
 
 INSERT = [
@@ -483,7 +490,7 @@ CELL = [
     ('p029', 27, 'annotation', 'Безплатные спектакли для воспитанниковъ столичныхъ учебныхъ заведеній.', 'Безплатные спектакли для воспитанниковъ столичныхъ учебныхъ заведеній'),
     ('p029', 29, 'annotation', 'Безплатные спектакли для воспитанниковъ столичныхъ учебныхъ заведеній.', 'Безплатные спектакли для воспитанниковъ столичныхъ учебныхъ заведеній'),
     ('p030', 8, 'receipts_text', '1997 р. 50 к.', '1997 р. 5о к.'),
-    ('p034', 22, 'annotation', 'Въ пользу Литературнаго Фонда и Союза русскихъ писателей. Пушкинскій вечеръ. Пиръ во время чумы, др. сп. Сцена изъ траг. Борисъ Годуновъ. Цыгане, сц. изъ оп. Евгеній Онѣгинъ. Декламаціонное и музыкальное отдѣленіе. Апоѳеозъ.', 'Въ пользу Литературнаго Фонда и Союза русскихъ писателей. Пушкинскій вечеръ. Пиръ во время чумы, др. сц. Сцена изъ траг. Борисъ Годуновъ. Цыгане, сц. изъ оп. Евгеній Онѣгинъ. Декламаціонное и музыкальное отдѣленіе. Апоѳеозъ.'),
+    ('p034', 22, 'annotation', 'Въ пользу Литературнаго Фонда и Союза русскихъ писателей. Пушкинскій вечеръ. Пиръ во время чумы, др. сп. Сцена изъ траг. Борисъ Годуновъ. Цыгане, сц. изъ оп. Евгеній Онѣгинъ. Декламаціонное и музыкальное отдѣленіе. Апоѳеозъ.', 'Въ пользу Литературнаго Фонда и Союза русскихъ писателей. Пушкинскій вечеръ.'),  # RG 2026-12-29: banner type only lines 1-2; the bill lines are works
     ('p039', 5, 'annotation', 'Спектакль въ память А. С. Пушкина.', 'Спектакль въ память А. С Пушкина.'),
 ]
 
