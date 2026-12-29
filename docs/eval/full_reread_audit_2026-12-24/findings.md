@@ -630,3 +630,13 @@ only 1893-95 rows; research.work 3,086 -> 3,066 (23 folds; new: the Аріозо
 - **For RG separately:** 1894-95 pair006 carries 365 not_captured placeholder events (Oct 60, Nov 150, Dec 155) over
   the printed jump 19 Oct 1894 -> 1 Jan 1895, the theatres' closure after Alexander III's death (genuine, per
   known_issues). Placeholders present a deliberate closure as missing data.
+- **Ruled 2026-12-29 (RG):** "not to add dates to the database that aren't printed, whether its for Lent or other
+  unprinted spans." `build_duckdb.py` (37c5f98) now synthesises not_captured placeholders only for a theater missing on a
+  date the page prints, not for every date between a page's first and last date. Trial (`trial_unprinted`, from
+  production a5809c97, no raw change): 2,844 placeholder events removed corpus-wide (1894-95 500 -> 0, including the 365
+  over the mourning closure; 1890-91..1894-95 all to 0); performed and no_performance counts, performances, works,
+  people and person appearances unchanged; entities.role 2/2 display ties only; 0 SHIFT. 25 placeholders remain, all on
+  printed date rows (a theater's cell missing from capture), 1895-96..1909-10: to check as the audit reaches each
+  season (1896-97 Малый 21 + 28 Sept, Алекс. + Малый 11 + 18 Jan 1897; Новый 12-16 Mar 1907; 14 single dates).
+  Evidence: `evidence_rep_1894-95_mourning_gap.png`. A separate list of unprinted spans is parked (future direction 9,
+  `docs/research_questions.md`).

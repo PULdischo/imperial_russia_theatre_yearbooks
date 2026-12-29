@@ -339,3 +339,13 @@ lists' «музыка» credits).
   «Эйленберга» (Richard Eilenberg), «Бильзе» (Benjamin Bilse), «Блона» («Blumengeflüster»: Franz von Blon), «Мюльдорфера»
   (a Mühldorfer), «Э. Матерна», «Гаузера» (Miska Hauser?), «Маренго». Credits and evidence:
   `docs/eval/nondesign_ballet_audit_2026-12-22/findings.md` (group B).
+
+### 9. A list of unprinted spans (closures), with no events
+
+- **Raised:** 2026-12-29, when RG ruled that the database adds no dates the Repertoire table does not print (Lent, the 1894
+  mourning closure after the death of Alexander III, other unprinted spans). From then on these spans simply have no events.
+- **Idea (RG: "might be interested in building this out later. But not now"):** a small separate list of unprinted spans per
+  theater and season (first and last missing date, the reason where the Yearbook or a known event gives one), so a closure can
+  be told apart from a gap in the scan or in our capture. It would create no events.
+- **Where now:** closures are explained only in prose: `docs/eval/known_issues.md`, the season findings under
+  `docs/eval/full_reread_audit_2026-12-24/findings.md`, and `docs/schema.md` (analysis.event_entry, assumption 1).

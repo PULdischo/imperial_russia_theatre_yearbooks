@@ -184,7 +184,8 @@ page; it's an inference from "here's the date/theater grid this page
 should cover, here's what we actually got, here's the gap." It belongs in
 `analysis.event_entry` instead, built by `build_duckdb.py`: for
 each Repertoire page, the expected theater roster (era- and city-aware —
-see below) is crossed with the page's observed date range, left-joined
+see below) is crossed with the dates the page prints (every date with at least one
+stored row), left-joined
 against what was actually captured, and any missing combination is
 inserted as a synthesized row with `event_status = 'not_captured'` and
 no work/receipts data. This makes completeness directly queryable (e.g.
@@ -203,9 +204,15 @@ supplies its month. `analysis.event_entry` keeps every placeholder
 unchanged.
 
 Two assumptions this reconciliation rests on, both worth stating rather
-than leaving implicit: (1) the source prints one row per calendar day with
-no skipped days within a page's date range, so a page's min/max captured
-date defines its full expected range; (2) the "expected" theater roster
+than leaving implicit: (1) the expected dates are the
+dates the page prints, not every calendar day between its first and last
+date: RG 2026-12-29, "not to add dates to the database that aren't printed,
+whether its for Lent or other unprinted spans". The table skips closures
+(Lent weeks; 20 Oct-31 Dec 1894, the mourning closure after Alexander III's
+death) and those days get no events at all. Before 2026-12-29 the grid ran
+from the page's min to max date and filled such spans with placeholders.
+A printed row that lost every cell in extraction is therefore not caught
+here (the full re-read audit reads every row against the scan); (2) the "expected" theater roster
 per page is inferred from which cities actually appear among that page's
 *captured* events (for post-1898-99 single-city-block pages) or assumed
 to be both cities (for pre-1898-99 combined pages, keyed on season) — see
