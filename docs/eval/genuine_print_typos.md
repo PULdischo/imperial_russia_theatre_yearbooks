@@ -1509,3 +1509,29 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule; evidence
 - **Dates:** «25 Понед.» / «26 Вторн.» for 14/15 Feb 1900 (Moscow, p. 29) and «9 Четвергъ.» for 4 May 1900 (Moscow,
   p. 39): already corrected_manual in the derived date. «21Вторникъ.» (21 Sep 1899, pp. 4-5, no space).
 - **Session label:** «ВВЧ.» for «ВЕЧ.» (Новый 30 Jan 1900, p. 27; labels are not stored).
+
+Repertoire 1900-01 (full re-read audit 2026-12-29, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule; evidence
+`docs/eval/full_reread_audit_2026-12-24/evidence_rep_1900-01_misprints.png`). Titles carry an alias in
+`work_title_aliases.csv`; genre slips are in `_GENRE_SYNONYM_GROUPS` (`build_entities.py`), so all still join their work:
+
+- **Titles:** «Тэнгейзеръ» (Мар. 12 Nov 1900 morning, p. 12; э for а), «Евгеній Онѣгиъ» (Мар. 15 Nov, p. 14; н
+  dropped), «Спѣгурочка, весенняя сказка.» (Новый 13 Nov, p. 15; п for н), «Pieux Mensonges» (Мих. 7 Apr 1901, p. 34;
+  capital M; lower-case on 8 Apr).
+- **Genres:** «Гугеноты, он.» (Мар. 4 Feb 1901 morning, p. 28; н for п), «Шутники, Eартина.» (Малый 30 Jan 1901, p. 27;
+  Latin capital E for к -- RG 2026-12-29: "it looks like a capital latin E. Clearly a misprint"), «Un prix Montyon,
+  com.-vand.» (Мих. 7 Apr 1901, p. 34; turned u). Already stored as printed: «Буреломъ, цьеса.» (Алекс. 27 Nov 1900, p.
+  16), «Abschied vom Regiment, Schausptel.» (Мих. 17 Mar 1901, p. 32), «Le député Leveau, piecè.» (Мих. 15 Apr, p. 36).
+- **Already stored as printed (titles):** «Denice» (Мих. 20 Mar 1901, p. 32), «Trois femmes ponr un mari» (Мих. 12 Nov
+  1900 evening, p. 12).
+- **Note:** «Спектакль Адольфа Зонненталя.» (Мих. 25 Oct 1900, p. 10; no ь).
+- **Commas for stops:** «Прощальный ужинъ, ком,» (Малый 3 Sep 1900, p. 3), «Les deux orphelines, drame,» (Мих. 28 Oct,
+  p. 10), «Изъ за мышенка, ком,» (Новый 15 Jan 1901, p. 25), «Снѣгурочка, весенная сказка,» (Новый 10 Feb, p. 29; also
+  «весенная»).
+- **Receipts** (`receipts_print_typos.csv` keeps the kopecks): «3028 р. 2і к.» (Большой 15 Jan 1901, p. 25; і for 1),
+  «1576 р. 47 к-» (Большой 3 Sep 1900, p. 3), «1296 р. 02¹/₂ к,» (Мих. 31 Oct, p. 10), «2078 р, 50 к.» (Мих. 9 Dec, p.
+  18), «727 р, 97 к.» (Малый 4 Apr 1901, p. 35). Stored as printed, no correction needed: «1613 р 26 к.» (Алекс. 23
+  Oct), «1501 р 15 к.» (Алекс. 8 Nov), «948 р 80 к.» (Мих. 3 Nov), «769 р. 88 к» (Мих. 15 Nov), «1270 р. 77 к» (Малый 23
+  Nov), «2223 р. - к.» (Мар.
+  9 Jan 1901).
+- **Date:** «15 Пя тница» (Moscow 15 Dec 1900, p. 19; letter-spaced, no stop).

@@ -877,3 +877,71 @@ person_link 0 SHIFT; no .wal. New production v trial: entities.role display-name
 production: the same tables as the trial comparison. Totals unchanged: 33,446 events, 33,460 performances, 3,036
 works, 3,697,929,469 kopecks, 71 pending-RG works (the 12 Feb dash event replaces a gap placeholder; the two new
 receipts rows keep the kopecks the restored «к·» / «р,» cells would otherwise lose).
+
+## Repertoire 1900-01
+
+Two blind readers on all 38 pages (p000-p037 = printed pp. 2-39; single-page format). The readers and the database
+disagree on 446 cells; every one was checked on the scan (scan checks by Claude; p029 is all dashes, no
+disagreement). Verdicts:
+- date cells: both readers 56, database 1;
+- works: both readers 172, reader A 29, reader B 14, database 17, none 8;
+- notes: both readers 12, reader A 4, database 16, none 1;
+- receipts: both readers 20, reader A 4, reader B 1, database 12;
+- whole-cell structure: both readers 10, reader A 3, reader B 6, database 57, none 3.
+Confidence: high 378, medium 62, low 6 (all six zoomed again by Claude).
+
+- **No-ruling items** (`apply_repertoire_1900-01.py`, 359 edits on 37 pages): stops after the weekday restored (56
+  date cells); «15 Пя тница» (15 Dec, letter-spaced, no stop); stops after genres restored (пьеса., pièce., drame.,
+  Lustspiel., сцены изъ драмы., ...); comma slips kept («Прощальный ужинъ, ком,», «Изъ за мышенка, ком,», «Les deux
+  orphelines, drame,», «Снѣгурочка, весенная сказка,»). Receipts as printed: stops after «к» restored (p024) or
+  dropped (p012, p013), «р» without stop (p008, p010), «р,» (p016, p033), «к,», «к-», «р. - к.», a blank «р. к.»
+  (11 Nov Алекс.). Half-kopecks are a built-up fraction throughout; every precomposed «½» now reads «¹/₂».
+- **Receipts value corrected:** 12 Sep 1900 Алекс. «1647 р. 46 к.» (the database had 1617; the 4 is broken but clear).
+  Receipts total +3,000 rubles, the only change to the season's money.
+- **Bill lines stored twice** (as works and in the note) now only works: «Не бывать-бы счастью, да несчастье
+  помогло, оперет.» (17 Oct, 28 Nov Алекс.), «Я играю большую роль! шут.» (9 Feb Алекс.), the 11 Feb Мар. scope lines,
+  «1-е д. бал.» (9 Feb Большой), «Концертное отдѣленіе.» (28 Feb, 2 Mar Мар.), «Концертное отдѣленіе. Балетный
+  дивертиссементъ.» (6 Jan Малый). All in regular bill type under the banner (1898-99 ruling). 4 Feb Мих. evening:
+  «Спектакль для учащейся молодежи.» belongs to the morning cell only.
+- **«Снѣгурочка, весенняя сказка»:** 28 cells stored it as one title with no genre, the other 26 as title + genre.
+  Once the genre stops were restored, the one-title form became the canonical display form and the work lost its
+  genre (trial 4), so the 28 were split into title + genre as printed.
+- **Printed dash cell as a closed event:** Маріинскій, 14 Oct 1900 (p. 8). It replaces the gap placeholder.
+- **Misprints kept as printed, with matching added:** «Тэнгейзеръ» (12 Nov Мар. morning), «Евгеній Онѣгиъ» (15 Nov
+  Мар.), «Спѣгурочка, весенняя сказка.» (13 Nov Новый) -- 3 aliases in `work_title_aliases.csv`; «Гугеноты, он.» (4 Feb
+  Мар. morning) and «Шутники, Eартина.» (30 Jan Малый; RG 2026-12-29: "it looks like a capital latin E. Clearly a
+  misprint") -- genre slips added to `_GENRE_SYNONYM_GROUPS` in `build_entities.py` (like «цьеса»); «com.-vand.» (7
+  Apr Мих., turned u; «vand» was already a vaud. spelling); «Pieux Mensonges» (capital as printed); «Я играю большую
+  роль!» (17 Nov Мих.); note «Спектакль Адольфа Зонненталя.»; receipts «3028 р. 2і к.» (15 Jan Большой). Already in
+  raw and confirmed: «Буреломъ, цьеса.», «Schausptel.», «Denice», «piecè.», «Trois femmes ponr un mari». Five receipts
+  rows added to `receipts_print_typos.csv` («к-», «к,», «р,» twice, «2і») after trial 2 showed the parse dropping
+  their kopecks; the existing «1155 р, 72½ к.» row re-keyed to «¹/₂». Listed in `docs/eval/genuine_print_typos.md`.
+  Evidence: `evidence_rep_1900-01_misprints.png`.
+- **Unprinted dates (both cities; no events, per RG's ruling):** 2, 7, 9, 13, 14 Sep; 20 Oct; 20 Nov; 23-25 Dec 1900;
+  5 Jan; 12-18 Feb; 1 and 3-10 Mar; 24 Mar-1 Apr; 5 May 1901.
+- **Not changed:**
+  - stops after bare titles and scope lines (RG's deferred final-stop question): «Лѣтняя картинка.», «Трагедія о
+    Гамлетѣ, принцѣ Датскомъ.», «2-е д. бал. Корсаръ.», «4 сцены изъ трагедіи Ромео и Джульетта,», «2-я карт. 2-го
+    дѣйств. бал. Звѣзды.», the 3 Nov Алекс. «Живая картина. | Рефератъ. | Апоѳеозъ.»;
+  - scope prefixes stay in the work line, not the note («2-я карт. 2.го д.», «1-е д.», «3-й актъ изъ»): the readers
+    rewrote several as «title, бал.»; the database had the printed order;
+  - read as the intended letter: «Честь» (30 Aug Мих., broken т, prints like «Чесгь»), «Prête-moi ta femme» (8 Oct
+    Мих., worn circumflex, prints like «Prète»);
+  - note-only cells (1898-99 / 1899-00 precedent): the invalids' concert, rehearsal and repeat (18, 19, 21 Mar Мар.);
+    7 Apr Большой «Вокально-инструментально-литературный вечеръ въ пользу хора Императорской Московской Русской
+    оперы.» (banner type, no bill line);
+  - 20 Jan Мар. «Вѣнская оперетка.» is in bill type but stays in the note: the visiting-troupe rule reads it there;
+  - unlabelled rule-split cells (6 Dec and 7 Feb, all three Moscow theatres): stored morning/evening kept (RG
+    2026-10-29); reader A or B read some of them as one cell or keyed them twice;
+  - raised dot in «1087·р. 94 к.» (13 Nov Алекс.): a speck; apostrophe glyphs (’ v '): cosmetic; lone dashes in dash
+    cells: not notes.
+- **Display-name audit list** (RG's deferred audit): «Die Zwillingsschwester» now displays as «Die Zwillingschwester»
+  -- the restored «Lustspiel.» stops left the two printed spellings tied 2-2 and the tie went to the single-s form.
+  Stop restorations also move canonical genres to the stopped form (e.g. «Буреломъ» пьеса.), as in earlier seasons.
+- **Process:** every reader and checker had its own working folder; no cross-reads.
+
+**Promoted 2026-12-29 (0f2b7af6 -> 3823550f; RG "Promote").** Curation and code committed first (4a33a77). Backup
+`outputs/full_run_pre_promote_backup_2026-12-29_rep0001`. Production raw == trial raw (`trial_rep0001`, fifth run);
+person_link 0 SHIFT; no .wal. New production v trial: one entities.role display-name tie. Backup v new production:
+the same tables as the trial comparison. Totals: 33,446 events, 33,460 performances, 3,036 works unchanged;
+3,697,932,469 kopecks (+300,000, the 1647 cell); 71 works with no art form, unchanged.
