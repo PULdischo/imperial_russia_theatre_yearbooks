@@ -17,7 +17,7 @@ a = ap.parse_args()
 
 def norm(s): return re.sub(r'\s+', ' ', str(s or '').replace('\u00ad', '')).strip()
 def minor(s): return re.sub(r'\s*([-.,:;()])\s*', r'\1', norm(s).replace('—', '-').replace('–', '-')).strip('.').lower()
-def thkey(s): return re.sub(r'[^а-яёіѣѳѵa-z]', '', norm(s).lower().replace('театръ', ''))[:8]
+def thkey(s): return re.sub(r'[^а-яёіѣѳѵa-z]', '', norm(s).lower().replace('театръ', '').replace('театр', ''))[:8]
 def day(s):
     m = re.match(r'\s*(\d+)', norm(s)); return m.group(1) if m else norm(s)
 MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек']
