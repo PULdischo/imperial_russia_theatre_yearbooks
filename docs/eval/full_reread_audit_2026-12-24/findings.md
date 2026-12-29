@@ -600,6 +600,20 @@ the one-reader, low-confidence, ballet and fold cells (checked by Claude; findin
   д. балета Коппелія.»); faint stops; «Суббота.» with a broken б; every fold-hidden receipt (26 + 10) equals RG's
   Binding Fold Log card.
 
+### Trial and promotion
+Trial `outputs/full_reread_audit_2026-12-24/trial_rep9395` (third run; runs 1-2 in trial_run1/2; production b5028590
+stands in for the control). Run 1 found three curation gaps («Аида, бп.» classed Russian drama; «Аріозо» and «3 е д.»
+without parents: a7c0fd7); run 2 found five print forms the parser misreads (pending receipts rows). Run 3 v production:
+only 1893-95 rows; research.work 3,086 -> 3,066 (23 folds; new: the Аріозо and Пиковая дама excerpts, Коронаціонная
+кантата); performance 33,452 -> 33,455; events 36,288 (5 not_captured -> no_performance); 0 performances outside
+1893-95 changed; season_stat_check 1893-94 SP diff -163.77 -> -92.77 р.; roles: display ties only; 0 SHIFT.
+- **PROMOTED 2026-12-29** (RG "Yes, promote"): production b5028590 -> a5809c97; backup
+  `outputs/full_run_pre_promote_backup_2026-12-29_rep9395` (DB, parsed/, quality_flags, the 21 raw pages, receipts
+  CSV). The 5 receipts rows appended to `receipts_print_typos.csv` (pending file retired). No .wal; 0 SHIFT; production
+  raw == trial raw (the trial copy alone holds 28 file-sync « 2.json» duplicates, not read by the build); new production
+  v trial: entities.role display ties only (other role columns identical); backup v new production: the same tables as
+  production v trial. research.work 3,066, event 36,288, performance 33,455.
+
 ### Not changed
 - **Final-stop question (RG "Not now", 1890-91):** stops after bare titles and scope lines (Гимнъ, the act lines above,
   «Сцена г. Горбунова.», «Апоѳеозъ.», «...Вражья сила.», «...Гугеноты.»).
