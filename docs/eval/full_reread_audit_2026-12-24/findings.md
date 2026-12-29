@@ -532,7 +532,11 @@ at promotion, because the build rejects a row that matches no entry.
   «l gitimes»: "As «légitimes» with the e poorly printed" -- raw keeps «Les Amants légitimes»; no change.
   Trial `outputs/full_reread_audit_2026-12-24/trial_rep9293r` (from production 2e8f5bf0; production stands in for the
   control): only the 10 date rows change (raw/analysis/research), dates unchanged (1892-08-26, 1893-04-11), 11 Apr
-  date_confidence no_weekday -> verified; role display ties aside; 0 SHIFT. Waiting for RG's go-ahead to promote.
+  date_confidence no_weekday -> verified; role display ties aside; 0 SHIFT.
+  **PROMOTED 2026-12-29** (RG "Yes, promote"): production 2e8f5bf0 -> b5028590; backup
+  `outputs/full_run_pre_promote_backup_2026-12-29_rep9293r`. No .wal; 0 SHIFT; production raw == trial raw; new
+  production v trial: entities.role display ties only (other role columns identical); backup v new production: the
+  10 date rows (+ date_check 5, role display ties). 1892-93 has no open RG questions left.
 - **Final-stop question (RG "Not now", 1890-91):** stops after bare titles and scope lines («Гимнъ.» x9, «Сцена г.
   Горбунова.», «...Зорайя.», «...Дочь фараона.», «...Бригадиръ.», «Симфоническій концертъ.», «...поэмѣ.»).
 - **Volume-check list:** 6 Dec Малый «Синичкинъ» or «Сиппчкинъ»; 14 Dec Мих. 1221 or 1224 р. (same broken glyph as
