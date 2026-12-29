@@ -517,6 +517,12 @@ Moscow 469,210.78 -> 469,599.84 р. Roles identical apart from display ties; per
 a receipts_print_typos row keeps 2334.95 in the research layer (trial: 233495, corrected_print_typo). The row waits in
 `receipts_print_typos_1892-93_pending.csv` and is appended to `pipeline/research_corrections/receipts_print_typos.csv`
 at promotion, because the build rejects a row that matches no entry.
+- **PROMOTED 2026-12-29** (RG "Yes, promote"): production 84a8b388 -> 2e8f5bf0; backup
+  `outputs/full_run_pre_promote_backup_2026-12-29_rep9293` (DB, parsed/, quality_flags, the 12 raw pages, receipts CSV).
+  Receipts row appended to `receipts_print_typos.csv` (pending file retired). No .wal; 0 SHIFT; production raw == trial
+  raw; new production v trial: entities.role display ties only (other role columns identical); backup v new production:
+  the same 12 tables as production v trial. s091 233495 corrected_print_typo; research.work 3,086, event 36,288,
+  performance 33,452.
 
 ### Not changed
 - **RG's call:** 26 Aug and 11 Apr date_text (month added, weekday end in the fold: «26 Ср…», «11 Вос…»;
