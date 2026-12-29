@@ -1407,3 +1407,17 @@ RG's 2026-12-24 raw-layer rule; trial only, promotion pending RG):
   with the e poorly printed, not a gap (unlike «Les Ou riers»); raw unchanged.
 - Punctuation the title + genre fields cannot hold: **Большой 31 Jan 1893 утро** «Конекъ-горбунокъ. бал.» (stop for the
   comma); **Большой 25 Apr 1893** «Робертъ и Бертрамъ бал.» (no comma). Stored with the comma.
+
+Repertoire 1896-97 (full re-read audit 2026-12-29, two blind readers + scan zoom by Claude; stored as printed under
+RG's 2026-12-24 raw-layer rule, each folded into its work by a matching-only alias; promoted 2026-12-29):
+
+- **Михайловскій 9 Sep 1896 (p. 3):** «Везчестные» (В for Б; «Безчестные» elsewhere).
+- **Михайловскій 17 Sep 1896 (p. 4):** «Ches l'Avocat» (s for z).
+- **Александринскій 23 Sep 1896 (p. 4):** «Ночпое» (п for н).
+- **Михайловскій 27 Sep 1896 (p. 5):** «Бабушкины грѣшкя» (я for и).
+- **Александринскій 29 Oct 1896 (p. 8):** «Осенній вечѳръ въ деревнѣ» (ѳ for е).
+- **Маріинскій 6 Nov 1896 (p. 9):** «Конекъ-горбуиокъ» (и for н).
+- **Малый 2 Jan + 2 Feb 1897 (pp. 15, 18):** «Я имениниикъ» (и for н); **21 Apr 1897 (p. 24):** «Я имепинникъ» (п for н).
+- **Александринскій 18 Feb 1897 (p. 20):** «Венеціанскій купепъ» (п for ц, no descender).
+- Not typos: «Рсне» (6 Sep), «Дандснъ» (4 Feb), «вессло» (11 Feb) are a faintly printed е (RG 2026-12-29: "intended letter
+  e; the crossbars are faint"); stored as е.

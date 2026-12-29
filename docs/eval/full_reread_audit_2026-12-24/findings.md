@@ -678,3 +678,42 @@ from the source PDF; one crop per page opened by Claude afterwards, all 13 show 
   after the first «оп»; 21 Sept Мих. «753 р. 50 к» stop.
 
 **Promoted 2026-12-29 (e7385ceb -> 7375ed42).** Trial and production differ only in entities.role display ties; person_link 0 SHIFT. In the build: «Своенравная жена, бал.» is a curated parent (curated_parent_works.csv, work_id 9c3fa39e, was 57035c50 as a standalone title), the four scene lines are its excerpts (work_excerpt_links.csv), and the 1893-94/1894-95 «въ бал. Своенравная жена» role credits name it by work_id (list_title_works.csv, because build_roles' art-form filter reads the previous build's research.work). Productions-list matches now count once: Коппелія 7 of 7 (was 9 of 7), Лебединое озеро 5 of 5 (was 7 of 5). Two receipts stored as printed with «к,» (18 Oct 5014 р. 15 к, and 16 Apr 459 р. 35 к,, both Александринскій) got receipts_print_typos.csv rows, so no receipt total moved. Events 33,444 (unchanged), performances 33,455 -> 33,454.
+
+## Repertoire 1896-97
+
+Two blind readers on all 13 images (12 spreads + `pdf012_UNMAPPED.jpg` = printed p. 26, 4-14 May 1897); 338
+disagreements with the database, every one checked on the scan (`repertoire/check/checked_9697.csv`, crops per page;
+verdicts: both readers 236, database 71, one reader 20, none 11).
+
+- **Ruled (RG 2026-12-29):** «е» printed with a faint bar reads as «с» in three cells («Рсне» 6 Sept Мих., «Дандснъ» 4
+  Feb Малый, «вессло» 11 Feb Малый): "intended letter e; the crossbars are faint". Stored as е; «вессло» is not a
+  misprint (it had been a typo candidate in known_issues). Evidence: `evidence_rep_1896-97_faint_e.png`.
+- **No-ruling items** (`apply_repertoire_1896-97.py`, 236 edits on 13 pages): date cells as printed (month only in the
+  running head: «4 Мая», «16 Августа», «25 Октября», «1 + 4 Ноября», «19 Декабря», «3 Апрѣля» dropped; weekday forms;
+  «18 Втори.» -> «18 Вторн.»); misreads «Шашки» (was «Шапки»), «Кремонскій скрипачъ» x2, «Ирэнъ», «Орестейя»,
+  «Эсклармонда», «Не пойманъ—не воръ», «Призраки горя», «Хоть тресни, а женись» (no «!»); genres «Я именинникъ» карт. ->
+  ком. (16 + 18 Dec, as printed), «Предложеніе» ш., «Цѣна жизни» др., «Фромонъ» «пьеса.», many genre stops; receipts
+  6 Oct Малый 1238 -> 1208 р. 58 к. and 26 Nov Большой 884 -> 894 р. 46 к. (broken digits, checked against the same
+  digits on the page); «— к.» receipts and «р,» commas as printed; missing work «De 1 h. à 3 h., com.» (2 Feb Мих.) and the
+  anthem line «Гимнъ» (15 Dec Маріинскій, first); 7 printed dash cells as closed events (Малый 21 + 28 Sept; Большой 28
+  Dec evening; Алекс. + Малый 11 + 18 Jan).
+- **Misprints kept (raw) with matching-only aliases:** «Везчестные», «Ches l'Avocat», «Ночпое», «Бабушкины грѣшкя»,
+  «Осенній вечѳръ въ деревнѣ», «Конекъ-горбуиокъ», «Я имениниикъ» x2, «Я имепинникъ», «Венеціанскій купепъ»; also «прам.
+  предст.» (banner). Listed in `docs/eval/genuine_print_typos.md`.
+- **1895-96 follow-up (RG "Yes, with 1896-97"):** Алекс. 26 Apr 1896 «1-е, 2-е, 4-е и 5-е д, ком.» / «Послѣдняя жертва,»
+  is one scope line (checked by Claude on the scan), merged by `apply_scope_line_followup_1895-96.py` and linked to
+  «Послѣдняя жертва», ком. in work_excerpt_links.csv. The two other unlinked scope lines in audited seasons (Мих.
+  «Русалка» drama acts 1890-91, 1893-94) stay unlinked by RG's 2026-09-26 ruling.
+- **Unprinted dates confirmed by both readers:** 10 May; 20 Oct; 24 Feb-1 Mar 1897 (no events, per RG's ruling).
+- **Not changed:** stops after bare titles and scope lines (RG's deferred final-stop question); unlabelled split cells
+  2, 16, 17 Feb keep morning/evening as stored (RG 2026-10-29); apostrophe glyphs (7 proposals dropped); 8 Oct Мих.
+  note (scope-line convention); 24 Apr hyphen spacing.
+- **Volume-check list (physical volume):** «Brèvets» accent 12 Dec Мих.; «оп[.]» 3 Feb Мар.; 23 Apr Малый «Гимнъ» mark;
+  7 Feb date end at the fold; 21 Nov date stop at the fold; 13 Oct receipts in the fold.
+
+**Promoted 2026-12-29 (7375ed42 -> a205ccfa).** Trial (`trial_rep9697`, fourth run) and production differ only in
+entities.role display names (4); person_link 0 SHIFT; no .wal. Trials 1-3 found 9 misprint titles split off as their own
+works (aliases added) and two receipts printed «р,» whose kopecks the parse drops (pair004: 23 Sept Мар. «3593 р, 30 к.»,
+29 Sept Алекс. «1134 р, 27 к.»; receipts_print_typos.csv rows) -- so «р,» is NOT safe, like «к,». Events 33,444 ->
+33,445 (7 dash cells replace 6 placeholders on printed rows); performances 33,454 -> 33,455; research.work 3,058 ->
+3,047; receipts −2,000 kop (the two broken-digit fixes only); person and person_appearance unchanged.
