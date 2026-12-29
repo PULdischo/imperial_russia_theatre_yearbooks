@@ -758,22 +758,28 @@ def build_analysis_schema(con: duckdb.DuckDBPyConnection) -> None:
                 JOIN season_years sy USING (season)
                 WHERE sp.entity_type = 'Repertoire'
             ),
-            -- Expected date range per page: min/max of its own captured
-            -- dates, assuming (per docs/schema.md) the source prints one
-            -- row per calendar day with no skipped days in between.
+            -- Expected dates per page: the dates the page PRINTS, i.e. those
+            -- with at least one stored row (any theater, a dash cell, or a
+            -- whole-city row). RG 2026-12-29: "not to add dates to the
+            -- database that aren't printed, whether its for Lent or other
+            -- unprinted spans" -- so a placeholder marks only a theater cell
+            -- missing from a printed date row, never a day the compositor
+            -- left out (Lent weeks, the 20 Oct-31 Dec 1894 mourning closure).
+            -- Until 2026-12-29 this was every calendar day from the page's
+            -- min to max date, which filled unprinted spans with placeholders.
+            -- Known limit: a printed row that lost EVERY cell in extraction
+            -- leaves no trace here (the full re-read audit reads every row).
             page_dates AS (
-                SELECT page_id, min(date_parsed) AS min_date, max(date_parsed) AS max_date
+                SELECT DISTINCT page_id, date_parsed
                 FROM base WHERE date_parsed IS NOT NULL
-                GROUP BY page_id
             ),
             expected_grid AS (
-                SELECT pc.page_id, pc.season, CAST(gs.d AS DATE) AS date_parsed,
+                SELECT pc.page_id, pc.season, pd.date_parsed,
                        tr.theater, tr.city
                 FROM page_cities pc
                 JOIN page_dates pd USING (page_id)
                 JOIN theater_roster tr
                     ON tr.season = pc.season AND list_contains(pc.expected_cities, tr.city)
-                , LATERAL (SELECT unnest(generate_series(pd.min_date, pd.max_date, INTERVAL 1 DAY)) AS d) AS gs
             ),
             covered AS (
                 SELECT DISTINCT page_id, date_parsed, theater_canonical AS theater
