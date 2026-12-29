@@ -640,3 +640,41 @@ only 1893-95 rows; research.work 3,086 -> 3,066 (23 folds; new: the Аріозо
   season (1896-97 Малый 21 + 28 Sept, Алекс. + Малый 11 + 18 Jan 1897; Новый 12-16 Mar 1907; 14 single dates).
   Evidence: `evidence_rep_1894-95_mourning_gap.png`. A separate list of unprinted spans is parked (future direction 9,
   `docs/research_questions.md`).
+
+## Repertoire 1895-96
+
+Two blind readers on all 13 images (12 spreads + `pdf012_UNMAPPED.jpg` = printed p. 26, stored as page p026); 370
+disagreements with the database, every one checked on the scan (`repertoire/check/checked_9596.csv`, crops per page).
+Two checkers loaded another page's overview from a shared scratch folder: pair004 was re-run, pair012 read the same spread
+from the source PDF; one crop per page opened by Claude afterwards, all 13 show the text their row is about.
+
+- **Ruled (RG 2026-12-29):** the four Маріинскій cells 20 + 24 Sept, 12 + 19 Nov 1895 print «2-я и 3-я карт. бал.» above
+  «Своенравная жена.»: scenes of «Своенравная жена» (RG: "yes, noting that the season's production lists verify it"; SP
+  ballet productions list no. 13, «2-я и 3-я карт. балета, соч. Мазилье, музыка Адама», those four dates). The database
+  had stored the line as its own work, linked to the ballet above it (an extra «Коппелія» x2 and «Лебединое озеро» x2).
+  Evidence: `evidence_rep_1895-96_svoenravnaya.png`.
+- **No-ruling items** (`apply_repertoire_1895-96.py`, 234 edits on 13 pages): weekday forms as printed (20 rows); benefit
+  lines stored one column to the right (31 Oct Алекс. «Бенефисъ г-жи Сабуровой.», 4 Nov Мих. «Bénéfice de M-r Delorme.»,
+  11 Nov Мих. «Bénéfice de M-elle Douau.»); missing works «De 1 h. à 3 h., com.» (6 Oct Мих.), «Дивертиссементъ» (31 Oct
+  Алекс.), «Les Demi-Vierges, com.» (30 Nov Мих., printed first); title misreads «Парики» (was «Парижи»), «Жулева»
+  («Жукова»), «стаканъ» («станканъ»), «Лебединая пѣсня» («пѣснь»), «Свои собаки» («Вонъ»), «Въ чужомъ пиру» («Въ»
+  dropped), «поставитъ», «Ирэнъ», «Орестейя», «долговаго», «Звѣзда», «Далила», «Маріана», «Le Chatouilleur», «Le Monde
+  où l'on s'amuse / s'ennuie», «Евгеній Онѣгинъ», «Нечай-Ногаевъ» (broken Н); genres «Сверхъ комплекта, ком.»,
+  «Медовый мѣсяцъ, др.», «Золото, ком.» (broken о), «быль.», genres the database had left off (Малый 12-18 Oct); print
+  slips kept («Пиковая, дама», «ком,», «к,», «сц,», «com,»); session evening -> unspecified for five undivided cells (9 Oct
+  Большой + Малый, 15 Oct Большой, 3 + 4 Feb Мих.); the printed Большой dash cell on 11 Feb restored.
+- **Database right, readers normalised:** act/scene prefixes («2-е д. бал. Талисманъ.», «1-е д. ком. Нахлѣбникъ.»,
+  «1-я и 2-я карт. 1-го д. и 2-я карт. 3-го д. оп. Пиковая дама.», «1-е, 2-е, 3-е и 4-е д. оп. Гугеноты» and others).
+- **Unprinted dates confirmed by both readers:** 26, 28-30 Aug; 2, 7, 9, 13, 14 Sept; 20 Oct; 22-25 Dec; 5 Jan; 5-10 Feb;
+  26 Feb; 1 Mar; 16-24 Mar; 1, 4, 18, 25 May -- matching the placeholders removed on 2026-12-29.
+- **Not changed:** stops after bare titles and scope lines (RG's deferred final-stop question); concert lines stay in the
+  note (corpus convention, 35+ cells); 23 Apr anthem lines (Маріинскій «Гимнъ.» only in the note; Михайловскій note
+  «Гимнъ.» where «Hymne.» is printed); the 14 Nov free-matinee banner over the Большой dash; the 31 Jan banner's line-end
+  hyphen (joined); apostrophe glyphs (’ v ').
+- **Volume-check list (physical volume; no Fold Log reading):** receipts in the fold 26 Nov Мар. + Мих., 7 Jan Мар. +
+  Алекс. + Малый, 26 Jan all five, 8 Apr Малый (479/478), 28 Apr Малый evening kopecks (14/15); date ends in the fold 17
+  Oct, 16 Feb, 26 Jan, 16 Dec, and 26 May (page edge); 4 Jan Большой «Конекъ-горбунокъ, б?л.» (з/э, low); 28 Jan Большой
+  «Бенефись» (ь or a damaged ъ); 28 Apr Алекс. «Сцбирячка» or a speck; 8 Nov Малый «980 .р.» speck; 23 May Большой stop
+  after the first «оп»; 21 Sept Мих. «753 р. 50 к» stop.
+
+**Promoted 2026-12-29 (e7385ceb -> 7375ed42).** Trial and production differ only in entities.role display ties; person_link 0 SHIFT. In the build: «Своенравная жена, бал.» is a curated parent (curated_parent_works.csv, work_id 9c3fa39e, was 57035c50 as a standalone title), the four scene lines are its excerpts (work_excerpt_links.csv), and the 1893-94/1894-95 «въ бал. Своенравная жена» role credits name it by work_id (list_title_works.csv, because build_roles' art-form filter reads the previous build's research.work). Productions-list matches now count once: Коппелія 7 of 7 (was 9 of 7), Лебединое озеро 5 of 5 (was 7 of 5). Two receipts stored as printed with «к,» (18 Oct 5014 р. 15 к, and 16 Apr 459 р. 35 к,, both Александринскій) got receipts_print_typos.csv rows, so no receipt total moved. Events 33,444 (unchanged), performances 33,455 -> 33,454.
