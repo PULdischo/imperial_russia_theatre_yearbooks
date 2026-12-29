@@ -97,7 +97,7 @@ WORKS = [
     ('p008', 25, 'Она жизнь поняла...', 'genre', None, 'драм. эт'),  # 3 May Малый: «эт» unexpanded, no stop
     ('p008', 14, 'Конекъ-горбунокъ', 'work_title', 'Конекъ-горбунокъ', 'Копекъ-горбунокъ'),  # 30 Apr Большой: misprint п for н, kept (checked by Claude); alias keeps the work
     ('pair002', 4, '1-е, 2-е, 3-е и 4-е д. оперы Вражья сила.', 'genre', 'оп.', None),  # 1 Sep Мих.: no genre printed (as 6 Sep)
-    ('pair004', 39, '3-е д. балета Коппелія', 'work_title', '3-е д. балета Коппелія', '3 е д. балета Коппелія'),  # 21 Sep Большой: no hyphen printed (checked by Claude); alias keeps the excerpt link
+    ('pair004', 39, '3-е д. балета Коппелія', 'work_title', '3-е д. балета Коппелія', '3 е д. балета Коппелія'),  # 21 Sep Большой: no hyphen printed (checked by Claude); work_excerpt_links.csv keeps the excerpt link
     ('pair004', 80, 'Рай земной', 'genre', 'к.-м.', 'ком.'),  # 29 Sep Малый: «ком.» with a broken о
     ('pair004', 80, 'Иринъ', 'work_title', 'Иринъ', 'Ирэнъ'),  # 29 Sep Малый
     ('pair008', 95, 'Гугеноты', 'work_title', 'Гугеноты', '1-е, 2-е, 3-е и 4-е д. оперы Гугеноты'),  # 24 Jan Мар.: scope line (was split into the note), as 26 + 30 Jan
