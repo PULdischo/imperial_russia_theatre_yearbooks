@@ -547,3 +547,72 @@ at promotion, because the build rejects a row that matches no entry.
 - Representation, not errors: readers normalising scope lines; «Гимнъ» stored as a work on some days and a note on
   others (as in 1891-92); straight v curly apostrophes; «Конекъ-горбунокъ. бал.» and «Робертъ и Бертрамъ бал.»
   (punctuation the title + genre fields cannot hold).
+
+## Repertoire 1893-94 + 1894-95 (one batch; 12 + 9 spread images and 1894-95 p. 18; two blind readers each; read 2026-12-29)
+RG 2026-12-29: "first commit and push, then do the two-season batch" (questions still go season by season). 1894-95
+printed p. 18 (28 Apr-7 May 1895, raw page `repertoire_1894-95_p008`) is the render's `pdf008_UNMAPPED.jpg`, so no page
+is missing. Diffs `outputs/full_reread_audit_2026-12-24/repertoire/diff_1893-94.csv` (506 rows) and `diff_1894-95.csv`
+(303). New this batch: every diff row was scan-checked by checker agents (brief `repertoire_checker_brief.md`; per-row
+verdict, confidence and crop in `outputs/.../repertoire/check/checked_9394_9495.csv`, 809 rows), and Claude re-zoomed
+the one-reader, low-confidence, ballet and fold cells (checked by Claude; finding aids for RG). Production b5028590.
+
+### No-ruling items: `apply_repertoire_1893-94.py` (326 edits, 12 pages) and `apply_repertoire_1894-95.py` (218, 9 pages)
+- **Ballet / memorial bills:** 17 + 22 Feb 1894 Маріинскій, «Спектакль въ память П. И. Чайковскаго.», print five scope
+  lines: «1-е д. оп. Орлеанская дѣва.», «Аріозо изъ оп. Опричникъ.», «2-я карт. 1-го д. оп. Пиковая дама.», «2-е д.
+  бал. Лебединое озеро.», «Коронаціонная кантата.». Stored as four whole works («Лебединое озеро, бал.» etc.) with the
+  cantata inside the note. Now act excerpts of their parents (Лебединое озеро act 2 only) + the cantata as a work.
+  21 Sep 1894 Большой «3 е д. балета Коппелія.» (no hyphen; stored «3-е»). 30 Apr 1895 Большой «Копекъ-горбунокъ».
+- **Dates (51 date rows):** running-head month written into date_text (24 Oct, 3 Dec 1893, 4 Feb 1894; 6 Jan,
+  11-21 Apr 1895); weekday forms as printed («Четвергъ.» for «Четверг.»/«Четвергь.», «Понедѣльн.» for
+  «Понедѣльникъ.», «Пятница.» for «Пятн.», «Воскрес.» for «Воскресенье/Воскресеніе», «11Пятница.», «24Четвергъ.»,
+  «28Суббота.», stops as printed). 8 Mar 1894 «8 Вторни…» runs into the fold: «8 Вторникъ.», as RG ruled for 1892-93
+  ("Complete weekday"; DB «8 Вторн.» contradicted the visible «и»).
+- **Receipts:** digits 16 Dec 1893 Мар. 2946 (DB 2916), 25 Jan 1894 Алекс. 1045 (1015), 2 Nov 1893 Алекс. 933 (922;
+  tops above the fold rule); «— к.» removed where only roubles are printed (17); «к.» restored (15; 4 Oct-22 Nov
+  1893 Малый and Мар.); stops and commas as printed. Five print forms the parser misreads («2897 р, 45 к.», «1375 р, 40
+  к.», «1207 р, 4 к.», «3598 р. 50 к,», «1581р. 54 к.») keep their value through rows in
+  `receipts_print_typos_1893-95_pending.csv`, appended to `pipeline/research_corrections/receipts_print_typos.csv` at
+  promotion (the build rejects a row that matches no entry).
+- **Titles (23 misread works fold into the right ones):** «Кручина» (DB «Родина»), «Аррія и Мессалина» x6 (DB «Арія»,
+  «Орія»), «Смерть Пазухина» x2 (DB «Назухина», «Паахина»), «Не пойманъ—не воръ» x4 (DB «поймать —»), «Беззаботная»,
+  «Бѣдовая дѣвушка», «Бѣшеныя деньги» / «Это мой маленькій капризъ» (DB «Вѣшеные», «То»), «Въ родномъ углу» x2,
+  «Горящія письма», «Предразсудки», «Ворона въ павлиньихъ перьяхъ» x6, «Венецейскій истуканъ» x2, «Левъ Гурычъ
+  Сипичкинъ» (DB «Гуръчъ»), «Джамилэ» x2, «Ирэнъ» x4, «Шашки», «Бэби» x4 (DB «Бѣби»), «Стряпчій подъ столомъ»,
+  «Маіорша», «На тотъ свѣтъ», «Въ чужомъ пиру похмѣлье», «Le Feu au Couvent», «La Marieuse» x2, «Le Tattersall brûle!»
+  x4, «Giovanni di Leïda» x2, «L'Eté de la St. Martin» x4, «Чѣмъ ушибся», «Женихъ изъ долговаго отдѣленія», «Ссора ...
+  съ Иваномъ», «Горячсе» etc. kept below.
+- **Genres:** «Les Corbeaux, pièce., pièce» x4 -> «pièce.»; «Спорный вопросъ, др.» x3 (DB added «ш.»/«ком.»);
+  «Брантмейстеръ, др. эпиз.»; «др. эт.» (DB «др. вт.»); «Lustp.» x2; «Русланъ и Людмила, оп.» (genre dropped); «Рай
+  земной, ком.» (broken о; DB «к.-м.»); «Она жизнь поняла..., драм. эт» (DB «этюдъ» inside the title); stops on
+  «pièce.», «фарсъ.», «феерія.», «сцены.», «прологъ.», «оперетта.», none on «ком», «оп», «вод», «com», «Schausp».
+- **Notes:** work lines removed from notes (23 + 25 Nov 1893 «2-я и 3-я карт. оп. Евгеній Онѣгинъ.» now the work, was
+  «Евгеній Онѣгинъ, оп.»; 16 Nov Алекс. «Венецейскій истуканъ, карт.» appended as a work; 25 Nov Алекс.; 4 Feb Мар.
+  Риголетто line; 24 Jan 1895 Мар. «1-е, 2-е, 3-е и 4-е д. оперы» joined to «Гугеноты» as on 26 + 30 Jan); banners
+  added (18 Feb Малый «Бенефисъ г-жи Ермоловой.», 5 Feb + 26 Mar Мих.); stops as printed; «Бенефисъ г. Ѳедорова.».
+- **Cells:** dash cells appended (Алекс. 16 Oct, Мар. + Большой 13 Nov, Алекс. 20 Nov 1893; Малый 21 Jan 1895);
+  unlabelled single cells stored as evening -> unspecified (Мих. 29 Nov 1893; Малый + Мих. 25 Jan 1894).
+- **Misprints kept (curation keeps the works):** aliases «Горячсе сердце», «Жепихъ на расхватъ», «Гопи любовь хоть въ
+  дверь», «Копекъ-горбунокъ», «Правда—хорошо, а счасгье лучше», «Левъ Гурычъ Сипичкинъ»; art-form override «Аида, бп.»
+  (27 Apr 1895 Большой; opera); excerpt links «3 е д. балета Коппелія» and «Аріозо изъ оп. Опричникъ» (d7944e0, a7c0fd7).
+- **Where the database was right:** ruled split cells with labels elsewhere in the row (1893-94 pp. 14-15, 44 rows);
+  printed excerpt wording the readers normalised («5-я карт. балета Катарина.», «Прологъ балета Спящая красавица.»,
+  «3-е д. бал. Пахита.», «4-е д. бал. Приказъ короля.», «1-е д. бал. Весталка.», «2-е д. бал. Коппелія.», «1-е и 2-е
+  д. балета Коппелія.»); faint stops; «Суббота.» with a broken б; every fold-hidden receipt (26 + 10) equals RG's
+  Binding Fold Log card.
+
+### Not changed
+- **Final-stop question (RG "Not now", 1890-91):** stops after bare titles and scope lines (Гимнъ, the act lines above,
+  «Сцена г. Горбунова.», «Апоѳеозъ.», «...Вражья сила.», «...Гугеноты.»).
+- **«Сцена г. Горбунова.»:** printed as a bill line in title type (no banner) on 15 Oct, 24 Jan, 3 Feb, 10 + 16 Feb
+  1894, 5 + 14 Oct 1894, 25 Jan 1895; stored as a work, as in earlier seasons. A checker asked work-or-note; the stored
+  convention is consistent, so not raised as a new question.
+- **Printed order:** 17 Feb 1894 Большой prints «Антрактъ къ 4-му д. оп. Мазепа.» first, stored last. Reordering
+  moves performance positions and re-mints the ids of one-off excerpt works; logged, not changed.
+- **Volume-check list:** 1893-94: 2 Nov Мих. «1200 р. 95 к.» (three digits in the fold, no Fold Log card; readers
+  1200/1300); 1 Feb date speck after «1»; 10 Oct Малый «Сипичкинъ» or «Синичкинъ»; 29 Apr Алекс. «истукапъ» or
+  «истуканъ»; 21 Oct Мих. «Le Revenart» or a damaged «Revenant»; 12 Nov Мих. «ком,»; 2 Nov Мих. «Flipote, com,»; 8 Dec
+  Мар. «оп,»; 6 Dec Мар. «оп» stop; 30 Jan Мих. «d`Horace»; 1 Dec Алекс. «908 р.95 к.» spacing; 13 Feb Алекс. evening
+  second bill line (in the fold). 1894-95: 7 Mar date stop; 6 Oct Мих. «767 р 37 к.» stop.
+- **For RG separately:** 1894-95 pair006 carries 365 not_captured placeholder events (Oct 60, Nov 150, Dec 155) over
+  the printed jump 19 Oct 1894 -> 1 Jan 1895, the theatres' closure after Alexander III's death (genuine, per
+  known_issues). Placeholders present a deliberate closure as missing data.

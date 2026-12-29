@@ -6,7 +6,7 @@ difference from the stored text was zoomed on the scan by checker agents and the
 fold cells again by Claude (crops in outputs/full_reread_audit_2026-12-24/repertoire/check; finding aids, not RG's
 reading). Every value below changes to the printed form. Standing rules, not new ones: date_text as printed, month only
 in the running head (RG "Yes, as printed", 1890-91 group 5); misprints kept verbatim in raw (RG 2026-12-24), aliases
-keep their works («Горячсе», «Le Revenart», «Жепихъ», «Гопи»); values the scan hides at the binding fold keep RG's
+keep their works («Горячсе», «Жепихъ», «Гопи», «Сипичкинъ»); values the scan hides at the binding fold keep RG's
 Binding Fold Log reading (all 26 fold receipts on this season's pages match it); unlabelled single cells are the
 unspecified session (RG 2026-10-12); closed sessions recorded verbatim as dash cells (RG 2026-12-29). Row order and
 event ids are unchanged; added works and dash cells go at the END. Every edit asserts the stored value first.
@@ -15,6 +15,7 @@ NOT edited here:
 - RG's call: «Сцена г. Горбунова.» as a work or a note (stored as a work on 15 Oct, 24 Jan, 3 Feb, 10 + 16 Feb).
 - Held for RG's final-stop question (1890-91, "Not now"): stops after bare titles and scope lines («Гимнъ.»,
   «...Димитрій Донской.», «...Приказъ короля.», «...Русланъ и Людмила.», «Сцена г. Горбунова.» etc.).
+- «Le Revenart» (21 Oct Мих.): one checker read r for n, possibly damaged type; kept «Revenant», volume check.
 - Printed order: 17 Feb Большой prints «Антрактъ къ 4-му д. оп. Мазепа.» first; stored last (reordering moves
   performance positions; logged, not changed).
 - Volume-check list (scan too faint or hidden): 2 Nov Мих. 1200 р. (digits in the fold; no Fold Log card); 1 Feb date
