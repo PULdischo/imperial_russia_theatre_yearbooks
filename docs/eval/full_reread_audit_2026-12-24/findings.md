@@ -717,3 +717,49 @@ works (aliases added) and two receipts printed «р,» whose kopecks the parse d
 29 Sept Алекс. «1134 р, 27 к.»; receipts_print_typos.csv rows) -- so «р,» is NOT safe, like «к,». Events 33,444 ->
 33,445 (7 dash cells replace 6 placeholders on printed rows); performances 33,454 -> 33,455; research.work 3,058 ->
 3,047; receipts −2,000 kop (the two broken-digit fixes only); person and person_appearance unchanged.
+
+## Repertoire 1897-98
+
+Two blind readers on all 13 images (12 spreads + `pdf012_UNMAPPED.jpg` = printed p. 26, 26 Apr-5 May 1898; the facing
+p. 27 is the season totals). The readers and the database disagree on 411 cells; every one was checked on the scan
+(`repertoire/check/checked_9798.csv`, crops per page). Verdicts: both readers 234, database 95, one reader 44, none 38.
+Most of the "none" verdicts are cells hidden in the binding fold.
+
+- **No-ruling items** (`apply_repertoire_1897-98.py`, 247 edits on 13 pages):
+  - **Date cells as printed:** the month is dropped from date cells, since it is printed only in the running head.
+    Weekday forms are as printed, including «10.Суббота» and «18 Четвергъ» with no stop.
+  - **Titles:** «....Et Violence» ×4, «Кто любитъ миръ....», «Правда хорошо, а счастье лучше», «1 е д. оп.
+    Невѣста-лунатикъ», «Дуэтъ 4-го д. оп. Гугеноты» (a database misread) and «Le Roman d’un jeune Homme, pauvre».
+  - **Genres:** many genre stops; «Причудницы» ком.
+  - **Receipts:** «— к.» and leading-zero kopecks as printed; «800 р. 51. к.»; «1290 р 35 к.».
+  - **26 Nov 1897 Маріинскій** (the free performance for the георгіевскихъ кавалеровъ): the note keeps only the banner.
+    The four repeated «Гимнъ.» notes are cleared, since the anthem is already the first item.
+  - **Printed dash cells as closed events:** Маріинскій 22 Nov 1897 (this replaces the placeholder there) and
+    Александринскій 11 Apr 1898, evening.
+- **Misprints kept as printed, with matching added (commit 9fc3e54):**
+  - «Спящак красавица» (alias): without it the ballet production lost a matched date in trial 1.
+  - «Африканка, эп.» (art-form override).
+  - «2-е д. ком. Безъ вины виповатые» (excerpt link).
+  - These and five more are listed in `docs/eval/genuine_print_typos.md`. Evidence: `evidence_rep_1897-98_misprints.png`.
+- **Binding Fold Log:** all 60 cards in `docs/eval/fold_log/readings_1897-98.csv` match the database. The only
+  difference is cosmetic («04 к.» against «4 к.»). Fold-hidden values keep the stored readings.
+- **Unprinted date confirmed by both readers:** 20 Oct 1897 (no event, per RG's ruling).
+- **Not changed:**
+  - stops after bare titles and scope lines (RG's deferred final-stop question);
+  - concert lines (they stay in the note);
+  - punctuation the title and genre fields cannot hold;
+  - apostrophe glyphs (4 proposals dropped).
+- **Volume-check list (physical volume):**
+  - «Ермоловой 1·й», 28 Jan Малый;
+  - «Евгеній» with a faint н, 18 Dec;
+  - 10 Dec Малый receipts, 1366 or 1368 (the Fold Log reads 1366 р. 04 к.);
+  - «3·ter» with a short hyphen, 15 Mar;
+  - a speck after «Гретель», comma or semicolon, 24 Oct Маріинскій.
+
+**Promoted 2026-12-29 (a205ccfa -> b6e17410).** The trial (`trial_rep9798`, second run) and production differ only in
+entities.role display names (6). person_link has 0 SHIFT, and no .wal was left. Trial 1 had split off the three misprints
+above. Compared with the previous production:
+- events 33,445 -> 33,446 (2 dash cells replace 1 placeholder);
+- receipts unchanged;
+- performances, works, people and person appearances unchanged;
+- production_work and season_stat_check unchanged.

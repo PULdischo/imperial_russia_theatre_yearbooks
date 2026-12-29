@@ -1446,3 +1446,18 @@ RG's 2026-12-24 raw-layer rule, each folded into its work by a matching-only ali
 - **Александринскій 18 Feb 1897 (p. 20):** «Венеціанскій купепъ» (п for ц, no descender).
 - Not typos: «Рсне» (6 Sep), «Дандснъ» (4 Feb), «вессло» (11 Feb) are a faintly printed е (RG 2026-12-29: "intended letter
   e; the crossbars are faint"); stored as е.
+
+Repertoire 1897-98 (full re-read audit 2026-12-29, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule; promoted 2026-12-29):
+
+- **Маріинскій 26 Dec 1897, morning (p. 14):** «Спящак красавица» (к for я). Alias keeps «Спящая красавица» (and the
+  ballet production's matched dates).
+- **Маріинскій 24 Apr 1898 (p. 25):** «Африканка, эп.» (э for о in «оп.»); art-form override keeps it an opera.
+- **Александринскій 5 Feb 1898 (p. 18):** «2-е д. ком. Безъ вины виповатые» (п for н); excerpt link keeps «Безъ вины
+  виноватые».
+- **Михайловскій 9 Dec 1897 (p. 12):** «Petite Folles» (for «Petites Folles»), as stored before the audit.
+- **Михайловскій 9 Feb 1898 (p. 19):** «Le Barbier de Sévilie» (for «Séville»), as stored before the audit.
+- **Александринскій 18 Nov 1897 (p. 10):** «Воробышекъ, ом.» (genre «ом.», likely «ком.» with the к dropped).
+- **Михайловскій 7 Apr 1898 (p. 23):** «Le Roman d’un jeune Homme, pauvre» (a stray comma inside the title).
+- **Маріинскій 17 Nov 1897 (p. 10):** «1 е д. оп. Невѣста-лунатикъ» (no hyphen in «1-е»).
+- Not a typo: «Дуэтъ 4-го д. оп. Гугеноты» (Маріинскій, p. 18) is printed correctly; the database had misread it.
