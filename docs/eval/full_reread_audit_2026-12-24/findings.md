@@ -695,7 +695,7 @@ verdicts: both readers 236, database 71, one reader 20, none 11).
   ком. (16 + 18 Dec, as printed), «Предложеніе» ш., «Цѣна жизни» др., «Фромонъ» «пьеса.», many genre stops; receipts
   6 Oct Малый 1238 -> 1208 р. 58 к. and 26 Nov Большой 884 -> 894 р. 46 к. (broken digits, checked against the same
   digits on the page); «— к.» receipts and «р,» commas as printed; missing work «De 1 h. à 3 h., com.» (2 Feb Мих.) and the
-  anthem line «Гимнъ» (15 Dec Маріинскій, first); 7 printed dash cells as closed events (Малый 21 + 28 Sept; Большой 28
+  anthem line «Гимнъ» (6 Dec Мих. evening, printed first); 7 printed dash cells as closed events (Малый 21 + 28 Sept; Большой 28
   Dec evening; Алекс. + Малый 11 + 18 Jan).
 - **Misprints kept (raw) with matching-only aliases:** «Везчестные», «Ches l'Avocat», «Ночпое», «Бабушкины грѣшкя»,
   «Осенній вечѳръ въ деревнѣ», «Конекъ-горбуиокъ», «Я имениниикъ» x2, «Я имепинникъ», «Венеціанскій купепъ»; also «прам.
