@@ -1461,3 +1461,28 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule; promoted 2026-12
 - **Михайловскій 7 Apr 1898 (p. 23):** «Le Roman d’un jeune Homme, pauvre» (a stray comma inside the title).
 - **Маріинскій 17 Nov 1897 (p. 10):** «1 е д. оп. Невѣста-лунатикъ» (no hyphen in «1-е»).
 - Not a typo: «Дуэтъ 4-го д. оп. Гугеноты» (Маріинскій, p. 18) is printed correctly; the database had misread it.
+
+Repertoire 1898-99 (full re-read audit 2026-12-29, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule; promoted 2026-12-29; evidence
+`docs/eval/full_reread_audit_2026-12-24/evidence_rep_1898-99_misprints.png`). Titles each carry an alias in
+`work_title_aliases.csv`, so they still join their work:
+
+- **п for н:** «Руслапъ и Людмила» (Мар. 11 Sep 1898, p. 2), «Волшебпая сказка» (Малый 2 Oct, p. 7), «Опричпикъ» (Мар.
+  4 Nov, p. 12), «Соломонія и Елепа» (Алекс. 9 Nov, p. 12), «Тайпа женщины» (Малый 8 Dec, p. 19), «Тайна женщипы» (Малый
+  1 + 12 Jan 1899, pp. 23, 25), «Идеальпая жепа» (Новый 18 Jan, p. 25), «Если женщипа рѣшила...» (Малый 5 Feb, p. 29),
+  «Таланты и поклопники» (Новый 9 Feb, p. 29), «Кармепъ» (Большой 18 Feb, p. 31), «Василиса Мелептьева» (Новый 26 Feb,
+  p. 31), «Донъ-Жуапъ» (Мар. 26 Mar, p. 34).
+- **и for н:** «Коиекъ-Горбунокъ» (Большой 28 Dec 1898 evening, p. 21), «Самсоиъ и Далила» (Мар. 19 Feb 1899, p. 30).
+- **Other letters:** «Хѳть тресни, а женись!» (Мих. 7 Oct 1898, p. 6), «Гдѣ мой зять? Дайте мкѣ зятя!» (Малый 22 Nov
+  1898 + 20 Jan 1899, pp. 15, 25), «Дочь фзраона» (Мар. 29 Dec 1898 morning, p. 20), «Волкл и овцы» (Малый 24 Feb 1899,
+  p. 31), «Накапунѣ золотой свадьбы» (Алекс. 1 Nov 1898 evening + 15 Dec, pp. 10, 18; stored so before the audit).
+- **Latin titles and genres:** «Le Bèsique chinois» (Мих. 16 Jan 1899, p. 24; grave accent), «Les vielles gens» (Мих. 9
+  Feb, p. 28), «De 1 h, à 3 h.» (Мих. 16 Feb, p. 28), «Jephta's Tochter, Lustpiel.» and «Auf der Sonnenseite, Lustpiel.»
+  (Алекс. 15 Mar, p. 32; «Jephta's» again 16-19 Mar, p. 34), «Das füufte Rad» (Алекс. 29 Mar, p. 36; u for n).
+- **Genres:** «Шашки шуг.» (Новый 18 Jan 1899, p. 25), «Гастролерша, шуг.» (Алекс. 23 Feb, p. 30), «Безприданница, др ,»
+  (Алекс. 25 Feb evening, p. 30), «ком -шут.» (Алекс. 29 Sep 1898, p. 6).
+- **Receipts** (`receipts_print_typos.csv` keeps the kopecks): «2923 р. 64 м.» (Большой 27 Nov 1898, p. 17), «1997 р. 5о
+  к.» (Мих. 28 Feb 1899, p. 32; letter о for 0), and «р,» / «к,» slips on six cells.
+- **Dates and labels:** «28 Среда.» for 16 Dec (Moscow, p. 19; already corrected in the derived date), «ЕВЧ.» for «веч.»
+  (Алекс. 31 Jan 1899, split cell).
+- Uncertain, left as stored: «Женская чепуха» (Малый 14 Feb 1899, p. 29; в or a damaged н).

@@ -763,3 +763,59 @@ above. Compared with the previous production:
 - receipts unchanged;
 - performances, works, people and person appearances unchanged;
 - production_work and season_stat_check unchanged.
+
+## Repertoire 1898-99
+
+Two blind readers on all 40 pages (p000-p039 = printed pp. 2-41; single-page format). The readers and the database
+disagree on 802 cells; every one was checked on the scan (scan checks by Claude). Verdicts:
+- date cells: both readers 446, none 5;
+- works: both readers 144, reader A 33, reader B 24, database 37, none 19;
+- notes: both readers 9, reader A 10, reader B 4, database 12, none 1;
+- receipts: both readers 11, reader A 4, database 3;
+- whole-cell structure: both readers 1, reader A 1, reader B 1, database 37.
+Confidence: high 717, medium 83, low 2.
+
+- **No-ruling items** (`apply_repertoire_1898-99.py`, 786 edits on 39 pages): date cells, titles and genres as printed
+  (including titles that had swallowed their genre, e.g. «Двѣ судьбы, пьеса.», «Вій, др. сказка.»), 21 note cells,
+  receipts as printed. On p005 the theatre headings print «Большой театр.» / «Малый театр.» / «Новый театр.»; the raw
+  theatre field is stored as «…театръ» so the cells join their theatre (the diff tool now reads «театр.» as the same
+  theatre).
+- **Printed dash cell as a closed event:** Михайловскій, 2 May 1899 (p. 40). It replaces the gap placeholder there.
+- **3 Apr 1899 Маріинскій, Пушкинскій вечеръ (RG 2026-12-29, "Yes, as proposed").** Only the first two lines of the cell
+  are in banner type; the rest is in regular type. The note keeps «Въ пользу Литературнаго Фонда и Союза русскихъ
+  писателей. Пушкинскій вечеръ.» and the bill lines become five works: «Пиръ во время чумы» (др. сц.), «Сцена изъ траг.
+  Борисъ Годуновъ» (a scope line, genre word inside), «Цыгане, сц. изъ оп. Евгеній Онѣгинъ» (kept whole: the print does
+  not settle whether it is one item or two), «Декламаціонное и музыкальное отдѣленіе» (added to CONCERT_SECTION_TITLES,
+  RG "Yes, add it") and «Апоѳеозъ».
+- **Pending RG (no printed genre, no art form):** «Разгромъ» (8 Малый performances; RG "Leave it pending"; the invented
+  genre is removed), «Евгеній Онѣгинъ (Письмо Татьяны)» (6 May Алекс., by analogy) and «Цыгане, сц. изъ оп. Евгеній
+  Онѣгинъ». Pending-RG works 7 -> 10.
+- **Misprints kept as printed, with matching added (commit eb5af98):** 21 title aliases in `work_title_aliases.csv`
+  (trial 1 had split every one off as a one-performance work; trial 2 confirmed all resolve) and 8 receipts rows in
+  `receipts_print_typos.csv` («64 м.», «5о к.», six «р,» / «к,» cells). One genuine receipts correction: 12 Nov 1898
+  Маріинскій 3602 -> 3502 р. (database misread). Listed in `docs/eval/genuine_print_typos.md`. Evidence:
+  `evidence_rep_1898-99_misprints.png`.
+- **Moscow dash weeks 16 Mar - 6 Apr 1899:** 66 no_performance cells, as printed.
+- **«28 Среда.» printed for 16 Dec 1898 (Moscow, p. 19):** already corrected_manual in the derived date.
+- **Unprinted dates (both cities; no events, per RG's ruling):** 5, 7, 12-14 Sep; 20 Oct; 20 Nov; 23-25 Dec 1898; 5 Jan;
+  1-6 Mar; 10-18 Apr; 1 May 1899.
+- **Not changed:**
+  - «Женская чепуха» (14 Feb Малый): the print may read «Жевская»; left as stored and flagged;
+  - 29 Nov Маріинскій morning receipts «2?65» (stored 2165), the «Севильскій» cell and the p. 41 receipts (low confidence);
+  - stops after bare titles and scope lines (RG's deferred final-stop question);
+  - split cells 27-30 Dec Малый/Новый and 31 Jan Алекс. («ЕВЧ.»): stored morning/evening kept;
+  - «женщипа» on 25 Feb was rejected: the print has «женщина».
+- **Volume-check list (physical volume):** «жепщина» (23 Nov Малый), «жепись» (7 Oct Мих.), «звукп» (23 Feb Новый),
+  «Жевская» (14 Feb Малый), «2?65» (29 Nov Мар. morning), the mark after «просвѣщенія» (26 Feb Малый).
+- **Tangent, logged only:** «Отъ преступленія къ преступленію» (13) and «Отъ преступленья …» (4) are separate works in
+  production.
+
+**Promoted 2026-12-29 (b6e17410 -> 3e76c295).** The first promotion run stopped at the raw-vs-trial guard: iCloud
+duplicates (`… 3.json`) existed only in the trial raw folder, and the guard filtered only « 2.json». With the filter
+widened to « [0-9].json» the two raw folders match exactly; the rebuild was resumed from that guard. Production and the
+trial (`trial_rep9899`, fourth run) differ only in entities.role display names (2). person_link has 0 SHIFT, and no .wal
+was left. Compared with the previous production:
+- events 33,446 unchanged (the dash cell replaces a placeholder);
+- receipts 3,697,939,469 -> 3,697,929,469 kopecks (only the 12 Nov Маріинскій fix);
+- performances 33,455 -> 33,460;
+- works 3,047 -> 3,036 (variant spellings folded).
