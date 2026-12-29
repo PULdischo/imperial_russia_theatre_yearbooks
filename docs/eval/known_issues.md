@@ -159,6 +159,9 @@ pp. 130-135 are all done and filed). RG 2026-12-11: no Repertoire or spiski were
 
 ### 3. Workable now (Claude prepares, RG approves before anything changes)
 
+- **#170 review linking errors (logged 2026-12-29):** 3 costume-credit mentions linked to the
+  dancer Офицерова Е. А. instead of the costumier Е. М.; 57 «Спящая красавица» cast rows on three review pages filed under
+  «Золушка»; «Талисманъ» and «Наяда и рыбакъ» dances with no work; one 1906-07 revival cast dated 1900. Detail: entry #170.
 - **Wikidata for new people (checklist E5):** 174 of 2,834 people have a QID; the gap starts in 1908-09: newcomers
   1908-09 178 (4 with a QID), 1909-10 55 (3), 1910-11 43 (1), 1911-12 99 (0), 1912-13 123 (0) *(checked 12-21)*; plus
   the 15 new 1912-13 ballet-list creators.
@@ -26121,3 +26124,41 @@ recall of a staging before the database apart from a later retelling of a stagin
 - Still to do: the same labels for quoted old-cast passages (`review_historical_passages.csv`; its 1900-01 SP p034 date
   reads 1855-12-15, the scan 13 Dec) and for jubilees/obituaries. The designer explorer's export
   (`docs/figures/explorer/export_designer_data.py`) still keys on `historical`.
+
+## Issue #170: review-layer linking errors -- OPEN, logged 2026-12-29 (RG: "Log them"), nothing changed
+
+Found 2026-12-29 by read-only queries on production. Each item was read against the review text in
+`raw.review_block`; none is scan-checked yet and none has been fixed.
+
+1. **Costume credits linked to the dancer.** `research.review_mention` 7341 (1896-97 SP p008, f. 238, «Синяя борода»:
+   «мастерами Каффи и Офицеровой»), 10058 (1897-98 SP p033, f. 269, «Раймонда»: «женскіе — костюмершей Офицеровой») and
+   18066 (1903-04 MSK p020, f. 199, «Баядерка»: «женскіе— Е. Офицеровой») point at the dancer Офицерова, Екатерина
+   Александровна (2dbba647…);
+   `research.review_credit` 546, 751 and 1520 for the same words point at the costumier Офицерова, Екатерина Максимовна
+   (78fa644a…). `research.review_assertion` 2730 also stores the 1903-04 Moscow credit as a performance by Е. А.
+   (role «женскіе»). The mentions should follow the credits. Open point: Е. М. «Оставила службу 1 августа 1902 г.»
+   (ProductionTeam 1902-03), so the Moscow «Баядерка» credit of 25 Jan 1904 is 18 months after she left; the link to
+   her may itself be uncertain (no other Е. Офицерова in the Yearbooks).
+2. **«Спящая красавица» casts filed under «Золушка».** On review_1903-04_SP_ballet_p014, review_1904-05_SP_ballet_p001 and
+   review_1905-06_SP_ballet_p004 every cast row of the block carries work «Золушка» (work_source = block): 55
+   `review_assertion` rows (18, 24, 13; e.g. 2785 Аврора — М. Кшесинская, 2786 Дезирэ — Н. Легатъ, 1632 Аврора —
+   Трефилова) and `review_dance` 778, 779. The texts are Act III of «Спящая красавица» (fairies
+   of diamonds/gold/silver/sapphires, Котъ въ сапогахъ, Красная шапочка, Карабоссъ in the 1905-06 list); the block
+   picks up «Золушка», a character there («Золушка и принцъ Фортюна»), as the work. The BalletArtists tallies print
+   «Спящая красавица (фея брилліантовъ)» for the same dancers and seasons. The 1893-94 «Золушка» rows (the real ballet) are right;
+   1899-00 p017 (2 credits) and p026 (6 assertions) not checked.
+3. **«Талисманъ» dances with no work.** review_1895-96_SP_ballet_p004 (f. 236): `review_dance` 284-287 (Danse des
+   esclaves, Danse des montagnards de l'Himalaya, Solo, Grand pas d'action) have no work; the passage closes «При
+   настоящемъ возобновленіи «Талисмана»», and p003 is the «Талисманъ» cast. The page's other rows carry
+   «Конекъ-горбунокъ».
+4. **«Наяда и рыбакъ» pas filed under «Дивертиссементъ».** review_1900-01_SP_ballet_p040 (f. 193): `review_dance` 600
+   (tarantella) and 601 (grand pas scénique — Рыхлякова 1-я, Офицерова, Макарова; Кякштъ, Фокинъ, Обуховъ) carry
+   work_surface «Дивертиссементъ», no work. They belong to the «Наяда и рыбакъ» cast just before; the divertissement is
+   the next item («4) Дивертиссементъ…»), whose numbers (602-606) carry «Русланъ и Людмила» from «лезгинка изъ „Русланъ и
+   Людмилы“» (only that number is from «Русланъ»).
+5. **«Времена года» revival cast dated 1900.** `review_assertion` 1823 (1906-07 SP p006, f. 153, Снѣгъ — Офицерова) has
+   date_undate 1900-02-07, but the text gives the roles «при его возобновленіи» in 1906-07; 1900 is only the cross-reference
+   («смотрите «Ежегодникъ» 1899—1900 г., стр. 120»). Work is also unresolved (work_surface «Зима», the scene).
+
+Next step if RG wants it: a trial in a scratch copy (relink 1, rework 2-4, re-date 5), compare_noids, then RG decides on
+promotion. Item 2 is the largest (57 rows) and may recur wherever a fairy-tale character's name is also a ballet title.
