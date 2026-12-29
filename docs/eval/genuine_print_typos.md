@@ -1408,6 +1408,31 @@ RG's 2026-12-24 raw-layer rule; trial only, promotion pending RG):
 - Punctuation the title + genre fields cannot hold: **Большой 31 Jan 1893 утро** «Конекъ-горбунокъ. бал.» (stop for the
   comma); **Большой 25 Apr 1893** «Робертъ и Бертрамъ бал.» (no comma). Stored with the comma.
 
+Repertoire 1893-94, 1894-95, 1895-96 (full re-read audit 2026-12-29, two blind readers + a checker on every disagreement +
+scan zoom by Claude; stored as printed under RG's 2026-12-24 raw-layer rule; promoted 2026-12-29):
+
+- **Малый 22 Apr 1894 (1893-94 pp. 24-25):** «Жепихъ на расхватъ» (п for н: crossbar at the top, mid-bar н elsewhere on
+  the line). Alias keeps «Женихъ на расхватъ».
+- **Александринскій 24 Apr 1894 (1893-94 pp. 24-25):** «Гопи любовь хоть въ дверь» (п for н). Alias keeps «Гони».
+- **Малый 10 Oct 1893 (1893-94 pp. 6-7):** «Левъ Гурычъ Сипичкинъ» (third letter reads п, flat top). UNCERTAIN: on the
+  volume-check list (п, or a broken н?). Alias keeps «Синичкинъ».
+- **Михайловскій 4 Oct 1893 (1893-94 pp. 6-7):** «Горячсе сердце» (с for е, no bar). UNCERTAIN since RG's 1896-97 ruling
+  that an е with a faint bar is stored as е: this one may be the same, not a misprint. Alias keeps «Горячее сердце».
+- **Александринскій 26 Sep 1894 (1894-95 pp. 4-5):** «Правда—хорошо, а счасгье лучше» (г for т). Alias keeps the work.
+- **Большой 30 Apr 1895 (1894-95 p. 18):** «Копекъ-горбунокъ» (п for н, no bar). Alias keeps the ballet.
+- **Большой 27 Apr 1895 (1894-95 pp. 16-17):** «Аида, бп.» (б for о in «оп.»), sole item; art-form override keeps it an
+  opera (like «Коппелія, оп.» 1907).
+- **Большой 21 Sep 1894 (1894-95 pp. 4-5):** «3 е д. балета Коппелія.» (no hyphen in «3-е»); excerpt link keeps the ballet.
+- **Большой 3 Dec 1895 (1895-96 p. 11):** «Пиковая, дама, оп.» (a stray comma inside the title).
+- Commas for stops after a genre: Малый 13 Oct 1895 «Утро съ сюрпризами, сц,» (p. 6); Малый 29 Jan 1896 «Троеженецъ,
+  сц,» and Михайловскій 1 Feb 1896 «Un Voyage d'Agrément, com,» (p. 17); Александринскій 17 Apr 1896 «Ревизоръ, ком,»
+  (p. 23).
+- Receipts the parser misreads (each kept as printed, value restored in `receipts_print_typos.csv`): comma after р --
+  Маріинскій 31 Oct 1893 «2897 р, 45 к.» (p. 8), Малый 30 Nov 1893 «1375 р, 40 к.» (p. 11), Малый 30 Jan 1894 «1207 р,
+  4 к.» (p. 17); comma after к -- Маріинскій 7 Oct 1894 «3598 р. 50 к,» (p. 6), Александринскій 18 Oct 1895 «5014 р.
+  15 к,» (p. 7), Александринскій 16 Apr 1896 «459 р. 35 к,» (p. 23); no space -- Александринскій 26 Feb 1894 «1581р.
+  54 к.» (p. 20).
+
 Repertoire 1896-97 (full re-read audit 2026-12-29, two blind readers + scan zoom by Claude; stored as printed under
 RG's 2026-12-24 raw-layer rule, each folded into its work by a matching-only alias; promoted 2026-12-29):
 
