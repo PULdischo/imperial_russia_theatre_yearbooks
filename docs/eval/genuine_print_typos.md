@@ -1403,7 +1403,7 @@ RG's 2026-12-24 raw-layer rule; trial only, promotion pending RG):
 - **Михайловскій 13 Mar 1893 (pp. 20-21):** «L'Anglais ou le Fou raisonable» (one n; 16 + 18 Mar print «raisonnable»).
 - **Михайловскій 9 Jan 1893:** note «Benéfice de M-r Andrieu.» (no accent on the first e).
 - **Маріинскій 8 Sep 1892:** receipts «2334 р. 95 н.» (н for к).
-- **Михайловскій 16 Mar 1893:** «Les Amants l gitimes» (é missing, a faint speck). How to store it is RG's call
-  (cf. «Les Ou riers»); not yet changed.
+- **Михайловскій 16 Mar 1893:** «Les Amants l gitimes» (é missing, a faint speck). RG 2026-12-29: store as «légitimes»,
+  with the e poorly printed, not a gap (unlike «Les Ou riers»); raw unchanged.
 - Punctuation the title + genre fields cannot hold: **Большой 31 Jan 1893 утро** «Конекъ-горбунокъ. бал.» (stop for the
   comma); **Большой 25 Apr 1893** «Робертъ и Бертрамъ бал.» (no comma). Stored with the comma.

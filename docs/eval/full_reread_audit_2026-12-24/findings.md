@@ -527,6 +527,12 @@ at promotion, because the build rejects a row that matches no entry.
 ### Not changed
 - **RG's call:** 26 Aug and 11 Apr date_text (month added, weekday end in the fold: «26 Ср…», «11 Вос…»;
   `evidence_rep_1892-93_fold_dates.png`); 16 Mar Мих. «Les Amants l gitimes» (`evidence_rep_1892-93_16Mar_legitimes.png`).
+  **Ruled 2026-12-29:** dates "Complete weekday": «26 Среда.» and «11 Воскрес.» (the season's commonest Sunday form;
+  26 Aug 1892 o.s. = Wednesday, 11 Apr 1893 o.s. = Sunday), month removed (`apply_repertoire_1892-93_rulings.py`).
+  «l gitimes»: "As «légitimes» with the e poorly printed" -- raw keeps «Les Amants légitimes»; no change.
+  Trial `outputs/full_reread_audit_2026-12-24/trial_rep9293r` (from production 2e8f5bf0; production stands in for the
+  control): only the 10 date rows change (raw/analysis/research), dates unchanged (1892-08-26, 1893-04-11), 11 Apr
+  date_confidence no_weekday -> verified; role display ties aside; 0 SHIFT. Waiting for RG's go-ahead to promote.
 - **Final-stop question (RG "Not now", 1890-91):** stops after bare titles and scope lines («Гимнъ.» x9, «Сцена г.
   Горбунова.», «...Зорайя.», «...Дочь фараона.», «...Бригадиръ.», «Симфоническій концертъ.», «...поэмѣ.»).
 - **Volume-check list:** 6 Dec Малый «Синичкинъ» or «Сиппчкинъ»; 14 Dec Мих. 1221 or 1224 р. (same broken glyph as
