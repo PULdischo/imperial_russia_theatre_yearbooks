@@ -347,5 +347,21 @@ lists' «музыка» credits).
 - **Idea (RG: "might be interested in building this out later. But not now"):** a small separate list of unprinted spans per
   theater and season (first and last missing date, the reason where the Yearbook or a known event gives one), so a closure can
   be told apart from a gap in the scan or in our capture. It would create no events.
+- **Second use (RG 2026-12-29: add it here): a completeness check for skipped printed rows.** The old not_captured
+  placeholders (known_issues #13) were a completeness check: a printed row the extraction skipped entirely showed up as a
+  placeholder. Because they also covered every unprinted date, they could not tell a closure from a skipped row; RG's
+  ruling removed them, and with them that safeguard (the season re-read now carries it). With a closure list, every date
+  in a page's span is either printed (has rows), a listed closure, or neither, and "neither" goes on a worth-checking list
+  (never into the event tables) for one scan look each.
+  - **The list must not be built from the extraction** ("dates with no rows"), or a skipped row would simply be filed as
+    a closure. Independent sources: calendar rules from each season's Easter date (first week of Lent, Holy Week,
+    Christmas Eve to Christmas, recurring feast eves: 5 Jan, 7 and 13 Sept, 1 Feb, 20 Nov ...); one-off closures, each with
+    its source (the 1894 mourning closure; 1 March and 20 October, the anniversaries of Alexander II's and Alexander III's
+    deaths); dates the re-read confirms unprinted, recorded once as "checked, not printed".
+  - **Open:** Saturday closures need a rule per season. Most Saturdays among the removed placeholders fall in late summer
+    and autumn, and it is not yet known which seasons closed on Saturdays.
+  - **Evidence so far:** the 2,844 removed placeholder dates (2026-12-29 `docs/query_log.md` entries) are almost all
+    Saturdays, Lent and Holy Week, the mourning run, or recurring dates; scan spot checks (checked by Claude) 1895-96 pair018
+    (25 -> 27 Feb, 4 -> 11 Feb) and 1902-03 p036 (May 1, 3, 4, 6, 9, 11, 15 only) match. No new extraction needed.
 - **Where now:** closures are explained only in prose: `docs/eval/known_issues.md`, the season findings under
   `docs/eval/full_reread_audit_2026-12-24/findings.md`, and `docs/schema.md` (analysis.event_entry, assumption 1).
