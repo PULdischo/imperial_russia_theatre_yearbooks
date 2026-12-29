@@ -819,3 +819,61 @@ was left. Compared with the previous production:
 - receipts 3,697,939,469 -> 3,697,929,469 kopecks (only the 12 Nov Маріинскій fix);
 - performances 33,455 -> 33,460;
 - works 3,047 -> 3,036 (variant spellings folded).
+
+## Repertoire 1899-00
+
+Two blind readers on all 38 pages (p000-p037 = printed pp. 2-39; single-page format). The readers and the database
+disagree on 372 cells; every one was checked on the scan (scan checks by Claude). Verdicts:
+- date cells: both readers 92, reader B 8, database 8;
+- works: both readers 134, reader A 19, reader B 14, database 13, none 8;
+- notes: both readers 8, reader A 10, reader B 5, database 5;
+- receipts: both readers 7, reader A 3, reader B 1, database 18;
+- whole-cell structure: both readers 5, database 14.
+Confidence: high 299, medium 69, low 4.
+
+- **No-ruling items** (`apply_repertoire_1899-00.py`, 293 edits on 33 pages): stops after the weekday restored in 97
+  date cells; stops after genres restored (пьеса., pièce., Lustspiel., Schauspiel., ист. пьеса., ...); «M-r Choufleuri
+  restera chez lui le.... operette.» with four dots as printed (on p. 28 the title had swallowed its genre; rebuilt);
+  comma slips kept as printed; 8 note cells. Half-kopecks are printed as a built-up fraction (raised 1, slash, lowered 2)
+  throughout the season; the 12 cells stored with a precomposed «½» now read «¹/₂», the form the other 17 already had
+  (both forms parse; the research layer keeps whole kopecks).
+- **19 Feb 1900 Новый:** morning and evening were swapped in the database, receipts included. The print has утро «Лѣсъ,
+  ком.» 636 р. 69 к. and веч. «Другъ Фритцъ | Изъ-за мышенка | На рѣкѣ» 1081 р. 98 к. Fixed (positions kept).
+- **Printed dash cell as a closed event:** Александринскій, 12 Feb 1900 (p. 28). It replaces the gap placeholder there.
+  The other dash cells (16, 23, 30 Oct; 11 Dec Moscow; 29 Apr Moscow) were already closed events.
+- **19 Jan 1900 Маріинскій, Савина benefit:** the note had repeated the scope words of the bill lines; it now keeps only
+  the banner «Бенефисъ г-жи Савиной (за 25-лѣтнюю службу).» (3 Apr 1899 precedent). The bill lines were already works.
+- **Misprints kept as printed, with matching added:** 6 title aliases in `work_title_aliases.csv` («Неудачиый день»,
+  «Безъ випы виноватые», «Сопъ въ лѣтнюю ночь», «Бронзовый копь», «Le flancé malgré lui», and the four-dot «Choufleuri»
+  form), so trial 1 split nothing off; 2 receipts rows in `receipts_print_typos.csv` («926 р. 50 к·», «2104 р, 02 к.»,
+  added after trial 2 showed the parse dropping their kopecks). Notes: «Бенефнсъ Г-на Рябова.», «Bénéflce de M-r
+  Delorme.», «Bénéfice de M-lle Barety.». Date «28 Вторп.» (28 Dec, Moscow). Listed in `docs/eval/genuine_print_typos.md`.
+  Evidence: `evidence_rep_1899-00_misprints.png`. `art_form_by_title.csv`: the «Карнавалъ» key now reads
+  «дивертисментъ.» (the restored stop; trial 1 stopped on the old key).
+- **Misprinted dates, already corrected_manual:** «25 Понед.» / «26 Вторн.» for 14/15 Feb 1900 and «9 Четвергъ.» for 4
+  May 1900 (Moscow). The override keys ignore the final stop, so restoring it changed nothing.
+- **Unprinted dates (both readers; no events, per RG's ruling):** 4, 7, 11, 13, 14 Sep; 20 Oct; 23-25 Dec 1899; 5 Jan;
+  21-26 Feb; 1 Mar; 1-9 and 13-15 Apr 1900.
+- **Not changed:**
+  - stops after bare titles and scope lines (RG's deferred final-stop question), e.g. «Сцена 4-го д. ком. Ревизоръ.»
+    (19 Jan Мар.), «1-я карт. 3-го д. оп. Лючія де Ламермуръ.» (31 Oct Новый), «...Забава Путятишна,» (21 Nov Новый);
+  - a stop printed as the title/genre separator («Le petit Lord. com.», «Б-а-ба.... ком.», «...своемъ! ком.»);
+  - apostrophe glyphs (’ v ', 24 proposals dropped);
+  - concert lines «1-й / 2-й концертъ подъ управленіемъ Э. Колоннъ» (5, 8 Mar Мар.) stay works (already in
+    CONCERT_SECTION_TITLES);
+  - 29 Dec Алекс.: two bills divided by a rule with no утро/веч. label; stored morning/evening kept (1898-99 precedent);
+  - 6 Dec Малый/Новый and 24/31 Oct Мих.: the database's cells are right (reader A misread the rules);
+  - «2839 р. 70 к.» (2 Feb Мар.): third digit faint (checker leaned 5, low); RG read the crop as 3 (2026-12-29: "it
+    looks like a 3"), so 2839 stands.
+- **Volume-check list (physical volume):** 27 Feb Мих. «Bénéflce» (l or a broken i).
+- **Process note:** one reader mistyped a `cd` and ran another reader's scratch script, which rewrote that reader's p023
+  output file. The rewritten file was checked against a fresh run of the same script into a separate folder: identical,
+  so nothing was lost and the reads stayed independent. Every checker got its own scratch folder; for later seasons each
+  reader gets its own working folder too.
+
+**Promoted 2026-12-29 (3e76c295 -> 0f2b7af6; RG "Promote").** Curation committed first (c5db31b). Backup
+`outputs/full_run_pre_promote_backup_2026-12-29_rep9900`. Production raw == trial raw (`trial_rep9900`, third run);
+person_link 0 SHIFT; no .wal. New production v trial: entities.role display-name ties only (4). Backup v new
+production: the same tables as the trial comparison. Totals unchanged: 33,446 events, 33,460 performances, 3,036
+works, 3,697,929,469 kopecks, 71 pending-RG works (the 12 Feb dash event replaces a gap placeholder; the two new
+receipts rows keep the kopecks the restored «к·» / «р,» cells would otherwise lose).

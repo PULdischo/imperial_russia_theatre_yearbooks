@@ -1486,3 +1486,26 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule; promoted 2026-12
 - **Dates and labels:** «28 Среда.» for 16 Dec (Moscow, p. 19; already corrected in the derived date), «ЕВЧ.» for «веч.»
   (Алекс. 31 Jan 1899, split cell).
 - Uncertain, left as stored: «Женская чепуха» (Малый 14 Feb 1899, p. 29; в or a damaged н).
+
+Repertoire 1899-00 (full re-read audit 2026-12-29, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule; evidence
+`docs/eval/full_reread_audit_2026-12-24/evidence_rep_1899-00_misprints.png`). Titles each carry an alias in
+`work_title_aliases.csv`, so they still join their work:
+
+- **п for н:** «Безъ випы виноватые» (Новый 19 Dec 1899 morning, p. 21), «Сопъ въ лѣтнюю ночь» (Новый 29 Dec morning,
+  p. 21), «Бронзовый копь» (Новый 19 Jan 1900, p. 25); date «28 Вторп.» (Moscow 28 Dec 1899, p. 21, all three columns).
+- **и for н:** «Неудачиый день» (Мих. 24 Oct 1899, p. 10); note «Бенефнсъ Г-на Рябова.» (Большой 21 Nov 1899, p. 15;
+  н for и, sans-serif).
+- **Latin:** «Le flancé malgré lui» (Мих. 23 Apr 1900, p. 38; l for i); note «Bénéflce de M-r Delorme.» (Мих. 27 Feb
+  1900, p. 30; l for i); note «Bénéfice de M-lle Barety.» (Мих. 8 Jan 1900, p. 22; one t).
+- **Already stored as printed before the audit (aliases exist):** «Книзь Игорь» (Мар. 23 Jan 1900 morning, p. 26), «Les
+  vieillcs gens» (Мих. 30 Jan, p. 26), «Colinete» (Мих. 3 Jan, p. 22).
+- **Commas for stops:** «Карменъ, оп,» (Мар. 30 Sep 1899, p. 6), «Марія Стюартъ, траг,» (Малый 29 Sep, p. 7), «Жизнь за
+  Царя, оп,» (Большой 1 Nov, p. 11), «фея куколъ, бал,» (Большой 28 Dec morning, p. 21; lower-case ф too), «Привалъ
+  кавалеріи, бал,» (Большой 20 Feb 1900 evening, p. 31), «Семья преступника, др,» (Малый 21 Apr, p. 37).
+- **Receipts** (`receipts_print_typos.csv` keeps the kopecks): «2104 р, 02 к.» (Алекс. 28 Feb 1900, p. 30), «926 р. 50
+  к·» (Мих. 10 Oct 1899, p. 8; raised stop). Stored as printed, no correction needed: «2209 р. 70 к» (Алекс. 28 Mar, no
+  stop), «1155 р. - к.» (Новый 30 Apr, hyphen-length mark).
+- **Dates:** «25 Понед.» / «26 Вторн.» for 14/15 Feb 1900 (Moscow, p. 29) and «9 Четвергъ.» for 4 May 1900 (Moscow,
+  p. 39): already corrected_manual in the derived date. «21Вторникъ.» (21 Sep 1899, pp. 4-5, no space).
+- **Session label:** «ВВЧ.» for «ВЕЧ.» (Новый 30 Jan 1900, p. 27; labels are not stored).
