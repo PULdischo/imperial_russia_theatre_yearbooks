@@ -454,3 +454,11 @@ person_link 0 shift. **PROMOTED 2026-12-25:** c5209bc3 -> 016d26d1; backup
 `outputs/full_run_pre_promote_backup_2026-12-25_rep9192/`; no .wal; new production = trial apart from role display ties;
 production raw = trial raw. No other session was running.
 **RG 2026-12-25 on 19 Apr: «Les Ou riers» (gap).** Not yet applied (next batch, with an alias).
+
+**1891-92 rulings batch (RG 2026-12-25 / 12-29), TRIAL 2026-12-29** -- `apply_repertoire_1891-92_rulings.py` (a582603), 10 edits on 4 pages, trial `outputs/full_reread_audit_2026-12-24/trial_rep9192r` from production 016d26d1:
+- 19 Apr Михайловскій «Les Ouvriers» -> «Les Ou riers» as printed (RG: "«Les Ou riers» (gap)"); alias keeps it in work 7638e534.
+- 13 Feb 1892 утро, five theatres: annotation «Безплатные-утренніе спектакли для воспитанниковъ учебныхъ заведеній.» (RG: "13 Feb утро only"; 14-16 Feb left unannotated).
+- Closed evenings recorded verbatim (RG 2026-12-29: "yes, I want to record closed sessions verbatim. Store them as closed evenings."): the dash in the evening half of a split cell becomes its own no_performance evening event, appended at the end of the page (no id shifts): 28 Dec 1891 Маріинскій, Большой, Малый (pair012 s113-115), 4 Jan 1892 Большой (pair014 s113). Evidence: evidence_rep_1891-92_28Dec_dash_halves.png. This REVERSES the "dash halves not added" note in known_issues #151 follow-up 20, which was Claude's own unasked convention, not RG's.
+- Alias «Не все коту масляница» -> «масленица»: 7 cells (1891-92) join work 7df090c9.
+- Trial result: only the intended rows change (+4 events, 5 annotations, 1 title, the масляница fold); role display ties aside; 0 person-link shift.
+- **PROMOTED 2026-12-29** (RG "Yes, promote"): production 016d26d1 -> 349f2d39; backup `outputs/full_run_pre_promote_backup_2026-12-29_rep9192r`. No .wal; 0 SHIFT; production raw == trial raw; new production v trial: entities.role display ties only (other role columns identical); backup v new production: exactly the trial's changes. known_issues #151 follow-up 20 annotated with the reversal; its 25 `D_halfdash` cells in other seasons still to do.
