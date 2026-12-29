@@ -472,7 +472,8 @@ _EXCERPT_SUFFIX_RE = re.compile(
 # nested scene-of-act references ("1-я к. 3-го д. бал. Дочь фараона"), and
 # section words ("Актъ бал. Фіаметта", "Прологъ балета Спящая красавица",
 # "Сцена 3-го д. ком. Волки и овцы", "Танцы и группы изъ балета Талисманъ",
-# "Grand pas изъ балета Корсаръ", "Le petit Duc (2-me acte)"). Leading tokens
+# "Grand pas изъ балета Корсаръ", "Le petit Duc (2-me acte)", "Уверт. и 3-е д. оп. Русланъ
+# и Людмила", 1892-93 full re-read 2026-12-29). Leading tokens
 # are stripped while they are excerpt vocabulary (numbers, act/scene words,
 # section words, conjunctions, "изъ", a genre word); what remains is the base
 # title. The caller links ONLY when that base matches an existing work's match
@@ -482,14 +483,14 @@ _EXCERPT_LEAD_TOKEN_RE = re.compile(
     r"^(?:\d+(?:-?(?:й|е|я|го|ій|ая|ое|ый))?[,.]?"            # 1, 1-е, 3-го, 2,
     r"|и\d*|и|изъ|,|—|-"
     r"|д\.?|дд\.|дѣйств\w*\.?|актъ|акта|акты|акт\.|к\.|карт\.?|картины|картина|картинъ"
-    r"|сцена|сцены|сцену|сц\.|сцен\.|прологъ|прол\.|эпил\.|эпилогъ|увертюра|дуэтъ|дуэть"
+    r"|сцена|сцены|сцену|сц\.|сцен\.|прологъ|прол\.|эпил\.|эпилогъ|увертюра|уверт\.|дуэтъ|дуэть"
     r"|танцы|группы|grand|pas|балъ|сюита"
     r"|бал\.|балета|оп\.|оперы|ком\.|комедіи|др\.|драмы|траг\.|тр\.|трагедіи|оперет\.|оперетты"
     r"|водевиля|пьесы)[,.]?$",
     re.IGNORECASE,
 )
 _EXCERPT_MARKER_WORD_RE = re.compile(
-    r"(?:\bд\.|дд\.|дѣйств|акт|\bк\.|карт|сцен|\bсц\.|прол|эпил|увертюра|дуэт|танцы|\bpas\b|\bбалъ\b|сюита)",
+    r"(?:\bд\.|дд\.|дѣйств|акт|\bк\.|карт|сцен|\bсц\.|прол|эпил|увертюра|\bуверт\.|дуэт|танцы|\bpas\b|\bбалъ\b|сюита)",
     re.IGNORECASE,
 )
 _EXCERPT_FR_SUFFIX_RE = re.compile(r"^(?P<base>.+?)\s*\((?P<note>[^)]*\bacte\b[^)]*)\)\s*$", re.IGNORECASE)
