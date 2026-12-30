@@ -34220,3 +34220,56 @@ select count(*) from (select * from p.<s>.<t> except select * from t.<s>.<t>);  
 ```
 
 Result: only entities.role differs (2 rows each way, display names); all research tables identical.
+
+## 2026-12-29 — Repertoire 1899-00 full re-read: blind reads v raw.event_entry (diff_repertoire_reads.py)
+
+Not SQL: `diff_repertoire_reads.py --season 1899-00` compares two blind readings of each page image with the stored raw cells (production 3e76c295); a checker then read every disagreement on the scan.
+
+Result (verdicts, see findings.md "Repertoire 1899-00"): works both readers 134, reader A 19, reader B 14, database 13, none 8; receipts both readers 7, reader A 3, reader B 1, database 18. Apply script: 293 edits on 33 pages.
+
+## 2026-12-29 — Repertoire 1899-00 trials (trial_rep9900) v production 3e76c295, every table
+
+```sql
+-- outputs/rebuild_misreads_2026-12-23/compare_noids.py: for each of 79 tables,
+select count(*) from (select * from a.<s>.<t> except select * from b.<s>.<t>);  -- and reverse
+```
+
+Result (final trial): 12 tables differ: analysis.event_entry 123/123, analysis.event_entry_date_check 0/1, entities.role 7/7 (display ties), entities.work 28/28, entities.work_genre_candidate 1/1, entities.work_link 4/4, raw.event_entry 122/123 (the 12 Feb dash cell appended), raw.event_entry_performance 167/167, research.event 123/123, research.performance 206/206, research.season_stat_check 1/1, research.work 33/33. Trial 2 showed two receipts cells losing kopecks («к·», «р,») -> two receipts_print_typos rows.
+
+## 2026-12-29 — Repertoire 1899-00 PROMOTED (3e76c295 -> 0f2b7af6): new production v trial, backup v new production
+
+Same compare_noids.py comparison, plus
+
+```sql
+select (select count(*) from research.event),(select count(*) from research.performance),(select count(*) from research.work),(select sum(receipts_total_kopecks) from research.event);
+select count(*) from research.work where art_form is null;
+```
+
+Result: new production v trial: only entities.role (4 display-name ties). Backup v new production: the same 11 tables as the trial comparison. Totals unchanged: 33,446 / 33,460 / 3,036 / 3,697,929,469 kopecks; 71 works with no art form. person_link 0 SHIFT (check_person_link_alignment.py); no .wal.
+
+## 2026-12-29 — Repertoire 1900-01 full re-read: blind reads v raw.event_entry (diff_repertoire_reads.py)
+
+Not SQL: `diff_repertoire_reads.py --season 1900-01` against production 0f2b7af6 (446 disagreement rows, outputs/full_reread_audit_2026-12-24/repertoire/diff_1900-01.csv); each read by a checker on the scan, then zoomed.
+
+Result (verdicts): dates both readers 56 / database 1; works both 172, A 29, B 14, database 17, none 8; notes both 12, A 4, database 16, none 1; receipts both 20, A 4, B 1, database 12; cell both 10, A 3, B 6, database 57, none 3. Confidence high 378 / medium 62 / low 6. Apply script: 359 edits on 37 pages.
+
+## 2026-12-29 — Repertoire 1900-01 trials (trial_rep0001, five runs) v production 0f2b7af6
+
+```sql
+-- compare_noids.py, 79 tables, EXCEPT both ways; plus works gained/lost:
+select canonical_title, canonical_genre, appearance_count from research.work  -- titles new in the trial / gone from it
+```
+
+Result: trial 2: five receipts cells lost kopecks (rows added to receipts_print_typos.csv); misprints Тэнгейзеръ, Евгеній Онѣгиъ, Спѣгурочка split off as works (aliases added); «Гугеноты он.» split off («он» added to the opera synonym group). Trial 3: «Eартина» split off (added to the картина group). Trial 4: canonical «Снѣгурочка» flipped to the one-title form «Снѣгурочка, весенняя сказка» (28 cells split into title + genre). Trial 5: 10 tables differ: analysis.event_entry 130/130, analysis.event_entry_date_check 0/1, entities.work 30/30, entities.work_genre_candidate 1/1, raw.event_entry 129/130 (14 Oct dash cell), raw.event_entry_performance 222/222, research.event 130/130, research.performance 286/286, research.season_stat_check 1/1, research.work 32/32. Display tie: «Die Zwillingsschwester» -> «Die Zwillingschwester» (2-2).
+
+## 2026-12-29 — Repertoire 1900-01 PROMOTED (0f2b7af6 -> 3823550f): checks, then totals re-run
+
+Same compare_noids.py comparison (new production v trial; backup v new production), then
+
+```sql
+select (select count(*) from research.event),(select count(*) from research.performance),(select count(*) from research.work),(select sum(receipts_total_kopecks) from research.event),(select count(*) from research.work where art_form is null);
+select season, count(*), sum(receipts_total_kopecks) from research.event where season in ('1899-00','1900-01') group by 1;
+select canonical_title, canonical_genre, appearance_count from research.work where canonical_title ilike 'Снѣгурочка%' or canonical_title ilike '%Zwilling%';
+```
+
+Result: new production v trial: only entities.role (1 display tie, «донъ Пепино»). Backup v new production: the same tables as the trial comparison (plus that tie). Totals: 33,446 events / 33,460 performances / 3,036 works / 3,697,932,469 kopecks (+300,000: the «1647 р.» cell, stored as 1617) / 71 works with no art form. Season events (incl. no_performance/not_captured): 1899-00 1,448 (189,926,262 kop.), 1900-01 1,407 (180,373,676 kop.). Works: «Снѣгурочка» оп. and «Снѣгурочка» весенняя сказка. (two works), «Die Zwillingschwester» Lustspiel. 5. person_link 0 SHIFT; no .wal.
