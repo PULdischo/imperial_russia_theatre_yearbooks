@@ -34326,3 +34326,32 @@ select count(*), sum(receipts_total_kopecks) from research.event;  -- also perfo
 ```
 
 Result: only the 4 ruled events change (p016 s012 313350->343350; p021 s001 null->183135; p024 s002 359059->359050; p025 s013 95581->98581); gaps -04 −8.01 corrected, -06/-07 0.00 corrected; Moscow v printed −801 kop., SP −8,244 kop. After promotion: 33,446 events (includes no_performance / not_captured) / 33,460 performances / 3,036 works / 71 no art form unchanged; 3,698,148,595 kopecks (+216,126); 1901-02 1,404 events, 187,760,511 kopecks; new production v trial only entities.role display ties.
+
+## 2026-12-30 — Repertoire 1902-03 full re-read: trials (trial_rep0203, five runs) and presence-row sweep
+
+Reader diff (`diff_repertoire_reads.py`, 434 cells to the checkers), then compare_noids.py production v trial, then on attached a=production, b=trial:
+
+```sql
+select season, count(*), sum(receipts_total_kopecks), count(receipts_total_kopecks) from research.event group by 1;
+select x.event_id, x.receipts_total_kopecks, y.receipts_total_kopecks from a.research.event x join b.research.event y using(event_id) where x.receipts_total_kopecks is distinct from y.receipts_total_kopecks;
+select count(*) from (select * from a.research.season_stat_check except select * from b.research.season_stat_check);
+select date_undate, date_confidence from b.research.event where page_id='repertoire_1902-03_p037';
+```
+
+Result: run 1 stopped (art_form_by_title «Наканунѣ, возможный случай» matched no work), run 2 stopped (unused WORK_TITLE_FROM_ALIAS), run 3: ten receipts lost kopecks or went NULL (print-typo rows added), run 4 stopped by me to add the «50 Среда.» override, run 5 clean: 1,392 events / 175,308,086 kopecks / 1,100 receipts / 1,151 performed in both; stat check identical; other seasons 0 event changes. presence_row_sweep.py (raw JSON v reader files, no DB) listed 54 rows the diff never compared, 26 with real differences.
+
+## 2026-12-30 — 1902-03 + presence-row fixes: combined trial (trial_rep0203p) and PROMOTED (2f0accf8 -> d3bb1baa)
+
+```sql
+-- per season, production v trial:
+select season, count(*), sum(receipts_total_kopecks), count(receipts_total_kopecks) from research.event group by 1;
+select raw_performance_id, w.canonical_title, w.canonical_genre from entities.work_link l join entities.work w using(work_id) where raw_performance_id in (...five changed titles...);
+select page_id, count(*) from ((select * from p.research.event except select * from t.research.event) union all (select * from t.research.event except select * from p.research.event)) where page_id not like 'repertoire_1902-03%' group by 1;
+-- after promotion:
+select count(*), sum(receipts_total_kopecks) from research.event;
+select count(*) from research.performance;
+select count(*), count(*) filter (where art_form is null) from research.work;
+select count(*), sum(receipts_total_kopecks) from research.event where season='1902-03';
+```
+
+Result: every season's event count, receipts sum and receipts count identical; season_stat_check identical (42 rows); Джамилэ / На тотъ свѣтъ / Наканунѣ золотой свадьбы join their real works, «Конскъ-горбунокъ» joins Конекъ-горбунокъ; outside 1902-03 only verbatim fields change on 4 pages (14 event rows). After promotion: new production v trial 79 tables, 0 differ; 33,446 events (includes no_performance / not_captured) / 3,698,148,595 kopecks unchanged; 33,464 performances (+4); 3,031 works (−5); 70 with no art form (−1); 1902-03 1,392 events, 175,308,086 kopecks.

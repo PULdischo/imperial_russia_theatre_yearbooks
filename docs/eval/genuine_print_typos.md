@@ -1561,3 +1561,22 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule; evidence
 - **Date:** «3 Суббо та.» (SP 3 Nov 1901, p. 12; letter-spaced).
 - **Not misprints** (read as intended): «Закатъ» (Малый 20 Sep 1901, p. 5; heavy к, RG 2026-12-30), «Лакме» (Большой 27
   Nov; speck above е), broken dashes «1770 р. -- к.» and «1473 р. -- к.».
+
+Repertoire 1902-03 (full re-read audit 2026-12-30, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule). Titles carry an alias in `work_title_aliases.csv`:
+
+- **Titles:** «Вражья снла» (н for и), «Конскъ-Горбунокъ» (Большой 22 Dec 1902, p. 21; с for е, no bar), «Велпкая
+  тайна» (п for и), «Волки н овцы» (Малый 28 Dec morning, p. 21; level bar, н for и), «Воспитатель Флахсманъ»
+  (Александринскій; х for к, also printed in 1901-02 -- a variant spelling rather than a slip, tied 28–28 with
+  «Флаксманъ»).
+- **Dates:** «Пятннца», «Субботта» ×3, «ВЭЧ.» (reversed Е in the evening label, 13 and 15 Feb), «50 Среда.» (30 Apr
+  1903, p. 39; the 5 is intact; date set by a manual override).
+- **Receipts** (`receipts_print_typos.csv` keeps the kopecks): «337 п. 27 к.» (Новый 7 Nov; п for р), «446 р. 92 е.»
+  (Новый 22 Nov; е for к), commas for stops «3597 р. 30 к,», «411 р, 53 к.», «357 р, 93 к.», «1297 р, 88 к,», «611 р,
+  75 к.», «2982 р. 01 к,»; thousands spaced «1 271 р. 65 к.», «2 311 р. 08 к.».
+- **Other:** «Deutche-Sage.» (genre of «Der arme Heinrich»), «учашейся» (ш for щ), «I8» (Latin I for 1).
+- **Not a misprint:** «Лоэнгринъ» (э over-inked; the database had «Ловнгринъ»).
+
+Presence-row sweep 1891-92..1901-02 (2026-12-30): «Конскъ-горбунокъ» (Большой 2 Jan 1894 evening, Бенефисъ г.
+Хлюстина; с for е, no bar; both readers had silently corrected it); «2Э Суббота.» (1899-00, 29 Apr, Moscow; a broken 9
+printing like a reversed Э, read as 29).

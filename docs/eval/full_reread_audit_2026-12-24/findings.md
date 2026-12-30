@@ -1014,3 +1014,70 @@ SP −82.44 р. (was −382.35; the stats page's own). **Promoted 2026-12-30 (a1
 trial raw (`trial_rep0102r`); person_link 0 SHIFT; no .wal; new production v trial only entities.role display ties.
 Totals: 33,446 events, 33,460 performances, 3,036 works, 71 with no art form unchanged; 3,698,148,595 kopecks
 (+216,126); 1901-02: 1,404 events, 187,760,511 kopecks.
+
+## Repertoire 1902-03
+
+Two blind readers on all 38 pages (p000-p037 = printed pp. 2-39; single-page format). The readers and the database
+disagree on 434 cells; every one was checked on the scan (one checker per page group; scan checks by Claude). Verdicts:
+- date cells: both readers 167, reader A 6, database 12;
+- works: both readers 68, reader A 4, reader B 35, database 39, none 12;
+- notes: both readers 17, reader A 1, reader B 4, database 9;
+- receipts: both readers 3, reader A 3, reader B 5, database 5;
+- whole-cell structure: both readers 7, database 37.
+Confidence: high 369, medium 56, low 9. Letter-level readings and the low-confidence rows were zoomed again by Claude.
+No RG ruling was needed (RG 2026-12-30 "no, let's move on to the next season if we're ready").
+
+- **No-ruling items** (`apply_repertoire_1902-03.py`, 365 edits on 35 pages: 96 date cells, 125 works, 44 cell fields,
+  9 split cells, 4 appended works, 1 dash cell): stops after the weekday and after genres restored; «Пятннца»,
+  «Субботта» ×3 kept as printed.
+- **Misprints the database had silently corrected, restored and matched** (aliases): «Вражья снла», «Конскъ-Горбунокъ»
+  (с for е, no bar), «Велпкая тайна», «Волки н овцы» (level bar, p. 21), «Воспитатель Флахсманъ».
+- **«Лоэнгринъ»** was stored «Ловнгринъ»: the э is over-inked, read as intended.
+- **Two works in one cell:** «Женская логика (Миссъ Гоббсъ), ком. Завтракъ у предводителя» (3 Малый events) stored as
+  the two works printed. **23 Nov Большой:** «Музыкально-Литературный вечеръ» moved from the note into works (the
+  event stays a concert). **21 Dec Александринскій:** the printed dash cell replaces the synthesized not_captured gap.
+- **Receipts as printed**, each with a `receipts_print_typos.csv` row so no total moves: «3597 р. 30 к,», «337 п. 27
+  к.», «411 р, 53 к.», «446 р. 92 е.», «357 р, 93 к.», «1297 р, 88 к,», «611 р, 75 к.», «2982 р. 01 к,», «1 271 р. 65
+  к.», «2 311 р. 08 к.».
+- **30 Apr 1903 «50 Среда.»:** the 5 is intact; kept as printed with a scan-verified `_MANUAL_DATE_OVERRIDES` entry to
+  1903-04-30 (precedent «81 Среда.» 1911-12, «9 Четвергъ.» RG 2026-10-06).
+- **Curation follow-ons:** with «Наканунѣ» now printed apart from its genre, the two WORK_TITLE_FROM_ALIAS entries
+  («Наканунѣ, возможный случай», «Ломоносовъ, истор.-быт. сцены») were unused and removed; the art_form_by_title row
+  follows (title, genre «возможный случай.»). Titles and art forms unchanged.
+- **Outside 1902-03:** «Воспитатель Флаксманъ» and «Воспитатель Флахсманъ» (Александринскій, contiguous seasons) were
+  two works; the alias merges them (27 performances moved, 1901-02 + 1902-03). Britannicus gained art_form drama.
+- **Display-name audit list:** «Флахсманъ» wins a 28–28 tie; «Der arme Heinrich» shows the misprint «Deutche-Sage.» on
+  a 1–1 tie; «Милая дама» shows «сц,»; entities.role ties flip between runs.
+- **Reader-diff gap found:** `diff_repertoire_reads.py` writes only a "(cell) presence" row, and compares no field, when
+  either reader fails to pair with the db cell (here: reader B keyed the reversed-Е «ВЭЧ.» label literally). Four real
+  differences in 1902-03 were hidden this way and found by hand. `presence_row_sweep.py` now compares those rows
+  against both readers (output `outputs/full_reread_audit_2026-12-24/repertoire/presence_row_sweep_2026-12-30.txt`).
+
+## Presence-row sweep, Repertoire 1891-92 .. 1901-02 (2026-12-30)
+
+The sweep listed 54 rows; most were readers keying the date differently («декаб. 1 Пятн.») or skipping a cell, with
+the text otherwise equal to the database. 26 rows had a real difference; two scan checkers read them
+(`repertoire/check/presence_checked_g1.json`, `_g2.json`, crops in `check/crops_presence/`) and Claude zoomed them
+again. RG 2026-12-30: "okay let's take care of these". `apply_presence_rows_2026-12-30.py`, 22 edits on 11 pages, all
+under standing rulings:
+- **Database misreads:** «Тотъ свѣтъ» -> «На тотъ свѣтъ» (1895-96, 9 Oct Малый; «На» printed well inside the cell),
+  «Джамиля» -> «Джамилэ» (1893-94, 31 Dec Мар.; э as on 25 and 6 Mar), «Накапунѣ» -> «Наканунѣ» (1898-99, 1 Nov
+  Алекс.), «поставить» -> «поставитъ» (1898-99, 28 Dec Малый), «2789 р. — к.» -> «2789 р.» (1893-94, 2 Jan Большой).
+  Each merged a stray one-off work into its real work.
+- **Misprint restored:** «Конскъ-горбунокъ» (1893-94, 2 Jan Большой, Бенефисъ г. Хлюстина; с for е, no bar; both
+  readers had silently corrected it); alias added.
+- **Stops restored:** 10 genre stops, 2 receipts stops (1900-01, 28 Jan Алекс.), 2 date cells (1899-00, 29 Apr Большой
+  and Новый, sharing the stopped date cell). **No stop after «р»:** «2168 р 33 к.» (1893-94), «1394 р  70 к.» (1901-02,
+  wide space kept).
+- **Not changed:** 1899-00 «2Э Суббота.» (a broken 9, read as 29); 1891-92 28 Feb «2-е д. бал. Фіаметта.» (scope-line
+  stop, held for RG's final-stop question); 1895-96 26 Nov Алекс. second work and Малый kopecks (hidden at the fold;
+  RG's physical-volume reading, Binding Fold Log 2026-10-27, stands); 1900-01 31 Dec «1652 р. 65 к.» (a faint stop
+  printed; db right).
+
+**Both promoted together 2026-12-30 (2f0accf8 -> d3bb1baa; RG "Promote both").** Curation, code and apply scripts
+committed first (707df00). Backup `outputs/full_run_pre_promote_backup_2026-12-30_rep0203`. Production raw == trial raw
+(`trial_rep0203p`); person_link 0 SHIFT; no .wal; new production v trial: 79 tables, 0 differ. Totals: 33,446 events
+(includes no_performance / not_captured) and 3,698,148,595 kopecks unchanged; performances 33,460 -> 33,464; works
+3,036 -> 3,031; works with no art form 71 -> 70. 1902-03: 1,392 events, 175,308,086 kopecks (unchanged).
+Evidence: `evidence_rep_1902-03_misprints.png` (the «Волки н овцы» and «50 Среда.» zooms are in the checker crops
+folder), `evidence_rep_presence_sweep_2026-12-30.png`.
