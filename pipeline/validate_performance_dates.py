@@ -125,7 +125,8 @@ _MANUAL_DATE_OVERRIDES: dict[tuple[str, str], tuple[str, str]] = {
     # verbatim in raw.
     **{('repertoire_1905-06_p028', dt): (iso, 'scan-verified: the page misprints every weekday word one day ahead; the day numbers are '
                                               'right (running head, Moscow p. 113, SP ballet review); RG 2026-10-28')
-       for dt, iso in [('25 Четверг', '1906-01-25'), ('26 Пятница', '1906-01-26'), ('27 Суббота', '1906-01-27'),
+       for dt, iso in [('25 Четвергъ', '1906-01-25'),  # «Четвергъ» since the full re-read audit 2026-12-30 restored the printed ъ
+                       ('26 Пятница', '1906-01-26'), ('27 Суббота', '1906-01-27'),
                        ('28 Воскрес', '1906-01-28'), ('29 Понед', '1906-01-29'), ('30 Вторн', '1906-01-30'),
                        ('31 Среда', '1906-01-31'), ('1 Четв', '1906-02-01'), ('2 Пятница', '1906-02-02'),
                        ('3 Суббота', '1906-02-03')]},
@@ -193,6 +194,11 @@ _MANUAL_DATE_OVERRIDES: dict[tuple[str, str], tuple[str, str]] = {
     # three Moscow cells; restored to the print by the full re-read audit and listed in genuine_print_typos.md.
     ('repertoire_1903-04_p013', '24 Помед'): (
         '1903-11-24', 'print typo: weekday printed "Помед." for Понед.; 24 November 1903 was a Monday (genuine_print_typos.md)',
+    ),
+    # 2026-12-30: right date, misprinted weekday -- "1 Четворгъ." for Четвергъ (о for е; 1 Sep 1905 was a Thursday), all
+    # three Moscow theatres, printed p. 85 (full re-read audit; both blind readers + checker).
+    ('repertoire_1905-06_p001', '1 Четворгъ'): (
+        '1905-09-01', 'print typo: weekday printed "Четворгъ." for Четвергъ; 1 September 1905 was a Thursday (genuine_print_typos.md)',
     ),
     ('repertoire_1906-07_p041', '6 Понед'): (
         '1907-04-06', 'scan-verified: book prints weekday "Понед." for 6 April 1907, a Friday (5 Четвергъ precedes, 7 Суббота follows)',

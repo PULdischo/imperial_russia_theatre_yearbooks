@@ -165,8 +165,8 @@ RESEARCH_GENRE_RULES = [
 #: ballet searches without being claimed as purely ballet. The build fails if
 #: a title matches no work.
 PARENT_GENRE_BALLET_TITLES = {
-    "Концертный и балетный дивертиссемент":
-        "the printed title names ballet and concert together (Маріинскій, 7 Jan 1906, charity evening); "
+    "Концертный и балетный дивертиссементъ":  # final ъ restored as printed (full re-read audit 2026-12-30)
+        "the printed title names ballet and concert together (Маріинскій, 7 Jan 1906, charity bill); "
         "no single genre assigned, parent genre ballet (RG, 2026-10-12)",
     # Фокинъ's three new ballets of 1912-13 (Маріинскій, 30 Sep, 3 and 7 Oct 1912, 31 Mar 1913), on ballet bills
     # with «Эвника», «Карнавалъ», «Павильонъ Армиды». No 1912-13 ballet productions list is loaded and the printed
@@ -2003,6 +2003,7 @@ CONCERT_SECTION_TITLES = {
     "2-й концертъ подъ управленіемъ Э. Колоннъ", "4-й концертъ А. Зилоти", "6-й концертъ А. Зилоти",
     "7-й концертъ А. Зилоти",
     "Декламаціонное и музыкальное отдѣленіе",  # Маріинскій 3 Apr 1899, Пушкинскій вечеръ (RG 2026-12-29)
+    "Музыкальное и литературное отдѣленія",  # Александринскій 24 Sep 1905 benefit, a bill line moved from the note (full re-read audit 2026-12-30)
 }
 #: Works whose art form RG has left open (blank = unknown): (title, genre) -> basis.
 OPEN_ART_FORMS = {
