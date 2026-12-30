@@ -34314,3 +34314,15 @@ select count(*), sum(receipts_total_kopecks) from research.event where season='1
 ```
 
 Result: new production v trial: only entities.role (display ties). Totals: 33,446 events / 33,460 performances / 3,036 works / 3,697,932,469 kopecks / 71 with no art form, all unchanged; 1901-02: 1,404 events (includes no_performance / not_captured), 187,544,385 kopecks.
+
+## 2026-12-30 — Repertoire 1901-02 receipts rulings: trial (trial_rep0102r) and PROMOTED (a10e008f -> 2f0accf8)
+
+```sql
+-- compare_noids.py production v trial, then on attached a=production, b=trial:
+select x.event_id, x.receipts_total_kopecks, y.receipts_total_kopecks from a.research.event x join b.research.event y using(event_id) where x.receipts_total_kopecks is distinct from y.receipts_total_kopecks;
+select city, receipts_minus_printed_kopecks from research.season_stat_check where season='1901-02';
+select gap_id, receipts_gap_now_rub, outcome from research.season_stat_gap where gap_id in ('1901-02-04','1901-02-06','1901-02-07');
+select count(*), sum(receipts_total_kopecks) from research.event;  -- also performances, works, art_form null, and season='1901-02'
+```
+
+Result: only the 4 ruled events change (p016 s012 313350->343350; p021 s001 null->183135; p024 s002 359059->359050; p025 s013 95581->98581); gaps -04 −8.01 corrected, -06/-07 0.00 corrected; Moscow v printed −801 kop., SP −8,244 kop. After promotion: 33,446 events (includes no_performance / not_captured) / 33,460 performances / 3,036 works / 71 no art form unchanged; 3,698,148,595 kopecks (+216,126); 1901-02 1,404 events, 187,760,511 kopecks; new production v trial only entities.role display ties.

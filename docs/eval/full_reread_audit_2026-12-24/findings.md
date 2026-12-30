@@ -1002,3 +1002,15 @@ again by Claude.
 person_link 0 SHIFT; no .wal. New production v trial: only entities.role display-name ties. Backup v new production:
 the same tables as the trial comparison. Totals: 33,446 events, 33,460 performances, 3,036 works unchanged;
 3,697,932,469 kopecks unchanged (1901-02: 1,404 events, 187,544,385 kopecks); 71 works with no art form, unchanged.
+
+**Receipts rulings (RG 2026-12-30, on the scans, one at a time):** the four broken digits held since the October
+reconciliation (outcome_ledger.csv 1901-02-04/-06/-07) are read as the intended digit and stored in raw
+(`apply_repertoire_1901-02_rulings.py`; each fix note keeps what printed): Большой 30 Dec morning «1?31» -> 1831 р. 35
+к. ("Yes, 1831"; the line keeps −8.01 р., every other digit hundreds of rubles off); Малый 24 Jan «9?5» -> 985 р. 81 к.
+("Yes, 985"); Маріинскій 14 Dec «3?33» -> 3433 р. 50 к. ("4 (3433)"); Маріинскій 24 Jan «35?0 р. 5? к.» -> 3590 р. 50 к.
+("Yes, 3590.50"). The Малый line and the Маріинскій opera line are now exact; Moscow v printed −8.01 р. (was −1,869.36),
+SP −82.44 р. (was −382.35; the stats page's own). **Promoted 2026-12-30 (a10e008f -> 2f0accf8; RG "Promote").** Rulings
++ ledger committed first (4f39617). Backup `outputs/full_run_pre_promote_backup_2026-12-30_rep0102r`; production raw ==
+trial raw (`trial_rep0102r`); person_link 0 SHIFT; no .wal; new production v trial only entities.role display ties.
+Totals: 33,446 events, 33,460 performances, 3,036 works, 71 with no art form unchanged; 3,698,148,595 kopecks
+(+216,126); 1901-02: 1,404 events, 187,760,511 kopecks.
