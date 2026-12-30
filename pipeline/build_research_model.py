@@ -309,8 +309,9 @@ WORK_TITLE_FROM_ALIAS = {
     "Бабушка, отрывокъ изъ жизни": ("отрывокъ изъ жизни", "printed", _SUBTITLE_NOTE),
     "Какъ они бросили курить, басня-шаржъ": ("басня-шаржъ", "printed", _SUBTITLE_NOTE),
     "Лиса Патрикѣевна, оперетта": ("оперетта", "printed", _SUBTITLE_NOTE),
-    "Ломоносовъ, истор.-быт. сцены": ("истор.-быт. сцены", "printed", _SUBTITLE_NOTE),
-    "Наканунѣ, возможный случай": ("возможный случай", "printed", _SUBTITLE_NOTE),
+    # «Ломоносовъ, истор.-быт. сцены» and «Наканунѣ, возможный случай» left this list 2026-12-30: the 1902-03 full re-read
+    # stores the genre printed after the title's comma in raw's genre field (as every other cell), so no printing of
+    # Ломоносовъ is combined any more and the separately printed «Наканунѣ» is the majority form (title and genre unchanged)
     # 1905-06 prints «Basazzade» (x4), 1909-10 «Bajazzade» (x3): RG 2026-11-06 ruled «Basazzade» a print slip
     "Colombine, Basazzade.": ("Bajazzade", "printed", _SUBTITLE_NOTE + "; 1904-05 prints the slip «Basazzade» "
                               "(RG 2026-11-06), 1909-10 «Bajazzade»"),

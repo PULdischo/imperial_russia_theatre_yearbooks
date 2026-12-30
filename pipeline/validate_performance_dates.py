@@ -149,6 +149,11 @@ _MANUAL_DATE_OVERRIDES: dict[tuple[str, str], tuple[str, str]] = {
     ('repertoire_1911-12_p049', '81 Среда'): (
         '1912-04-18', 'scan-verified: book prints day as "81" (transposed "18"; between 17 Вторн. and 19 Четвергъ.)',
     ),
+    # Printed p. 39 (1902-03, Moscow): "50 Среда." between "29 Вторникъ." and "1 Четвергъ." -- the 30th (30 Apr 1903 was a
+    # Wednesday, old style), all three theatres. The 5 is intact (two blind readers + zoom by Claude, full re-read audit 2026-12-30).
+    ('repertoire_1902-03_p037', '50 Среда'): (
+        '1903-04-30', 'scan-verified: book prints day as "50" (should be "30"; between 29 Вторникъ and 1 Четвергъ)',
+    ),
     # 2026-10-09 (RG: "apply it"): the last 18 'unresolved' events, all scan-verified (zoomed) as printed exactly so.
     # Printed p. 19 (1898-99), last row: "28 Среда." directly after "15 Вторн."; the page's own header range ends
     # "16 декабря" -- the 16th was a Wednesday; Moscow had 3 empty placeholders on 16 Dec (all 3 theaters).
