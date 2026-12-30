@@ -1615,3 +1615,22 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule; printed page = p
   and «1689 р, 90 к.» (p. 120); «157 . 25 к.» (Михайловскій 24 Jan, p. 116; no р inked).
 - **Not misprints:** «Жанина» (Александринскій, 4 events; the database had «Жаннина»); «Вторн.» (the database had
   misread «Втори.» in 27 date cells).
+
+Repertoire 1905-06 (full re-read audit 2026-12-30, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule; printed page = p + 84):
+
+- **Titles and genres:** «Благотворительна, сц.» (Новый 3 Oct, p. 91; ница dropped), «Правда хорощо, а счастье лучше»
+  (Малый 13 Apr, p. 127; щ for ш), «Фаустъ, оц.» (Маріинскій 13 Jan, p. 108; ц for п), «Прол. бал Спящая красавица»
+  (Большой 27 Dec, p. 105; no stop after бал), «3-я карт. 1-го д,, 1 и 2 карт. оп. Донъ-Жуанъ» (Маріинскій 18 Jan, p. 110;
+  doubled comma), «1-е и 2-е д, бал. Тщетная предосторожность» (Маріинскій 15 Apr, p. 126; comma for stop), «Geschenster,
+  Drama.» (Александринскій 15-16 Mar, p. 120; for Gespenster), «La sublime Ernest» (Михайловскій 22 Nov, p. 98; 19 and
+  24 Nov print «Le»), «La premier mari de France» (Михайловскій 8 Dec, p. 102), «Франческа да Рамини» (Маріинскій 3 Jan,
+  p. 106).
+- **Undecidable, read as the intended letter:** «Анда» / «Аида» (Маріинскій, p. 90; и and н alike in this face).
+- **Dates:** «1 Четворгъ.» (Moscow 1 Sep, p. 85, all three theatres; о for е), «18 Вторн:» (p. 126) and «8 Понед:»
+  (p. 130; colons).
+- **Receipts** (`receipts_print_typos.csv` keeps the kopecks): «3598 р. 5 к:» (Маріинскій 24 Nov, p. 98; a 0 dropped,
+  RG 2026-12-30 "3,598.50"), «266 г. 42 к.» (Александринскій 28 Apr, p. 128; г for р); commas «1408 р. 51 к,» (p. 86),
+  «842 р, 89 к.» (p. 86), «2493 р, 24 к.» (p. 87), «887 р, 02 к.» (p. 89), «558 р. 55 к,» (p. 90), «1377 р, 56 к.»
+  (p. 111), «3005 р, 68 к.» (p. 113), «2759 р. 38 к,» (p. 115); colons «3325 р: 95 к.» (p. 114), «1146 р. 64 к:» (p. 115).
+- **Not a misprint:** «Il faut qu' une porte …» (Михайловскій 4 Jan, p. 106): 1902-03 prints the same space nine times.

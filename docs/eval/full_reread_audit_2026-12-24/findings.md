@@ -1198,3 +1198,69 @@ not_captured) and 3,698,148,650 kopecks unchanged; performances 33,473 -> 33,474
 **For the box-office pass (after the full audit).** 1904-05 Repertoire minus printed season totals (unchanged by this
 audit): Moscow +1,120.80 р. (509 events with receipts v. 516 printed), Petersburg +17,826.27½ р. (539 v. 550); not broken
 down by company yet.
+
+## Repertoire 1905-06
+
+Two blind readers on all 48 pages (p000-p047 = printed pp. 84-131; single-page format, even pages Petersburg, odd
+pages Moscow; images about 5,500 px wide). The readers and the database disagree on 339 cells; every one was checked on
+the scan (five checkers, `repertoire/check/checked_0506.csv`). Verdicts:
+- date cells: both readers 41, reader A 3, database 6;
+- works: both readers 140, reader A 9, reader B 7, database 25, none 25;
+- notes: both readers 7, reader A 8, database 6;
+- receipts: both readers 25, reader A 4, reader B 4, database 13;
+- whole-cell structure: both readers 10, database 6 (the database is right on all six; the rows «23 Вторн.» (p. 111),
+  «16 Среда.» (p. 120) and «1 Вторникъ» (p. 107), all misprinted dates with existing manual overrides, confused the
+  readers' keys).
+Confidence: high 262, medium 66, low 11. Letter-level readings and the low-confidence rows were zoomed again by Claude.
+`presence_row_sweep.py` found one row (Новый 20 Nov «хроника.»: genre stop), applied with the rest.
+
+- **Two RG rulings (2026-12-30):**
+  - Маріинскій 24 Nov 1905 (p. 98) prints «3598 р. 5 к:». RG: "3,598.50": the house figure 3598 р. 50 к. is printed
+    about 160 times 1894-95..1910-11 (26 other times this season); «5 к.» nowhere else. Raw as printed;
+    `receipts_print_typos.csv` gives 359,850 kopecks (the database had 359,805).
+  - Александринскій 4 Nov 1905 (p. 96) prints «Четыре дѣйствія комедіи / Послѣдняя жертва.» with no genre (the
+    database had «Послѣдняя жертва», «ком.», i.e. the whole play). RG: "Yes, excerpt": stored in printed order as one
+    scope line, an excerpt of «Послѣдняя жертва» (four of the five acts; like 1895-96, 1908-09 and 1909-10, already
+    excerpts).
+- **No-ruling items** (`apply_repertoire_1905-06.py`, 270 edits on 43 pages: 21 date-cell groups, 161 works, 33 cell
+  fields, 31 split cells, 1 appended and 1 inserted work, 2 dash cells): genre and date stops restored; date cells stored
+  as printed («30 Вторникъ.», «25 Четвергъ.», «19/23 Четвергъ.» where the database had «Четвергь», «Воскрес.» where it
+  had «Воскр.»); 31 part-of-work lines in printed order with no separate genre (e.g. «1, 2, 3 и 4 д. оп. Гугеноты»,
+  «2-е д. бал. Талисманъ», «Прологъ бал. Спящая красавица»).
+- **Database misreads merged into their works:** «Анда» -> «Аида» (Маріинскій, p. 90; и and н alike in this face, read as
+  Аида), «Вертепъ» -> «Вертеръ», «Каширская старшина» -> «Каширская старина», «Дарсвой пассажиръ» -> «Даровой пассажиръ»,
+  «Иамѣна» -> «Измѣна», «Князь-Игорь» -> «Князь Игорь» (a stray high mark, not a hyphen).
+- **Bill lines and notes:** «Музыкальное и литературное отдѣленія» (Александринскій 24 Sep 1905 benefit) moved from the
+  note to the bill, in bill type after «Въ старые годы» (a concert section, `CONCERT_SECTION_TITLES`);
+  «Il faut qu'une porte soit ouverte ou fermée, proverbe.» (Михайловскій, p. 118) moved from the note to the bill as its
+  first line. Notes restored to the print: «Au bénéfice de M-r Hittemans,», «Бенефисъ Ф. И. Шаляпина,», «... дешевыхъ
+  квартиръ ...» (the database had «дёшевыхъ»; a speck, not ё). Новый 20 Nov (p. 99) is a morning (session label printed).
+- **Printed dash cells:** Новый 5 Nov and 1 Feb replace synthesized not_captured gaps.
+- **Dates:** «1 Четворгъ.» (Moscow 1 Sep, p. 85) dated 1905-09-01 by a new manual override; the p. 112 override (every
+  weekday one day ahead) now keys on the restored «25 Четвергъ».
+- **Receipts:** as printed, each with a `receipts_print_typos.csv` row so no total moves: commas «1408 р. 51 к,»,
+  «842 р, 89 к.», «2493 р, 24 к.», «887 р, 02 к.», «558 р. 55 к,», «1377 р, 56 к.», «3005 р, 68 к.», «2759 р. 38 к,»;
+  colons «3325 р: 95 к.», «1146 р. 64 к:»; «266 г. 42 к.» (Александринскій 28 Apr, p. 128; г for р). The first trial
+  showed these 11 losing their kopecks (or, for «266 г.», the total).
+- **Curation the build needed:** excerpt links for «Прол. бал Спящая красавица» (no stop after бал) and «3-я карт. 1-го
+  д,, 1 и 2 карт. оп. Донъ-Жуанъ» (doubled comma), which the excerpt pattern does not read; the existing «1-е и 2-е д,
+  Тщетная» row repointed to its work's display title; «Фаустъ, оц.» kept in the opera (`work_artform_overrides.csv`);
+  aliases «Благотворительна», «Правда хорощо …»; the ballet-parent key follows the restored «… дивертиссементъ». An alias
+  for «Il faut qu' une …» was dropped: 1902-03 prints «qu' une» nine times, a house style, not a misprint, and it already
+  matched.
+- **Kept as the database has it (checked by Claude):** «23 Четв» (p. 123; a faint raised point is a stop), «3598 р.» rows
+  elsewhere, «Злая сила, оп.» (Александринскій 12 Dec; already listed in genuine_print_typos.md).
+- **Display-name audit list:** restoring stops splits the majority printing of «Il faut qu'une porte…» (display now
+  «qu' une», com.) and «Un gendre en surveillance» (now «Un Gendre en Surveillance», com.); entities.role display ties
+  («графъ де Кастро», «Алоиза де Гондолорье», «Одетта—Одиллія», «донъ-Германдесъ», «флеръ-де Фаринъ», «фонъ-Ротбардтъ»)
+  flip between identical builds.
+
+**Promoted 2026-12-30 (6bd82e72 -> e0189e5b; RG "Promote").** Curation and apply script committed 3315c27 first; backup
+`outputs/full_run_pre_promote_backup_2026-12-30_rep0506`. Production raw == trial raw; person_link 0 SHIFT; no .wal; new
+production v trial: 79 tables, 0 differ. Totals: 33,446 events (includes no_performance / not_captured) unchanged;
+3,698,148,650 -> 3,698,148,695 kopecks (the 3,598.50 ruling); performances 33,474 -> 33,476; works 3,026 -> 3,021; works
+with no art form 76 -> 77 (the new concert section). 1905-06: 1,612 events, 130,674,182 kopecks. Evidence:
+`evidence_rep_1905-06_rulings.png`; checker crops in `repertoire/check/crops/1905-06_*`.
+
+**For the box-office pass (after the full audit).** No printed season totals are loaded for 1905-06
+(`research.season_stat_check` has no 1905-06 rows), so there is no printed-v-Repertoire gap to note for this season.
