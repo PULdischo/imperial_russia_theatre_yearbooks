@@ -34273,3 +34273,44 @@ select canonical_title, canonical_genre, appearance_count from research.work whe
 ```
 
 Result: new production v trial: only entities.role (1 display tie, «донъ Пепино»). Backup v new production: the same tables as the trial comparison (plus that tie). Totals: 33,446 events / 33,460 performances / 3,036 works / 3,697,932,469 kopecks (+300,000: the «1647 р.» cell, stored as 1617) / 71 works with no art form. Season events (incl. no_performance/not_captured): 1899-00 1,448 (189,926,262 kop.), 1900-01 1,407 (180,373,676 kop.). Works: «Снѣгурочка» оп. and «Снѣгурочка» весенняя сказка. (two works), «Die Zwillingschwester» Lustspiel. 5. person_link 0 SHIFT; no .wal.
+
+## 2026-12-30 — Repertoire 1901-02 full re-read: blind-read diff and checks
+
+Not SQL: `diff_repertoire_reads.py --season 1901-02` against production 3823550f (425 disagreement rows, outputs/full_reread_audit_2026-12-24/repertoire/diff_1901-02.csv); each read by a checker on the scan (check/checked_0102.csv), letter-level cells zoomed by Claude.
+
+Result (verdicts): dates both readers 81 / database 6; works both 170, A 21, B 38, database 23, none 6; notes both 7, A 3, B 1, database 8; receipts both 9, A 2, database 22; cell database 28. Confidence high 335, medium 87, low 3.
+
+## 2026-12-30 — 1901-02 broken receipt digits v printed season totals
+
+```sql
+select season, city, printed_receipts_kopecks, repertoire_receipts_kopecks, receipts_minus_printed_kopecks from research.season_stat_check where season='1901-02';
+select * from research.season_stat_line where season='1901-02';
+select * from research.season_stat_gap where season='1901-02';
+```
+
+Result: Moscow −186,936 kop., SP −38,235 kop. Gaps 1901-02-04 («1?31», Большой 30 Dec: −8.01 р. with 8), -06 («9?5», Малый 24 Jan: 985.81 makes the line exact), -07 (Мар. 14 Dec 3433.50 + 24 Jan 50 к. make opera exact, 456,431.29) are open for RG to read in the volume; left unchanged. Also `grep` of raw: no «Лакмé» anywhere (18 files have «Лакме»).
+
+## 2026-12-30 — Repertoire 1901-02 trials (trial_rep0102, five runs) v production 3823550f
+
+```sql
+-- compare_noids.py, 79 tables, EXCEPT both ways; then on attached a=production, b=trial:
+select x.event_id, x.receipts_total_kopecks, y.receipts_total_kopecks from a.research.event x join b.research.event y using(event_id) where x.receipts_total_kopecks is distinct from y.receipts_total_kopecks;
+select count(*) from a.research.performance x join b.research.performance y using(performance_id) where x.work_id is distinct from y.work_id or x.discipline is distinct from y.discipline;
+select count(*) from (select * from a.research.season_stat_check except select * from b.research.season_stat_check);
+select x.event_id, x.genre_families, y.genre_families from a.research.event x join b.research.event y using(event_id) where x.genre_families::varchar is distinct from y.genre_families::varchar;
+```
+
+Result: trial 1 stopped (two receipts_print_typos keys changed by the edits); trial 2: three receipts lost kopecks («2788 р. 01 к,», «3588 р. 50 р.», «1241р. 69 к.»; rows added); trial 3: 1 Dec Большой lost its concert family (spaced hyphen; regex widened); trials 4-5: receipts, counts, work_id, discipline, stat check, genre_families all identical; only role display ties, canonical genre stops, title notes.
+
+## 2026-12-30 — Repertoire 1901-02 PROMOTED (3823550f -> a10e008f): checks, then totals re-run
+
+Same compare_noids.py comparison (new production v trial; backup v new production), then
+
+```sql
+select count(*), sum(receipts_total_kopecks) from research.event;
+select count(*) from research.performance;
+select count(*), count(*) filter (where art_form is null) from research.work;
+select count(*), sum(receipts_total_kopecks) from research.event where season='1901-02';
+```
+
+Result: new production v trial: only entities.role (display ties). Totals: 33,446 events / 33,460 performances / 3,036 works / 3,697,932,469 kopecks / 71 with no art form, all unchanged; 1901-02: 1,404 events (includes no_performance / not_captured), 187,544,385 kopecks.
