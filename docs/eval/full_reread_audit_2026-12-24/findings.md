@@ -1264,3 +1264,75 @@ with no art form 76 -> 77 (the new concert section). 1905-06: 1,612 events, 130,
 
 **For the box-office pass (after the full audit).** No printed season totals are loaded for 1905-06
 (`research.season_stat_check` has no 1905-06 rows), so there is no printed-v-Repertoire gap to note for this season.
+
+## Repertoire 1906-07
+
+Two blind readers on all 50 pages (p000-p049 = printed pp. 84-133; single-page format, even pages Petersburg, odd
+pages Moscow; images about 1,970 x 2,170 px, so readers and checkers zoomed every doubtful figure 4-8x). The readers
+and the database disagree on 864 cells; every one was checked on the scan (eight checkers,
+`repertoire/check/checked_0607.csv`). Verdicts:
+- date cells: both readers 502 (all a printed stop after the weekday, missing in the database);
+- works: both readers 164, reader A 63, reader B 17, database 28, none 24;
+- notes: both readers 16, reader A 8, reader B 6, database 8;
+- receipts: both readers 20, reader B 1, database 2;
+- whole cells: both readers 5 (the Новый театръ dash cells, 12-16 Mar 1907, p. 121).
+Confidence: high 806, medium 55, low 3. Letter-level readings, every receipts disagreement and the low-confidence rows
+were zoomed again by Claude. `presence_row_sweep.py` found no database cell the readers missed.
+
+- **RG rulings (2026-12-30), broken receipts digits, one at a time from the crops:**
+  - Маріинскій 4 Dec 1906 «Лакмэ» (p. 100) «35?5 р. 30 к.»: "It's a 9 (3595)" (database 3555; ledger 1906-07-12).
+  - Новый 9 Feb 1907 «Факелъ въ тайникѣ» (p. 115) «36? р. 96 к.»: "It looks like a weird 0. But i'm not really
+    sure." then "Store 360" (database 363; ledger 1906-07-06). A tentative reading: check against a HathiTrust copy.
+  - Александринскій 2 Mar 1907 evening «На распашку» (p. 118): "It's an 8 (1808)" (database 1803, left as "3 or 8"
+    in the October reconciliation; ledger 1906-07-11).
+  - Михайловскій 14 Mar 1907 (p. 120) «64? р. 70 к.»: "It's a 4 (644)": the stored value stands (readers and checker
+    had read 641).
+  - Михайловскій 22 Mar 1907 (p. 122) «540 р. 2? к.»: "a 5, but not sure" then "Store 25" (database 23; ledger
+    1906-07-14). Tentative, like 9 Feb.
+  - Still deferred to a HathiTrust copy (RG 2026-10-29, unchanged): Большой 28 Jan «2321 р. 5? к.», Михайловскій
+    6 Feb «11?7 р. 08 к.», Михайловскій 4 Mar «128? р.».
+- **RG ruling, one work:** «Перепелка» (5 printings) and «Перепалка» (3 here, all 4 of 1907-08), Александринскій,
+  «сц.», every letter whole. The 1907-08 «Списокъ пьесъ» names the play «Перепалка. Сцена въ 1 д., соч. Густава Вида»
+  (`docs/eval/reconciliation/1907-08_play_list.csv`); 1906-07 printed no play list (its ProductionStats scan is the
+  totals page only). RG: "Yes, one work": «Перепелка» joins «Перепалка» by alias; printings verbatim.
+- **No-ruling items** (`apply_repertoire_1906-07.py`, 766 edits on 46 pages: 164 date-cell groups (a date stop is one
+  printed cell shared by every theatre on the row), 226 works, 33 cell fields, 5 dash cells): genre stops restored
+  (пьеса., drame., pièce., Lustspiel., драмат. легенда., ...); «pièce nouv.» (28 Oct, p. 94) and «com-vaud.» (7 and
+  8 Oct, p. 90) as printed; «Мефистофель, оп,» (15 Dec, p. 104) as printed.
+- **Misprints kept verbatim, joined to their works by alias** (each zoomed: whole wrong sorts, not damage): «Le
+  bonhamme Jadis» (7 Nov, p. 96), «Le cultivateur dé Chicago» (28 Feb, p. 118), «Ganzague» (7 Oct, p. 90), «Le revel»
+  (8 Oct, p. 90), «Le chance du mari» (12 Oct, p. 92), «La nouveau jeu» (2 Jan, p. 106), «La prix de vertu» (11 Jan,
+  p. 108), «Le commode de Victorine» (24 Feb, p. 116), «Съ повымъ годомъ» (4 Apr, p. 124), «Das aite Heim» (9 Apr,
+  p. 124), «Авдокатъ Стенсгоръ» (Новый 3 Feb, p. 113); «Борьба за престолъ, дг.» (Малый 19 Feb, p. 117) via the
+  genre group. The last nine (and «Перепелка») were one-printing works in production; works 3,021 -> 3,011.
+- **Notes:** banner notes cut back to the banner (the database had copied the bill lines into them: 19 Nov Большой,
+  25 Nov and 2 Dec Михайловскій, 26 Nov and 3 Dec Александринскій, 10 Apr «Das Blumenboot»); banners restored to the
+  print: «Стопятидесятилѣтіе Императорскихъ С.-Петербургскихъ театровъ.» (30 Aug, missing), «Въ пользу школъ ...»
+  (17 Feb; database «школы»), «Безплатные спетакли ...» (14 Nov, Moscow, three cells), «Безплатный спектанль ...»
+  (26 Nov), «... Театралькомъ Училищѣ.» (24 Apr; «Театраль-|комъ»), stops after «Бенефисъ оркестра.» and the 21 Oct
+  Большой note.
+- **Printed dash cells:** Новый театръ 12-16 Mar 1907 (p. 121) replace five synthesized not_captured gaps.
+- **Receipts:** as printed: «3067 к. 08 к.» (Большой 16 Nov, p. 99) and «3600 р. 30 к,» (Маріинскій 8 Jan, p. 108)
+  with new `receipts_print_typos.csv` rows (the trial showed «к,» losing its kopecks); missing stops after «р»/«к»
+  (ten cells) parse unchanged; Маріинскій 16 Dec (p. 104) prints no receipts at all (database «—»). Two existing
+  typo rows (p. 105 «1041 и.», p. 119 «433 к.») follow the restored date stops.
+- **Kept as the database has it (checked by Claude):** «Husarenlieber, Lustspiel.» (3 Apr; a misshapen i-dot, not
+  «ì»); scope lines in printed order (readers rewrote them as «title, genre»); curly v straight apostrophes (cosmetic).
+- **Held (deferred final-stop question):** 25 stops after bare titles and scope lines, e.g. «5-е д. тр. Димитрій
+  Самозванецъ.», «3-е д. бал. Раймонда.», «Le bonheur, mesdames.».
+- **Display-name audit list:** entities.role display ties («донъ-Германдесъ», «графъ де-Кастро», «донъ-Пепино»,
+  «Алоиза де Гондолорье», «флеръ-де Фаринъ», «Коломба де Гальфонтенъ») flip between identical builds.
+
+**Promoted 2026-12-30 (e0189e5b -> b443bb56; RG "Promote").** Curation and apply script committed 8078c21 first; backup
+`outputs/full_run_pre_promote_backup_2026-12-30_rep0607`. Production raw == trial raw; person_link 0 SHIFT; no .wal; new
+production v trial: 79 tables, 1 differs (entities.role, the six display ties above). Totals: 33,446 events (includes
+no_performance / not_captured) unchanged; 3,698,148,695 -> 3,698,152,897 kopecks (the four receipts rulings: +4,000,
+−300, +500, +2); performances 33,476 unchanged; works 3,021 -> 3,011 (the ten aliases); works with no art form 77
+unchanged. 1906-07: 1,713 events, 182,131,651 kopecks. Evidence: `evidence_rep_1906-07_rulings.png`; checker crops in
+`repertoire/check/crops/1906-07_*` (titles: `1906-07_titles/`).
+
+**For the box-office pass (after the full audit).** `research.season_stat_check` 1906-07, Repertoire minus printed:
+SP receipts +1,381.69 р. (was +1,336.67; 609 events v 575 printed), Moscow +7,869.31 р. (was +7,872.31; 619 v 610).
+The ledger rows 1906-07-06/-11/-12/-14 carry the per-theatre gaps; their "now" figures move by the rulings above.
+Still on the HathiTrust list: 28 Jan (Большой kopecks), 6 Feb and 4 Mar (Михайловскій); 9 Feb and 22 Mar are RG's
+tentative readings, worth confirming there too.

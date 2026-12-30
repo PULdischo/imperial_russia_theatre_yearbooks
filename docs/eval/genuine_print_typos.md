@@ -1634,3 +1634,27 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule; printed page = p
   «842 р, 89 к.» (p. 86), «2493 р, 24 к.» (p. 87), «887 р, 02 к.» (p. 89), «558 р. 55 к,» (p. 90), «1377 р, 56 к.»
   (p. 111), «3005 р, 68 к.» (p. 113), «2759 р. 38 к,» (p. 115); colons «3325 р: 95 к.» (p. 114), «1146 р. 64 к:» (p. 115).
 - **Not a misprint:** «Il faut qu' une porte …» (Михайловскій 4 Jan, p. 106): 1902-03 prints the same space nine times.
+
+Repertoire 1906-07 (full re-read audit 2026-12-30, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule; printed page = p + 84). Already listed above from the
+2026-10-29/30 reads and confirmed again: «Пиковая дамя», «Велшебное зеркало», «Авдокатъ Стенсгоръ», «Das aite Heim»,
+«Gomödie», «Безплатные спетакли», «Безплатный спектанль», «6 Понед.», «701 г.», «190 р. 98 р.», «433 к.», «1041 и.»,
+«3067 к. 08 к.». New in this audit (each zoomed: whole wrong sorts, not damage):
+
+- **Titles and genres** (aliased in `work_title_aliases.csv` so they count as their work): «Le bonhamme Jadis»
+  (Михайловскій 7 Nov, p. 96; a for o), «Le cultivateur dé Chicago» (Михайловскій 28 Feb morning, p. 118; acute over e),
+  «Ganzague» (Михайловскій 7 Oct, p. 90; a for o), «Le revel» (Михайловскій 8 Oct, p. 90; i left out), «Le chance du
+  mari» (Михайловскій 12 Oct, p. 92), «La nouveau jeu» (Михайловскій 2 Jan, p. 106), «La prix de vertu» (Михайловскій
+  11 Jan, p. 108), «Le commode de Victorine» (Михайловскій 24 Feb, p. 116), «Съ повымъ годомъ» (Михайловскій 4 Apr,
+  p. 124; п for н), «Перепелка» (Александринскій 2 Nov, 2 Dec, 20 and 26 Feb, 26 Apr, pp. 94-128; the play is
+  «Перепалка», Г. Видъ, per the 1907-08 «Списокъ пьесъ»; RG 2026-12-30 "Yes, one work"); «Борьба за престолъ, дг.»
+  (Малый 19 Feb, p. 117; г for р, in the др genre group); «Мефистофель, оп,» (Маріинскій 15 Dec, p. 104); «com-vaud.»
+  (Михайловскій 7 and 8 Oct, p. 90; no stop before the hyphen).
+- **Notes:** «… при Императорскомъ Спб. Театралькомъ Училищѣ.» (Александринскій 24 Apr, p. 128; «Театраль-|комъ», к
+  for н); «Въ пользу школъ …» (Маріинскій 17 Feb, p. 116) is as printed, not a misprint (the database had «школы»).
+- **Receipts** (`receipts_print_typos.csv` keeps the kopecks): «3600 р. 30 к,» (Маріинскій 8 Jan, p. 108; comma).
+  Stored as printed and parsed as printed (no row needed): «3530 р. 50 к», «645 р. 60 к», «2032 р. 53 к», «3506 р.
+  60 к», «996 р. 43 к», «1612 р. 32 к», «242 р. 78 к» (no stop after к); «1069 р 08 к.», «2301 р 75 к.», «177 р 38 к.»
+  (no stop after р).
+- **Session labels (not stored):** «УТСО.» for УТРО (Александринскій 4 Feb, p. 112), «ВЕЕЕРЪ.» for ВЕЧЕРЪ (Маріинскій
+  19 Nov, p. 98); month label «Сентябь .» (p. 85).
