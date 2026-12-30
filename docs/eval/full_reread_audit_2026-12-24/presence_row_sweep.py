@@ -4,7 +4,7 @@ def day(t): m=re.match(r'\s*(\d+)',t or ''); return m.group(1) if m else None
 def thr(t): return re.sub(r'[^а-яёѣіa-z]','',(t or '').lower())[:4]
 def wk(ws,k1,k2): return [((w.get(k1) or '').strip(),(w.get(k2) or '').strip()) for w in ws or []]
 out=[]
-for f in sorted(glob.glob(B+'diff_1[89]*-*.csv')):
+for f in sorted(glob.glob(B+(sys.argv[1] if len(sys.argv)>1 else 'diff_1[89]*-*.csv'))):
     season=re.search(r'diff_(\d{4}-\d{2})\.csv',f)
     if not season: continue
     season=season.group(1)

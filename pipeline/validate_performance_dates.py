@@ -189,6 +189,11 @@ _MANUAL_DATE_OVERRIDES: dict[tuple[str, str], tuple[str, str]] = {
     ('repertoire_1903-04_p010', '4 Ворникъ'): (
         '1903-11-04', 'print typo: weekday printed "Ворникъ" for Вторникъ; 4 November 1903 was a Tuesday (genuine_print_typos.md)',
     ),
+    # 2026-12-30: right date, misprinted weekday -- "24 Помед." for Понед. (м for н; 24 Nov 1903 was a Monday), all
+    # three Moscow cells; restored to the print by the full re-read audit and listed in genuine_print_typos.md.
+    ('repertoire_1903-04_p013', '24 Помед'): (
+        '1903-11-24', 'print typo: weekday printed "Помед." for Понед.; 24 November 1903 was a Monday (genuine_print_typos.md)',
+    ),
     ('repertoire_1906-07_p041', '6 Понед'): (
         '1907-04-06', 'scan-verified: book prints weekday "Понед." for 6 April 1907, a Friday (5 Четвергъ precedes, 7 Суббота follows)',
     ),
