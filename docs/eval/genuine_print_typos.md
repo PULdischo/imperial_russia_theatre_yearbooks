@@ -1595,3 +1595,23 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule):
   «449 р. 80 к,» (Мих. 12 Mar, p. 32).
 - **Scope line:** «1 е, 2-е и 3-е д. бал. Тщетная предосторожность.» (Большой 7 Dec, p. 19; no hyphen after 1).
 - **Not a misprint:** «Жизнь за Царя» (Большой 10 Oct, p. 7): the з prints like «а» («Жиань»); RG 2026-12-30 "It's з".
+
+Repertoire 1904-05 (full re-read audit 2026-12-30, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule; printed page = p + 90):
+
+- **Titles and genres:** «Ночное, лѣтняя спена.» (Новый 19 Sep morning, p. 93; п for ц), «Пробужденіе флоры» ×5
+  (Маріинскій, pp. 98, 102, 110, 122; lowercase ф, joins «Пробужденіе Флоры»), «Конскъ-Горбуновъ» (Большой 30 Dec morning,
+  p. 111; с for е, в for к), «11-я карт. бал. Коневъ-Горбунокъ» (Большой 25 Feb, p. 123; в for к), «La queule du loup.»
+  (Михайловскій 8 Jan, p. 112; q for g), «Ou n'oublie pas» (Михайловскій 24 Feb, p. 122; u for n).
+- **Notes:** «Безплятные спектакли ...» ×3 (6 Dec morning, p. 106; я for а), «Au benéfice de M-r Hittemans.» (Михайловскій
+  13 Nov, p. 102), «adieux aprés 10 années» (Михайловскій 2 Apr, p. 128).
+- **Dates:** «15 Среда..» (SP 15 Sep, p. 92; doubled stop), «6 Понед,» (Moscow 6 Dec, p. 107; comma), «17 Пятница:»
+  (Moscow, p. 109; colon), «28 Понед.» (Petersburg, p. 104; printed after «28 Воскрес.», for 29).
+- **Session labels** (not stored; the cell is stored as evening): «ВВЧЕРЪ.» (Маріинскій 6 Dec, p. 106), «ВЕЧБРЪ»
+  (Новый 28 Dec, p. 111).
+- **Receipts** (`receipts_print_typos.csv` keeps the kopecks): colons «1849 р: 04 к.» (Александринскій 23 Sep, p. 94),
+  «714 р. 96 к:» (Малый 3 Oct, p. 95), «286 р: 90 к.» (Новый 1 Oct morning, p. 95); commas «221 р. 54 к,» (p. 103),
+  «763 р. 65 к,» (p. 106), «494 р. 23 к,» (p. 107), «1115 р. 95 к,» (p. 113), «3048 р, 50 к.» (p. 118), «599 р. 75 к,»
+  and «1689 р, 90 к.» (p. 120); «157 . 25 к.» (Михайловскій 24 Jan, p. 116; no р inked).
+- **Not misprints:** «Жанина» (Александринскій, 4 events; the database had «Жаннина»); «Вторн.» (the database had
+  misread «Втори.» in 27 date cells).

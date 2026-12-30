@@ -1131,3 +1131,70 @@ person_link 0 SHIFT; no .wal; new production v trial: 79 tables, 1 differs (enti
 above). Totals: 33,446 events (includes no_performance / not_captured) unchanged; 3,698,148,595 -> 3,698,148,650
 kopecks; performances 33,464 -> 33,473; works 3,031 -> 3,026; works with no art form 70 -> 75. 1903-04: 1,411 events,
 167,955,938 kopecks. Evidence: `evidence_rep_1903-04_zhizn.png`; checker crops in `repertoire/check/crops/1903-04_*`.
+
+**For the box-office pass (after the full audit; RG 2026-12-30: return to revenue gaps for all art forms then).** After
+promotion, Repertoire minus printed season totals for 1903-04 lines not in the reconciliation ledger (ballet exact;
+opera rows 1903-04-01..17 in `outcome_ledger.csv`, row 08 still open): Михайловскій Russian drama +329.00 р. (54 = 54
+events with receipts; not one misread digit, and the blind readers matched every stored figure in the column, so likely
+the yearbook's own total or an event filed under another line); Новый Russian drama +18.00 р. (166 = 166);
+Александринскій Russian drama −10.40 р. (185 with receipts v. 189 printed); Малый −1.48 р. (167 events v. 166 printed;
+was −2.03 before this audit); Михайловскій French +0.98 р. (127 = 127); German troupe −3½ к. (25 = 25).
+
+## Repertoire 1904-05
+
+Two blind readers on all 44 pages (p000-p043 = printed pp. 90-133; single-page format; images from the largest embedded
+PDF image, about 2,700 px wide). The readers and the database disagree on 389 cells; every one was checked on the scan
+(eight checkers, `repertoire/check/checked_0405.csv`). Verdicts:
+- date cells: both readers 125, database 3;
+- works: both readers 146, reader A 11, reader B 13, database 22, none 13;
+- notes: both readers 4, reader A 2, reader B 5, database 1;
+- receipts: both readers 14, reader A 1, reader B 7, database 6;
+- whole-cell structure: both readers 7, database 9 (the database is right on all nine; the two «28» date rows on p. 104,
+  «28 Воскрес.» and «28 Понед.», confused the readers' keys; every printed cell is in the database).
+Confidence: high 288, medium 84, low 17. Letter-level readings and the low-confidence rows were zoomed again by Claude.
+`presence_row_sweep.py` found one row (Малый 23 Nov «Рабы, пьеса.»: genre stop), applied with the rest.
+
+- **One RG ruling:** the two German-company «Prolog.» lines are two different works (RG 2026-12-30: "Keep them
+  separate"). Александринскій 11 Mar 1904 (1903-04 p. 32, «Zum Besten des für die Krieger im fernen Osten, errichteten
+  depots.», before «Wann wir altern» and «Liebes-Manöver») and Александринскій 8 Apr 1905 (p. 130, «Zum Vorfeier von
+  Friedrich von Schillers hundertjährigem Todestage», before «Kabale und Liebe»). Neither names a parent, so neither is an
+  excerpt (RG agreed: a prologue is an excerpt of the work it names; all seven named prologues already are). The 1905 one
+  has its own research.work through `same_title_works.csv` (work_key «Schiller 1905»); raw keeps «Prolog.» in both.
+- **No-ruling items** (`apply_repertoire_1904-05.py`, 313 edits on 41 pages: 50 date-cell groups, 151 works, 28 cell
+  fields, 6 split cells, 1 inserted work, 2 dash cells): genre and date stops restored; date cells stored as printed
+  («Воскрес.», «Понед.» where the database had expanded them; «Вторн.» where it had misread «Втори.»; «Четвергъ» where it
+  had «Четвергь» / «Четверг.»); «Prolog.» inserted as the first bill line on 8 Apr 1905 (it had been read into the note).
+- **Database misread merged into its work:** «Жаннина» ×4 -> «Жанина» (Александринскій 3 Dec and three more; stem count
+  on the scan gives three letters between the а's).
+- **Notes restored to the print:** «Безплятные спектакли для воспитанниковъ ...» ×3 (6 Dec morning, Маріинскій /
+  Александринскій / Михайловскій; я for а), «Au benéfice de M-r Hittemans.» (Михайловскій 13 Nov), «... adieux aprés 10
+  années de services» (Михайловскій 2 Apr), «Matinée a prix réduits, com.» (Михайловскій 13 Mar morning), «Бенефисъ
+  вторыхъ артистовъ (Въ день 100-лѣтія ...)» (Александринскій 26 Apr; «день» was missing), and the note «Спектакли въ
+  пользу Иверской Общины Краснаго Креста.» added to the Малый dash cell of 19 Apr morning.
+- **Printed dash cells:** Маріинскій 30 Oct and 6 Nov replace synthesized not_captured gaps.
+- **Split cells:** «Ночное, лѣтняя спена.» (Новый 19 Sep morning; ц printed as п) into title + genre; «Наканунѣ» and
+  «Снѣгурочка» combined forms split with the genre stop added.
+- **Receipts:** as printed, each with a `receipts_print_typos.csv` row so no total moves: colons «1849 р: 04 к.»
+  (Александринскій 23 Sep), «714 р. 96 к:» (Малый 3 Oct), «286 р: 90 к.» (Новый 1 Oct morning; the three colons zoomed by
+  Claude); commas «221 р. 54 к,», «763 р. 65 к,», «494 р. 23 к,», «1115 р. 95 к,», «599 р. 75 к,», «3048 р, 50 к.»,
+  «1689 р, 90 к.»; «157 . 25 к.» (Михайловскій 24 Jan; no р inked). The first trial showed these 11 losing their kopecks.
+- **Kept as the database has it (checked by Claude):** the Маріинскій 12 Sep scope line «1, 3 д. и 2-я карт. 4 д.
+  балета.» belongs to «Волшебное зеркало» (4 acts; «Жемчужина» has 1), so it stays with that work; «Соломенная шляпка,
+  вод.» (Новый 3 Jan; the д is broken, «вол.» undecidable); «Lustsp.» (a broken L, read «I.»); «Женитьба» (Новый 1 Jan; an
+  е with no bar, not clearly с); «17 Пятница:» (Moscow, stored as printed).
+- **Display-name audit list:** «Ненастье [ком,]», «Le Maître de Forges»; entities.role display ties («Каи-Ріу» /
+  «Каі-Ріу», «Одетта—Одиллія» / «Одетта Одиллія», «донъ Германдесъ» / «донъ-Германдесъ», «фонъ-Ротбардтъ» / «фонъ
+  Ротбардтъ», «донъ-Пепино») flip between identical builds.
+
+**Promoted 2026-12-30 (5d6a9033 -> 6bd82e72; RG "Promote").** Curation and apply script committed 62cd586 first; backup
+`outputs/full_run_pre_promote_backup_2026-12-30_rep0405`. The first promote run stopped at the raw-v-trial check on two
+iCloud «usage_log N.csv» duplicates in the trial copy (the JSON was identical); it resumed from the parse step
+(`trial_rep0405/promote_resume.sh`). Production raw == trial raw; person_link 0 SHIFT; no .wal; new production v trial:
+79 tables, 1 differs (entities.role, two tied display names). Totals: 33,446 events (includes no_performance /
+not_captured) and 3,698,148,650 kopecks unchanged; performances 33,473 -> 33,474; works 3,026 (−«Жаннина», +«Prolog»
+1905); works with no art form 75 -> 76 (the new «Prolog»). 1904-05: 1,558 events, 156,715,493 kopecks. Evidence:
+`evidence_rep_1904-05_prolog.png`; checker crops in `repertoire/check/crops/1904-05_*`.
+
+**For the box-office pass (after the full audit).** 1904-05 Repertoire minus printed season totals (unchanged by this
+audit): Moscow +1,120.80 р. (509 events with receipts v. 516 printed), Petersburg +17,826.27½ р. (539 v. 550); not broken
+down by company yet.
