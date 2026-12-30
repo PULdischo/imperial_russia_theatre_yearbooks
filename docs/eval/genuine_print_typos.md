@@ -1580,3 +1580,18 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule). Titles carry an
 Presence-row sweep 1891-92..1901-02 (2026-12-30): «Конскъ-горбунокъ» (Большой 2 Jan 1894 evening, Бенефисъ г.
 Хлюстина; с for е, no bar; both readers had silently corrected it); «2Э Суббота.» (1899-00, 29 Apr, Moscow; a broken 9
 printing like a reversed Э, read as 29).
+
+Repertoire 1903-04 (full re-read audit 2026-12-30, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule):
+
+- **Titles:** «Венеціансвій купецъ (Шейлокъ)» (Алекс. 19 Oct morning, p. 8; в for к), «Зимняя скавка» (Алекс. 26 Oct
+  morning, p. 10; в for з), «Пригалъ кавалеріи» (Большой 14 Nov morning, p. 15; г for в), «Ваядерка» (Большой 25 Jan,
+  p. 27; В for Б), «Les projets da ma tante» (Мих. 28 Dec evening, p. 20), «L' hôtel du libre èchange» and «adiéux»
+  (Мих. 17 Feb, p. 28; wrong accents).
+- **Dates:** «24 Помед.» (Moscow 24 Nov, p. 15, all three theaters; м for н), «2 Вт орникъ» (SP 2 Dec, p. 16;
+  letter-spaced), «25 Среда..» (Moscow 25 Feb, p. 31; doubled stop).
+- **Receipts** (`receipts_print_typos.csv` keeps the kopecks): «923 р. 40 в.» (Мих. 25 Nov, p. 16; в for к), commas for
+  stops «1433 р. 32 к,» (Малый 29 Sep, p. 5), «3569 р. 05 к,» (Мар. 10 Oct, p. 6), «3598 р. 50 к,» (Мар. 22 Oct, p. 8),
+  «449 р. 80 к,» (Мих. 12 Mar, p. 32).
+- **Scope line:** «1 е, 2-е и 3-е д. бал. Тщетная предосторожность.» (Большой 7 Dec, p. 19; no hyphen after 1).
+- **Not a misprint:** «Жизнь за Царя» (Большой 10 Oct, p. 7): the з prints like «а» («Жиань»); RG 2026-12-30 "It's з".

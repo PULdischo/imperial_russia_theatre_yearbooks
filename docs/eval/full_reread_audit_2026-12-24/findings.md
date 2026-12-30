@@ -1081,3 +1081,53 @@ committed first (707df00). Backup `outputs/full_run_pre_promote_backup_2026-12-3
 3,036 -> 3,031; works with no art form 71 -> 70. 1902-03: 1,392 events, 175,308,086 kopecks (unchanged).
 Evidence: `evidence_rep_1902-03_misprints.png` (the «Волки н овцы» and «50 Среда.» zooms are in the checker crops
 folder), `evidence_rep_presence_sweep_2026-12-30.png`.
+
+## Repertoire 1903-04
+
+Two blind readers on all 38 pages (p000-p037 = printed pp. 2-39; single-page format). The readers and the database
+disagree on 418 cells; every one was checked on the scan (eleven checkers, `repertoire/check/checked_0304.csv`).
+Verdicts:
+- date cells: both readers 84, reader B 3, database 3, none 2;
+- works: both readers 130, reader A 35, reader B 62, database 32, none 17;
+- notes: both readers 7, reader A 2, reader B 1, database 5;
+- receipts: both readers 25, reader A 4, reader B 3, database 1;
+- whole-cell structure: both readers 2.
+Confidence: high 351, medium 57, low 10. Letter-level readings and the low-confidence rows were zoomed again by Claude.
+`presence_row_sweep.py` (now run every season, glob argument) found no hidden rows.
+
+- **One RG ruling:** 10 Oct 1903 Большой (p. 7): the third letter of «Жизнь за Царя» prints like «а» («Жиань»; reader
+  A). RG 2026-12-30: "It's з (Жизнь)". Database already right; no edit.
+- **No-ruling items** (`apply_repertoire_1903-04.py`, 405 edits on 38 pages: 47 date cells, 260 works, 39 cell fields,
+  12 split cells, 9 appended works, 2 dash cells; RG 2026-12-30 "then begin on the 1903-04 season"): genre and date
+  stops restored; scope lines stored in printed order with no separate genre («2-е д. оп. Ромео и Джульетта»); «Измѣна»
+  ×9 split into title + «драмат. легенда.»; «Новый скитъ, пьеса.» and «Каморро, опера.» split.
+- **Database misreads merged into their works:** «Ламмэ» -> «Лакмэ», «Ловигринъ» / «Лозигринъ» -> «Лоэнгринъ»,
+  «Камирская» -> «Каширская старина», «Кароагенѣ» -> «Троянцы въ Карѳагенѣ», «Валиирія» -> «Валкирія», «Елки» -> «У
+  елки», «мут.» -> «шут.».
+- **Misprints the database had silently corrected, restored** (aliases where the title would otherwise split):
+  «Венеціансвій купецъ (Шейлокъ)», «Les projets da ma tante», «L' hôtel du libre èchange», «adiéux», «24 Помед.» ×3
+  (Moscow 24 Nov; scan-verified `_MANUAL_DATE_OVERRIDES` entry, as «4 Ворникъ.»). Already stored as printed and kept:
+  «Зимняя скавка», «Ваядерка», «Пригалъ кавалеріи».
+- **4 Oct Маріинскій** (Спектакль ... памятника А. С. Пушкину): the seven programme items were in the note; now works
+  in printed order, the note keeps the banner only. **20 Dec Большой** «Музыкально-Литературный вечеръ» and **10
+  Jan Маріинскій** «Вечеръ романсовъ и мелодекламаціи» moved from the note into works.
+- **Printed dash cells:** 13 Dec Новый and 17 Jan Маріинскій replace synthesized not_captured gaps.
+- **Receipts:** two database misreads changed totals: Малый 9 Jan «1548 р. 82 к.» (was 32), Малый 8 Apr «510 р. 68 к.» (was 63),
+  +55 kopecks. As printed, each with a `receipts_print_typos.csv` row so no total moves: «923 р. 40 в.», commas for
+  stops «1433 р. 32 к,», «3569 р. 05 к,», «3598 р. 50 к,», «449 р. 80 к,».
+- **«1 е, 2-е и 3-е д. бал. Тщетная предосторожность.»** (Большой 7 Dec, Бенефисъ г-жи Гримальди; no hyphen inked): the
+  excerpt fallback in `build_entities.py` now strips a detached ordinal ending, so it stays a part of «Тщетная
+  предосторожность» and the Moscow productions-list entry keeps its link.
+- **No art form, left blank (unknown):** the four Pushkin scenes («Евгеній Онѣгинъ (изъ послѣднихъ главъ романа)»,
+  «Сцены изъ Русалки», «Сцена у фонтана изъ Бориса Годунова», «Корчма на Литовской границѣ, сц. изъ Бориса Годунова»)
+  and «Вечеръ романсовъ и мелодекламаціи»: no printed genre, drama or opera scenes undecidable from the cell.
+- **Display-name audit list:** «Музыкально-Литературный вечеръ» now wins the display tie (CONCERT_SECTION_TITLES
+  updated); entities.role display ties («донъ Пепино» / «донъ-Пепино», «графъ де Кастро», «флеръ де Фаринъ», «Алоиза-
+  де-Гондолорье», «донъ Германдесъ») flip between identical builds -- the role tie-break is not deterministic.
+
+**Promoted 2026-12-30 (d3bb1baa -> 5d6a9033; RG "Promote").** Curation, code and apply script committed 8a4379c first;
+backup `outputs/full_run_pre_promote_backup_2026-12-30_rep0304`. Production raw == trial raw (`trial_rep0304`);
+person_link 0 SHIFT; no .wal; new production v trial: 79 tables, 1 differs (entities.role, the four tied display names
+above). Totals: 33,446 events (includes no_performance / not_captured) unchanged; 3,698,148,595 -> 3,698,148,650
+kopecks; performances 33,464 -> 33,473; works 3,031 -> 3,026; works with no art form 70 -> 75. 1903-04: 1,411 events,
+167,955,938 kopecks. Evidence: `evidence_rep_1903-04_zhizn.png`; checker crops in `repertoire/check/crops/1903-04_*`.

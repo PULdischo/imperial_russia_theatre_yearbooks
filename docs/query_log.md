@@ -34355,3 +34355,24 @@ select count(*), sum(receipts_total_kopecks) from research.event where season='1
 ```
 
 Result: every season's event count, receipts sum and receipts count identical; season_stat_check identical (42 rows); Джамилэ / На тотъ свѣтъ / Наканунѣ золотой свадьбы join their real works, «Конскъ-горбунокъ» joins Конекъ-горбунокъ; outside 1902-03 only verbatim fields change on 4 pages (14 event rows). After promotion: new production v trial 79 tables, 0 differ; 33,446 events (includes no_performance / not_captured) / 3,698,148,595 kopecks unchanged; 33,464 performances (+4); 3,031 works (−5); 70 with no art form (−1); 1902-03 1,392 events, 175,308,086 kopecks.
+
+## 2026-12-30 — Repertoire 1903-04 full re-read: trials (trial_rep0304, six runs) and PROMOTED (d3bb1baa -> 5d6a9033)
+
+Reader diff (`diff_repertoire_reads.py`, 418 cells to the checkers; `presence_row_sweep.py 'diff_1903-04.csv'` 0 rows), then compare_noids.py production v trial, then on attached production v t=trial:
+
+```sql
+select season, count(*), sum(receipts_total_kopecks), count(receipts_total_kopecks) from research.event group by 1;
+select event_id, receipts_total_kopecks from research.event where season='1903-04';  -- both sides, diffed
+select * from research.season_stat_check;  -- both sides, diffed
+select date_confidence, count(*) from research.event where season='1903-04' group by 1;
+select canonical_title from research.work where regexp_matches(canonical_title,'^[0-9]') and excerpt_of_work_id is null;
+select p.work_id, w.canonical_title from research.production p join research.work w using(work_id) where production_id='balletproductions_1903-04_MSK_p000__e009';
+select * from entities.role except select * from t.entities.role;
+-- after promotion:
+select count(*), sum(receipts_total_kopecks) from research.event;
+select count(*) from research.performance;
+select count(*), count(*) filter (where art_form is null) from research.work;
+select count(*), sum(receipts_total_kopecks) from research.event where season='1903-04';
+```
+
+Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литературный вечеръ» matched no work: display tie flipped to «-Литературный»); run 2: four «к,» receipts lost kopecks (print-typo rows added) and «24 Помед.» ×3 no_weekday (override added); run 4: the Moscow «Тщетная предосторожность» productions entry linked to the unparsed scope line «1 е, 2-е и 3-е д. бал. ...» (excerpt fallback fixed); run 6 clean: other seasons identical; 1903-04 1,411 events, receipts +55 kop. on two events (p021 s009, p033 s021); season_stat_check differs only in 1903-04 (Moscow receipts +55, SP one more closed event); scope-line works with no parent 13 = production; date_confidence 1,405 verified + 6 corrected_manual. After promotion: new production v trial 79 tables, 1 differs (entities.role, four tied display names flipping between builds); 33,446 events (includes no_performance / not_captured); 3,698,148,650 kopecks (+55); 33,473 performances (+9); 3,026 works (−5); 75 with no art form (+5); 1903-04 1,411 events, 167,955,938 kopecks.
