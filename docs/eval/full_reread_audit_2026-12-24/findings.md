@@ -945,3 +945,60 @@ Confidence: high 378, medium 62, low 6 (all six zoomed again by Claude).
 person_link 0 SHIFT; no .wal. New production v trial: one entities.role display-name tie. Backup v new production:
 the same tables as the trial comparison. Totals: 33,446 events, 33,460 performances, 3,036 works unchanged;
 3,697,932,469 kopecks (+300,000, the 1647 cell); 71 works with no art form, unchanged.
+
+## Repertoire 1901-02
+
+Two blind readers on all 38 pages (p000-p037 = printed pp. 2-39; single-page format). The readers and the database
+disagree on 425 cells; every one was checked on the scan (14 checkers, one per page group, each in its own folder;
+scan checks by Claude). Verdicts:
+- date cells: both readers 81, database 6;
+- works: both readers 170, reader A 21, reader B 38, database 23, none 6;
+- notes: both readers 7, reader A 3, reader B 1, database 8;
+- receipts: both readers 9, reader A 2, database 22;
+- whole-cell structure: database 28 (unlabelled rule-split cells and dash cells as stored).
+Confidence: high 335, medium 87, low 3. Every letter-level reading (20 cells) and the low-confidence rows were zoomed
+again by Claude.
+
+- **Ruled (RG 2026-12-30):** 20 Sep 1901 Малый «Закатъ, очерки.»: the third letter is a heavily inked к, not н ("It's
+  к (Закатъ)"); stored form kept. Evidence `evidence_rep_1901-02_zanat.png`.
+- **No-ruling items** (`apply_repertoire_1901-02.py`, 343 edits on 38 pages): stops after the weekday restored (81 date
+  cells; «3 Суббо та.», 3 Nov, letter-spaced); stops after genres restored (about 200: пьеса., pièce., drame.,
+  Lustspiel., очерки., ...); comma slips kept («Привалъ кавалеріи, бал,», «Grasse matinée, com,», «Virtus Antiqua,
+  сказка,», «Іоаннъ Лейденскій, оп,», «Комета, эпизодъ,», «Alt Heidelberg, Lustspiel,», «La main, mimodrame,»); «ком
+  -вод.», «com -bouffe.»; «Правда– хорошо, а счастье - лучше» (14 Dec Мих., dashes as printed, alias added).
+- **Misprints the database had silently corrected, restored and matched** (aliases / genre synonyms): «Соломепная
+  шляпка», «фант. сказва.», «Лаксйская», «Евгеній Онѣгинъ, оц.», «Ирпнинская община», «Отрѣзаниый ломоть», «Кармепъ»,
+  «Ночкое», «Разговоръ двухъ ламъ», «Севильскій цирюльиикъ», «Евгепій Онѣгинъ»; «с» for «е» with no trace of a bar
+  (1890-91 «Эсмсральда» precedent): «Бурсломъ», «Волшсбный башмачекъ», «Бой бабочскъ», «Балстный дивертиссементъ».
+  Evidence `evidence_rep_1901-02_misprints.png`; list in `genuine_print_typos.md`.
+- **Note that held the bill:** 20 Apr 1902 Большой benefit: the note carried the banner and all five bill lines; it now
+  holds only «Бенефисъ вторыхъ режиссеровъ и суфлеровъ.» (the lines were already works).
+- **Notes as printed:** «Bénéfice de M-r Brouette.», «Бенефисъ г-жи Левкѣевой» (no stop), «Бенефисъ оркестра.»
+  (capital), «Bénéfice de M-r Valbel,», «secoursmutuel» (9 Mar Мих.), «Глинкѣ.», «Музыкально - Литературный вечеръ»
+  (1 Dec Большой, spaced hyphen). The spaced hyphen cost the event its concert family in trial 3; CONCERT_EVENT_RE and
+  CONCERT_TITLE_RE (`build_research_model.py`) now allow spaces round the hyphen.
+- **«Снѣгурочка, весенняя сказка»:** the 4 cells stored as one title split into title + genre (1900-01 precedent).
+- **Receipts as printed:** «3588 р. 50 р.», «2788 р. 01 к,», «1241р. 69 к.» (three `receipts_print_typos.csv` rows,
+  so no total moves; trial 2 lost 1,242.20 р. without them); «3563 р. — к,», «2006 р. - к.», «1048 р 69 к.»; every
+  precomposed «½» / «¹⁄₂» now «¹/₂» (two print-typo keys updated: 3 Mar «84¹/₂», 8 Nov «8 Четвергъ.»).
+- **Not changed:**
+  - open receipts gaps, held for RG to read in the volume (season_stat_gap 1901-02-04/-06/-07): «1?31 р. 35 к.» (30
+    Dec Большой morning); «9?5 р. 81 к.» (24 Jan Малый, stored 955.81; both readers and the checker read 985, which
+    makes the Малый line exact); «3?33 р. 50 к.» (14 Dec Мар., stored 3133.50; reader B flagged 3433) and «35?0 р. 5?
+    к.» (24 Jan Мар., stored 59 к.; both readers 50) -- 3433.50 + 50 к. make the opera line exact;
+  - read as intended: «Лакме» (27 Nov Большой; a speck above е, no «Лакмé» in the corpus), broken dashes «1770 р. -- к.»
+    (29 Jan Мих.) and «1473 р. -- к.» (16 Feb Мих.);
+  - stops after bare titles and scope lines (RG's deferred final-stop question): «2-е д. бал. Пахита.», «3-й актъ бал.
+    Спящая красавица.», «1-е д. оперет. Птички пѣвчія.», «Апоѳеозъ.», «Intermède.», the 20 Apr Большой bill lines;
+  - scope prefixes stay in the work line («2-е дѣйств. Пахита.», 12 Sep Новый; the readers rewrote several excerpt
+    lines as «title, бал.»); 14 Nov free-performance banner stays on the Маріинскій morning (season_stat_gap -08);
+    «Въ отвѣтѣ пьеса.» (23 Feb Малый) is bill type, already a work; «19¹ ₂ к.» (no slash inked); apostrophe glyphs
+    cosmetic; lone dashes not notes; unlabelled rule-split cells keep morning/evening (RG 2026-10-29).
+- **Display-name audit list:** entities.role display names flip on ties between runs («Одетта Одиллія» / «Одетта—
+  Одиллія», «Каи-Ріу», «донъ Пепино», «графъ де Кастро», ...); canonical genres move to the stopped form (25 works).
+
+**Promoted 2026-12-30 (3823550f -> a10e008f; RG "Promote").** Curation and code committed first (4c7ca25). Backup
+`outputs/full_run_pre_promote_backup_2026-12-30_rep0102`. Production raw == trial raw (`trial_rep0102`, fifth run);
+person_link 0 SHIFT; no .wal. New production v trial: only entities.role display-name ties. Backup v new production:
+the same tables as the trial comparison. Totals: 33,446 events, 33,460 performances, 3,036 works unchanged;
+3,697,932,469 kopecks unchanged (1901-02: 1,404 events, 187,544,385 kopecks); 71 works with no art form, unchanged.

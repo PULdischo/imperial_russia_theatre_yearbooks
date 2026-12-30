@@ -1535,3 +1535,29 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule; evidence
   Nov), «2223 р. - к.» (Мар.
   9 Jan 1901).
 - **Date:** «15 Пя тница» (Moscow 15 Dec 1900, p. 19; letter-spaced, no stop).
+
+Repertoire 1901-02 (full re-read audit 2026-12-30, two blind readers + a checker on every disagreement + scan zoom by
+Claude; stored as printed under RG's 2026-12-24 raw-layer rule; evidence
+`docs/eval/full_reread_audit_2026-12-24/evidence_rep_1901-02_misprints.png`). Titles carry an alias in
+`work_title_aliases.csv`; genre slips are in `_GENRE_SYNONYM_GROUPS` (`build_entities.py`), so all still join their work:
+
+- **Titles, wrong sort:** «Соломепная шляпка» (Новый 1 Oct 1901, p. 7; п for н), «Ирпнинская община» (Малый 5 Dec, p.
+  19; п for и), «Отрѣзаниый ломоть» (Малый 11 Dec, p. 19; и for н), «Кармепъ» (Мар. 3 Feb 1902 morning, p. 26; п for
+  н), «Ночкое» (Новый 28 Jan, p. 27; к for н), «Разговоръ двухъ ламъ» (Малый 24 Feb evening, p. 31; л for д),
+  «Севильскій цирюльиикъ, ком,» (Новый 22 Feb morning, p. 31; и for н, comma for stop), «Евгепій Онѣгинъ» (Новый 28 Apr,
+  p. 39; п for н).
+- **Titles, «с» for «е» with no trace of a bar** (as «Эсмсральда»/«Макбстъ» 1890-91): «Бурсломъ» (Малый 25 Sep 1901,
+  p. 5), «Лаксйская» (Алекс. 9 Dec morning, p. 18), «Волшсбный башмачекъ» (Большой 30 Dec evening, p. 23), «Бой
+  бабочскъ» (Алекс. 27 Jan 1902 evening, p. 26), «Балстный дивертиссементъ» (Большой 20 Apr, p. 37, benefit).
+- **Genres:** «Евгеній Онѣгинъ, оц.» (Большой 5 Dec 1901, p. 19; ц for п), «Разрывъ-трава, фант. сказва.» (Новый 14
+  Nov, p. 15; в for к).
+- **Commas for stops:** «Привалъ кавалеріи, бал,» (Мар. 7 Oct 1901, p. 6), «Grasse matinée, com,» (Мих. 6 Dec, p. 18),
+  «Virtus Antiqua, сказка,» (p. 20), «Іоаннъ Лейденскій, оп,» (p. 21), «Комета, эпизодъ,» (Мих. 16 Jan 1902, p. 24),
+  «Alt Heidelberg, Lustspiel,» and «La main, mimodrame,» (p. 34).
+- **Receipts** (`receipts_print_typos.csv` keeps the kopecks): «3588 р. 50 р.» (Мар. 14 Nov 1901 evening, p. 14; р. for
+  к.), «2788 р. 01 к,» (Большой 1 Nov, p. 13), «1241р. 69 к.» (Большой 29 Apr 1902, p. 39; no space). Stored as printed,
+  no correction needed: «3563 р. — к,» (p. 20), «2006 р. - к.» (Алекс. 26 Jan 1902, p. 26; hyphen-length mark), «1048
+  р 69 к.» (p. 26), «19¹ ₂ к.» (Мих. 27 Mar 1902, p. 34; no slash inked).
+- **Date:** «3 Суббо та.» (SP 3 Nov 1901, p. 12; letter-spaced).
+- **Not misprints** (read as intended): «Закатъ» (Малый 20 Sep 1901, p. 5; heavy к, RG 2026-12-30), «Лакме» (Большой 27
+  Nov; speck above е), broken dashes «1770 р. -- к.» and «1473 р. -- к.».
