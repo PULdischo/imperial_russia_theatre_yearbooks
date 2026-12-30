@@ -267,7 +267,7 @@ DANCE_TITLE_RE = r"пляск"
 _CLASS_FORMS = ART_FORMS + ["concert"]
 CONCERT_TITLE_RE = (r"^(концертное отдѣленіе|симфоническій концертъ|музыкальное( и декламаціонное)? отдѣленіе|"
                     r"концертъ( русской оперы)?\.?$|[0-9]+-й концертъ |реквіемъ|месса[- ]реквіемъ|кантата|"
-                    r"музыкально-литературный вечеръ)")
+                    r"музыкально\s*-\s*литературный вечеръ)")
 #: Art form given to a title by hand where the print leaves no genre field to
 #: read it from (first use, RG 2026-10-13: plays whose genre is printed inside
 #: the title, «Трагедія о Гамлетѣ, принцѣ Датскомъ»; divertissements RG ruled
@@ -320,7 +320,8 @@ WORK_TITLE_FROM_ALIAS = {
                                                "empty), as the slip «ein Glassetten-märchen» for Hauptmann's «{g}»; the "
                                                "corrected subtitle is the work's genre (RG 2026-11-06)"),
 }
-CONCERT_EVENT_RE = r"концерт|музыкально-литературн|литературно-музыкальн|вокально-инструментально"
+CONCERT_EVENT_RE = r"концерт|музыкально\s*-\s*литературн|литературно-музыкальн|вокально-инструментально"
+#: «\s*-\s*»: Большой 1 Dec 1901 prints «Музыкально - Литературный вечеръ» with a spaced hyphen (full re-read audit 2026-12-30).
 #: An event headed «Симфоническій концертъ» is a concert as a whole: every titled item on it
 #: (an opera finale, an opera act) is item_kind concert, art form kept, as CONCERT_KIND_TITLES
 #: («Гибель Фауста»). The yearbook's 1891-92 SP statistics count the three such Маріинскій bills
