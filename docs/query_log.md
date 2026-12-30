@@ -30374,6 +30374,49 @@ GROUP BY ALL ORDER BY 1,2;
 
 Result: 16 rows. Matches for supplement subjects: Вальцъ К. Ѳ. (Moscow ProductionTeam 1890-91–1911-12, 40 appearances); Галкинъ Н. В. (SP Musicians 1890-91–1906-07, 17); Крушевскій Э. А. (SP Musicians 1894-95–1911-12, 20); Острогорскій В. П. (SP TheaterSchoolStaff 1890-91–1901-02, 12). Манохинъ Ѳедоръ Николаевичъ (Прил. 4 obit) NOT found; a Манохинъ Николай Ѳедоровичъ is Moscow BalletArtists 1890-91–1907-08 (16). Виноградовъ Василій Ивановичъ NOT found (other Виноградовы are unrelated by name). No match at all for Махина, Горбунова/Дмитревская (Татьяна Ивановна), Парадизъ, Лавровъ (Иванъ Ивановичъ), Рыбасовъ, Черневскій, Гранцова. Other rows are namesakes (Виноградова Л. П., Галкина Ю. В., Галкинъ А. Н., Горбуновъ А. Я., Дмитревскій И. П., Крушевскій Л. А.).
 
+## 2026-12-09 — Is there a Nina Smirnova (Нина Смирнова) in the Yearbooks, probably a dancer?
+
+```sql
+SELECT p.person_id, p.canonical_family_name, p.canonical_first_name, p.canonical_patronymic, min(a.season) fs, max(a.season) ls,
+       string_agg(DISTINCT a.city||':'||a.entity_type,'; ') roles, count(*) n
+FROM research.person p JOIN research.person_appearance a USING (person_id)
+WHERE p.canonical_family_name ILIKE 'Смирнов%' GROUP BY ALL ORDER BY 2,3;
+```
+
+Result: 22 persons (7 Смирнова, 15 Смирновъ). No Нина. Female: Евгенія Кирилловна (SP ballet 1890-91–1894-95), Екатерина Павловна (SP school staff 1890-91–1911-12), Елена Александровна (SP/Moscow ballet + SP graduate, 1905-06–1911-12), Елизавета Митрофановна (Moscow ballet 1890-91–1898-99), Любовь Митрофановна (Moscow ballet 1890-91–1900-01), Марія Владиміровна (Moscow ballet + graduate 1893-94–1907-08), Марія Ивановна (Moscow ballet 1890-91–1905-06).
+
+```sql
+SELECT s.season, s.source_file, s.printed_page_number, p.list_number, p.family_name, p.first_name, p.patronymic, p.rank_or_title
+FROM raw.person_entry p JOIN raw.source_pages s USING (page_id)
+WHERE p.family_name ILIKE '%Смирнов%' AND (p.first_name ILIKE 'Н%' OR p.first_name IS NULL OR p.first_name='');
+```
+
+Result: 2 rows, both Смирновъ Николай Ивановичъ (Administration 1900-01, 1901-02). No N./blank-first-name Smirnova.
+
+Full-text sweep: every VARCHAR column in raw.* and research.* matched on regex `(Смирнов|Smirnov)`, then filtered in Python for a Нина / "Н." initial / "N. Smirnova" pattern. Result: 0 N-hits in any table (person_entry, review_block, review_mention, review_dance_performer, jubilee_obituary, set_design, etc.).
+
+```sql
+SELECT s.season, s.source_file, p.family_name, p.first_name, p.patronymic
+FROM raw.person_entry p JOIN raw.source_pages s USING(page_id) WHERE p.first_name ILIKE 'Нин%';
+```
+
+Result: 18 rows, all Ninas are other surnames (Групильонъ, Анисимова, Неслуховская, Чернобаева, Лащилина, Панчина). None Smirnova.
+
+```sql
+SELECT entity_type, min(season), max(season), count(DISTINCT season) FROM research.person_appearance GROUP BY 1;
+```
+
+Result: all roster types cover 1890-91–1911-12 (22 seasons).
+
+```sql
+SELECT m.surface, m.city, min(m.season) fs, max(m.season) ls, count(*) n,
+       string_agg(DISTINCT coalesce(p.canonical_first_name||' '||p.canonical_patronymic, '(unlinked)'), '; ') linked_to
+FROM research.review_mention m LEFT JOIN research.person p USING (person_id)
+WHERE m.surface ILIKE 'Смирнов%' AND m.surface NOT ILIKE 'Смирновъ%' GROUP BY 1,2;
+```
+
+Result: female-form review mentions: Moscow "Смирнова" 51 (1893-94–1910-11), SP "Смирнова" 30 (1892-93–1913-14), Moscow "Смирнова 1-я…4-я" 66 (1893-94–1905-06), plus oblique forms. Some bare "Смирнова"/"Смирновой" mentions in both cities are unlinked to any person; all linked ones resolve to the seven women above.
+
 ## 2026-12-09 — Small caption spots applied: checks
 
 ```sql
@@ -30748,22 +30791,120 @@ select count(*) from entities.person_link;   -- check_person_link_alignment.py
 Result: person_link 25,900, 0 shift; statement file reproduces. Sqlite: review_assertion 2,985, review_dance 947,
 review_dance_performer 3,202.
 
-## 2026-12-21 — role words linked as people in reviews (captions audit follow-up)
+## 2026-12-11 — Which 1911-12 Supplement pages are pp. 130, 132, 134 in the database (for checking RG's re-shoots)
 
-Candidates: bare-linked person mentions in outputs/reviews/mentions/review_mention.csv whose surface also occurs as a role in raw spiski roles or research review statement roles (pandas over the CSVs + `SELECT DISTINCT role FROM research.review_assertion`). Result: 32 groups; 7 surfaces wrong (Графъ 28, Графа 1, Принцъ 15, Принца 4, Дезире 10, Вилли 4, Бриліантовъ 1 = 63 mentions); list in docs/eval/role_words_as_people_2026-12-21/candidates.csv.
-
-Test copy diff (outputs/rebuild_role_words_2026-12-21 vs outputs/full_run):
 ```sql
-SELECT * FROM research.review_dance_performer  -- full-row compare keyed on (row 0, col 1)
+select page_id, entity_type, city, source_file, source_page_index, printed_page_number from raw.source_pages where page_id ilike '%1911%' and entity_type<>'repertoire' order by page_id limit 80
 ```
-Result: 63 mentions linked→unlinked, 0 added/removed; review_assertion/credit/solo 0 changed; review_dance_performer 13 rows differ only in performer_candidate_ids order.
 
-Applied 2026-12-21 (RG "Yes, apply them"). Reproduce check: match_review_mentions.py on production into scratch; review_mention.csv equal to the promoted file with `|` lists sorted (27,933 rows). Sqlite check:
+Result: pp. 130/132/134 = balletartists_1911-12_MSK_p007, musicians_1911-12_MSK_p001, musicians_1911-12_MSK_p003 (printed_page_number is null on all list pages). Two earlier attempts (filter on printed_page_number in ('130'..'135'); filter on page_id ilike '%moscow%') returned 0 rows.
+
+## 2026-12-11 — Every entry on those three pages, to compare with the re-shot right columns
+
 ```sql
-SELECT count(*) FROM review_mention
-WHERE surface IN ('Графъ','Графа','Принцъ','Принца','Дезире','Вилли','Бриліантовъ') AND person_id IS NOT NULL;
+select e.page_id, e.entry_id, e.list_number, e.family_name, e.first_name, e.patronymic, e.instrument,
+  string_agg(s.start_date_text||coalesce(' -> '||s.end_date_text||' ('||s.end_type||')',''), ' | ' order by s.period_order) as service,
+  e.tenure_note_text, e.credit_summary_text
+from raw.person_entry e left join raw.person_entry_service s using(entry_id)
+where e.page_id in ('balletartists_1911-12_MSK_p007','musicians_1911-12_MSK_p001','musicians_1911-12_MSK_p003')
+group by all order by e.page_id, e.entry_id
 ```
-Result: 0. Table row counts before/after: no table changes size (35 tables).
+
+Result: 85 rows (p007 nos. 45-61, MSK p001 nos. 1-34, MSK p003 nos. 69-102). Right columns compared with the re-shoots: p.130 nos. 53-61, p.132 nos. 18-34 and p.134 nos. 87-102 all match except no. 88 Ромашковъ 1-й, stored «Ударныя инструменты», printed «Ударные инструменты».
+
+## 2026-12-11 — Confirm the stored no. 88 instrument and look for the same «Ударныя» reading elsewhere in 1911-12 musicians
+
+```sql
+select entry_id, instrument, tenure_note_text from raw.person_entry where entry_id='musicians_1911-12_MSK_p003__e020';
+select count(*) from raw.person_entry where page_id like 'musicians_1911-12%' and instrument ilike 'Ударныя%';
+```
+
+Result: instrument «Ударныя инструменты», tenure note «(съ 1 октября 1893 г.). Ударныя инструменты. Оставилъ службу 1 сентября 1911 г.»; 1 such entry in 1911-12 musicians (this one).
+
+## 2026-12-11 — Verify the «Ударные» fix (Ромашковъ 1-й, 1911-12 MSK orchestra no. 88) changed nothing else
+
+```sql
+-- for every table in duckdb_tables() of the rebuilt production DB (n) vs the pre-fix backup (o):
+select count(*) from (select * from n.<schema>.<table> except all select * from o.<schema>.<table>);
+select count(*) from (select * from o.<schema>.<table> except all select * from n.<schema>.<table>);
+select (select count(*) from n.entities.person_link), (select count(*) from n.raw.person_entry);
+select entry_id, instrument from n.raw.person_entry where entry_id='musicians_1911-12_MSK_p003__e020';
+```
+
+Result: only raw.person_entry, analysis.person_entry and research.person_appearance differ, +1/-1 each (the corrected row); person_link 25,900 = raw.person_entry 25,900; instrument now «Ударные инструменты».
+
+## 2026-12-15 — bilingual text for 1900-01 SP ballet pp. 176-177 (#167): untranslated and stale blocks
+
+`outputs/reviews/merged_full/review_block.csv` (blocks with a body) against `outputs/reviews/translations.csv`;
+a fresh `build_bilingual.py` build into scratch compared row by row with `outputs/reviews/bilingual/` (built 2026-11-25).
+
+Result: 4,766 blocks with text, 4,725 translations (34 for blocks no longer present). Untranslated 75: 1912-13 MSK ballet 65,
+1900-01 SP ballet 8 (the new pp. 176-177), 1893-94 SP ballet 2 (p009 b002 paragraph, b003 caption). Stale (Russian
+corrected since the English was made): 509 blocks in 42 files; most common changes ь->ъ (126), «1.»->«г.» (25).
+Translated now (qwen-plus, 26,036 tokens): the 8 new + the 38 stale in 1900-01 SP ballet; `1900-01_SP_Ballet.md`
+rebuilt (0 empty English cells). Backup `outputs/backups/bilingual_2026-12-15/`. Other 41 files not rebuilt.
+
+## 2026-12-15 — the review person links that changed when 1912-13 people were promoted (#167 side effect)
+
+```sql
+-- a = backup production before #167 (outputs/backups/review_1900-01_pp176-177_2026-12-10), b = the #167 control
+SELECT a.block_id, a.char_start, a.surface, a.person_id, b.person_id, b.link_method, b.candidates_n
+FROM a.research.review_mention a JOIN b.research.review_mention b USING (block_id, char_start, char_end, mention_type)
+WHERE a.person_id IS DISTINCT FROM b.person_id;
+```
+
+Result: 105 mentions (not 74; the earlier count was of person-link rows in another table). Current production holds the
+same 105 as the control. Lost a link 70, gained 25, moved 10. Causes: (A) 1912-13 records not merged with the existing
+person: Преображенская Ольга Іосифовна 878b50c6 and Кшесинская Матильда Феликсовна 555020d0 (1912-13 list «Танцовали
+на Петербургской сценѣ», no start date, so no merge candidate was made), Арендсъ Андрей Ѳедоровичъ e5a65fcc,
+Кандаурова, Большакова, Литавкинъ Сергѣй Сергѣевичъ, Обуховъ Анатолій x2 (the last four pending in
+entities.person_candidate). (B) a person first listed in 1912-13 now competes for a mention years earlier:
+Обуховъ Михаилъ 42 mentions 1901-02..1912-13 unlinked (Обуховъ Анатолій), Обухова Евгенія 2 (Обухова (Алексне) Наталья),
+Стремлянова Евгенія 4 (Лидія, start 1 June 1912; one 1905-06 mention now linked to Лидія), Ильина 1, Шереръ 1,
+Каржавина 4 (Коржавина 53c0d911), Лядовъ 6 (a second «Лядовъ» from the 1912-13 production list). (C) wrong new link:
+1906-07 MSK p010 b001 «воспит. О. Николаева» (an 1850s pupil, historical passage) x2 -> Николаевъ Осипъ.
+(D) gains in the 1912-13 reviews: Гельцеръ 10, Карсавина 7, Кшесинская 5 and Преображенская 6 (both to the duplicate
+records), Мендесъ, Мосолова, Смирнова, Рождественская, Кандаурова. Full list: scratchpad shifted_now.csv. Nothing changed.
+
+## 2026-12-15 — season-active tie-break for review names: trial v. control (RG: "Go with option 1, trial first")
+
+Control = production 69dd1794 re-run unchanged (equal to production: 0 link differences); trial = the same with
+`season_active_pick()` in `pipeline/match_review_mentions.py`. Compared with `outputs/season_tiebreak_2026-12-15/compare.py`
+(review_mention joined on block_id, mention_type, char_start, surface; person_id compared).
+
+Eight trial rounds. Round 1: 403 new links, including wrong ones (a feminine «Соколовой» to a man; pupils; production
+team, teachers, an administrator for «Поляковъ:» a dance; «Л. Иванова» creator credits). Narrowed in steps: ballet company
+only, the review's own city, no pupils (pupil words in the clause, «в-кі», «экст. учен.»), no creator or orchestra cue,
+no 1800-1889 year earlier in the block or «первыхъ исполнителей», a bare «-ова/-ина» with no honorific skipped,
+honorific outranks a printed ordinal, honorific v. unambiguous ending conflict skipped, printed initials need a first name.
+Independent reader (subagent, round 5, 272 links): 256 OK, 6 DOUBT, 10 WRONG; the guards above remove 9 WRONG and 5 DOUBT.
+
+Final round 8: research.review_mention 27,933 both; 263 new person links, 0 lost, 0 moved; 24 statements gain a
+performer link; credits, dances, solos, performances, events, persons, works, person_link unchanged; 0 shift blocks.
+255 of the 263 were read OK by the reader, 8 (Фокинъ x6 «г. Фокина», «гг. … Лукьянова», «г. Тихомирова») read OK by
+Claude. Left: 1 WRONG (1895-96 SP p005 «Л. Ивановъ» in the 1864 «Конекъ-Горбунокъ» cast, second block) and
+1 DOUBT (1892-93 SP «г. Волковъ (1 января 1893 г.)» in a dated staff-change list). 46 of the 67 links lost on 12-10 are
+back (Обуховъ Михаилъ 31, Преображенская 11 — to the unmerged 1912-13 record). Lists: `new_links_r5.csv`,
+`reader_verdicts.csv`, `changes_r8.pkl` in the trial folder.
+
+## 2026-12-15 — season-active tie-break: split into two parts, then a random scan sample (RG: "Split it and scan-check a sample")
+
+Split of the 263 trial links (round 8), per mention: (a) the linked person is the only gender-compatible candidate
+on ANY of the review city's lists that season or a neighbouring one: 84 (28 of them listed only in a neighbouring
+season, mostly 1913-14 where the lists stop at 1912-13); (b) needs the ballet-company preference over a listed
+namesake: 179 (Ширяевъ 69 v. Василій Петровичъ, помощникъ декоратора; Александровъ 36; Орловъ 21; Пономаревъ 17;
+Облаковъ 10; Смирновъ 5; Волковъ 3; Гавриловъ 3 ...). `outputs/season_tiebreak_2026-12-15/split.pkl`.
+
+Random sample (seed 1215): 6 of (a) neighbour-only, 9 of (a) same-season, 15 of (b): `scan_sample.csv`. Each read on
+the page image by a reader subagent (checked by Claude, not RG): `scan_check_{1,2,3}.csv`. Result: 30 of 30 CONFIRMED;
+every listed namesake in (b) is a decorator's assistant, musician, librarian, clerk or administrator, not a dancer.
+(Reader 3 also read research.person_appearance in production, read-only, for the namesakes' entries; reader 2 read
+their headings in outputs/full_run/raw.) With 0 errors in 30, the error rate is below about 10% at 95% (rule of
+three); per part (15 each) below about 20%. Transcription slips seen near the names (not fixed): «Моніоліи» for
+«Монголіи» (1897-98 SP p004), «galor» for «galop» (1902-03 SP p019), «Кшесинской);» extra «)» (1913-14 SP p001),
+«участиемъ» for «участіемъ» (1899-00 SP p042), «Федорова 3-я» for «Ѳедорова 3-я» (1905-06 MSK p015), «г-г.» for
+«г.г.» (1901-02 MSK p007).
+
 ## 2026-12-21 — 1911-12 ledger rows 1911-12-13 (SP list dates) and 1911-12-06 (Moscow 53) against the new ballet reviews
 
 Mariinsky events on the disputed dates:
@@ -30832,6 +30973,16 @@ Result: 57 Большой events with Moscow ballet (review p. 158: 53 full + 4 
 
 Also read (no new query): docs/eval/scan_audit/1911-12_scan_reads.csv, Маріинскій 2661 р. 78 к. on 20 Nov, 15 Jan, 29 Jan, 5 Feb (all labelled matinées) and 19 Feb (no label); 2622 р. 78 к. on 28 Dec (no label).
 
+## 2026-12-21 — role words linked as people in reviews (captions audit follow-up)
+
+Candidates: bare-linked person mentions in outputs/reviews/mentions/review_mention.csv whose surface also occurs as a role in raw spiski roles or research review statement roles (pandas over the CSVs + `SELECT DISTINCT role FROM research.review_assertion`). Result: 32 groups; 7 surfaces wrong (Графъ 28, Графа 1, Принцъ 15, Принца 4, Дезире 10, Вилли 4, Бриліантовъ 1 = 63 mentions); list in docs/eval/role_words_as_people_2026-12-21/candidates.csv.
+
+Test copy diff (outputs/rebuild_role_words_2026-12-21 vs outputs/full_run):
+```sql
+SELECT * FROM research.review_dance_performer  -- full-row compare keyed on (row 0, col 1)
+```
+Result: 63 mentions linked→unlinked, 0 added/removed; review_assertion/credit/solo 0 changed; review_dance_performer 13 rows differ only in performer_candidate_ids order.
+
 ## 2026-12-21 — 1911-12 Moscow ballet: Repertoire counts per ballet v. the review's list (p. 158-159)
 ```sql
 SELECT p.verbatim_title, count(DISTINCT e.event_id) AS n,
@@ -30861,16 +31012,6 @@ select count(*), count(wikidata_qid) from research.person;
 Result (outputs/full_run, read-only): person_candidate pending 36, rejected 10. Newcomers with a QID: 1907-08 47 (9),
 1908-09 178 (4), 1909-10 55 (3), 1910-11 43 (1), 1911-12 99 (0), 1912-13 123 (0). research.person 2,834, 174 with a QID.
 
-## 2026-12-21 — Last season with Repertoire tables and staff lists in the database
-
-```sql
-select max(season), min(season), count(distinct season) from raw.event_entry;
-select max(s.season), min(s.season), count(distinct s.season)
-from raw.person_entry p join raw.source_pages s using (page_id);
-```
-
-Result (outputs/full_run, read-only): Repertoire 1890-91..1912-13, 23 seasons; staff lists 1890-91..1912-13, 23 seasons.
-
 ## 2026-12-21 — small caption batch: four spots (captions audit follow-up)
 
 Stored text: outputs/reviews/merged_full/review_block.csv, caption_text of review_1899-00_SP_ballet_p039__b002 and p015__b001, review_1902-03_MSK_ballet_p014__b003, review_1905-06_MSK_ballet_p002__b003; text of review_1902-03_MSK_ballet_p011__b003 and review_1905-06_SP_ballet_p007__b002. All checked against the scans by Claude.
@@ -30887,7 +31028,31 @@ Result: Каралли, Вѣра Алексѣевна on rosters 1905-06..1912-1
 
 Test copy diff (outputs/rebuild_caption_smallbatch_2026-12-21 vs production): research.review_assertion 2,985 -> 2,988 (+Louis XV — г. Гердтъ, +M-me de Pompadour — г-жа Петипа 1-я, 1899-00 SP p. 117; +мать Эсмеральды — г-жа Другашева, 1902-03 MSK p. 233), none lost; review_mention 27,933 -> 27,932 (the false role «Эсмеральды» from the repeated words); review_credit: one printed_phrase gains a space; review_dance / review_dance_performer unchanged; person_link 25,900 / 0 shift.
 
+## 2026-12-21 — Last season with Repertoire tables and staff lists in the database
+
+```sql
+select max(season), min(season), count(distinct season) from raw.event_entry;
+select max(s.season), min(s.season), count(distinct s.season)
+from raw.person_entry p join raw.source_pages s using (page_id);
+```
+
+Result (outputs/full_run, read-only): Repertoire 1890-91..1912-13, 23 seasons; staff lists 1890-91..1912-13, 23 seasons.
+
 Applied 2026-12-21 (RG "Yes, apply them"). Reproduce checks on production: match_review_mentions.py and build_review_assertions.py into scratch; both files equal the promoted ones with `|` lists sorted (the builder run wrote into the production DB, so the tested DB was copied back: md5 f4efd227). Sqlite row counts before/after: review_assertion 2,985 -> 2,988, review_mention 27,933 -> 27,932, nothing else changes size (35 tables).
+
+## 2026-12-21 — Монаховъ / Фокинъ patronymic as printed, all seasons (1912-13 uncertain reading «Михаиловичъ», #166)
+
+```sql
+select p.family_name, p.first_name, p.patronymic, string_agg(distinct s.season, ', ' order by s.season), count(*)
+from raw.person_entry p join raw.source_pages s using (page_id)
+where p.family_name in ('Монаховъ','Фокинъ') and p.first_name in ('Александръ','Михаилъ') group by all;
+select patronymic, count(*) from raw.person_entry
+where patronymic in ('Михаиловичъ','Михайловичъ','Михаиловна','Михайловна') group by 1;
+```
+
+Result (outputs/full_run): Монаховъ, Александръ: Михайловичъ 15 rows 1902-03..1912-13, Михаиловичъ 1 (1912-13), null 1 (1901-02).
+Фокинъ, Михаилъ: Михайловичъ 28 rows 1898-99..1912-13, Михаиловичъ 2 (1907-08, 1912-13). Corpus: Михайловичъ 818,
+Михаиловичъ 30, Михайловна 325, Михаиловна 5.
 
 ## 2026-12-21 — «Эсмеральда съ матерью» caption paired from the body cast (RG: "Record both, paired from the body cast")
 
@@ -30900,6 +31065,16 @@ Result: review_assertion 2,988 -> 2,990; +3565 Эсмеральда — Ѳедо
 
 Applied 2026-12-21 (RG "Yes, apply them"): tested DB and review_assertion.csv promoted (md5 11a52b77); person_link 25,900 / 0 shift; builder re-run on a scratch copy of production reproduces the statement file (candidate lists sorted). Sqlite: review_assertion 2,988 -> 2,990, nothing else changes size.
 
+## 2026-12-21 — Фроманъ entries by season (1912-13 uncertain reading «Петрояичъ», #166)
+
+```sql
+select p.first_name, p.patronymic, s.city, string_agg(distinct s.season, ', ' order by s.season), count(*)
+from raw.person_entry p join raw.source_pages s using (page_id) where p.family_name like 'Фроман%' group by all;
+```
+
+Result (outputs/full_run): Максимиліанъ Петровичъ, Moscow, 1908-09..1911-12 (4 rows); Максимиліанъ Петрояичъ 1912-13 (1);
+Маргарита Петровна 1909-10..1912-13 (4) + Маргарита (null) 1908-09; Петръ-Іоганнъ/Іоганъ 1890-91..1905-06 (16).
+
 ## 2026-12-21 — «Карали» linked to Каралли, no statement (RG: "Link Карали to Каралли, no statement")
 
 ```sql
@@ -30910,7 +31085,6 @@ Result: «Каралли» 28 mentions 1906-07..1912-13; 1905-06 Moscow Graduate
 
 Test copy (outputs/rebuild_karali_2026-12-21; variant row in docs/eval/review_person_variants.csv + exclude row in docs/eval/review_assertion_overrides.csv) vs production: review_mention 27,932 -> 27,934, +«Карали» 1905-06 MSK p002 (p. 211 caption) and +«Карали» 1912-13 SP p001 (p. 141: «балерины Московскаго балета г-жи Карали», scan read by Claude, one л), both -> Каралли, Вѣра Алексѣевна; review_assertion unchanged (the caption's «Дочь Фараона — г-жа Карали» excluded); credits, solos unchanged; person_link 25,900 / 0 shift.
 
-Applied 2026-12-21 (RG "Yes, apply it"): tested DB and the changed mention files promoted (md5 f92727fa); person_link 25,900 / 0 shift; matcher and builder re-run on a scratch copy of production reproduce review_mention.csv and review_assertion.csv (candidate lists sorted). Sqlite: review_mention 27,932 -> 27,934, nothing else changes size; `SELECT count(*) FROM review_mention WHERE surface='Карали' AND person_id IS NOT NULL` = 2.
 ## 2026-12-21 — p. 160 lead: Moscow ballet receipts 1909-10..1911-12, Repertoire v. printed totals v. the 1911-12 Moscow review
 ```sql
 WITH ev AS (
@@ -30938,42 +31112,6 @@ Result: printed «Балетныхъ» 1909-10 49, 110,363 р. 31 к.; 1910-11 5
 
 Applied 2026-12-21 (RG "Yes, apply it"): tested DB and the changed mention files promoted (md5 f92727fa); person_link 25,900 / 0 shift; matcher and builder re-run on a scratch copy of production reproduce review_mention.csv and review_assertion.csv (candidate lists sorted). Sqlite: review_mention 27,932 -> 27,934, nothing else changes size; `SELECT count(*) FROM review_mention WHERE surface='Карали' AND person_id IS NOT NULL` = 2.
 
-## 2026-12-21 — captions: lost line breaks restored from the blind readings; last open items (RG: "let's finish out work on the captions")
-
-Stored captions (outputs/reviews/merged_full/review_block.csv, figure blocks) aligned character by character (whitespace ignored) with the 2026-11-30 blind scan readings (docs/eval/captions_audit_2026-11-30/readings/*.jsonl): 76 places in 44 captions where the reading starts a new line and the stored text has no whitespace at all. «Миленскій», «Щепкина» (1892-93 MSK p002): drama actors in the феерія «Кольцо любви» (body cast p. 006-007 with Яблочкина 2-я, Рыжевъ, Ермолова-Кречетова); `SELECT display_name FROM research.person WHERE display_name ILIKE 'Миленск%' OR display_name ILIKE 'Щепкин%'` = 0 rows (drama rosters out of scope).
-
-Test copy (outputs/rebuild_caption_linebreaks_2026-12-21) vs production, full review chain: no table changes size; mentions, statements, dances, solos identical (multiset compare); review_credit: 6 printed_phrase values lose the next line's words («бал. Ц. Пуни.Эсмеральда» -> «бал. Ц. Пуни.»), same people and works; person_link 25,900 / 0 shift.
-
-Applied 2026-12-21 (RG "Yes, apply them"): text byte-identical to the copy; DB and changed mention files promoted (md5 44910c98); person_link 25,900 / 0 shift; matcher and builder re-run on a scratch copy of production reproduce review_mention.csv and review_assertion.csv; sqlite rebuilt, no table changes size.
-
-## 2026-12-21 — captions: final completeness check, and which seasons have captions (RG: "double check that everything else captions-wise is done. And what seasons does this cover?")
-
-Figure blocks with caption_text in outputs/reviews/merged_full/review_block.csv (892 of 901) compared with the 744 pages of blind readings (docs/eval/captions_audit_2026-11-30/readings). Every captioned page was read, but 1900-01 SP p025-p041 now sit two numbers higher than in the readings (pp. 176-177 inserted as p023/p024 on 2026-12-10); with that shift every one of those captions equals its reading letter for letter, and the two new leaves were scan-read on 2026-12-10. All 328 «production_wrong» verdicts in resolved.csv: letters applied in every case; 5 keep production's punctuation (Крозе; / „Эсмеральда“. / карт / „Юдиѳь“ quotes / «Звѣзды»*) because the audit corrected letters only (README §"applied set"). Punctuation-only disagreements between captions and readings, dash spacing excluded: 44 on 38 pages, never verified; scan check by Claude of two: 1897-98 SP p016 and 1893-94 SP p011 print «(«Раймонда», балетъ … )» with no bracket after the title (production «(«Раймонда»), балетъ…)», the same extra «)» in 12 captions); 1897-98 MSK p004 «Звѣзды»* is an ink speck. Sections with review pages but no captioned figures: 1904-05 SP, 1907-08 MSK (1 figure, no caption), 1908-09 SP/MSK, 1910-11 SP/MSK/opera, 1912-13 SP/MSK, 1913-14 SP; no review pages for 1898-99, 1909-10, 1911-12 in merged_full (the last two extracted, not promoted).
-
-## 2026-12-21 — Монаховъ / Фокинъ patronymic as printed, all seasons (1912-13 uncertain reading «Михаиловичъ», #166)
-
-```sql
-select p.family_name, p.first_name, p.patronymic, string_agg(distinct s.season, ', ' order by s.season), count(*)
-from raw.person_entry p join raw.source_pages s using (page_id)
-where p.family_name in ('Монаховъ','Фокинъ') and p.first_name in ('Александръ','Михаилъ') group by all;
-select patronymic, count(*) from raw.person_entry
-where patronymic in ('Михаиловичъ','Михайловичъ','Михаиловна','Михайловна') group by 1;
-```
-
-Result (outputs/full_run): Монаховъ, Александръ: Михайловичъ 15 rows 1902-03..1912-13, Михаиловичъ 1 (1912-13), null 1 (1901-02).
-Фокинъ, Михаилъ: Михайловичъ 28 rows 1898-99..1912-13, Михаиловичъ 2 (1907-08, 1912-13). Corpus: Михайловичъ 818,
-Михаиловичъ 30, Михайловна 325, Михаиловна 5.
-
-## 2026-12-21 — Фроманъ entries by season (1912-13 uncertain reading «Петрояичъ», #166)
-
-```sql
-select p.first_name, p.patronymic, s.city, string_agg(distinct s.season, ', ' order by s.season), count(*)
-from raw.person_entry p join raw.source_pages s using (page_id) where p.family_name like 'Фроман%' group by all;
-```
-
-Result (outputs/full_run): Максимиліанъ Петровичъ, Moscow, 1908-09..1911-12 (4 rows); Максимиліанъ Петрояичъ 1912-13 (1);
-Маргарита Петровна 1909-10..1912-13 (4) + Маргарита (null) 1908-09; Петръ-Іоганнъ/Іоганъ 1890-91..1905-06 (16).
-
 ## 2026-12-21 — Ферстратенъ rows and person records (1912-13 uncertain reading, #166)
 
 ```sql
@@ -30999,6 +31137,14 @@ assistant / senior supervisor from 1888, history teacher 1888-98 and from Feb 19
 Side finds, not chased: 1912-13 inspector row stores «(съ 1 сентября 1883 г.)» where every earlier season has 1888;
 1907-08 «Владимиръ», 1908-09 «ВладимІръ» (first-name spellings). Also Александръ Александровичъ (Moscow ballet
 1900-01..1908-09) and Иванъ Дмитріевичъ (SP orchestra 1899-00..1912-13).
+
+## 2026-12-21 — captions: lost line breaks restored from the blind readings; last open items (RG: "let's finish out work on the captions")
+
+Stored captions (outputs/reviews/merged_full/review_block.csv, figure blocks) aligned character by character (whitespace ignored) with the 2026-11-30 blind scan readings (docs/eval/captions_audit_2026-11-30/readings/*.jsonl): 76 places in 44 captions where the reading starts a new line and the stored text has no whitespace at all. «Миленскій», «Щепкина» (1892-93 MSK p002): drama actors in the феерія «Кольцо любви» (body cast p. 006-007 with Яблочкина 2-я, Рыжевъ, Ермолова-Кречетова); `SELECT display_name FROM research.person WHERE display_name ILIKE 'Миленск%' OR display_name ILIKE 'Щепкин%'` = 0 rows (drama rosters out of scope).
+
+Test copy (outputs/rebuild_caption_linebreaks_2026-12-21) vs production, full review chain: no table changes size; mentions, statements, dances, solos identical (multiset compare); review_credit: 6 printed_phrase values lose the next line's words («бал. Ц. Пуни.Эсмеральда» -> «бал. Ц. Пуни.»), same people and works; person_link 25,900 / 0 shift.
+
+Applied 2026-12-21 (RG "Yes, apply them"): text byte-identical to the copy; DB and changed mention files promoted (md5 44910c98); person_link 25,900 / 0 shift; matcher and builder re-run on a scratch copy of production reproduce review_mention.csv and review_assertion.csv; sqlite rebuilt, no table changes size.
 
 ## 2026-12-21 — Credits on the 1912-13 SP ballet list entry 4 («Дочь Фараона», «М: Петипа»; uncertain reading 9, #166)
 
@@ -31028,6 +31174,10 @@ in 1912-13 only as a teacher, «Оставилъ преподаваніе 1 се
 Николай Григорьевичъ, «ст. сов. (съ 2 сентября 1913 г.). † 14 іюля 1913 г.» (person 1e9b572f, 1912-13 only). research.service_period
 for him: start 1913-09-02, end 1913-07-14, end_type 'died'. Six Тарасовъ person records, incl. two more «Николай Григорьевичъ»:
 a7f1c261 (SP administration 1890-91..1892-93, died 20 Feb 1893) and 7799a37a (1904-05..1907-08).
+
+## 2026-12-21 — captions: final completeness check, and which seasons have captions (RG: "double check that everything else captions-wise is done. And what seasons does this cover?")
+
+Figure blocks with caption_text in outputs/reviews/merged_full/review_block.csv (892 of 901) compared with the 744 pages of blind readings (docs/eval/captions_audit_2026-11-30/readings). Every captioned page was read, but 1900-01 SP p025-p041 now sit two numbers higher than in the readings (pp. 176-177 inserted as p023/p024 on 2026-12-10); with that shift every one of those captions equals its reading letter for letter, and the two new leaves were scan-read on 2026-12-10. All 328 «production_wrong» verdicts in resolved.csv: letters applied in every case; 5 keep production's punctuation (Крозе; / „Эсмеральда“. / карт / „Юдиѳь“ quotes / «Звѣзды»*) because the audit corrected letters only (README §"applied set"). Punctuation-only disagreements between captions and readings, dash spacing excluded: 44 on 38 pages, never verified; scan check by Claude of two: 1897-98 SP p016 and 1893-94 SP p011 print «(«Раймонда», балетъ … )» with no bracket after the title (production «(«Раймонда»), балетъ…)», the same extra «)» in 12 captions); 1897-98 MSK p004 «Звѣзды»* is an ink speck. Sections with review pages but no captioned figures: 1904-05 SP, 1907-08 MSK (1 figure, no caption), 1908-09 SP/MSK, 1910-11 SP/MSK/opera, 1912-13 SP/MSK, 1913-14 SP; no review pages for 1898-99, 1909-10, 1911-12 in merged_full (the last two extracted, not promoted).
 
 ## 2026-12-21 — Do 1912-13 list print slips reach the research layer uncorrected? (role names)
 
@@ -31300,91 +31450,6 @@ tokens for 2 pages. Output: outputs/role_scan_read_2026-12-21/pilot/ (blind_read
   Бакста 3 costume + 2 scenery + 1 props, Анисфельда/Анисфельдомъ 4, Шеньяна/Шеньяномъ 4, Овчинникова/-ымъ 3, Шангина/-нымъ 3,
   Вагнера/-омъ 3, footwear/headwear makers (Пироне, Левштедтъ, Терменъ, Брюно). «Царь-Дѣвицы» (scenery) is a title, not a name.
 
-## 2026-12-22 — Role matching stage 1: list titles that match no work or several works
-
-```sql
--- outputs/title_to_work_2026-12-22/{label_to_work2,multi_evidence,build_worksheet}.py on a copy of production
-SELECT label, season, city, role_name FROM research.person_performance_tally WHERE tally_kind = 'role';
-SELECT p.performance_title, wl.work_id FROM raw.event_entry_performance p
-  JOIN entities.work_link wl ON wl.raw_performance_id = p.performance_id;            -- title -> work index
-SELECT p.work_id, e.season, e.city, count(*) FROM research.performance p JOIN research.event e USING (event_id) GROUP BY ALL;
-```
-
-Result: 12,409 role rows. One work 11,172 rows (113 titles); several works 1,084 (15); none 153 (89).
-Several works: in every season and city but one, the Repertoire gives only one of the same-named works, and the roles
-fit it (opera «Фаустъ» = Walpurgis-night parts; «Млада» opera 1892-93 SP 1 row, ballet 1896-99 SP 53). The exception is
-1908-09 SP «Времена года» (14 rows), when both the Petipa/Glazunov ballet and Fokine's school fantasy were given.
-None: all 89 titles are as printed (two readers agree, or scan-checked 12-21). They are 13 parse leftovers in our credits
-(roles taken for titles, «Въ томъ числѣ:» prefixes, total lines), 79 rows of plain misprints, 16 «оп. …» rows,
-17 rows needing a ruling, and 28 rows of «ком. Батюшкина дочка—въ бал. Своенравная жена».
-Also found: in 5 entries the 12-21 role fix appended the corrected paragraph instead of replacing it, which doubles their
-role credits: Эрлеръ 1-я and Яковлева 1-я (1905-06 SP), Гавриловъ (1911-12 MSK), Ивановъ 3-й and Кусовъ (1911-12 SP).
-Worksheet: docs/eval/role_matching/title_to_work_2026-12-22.csv.
-
-## 2026-12-22 — Role repair trial: doubled paragraphs and parse leftovers (RG "Fix them")
-
-```sql
--- outputs/role_dup_fix_2026-12-22/trial vs production, outputs/role_fixes_2026-12-21/diff_dbs.py
-SELECT appearance_id, role_tally_exceeds_ballets FROM research.person_appearance;   -- trial vs production
-SELECT season, count(*) FROM research.person_appearance WHERE role_tally_exceeds_ballets GROUP BY 1;
-```
-
-Result: 6 tables differ of 74; person_entry_credit / person_performance_tally 39,391 -> 39,359 (30 doubled role credits
-and 2 total lines that were parsed as works). 5 credit_summary_text values lose the doubled paragraph. Role tallies
-that exceed the ballet count: 48 -> 46 (Ширяевъ 1901-02 MSK, the «1 оперѣ» line; Яковлева 1-я 1905-06 SP, the
-doubling). Quality flags unchanged (1, the known Исаева duplicate); person_link alignment 0 shifts.
-
-## 2026-12-22 — Role matching stage 1: evidence for RG's title rulings
-
-```sql
-SELECT a.printed_family_name, t.season, t.city, t.label, t.role_name, t.times FROM research.person_performance_tally t
-  JOIN research.person_appearance a USING (appearance_id)
- WHERE t.label IN ('Папоротникъ','Наль и Анитра','Волшебное озеро','Житель','Па перепутьп','Времена года')
-    OR t.label LIKE 'оп.%' OR t.label LIKE 'ком. Батюшкина%' OR t.label ILIKE '%своенрав%' OR t.role_name ILIKE 'оруженос%';
-SELECT w.canonical_title, w.art_form, e.season, e.city, e.date_verbatim, p.verbatim_title, p.verbatim_genre, e.annotation
-  FROM research.performance p JOIN research.event e USING (event_id) JOIN research.work w USING (work_id)
- WHERE w.canonical_title IN ('Фаустъ','Робертъ','Тангейзеръ','Вражья сила','Млада','Нуръ и Анитра','Волшебное зеркало',
-       'Лебединое озеро','Жизель','На перепутьи','На перепутьѣ','Батюшкина дочка','Своенравная жена','Времена года')
-    OR p.verbatim_title ILIKE '%Фенелл%' OR p.verbatim_title ILIKE '%папорот%';
--- plus outputs/ballet_productions_all_2026-12-10 (1895-96 SP «Своенравная жена»), and a check that every row of
--- pipeline/entity_curation/list_title_works.csv matches tally rows and resolves to exactly one work
-```
-
-Result: evidence as given to RG ruling by ruling (counts match the Repertoire performances: «Нуръ и Анитра» 2,
-«Волшебное зеркало» принцъ 2+1+2 = 5, «Жизель» SP 1908-09 2, Petipa «Времена года» 2; «Своенравная жена» 1895-96 = 4
-ballet + 1 «Батюшкина дочка»; no ballet-list entry for either title in 1893-95). list_title_works.csv: 77 titles,
-153 tally rows, 0 unmatched or ambiguous.
-
-## 2026-12-22 — Zoom check of the 64 misprinted list titles (worn type vs wrong sort)
-
-```sql
-SELECT t.appearance_id, a.printed_family_name, t.season, t.city FROM research.person_performance_tally t
-  JOIN research.person_appearance a USING (appearance_id)
- WHERE t.label IN (SELECT printed_title FROM read_csv('pipeline/entity_curation/list_title_works.csv')
-                   WHERE ruling LIKE '%plain misprints%');
--- then the full-resolution page image from each source PDF (manifest source_file + source_page_index), word crops at 4x
-```
-
-Result: 71 printings (78 tally rows). Three zoom readers plus Claude's recheck of the unsure ones:
-wrong sort 57, spacing/punctuation only 3, dropped letter(s) 2 («Копелія», «Испы-/ніе»), worn 1 (Егорова 1911-12 SP
-«Донъ-Кихогъ»: broken о and т), blank gap 1 («Эсмераль а»), unclear 6 (low-resolution or faint), and 1 transcription
-slip of ours: Бекефи 1902-03 SP prints «Баядерка», not «Байдерка» (the 12-21 second read was wrong).
-Sheet: docs/eval/role_matching/misprint_zoom_check_2026-12-22.csv; crops in outputs/title_to_work_2026-12-22/zoom/.
-Noticed outside the titles (not checked): «Галифровъ», «Копцелія», «Сиящая», «операжъ», «англичанмнъ», «канарескъ».
-
-## 2026-12-22 — Zoom-check raw fixes: trial vs production
-
-```sql
--- outputs/misprint_zoom_fix_2026-12-22/trial (built from a clean HEAD worktree) vs production
-SELECT b.label, a.label, count(*) FROM research.person_performance_tally a
-  JOIN p.research.person_performance_tally b USING (tally_id) WHERE a.label IS DISTINCT FROM b.label GROUP BY ALL;
-```
-
-Result: 6 tables differ of 74, row counts unchanged; only 10 labels (9 entries, 9 pages) and their
-credit_summary_text change: Байдерка→Баядерка (our misread), and worn/un-inked type stored as the intended letter per
-RG's rulings (флсйта ×2, Донъ-Кихогъ ×1, Донъ-Кихогъ Ламанчскій ×2, гсоргина, Пахига, Робертъ п Бертрамъ, Клорипда).
-No other tally or appearance column changes. list_title_works.csv: 69 titles, 143 rows, none unmatched.
-
 ## 2026-12-22 — Designers and craftspeople: how far are they integrated? (gap survey)
 
 ```sql
@@ -31440,6 +31505,40 @@ slips found: «Шангнинымъ» ×2 = print «Шангинымъ» (1893-9
 1906-07 SP plate «ею» = print «его»; «Царь-Дѣвицы» (1901-02 MSK f. 308) is a role name, not a painter.
 1899-00 SP f. 116 «Пономарева» is costume design, not scenery.
 
+## 2026-12-22 — Role matching stage 1: list titles that match no work or several works
+
+```sql
+-- outputs/title_to_work_2026-12-22/{label_to_work2,multi_evidence,build_worksheet}.py on a copy of production
+SELECT label, season, city, role_name FROM research.person_performance_tally WHERE tally_kind = 'role';
+SELECT p.performance_title, wl.work_id FROM raw.event_entry_performance p
+  JOIN entities.work_link wl ON wl.raw_performance_id = p.performance_id;            -- title -> work index
+SELECT p.work_id, e.season, e.city, count(*) FROM research.performance p JOIN research.event e USING (event_id) GROUP BY ALL;
+```
+
+Result: 12,409 role rows. One work 11,172 rows (113 titles); several works 1,084 (15); none 153 (89).
+Several works: in every season and city but one, the Repertoire gives only one of the same-named works, and the roles
+fit it (opera «Фаустъ» = Walpurgis-night parts; «Млада» opera 1892-93 SP 1 row, ballet 1896-99 SP 53). The exception is
+1908-09 SP «Времена года» (14 rows), when both the Petipa/Glazunov ballet and Fokine's school fantasy were given.
+None: all 89 titles are as printed (two readers agree, or scan-checked 12-21). They are 13 parse leftovers in our credits
+(roles taken for titles, «Въ томъ числѣ:» prefixes, total lines), 79 rows of plain misprints, 16 «оп. …» rows,
+17 rows needing a ruling, and 28 rows of «ком. Батюшкина дочка—въ бал. Своенравная жена».
+Also found: in 5 entries the 12-21 role fix appended the corrected paragraph instead of replacing it, which doubles their
+role credits: Эрлеръ 1-я and Яковлева 1-я (1905-06 SP), Гавриловъ (1911-12 MSK), Ивановъ 3-й and Кусовъ (1911-12 SP).
+Worksheet: docs/eval/role_matching/title_to_work_2026-12-22.csv.
+
+## 2026-12-22 — Role repair trial: doubled paragraphs and parse leftovers (RG "Fix them")
+
+```sql
+-- outputs/role_dup_fix_2026-12-22/trial vs production, outputs/role_fixes_2026-12-21/diff_dbs.py
+SELECT appearance_id, role_tally_exceeds_ballets FROM research.person_appearance;   -- trial vs production
+SELECT season, count(*) FROM research.person_appearance WHERE role_tally_exceeds_ballets GROUP BY 1;
+```
+
+Result: 6 tables differ of 74; person_entry_credit / person_performance_tally 39,391 -> 39,359 (30 doubled role credits
+and 2 total lines that were parsed as works). 5 credit_summary_text values lose the doubled paragraph. Role tallies
+that exceed the ballet count: 48 -> 46 (Ширяевъ 1901-02 MSK, the «1 оперѣ» line; Яковлева 1-я 1905-06 SP, the
+doubling). Quality flags unchanged (1, the known Исаева duplicate); person_link alignment 0 shifts.
+
 ## 2026-12-22 — 1901-02 Moscow «Конекъ-Горбунокъ» review: is the Шеньянъ/Кукановъ critique about the current staging?
 
 ```sql
@@ -31475,6 +31574,27 @@ SELECT page_id, coalesce(caption_text, text) FROM raw.review_block WHERE coalesc
 Result: 3 printings, all Moscow footwear credits: 1902-03 opera f. 209 «обувь—г-жи М. Пироне» («Морякъ-Скиталецъ»; scan-checked
 by Claude), 1905-06 ballet f. 217 «обувь—г-жи Пироне», 1906-07 ballet f. 235 «обувь г. Пироне». Not in any roster (earlier query).
 
+## 2026-12-22 — Role matching stage 1: evidence for RG's title rulings
+
+```sql
+SELECT a.printed_family_name, t.season, t.city, t.label, t.role_name, t.times FROM research.person_performance_tally t
+  JOIN research.person_appearance a USING (appearance_id)
+ WHERE t.label IN ('Папоротникъ','Наль и Анитра','Волшебное озеро','Житель','Па перепутьп','Времена года')
+    OR t.label LIKE 'оп.%' OR t.label LIKE 'ком. Батюшкина%' OR t.label ILIKE '%своенрав%' OR t.role_name ILIKE 'оруженос%';
+SELECT w.canonical_title, w.art_form, e.season, e.city, e.date_verbatim, p.verbatim_title, p.verbatim_genre, e.annotation
+  FROM research.performance p JOIN research.event e USING (event_id) JOIN research.work w USING (work_id)
+ WHERE w.canonical_title IN ('Фаустъ','Робертъ','Тангейзеръ','Вражья сила','Млада','Нуръ и Анитра','Волшебное зеркало',
+       'Лебединое озеро','Жизель','На перепутьи','На перепутьѣ','Батюшкина дочка','Своенравная жена','Времена года')
+    OR p.verbatim_title ILIKE '%Фенелл%' OR p.verbatim_title ILIKE '%папорот%';
+-- plus outputs/ballet_productions_all_2026-12-10 (1895-96 SP «Своенравная жена»), and a check that every row of
+-- pipeline/entity_curation/list_title_works.csv matches tally rows and resolves to exactly one work
+```
+
+Result: evidence as given to RG ruling by ruling (counts match the Repertoire performances: «Нуръ и Анитра» 2,
+«Волшебное зеркало» принцъ 2+1+2 = 5, «Жизель» SP 1908-09 2, Petipa «Времена года» 2; «Своенравная жена» 1895-96 = 4
+ballet + 1 «Батюшкина дочка»; no ballet-list entry for either title in 1893-95). list_title_works.csv: 77 titles,
+153 tally rows, 0 unmatched or ambiguous.
+
 ## 2026-12-22 — Wikidata candidates for the 14 approved review-only designers/craftspeople (not a DB query)
 
 Wikidata wbsearchentities (ru + en, modern and Latin spellings) + wbgetentities, humans only; script in the session scratchpad.
@@ -31482,6 +31602,23 @@ Result (docs/eval/designer_wikidata_candidates_2026-12-22.csv): high — Бак�
 Q21817236; medium — Гроппіусъ Q1733415 (Karl Wilhelm, Berlin, 1793-1870); low — Шеньянъ Q126964884 (bare genealogy item,
 1811-1876); none — Внуковъ (only a 1900-born В. Г.), Овчинниковъ, Кожинъ, Эдель, Кукановъ, Шангинъ, Левштедтъ, Терменъ, Брюно.
 Side finding: Клодт, Константин Александрович Q15068810 (1868-1928, painter and sculptor, brother of Н. А.) exists.
+
+## 2026-12-22 — Zoom check of the 64 misprinted list titles (worn type vs wrong sort)
+
+```sql
+SELECT t.appearance_id, a.printed_family_name, t.season, t.city FROM research.person_performance_tally t
+  JOIN research.person_appearance a USING (appearance_id)
+ WHERE t.label IN (SELECT printed_title FROM read_csv('pipeline/entity_curation/list_title_works.csv')
+                   WHERE ruling LIKE '%plain misprints%');
+-- then the full-resolution page image from each source PDF (manifest source_file + source_page_index), word crops at 4x
+```
+
+Result: 71 printings (78 tally rows). Three zoom readers plus Claude's recheck of the unsure ones:
+wrong sort 57, spacing/punctuation only 3, dropped letter(s) 2 («Копелія», «Испы-/ніе»), worn 1 (Егорова 1911-12 SP
+«Донъ-Кихогъ»: broken о and т), blank gap 1 («Эсмераль а»), unclear 6 (low-resolution or faint), and 1 transcription
+slip of ours: Бекефи 1902-03 SP prints «Баядерка», not «Байдерка» (the 12-21 second read was wrong).
+Sheet: docs/eval/role_matching/misprint_zoom_check_2026-12-22.csv; crops in outputs/title_to_work_2026-12-22/zoom/.
+Noticed outside the titles (not checked): «Галифровъ», «Копцелія», «Сиящая», «операжъ», «англичанмнъ», «канарескъ».
 
 ## 2026-12-22 — Designers test build: review persons step stops on «Шеншина» (stale review-only person)
 
@@ -31521,6 +31658,19 @@ FROM research.review_credit WHERE person_id = '3400b760-693b-5de2-894a-82efcb662
 
 Result (copy `outputs/rebuild_designers_2026-12-22`): 12 credits, not 13 as I first reported. «Донъ-Кихотъ»: 1900-01 MSK f. 270 ×2, 1901-02 SP f. 194 ×2 and 1906-07 MSK f. 234 ×2. Also «Конекъ-Горбунокъ» 1901-02 MSK f. 308, «Дочь Фараона» («У сфинкса») 1905-06 MSK f. 216 ×3, «Раймонда» 1908-09 MSK f. 159 and «Спящая красавица» 1913-14 SP f. 80. Compared with ru.wikipedia and Wikidata for both brothers (read 2026-12-22): Н. А. was a theatre designer from 1901; Конёк-Горбунок 1901 at the Bolshoi with Коровинъ and Спящая красавица 1914 are named. К. А. (Q15068810) was a sculptor, and no stage work is recorded for him.
 
+## 2026-12-22 — Zoom-check raw fixes: trial vs production
+
+```sql
+-- outputs/misprint_zoom_fix_2026-12-22/trial (built from a clean HEAD worktree) vs production
+SELECT b.label, a.label, count(*) FROM research.person_performance_tally a
+  JOIN p.research.person_performance_tally b USING (tally_id) WHERE a.label IS DISTINCT FROM b.label GROUP BY ALL;
+```
+
+Result: 6 tables differ of 74, row counts unchanged; only 10 labels (9 entries, 9 pages) and their
+credit_summary_text change: Байдерка→Баядерка (our misread), and worn/un-inked type stored as the intended letter per
+RG's rulings (флсйта ×2, Донъ-Кихогъ ×1, Донъ-Кихогъ Ламанчскій ×2, гсоргина, Пахига, Робертъ п Бертрамъ, Клорипда).
+No other tally or appearance column changes. list_title_works.csv: 69 titles, 143 rows, none unmatched.
+
 ## 2026-12-22 — Designers promoted: review-only people and their credits in production
 
 ```sql
@@ -31545,6 +31695,17 @@ wrong_sorts=[r for r in rows if r['final_verdict'].startswith('WRONG_SORT') or r
 Result: 63 rows kept as printed = 55 WRONG_SORT (4 of them also spacing) + 1 UNCLEAR ruled kept (item 40, «жемчужнна»)
 = 56 listed as wrong sorts; plus 2 dropped letters (items 18, 29), 1 blank (item 25, «Эсмераль а») and 3 spacing/stop-only
 (items 04, 05, 37), listed under their own headings. The 8 worn/un-inked titles fixed in raw (a7acdea) are named but not listed.
+
+## 2026-12-22 — Is Клодтъ in the ballet productions lists (the production-team spiski)?
+
+```sql
+-- every VARCHAR column of raw.production_entry, raw.production_entry_performance, research.production,
+-- research.production_credit, research.production_date, research.production_work: ILIKE '%Клодт%'
+SELECT role_category, count(*) FROM research.production_credit GROUP BY 1 ORDER BY 2 DESC;
+-- and raw.production_entry (all VARCHAR columns) ILIKE '%Коровин%' / '%Бакст%' / '%Овчинник%' / '%Ламбин%' / '%Андреев%'
+```
+
+Result: 0 rows for Клодтъ in every productions-list table. The lists credit no designers at all: production_credit roles are music 764, author 690, source 139, libretto 125, staging 58 and instrumentation 22, and the 694 entries contain none of Коровинъ, Бакстъ, Овчинниковъ, Ламбинъ or Андреевъ. The reviews are the only Yearbook source for designers.
 
 ## 2026-12-22 — Role matching stage 2: automatic fold and proposed pairs (build_roles.py on a copy)
 
@@ -31573,17 +31734,6 @@ word order and spelling 4. Re-measure of the plan's "995 pairs" (letter-or-two v
 688 now, plus 253 that differ only in case or punctuation. Pattern: 453 pairs set a single printing beside a form
 printed 5+ times; 221 have both forms printed for 3+ dancers. Re-run on the same copy gives the same counts.
 Worksheet: docs/eval/role_matching/role_proposals_2026-12-22.csv.
-
-## 2026-12-22 — Is Клодтъ in the ballet productions lists (the production-team spiski)?
-
-```sql
--- every VARCHAR column of raw.production_entry, raw.production_entry_performance, research.production,
--- research.production_credit, research.production_date, research.production_work: ILIKE '%Клодт%'
-SELECT role_category, count(*) FROM research.production_credit GROUP BY 1 ORDER BY 2 DESC;
--- and raw.production_entry (all VARCHAR columns) ILIKE '%Коровин%' / '%Бакст%' / '%Овчинник%' / '%Ламбин%' / '%Андреев%'
-```
-
-Result: 0 rows for Клодтъ in every productions-list table. The lists credit no designers at all: production_credit roles are music 764, author 690, source 139, libretto 125, staging 58 and instrumentation 22, and the 694 entries contain none of Коровинъ, Бакстъ, Овчинниковъ, Ламбинъ or Андреевъ. The reviews are the only Yearbook source for designers.
 
 ## 2026-12-22 — Do any review-only people match a name in the ballet productions lists (spiski)? (RG: "just in case")
 
@@ -31682,35 +31832,6 @@ the SP printing), line-end hyphen kept 2 («по-друга», «повели-т
 low-resolution to settle (incl. Чудиновъ 1896-97 MSK «Оаиса», leaning «Озиса»). Nothing applied.
 Worksheet: docs/eval/role_matching/role_spelling_zoom_check_2026-12-22.csv.
 
-## 2026-12-22 — Role spelling fixes (11 errors of ours): trial vs control (RG "Fix on a trial")
-
-```sql
--- outputs/role_spelling_fix_2026-12-22/{control,trial} built from a clean HEAD worktree, both from a copy of production
--- (md5 ea02197f…); trial raw = production raw + docs/eval/role_matching/apply_role_spelling_fixes_2026-12-22.py
--- outputs/role_fixes_2026-12-21/diff_dbs.py control trial --rows; diff_dbs.py production control
-SELECT tally_id, b.role_name, a.role_name, b.times, a.times FROM trial.research.person_performance_tally a
-  JOIN control.research.person_performance_tally b USING (tally_id)
- WHERE a.role_name IS DISTINCT FROM b.role_name OR a.times IS DISTINCT FROM b.times;      -- and per column of person_appearance
-```
-
-Result: control = production (0 of 74 tables differ). Trial vs control: 6 tables differ, row counts unchanged
-(person_entry_credit / person_performance_tally 39,359). Exactly 11 role names change (Оанса→Озиса, Ѳефезъ→Нефезъ,
-Нурединъ→Нуреддинъ, Принцъ→принцъ Фортюне, Аспнччія→Аспиччія on the Moscow credit, 4 counts unglued with times 1/1/1/3,
-2 line-end hyphens removed); credit_summary_text changes on 7 entries; role_tally_exceeds_ballets unchanged; quality
-flags unchanged; person_link alignment 0 shifts. Not promoted.
-
-## 2026-12-22 — Role spelling fixes promoted (RG "Promote it")
-
-```sql
--- outputs/role_spelling_fix_2026-12-22/promote.sh: production md5 checked = ea02197f… (unchanged since the trial), no .wal,
--- raw drift = the 11 fixed pages only; backups in outputs/backups/role_spelling_fix_2026-12-22 (duckdb, sqlite, 11 raw pages, parsed)
-SELECT role_name FROM person_performance_tally
- WHERE tally_id IN ('balletartists_1903-04_SP_p007__e003__cr6', 'balletartists_1894-95_MSK_p006__e001__cr6');  -- local sqlite
-```
-
-Result: production md5 5d5ce80f243a50ebce38c26d6c323441 = trial; no .wal; raw == trial; parsed person_entry /
-person_entry_credit copied. Local research_dataset.sqlite rebuilt: «Нефезъ», «приближенный Озиса». Not republished (Andy).
-
 ## 2026-12-22 — «бар. А. Н. Клодта» (1905-06 MSK f. 216): is any Клодтъ other than Н. А. in the data?
 
 ```sql
@@ -31752,6 +31873,23 @@ where season>='1908-09' and (surface ilike 'Петров%' or surface ilike 'Я�
 
 Result: from 1908-09 the SP decor department prints only the chief decorators (Головинъ, Ламбинъ, Ширяевъ to 1908-09), the acting chief decorator (Зандинъ) and machinists; no assistant decorators or pupils, so no Петровъ or Яковлевъ. Earlier SP decor people: Яковлевъ, Григорій Артемьевичъ (assistant decorator 1891-92..1906-07); Яковлевъ, Вячеславъ Григорьевичъ (decor pupil 1903-04..1906-07); Петровъ, Михаилъ Ивановичъ (decor pupil 1897-98..1899-00); Петровъ, Семенъ Ивановичъ (Moscow, assistant props maker, 1911-12..1912-13); the other Петровы are machinists or montage staff. The 1913-14 «Яковлевымъ» mention is linked by the matcher to Яковлевъ, Николай Николаевичъ, an SP dancer last listed 1901-02 (wrong). Outside lead (ru.wikipedia «Спящая красавица (балет)», «Возобновления», no source cited): the 8 October 1922 Mariinsky revival lists «художники К. А. Коровин, П. Я. Овчинников, В. С. Яковлев, С. И. Петров, Н. А. Клодт», the same five as the 1913-14 review; the 1914 entry names only Коровин.
 
+## 2026-12-22 — Role spelling fixes (11 errors of ours): trial vs control (RG "Fix on a trial")
+
+```sql
+-- outputs/role_spelling_fix_2026-12-22/{control,trial} built from a clean HEAD worktree, both from a copy of production
+-- (md5 ea02197f…); trial raw = production raw + docs/eval/role_matching/apply_role_spelling_fixes_2026-12-22.py
+-- outputs/role_fixes_2026-12-21/diff_dbs.py control trial --rows; diff_dbs.py production control
+SELECT tally_id, b.role_name, a.role_name, b.times, a.times FROM trial.research.person_performance_tally a
+  JOIN control.research.person_performance_tally b USING (tally_id)
+ WHERE a.role_name IS DISTINCT FROM b.role_name OR a.times IS DISTINCT FROM b.times;      -- and per column of person_appearance
+```
+
+Result: control = production (0 of 74 tables differ). Trial vs control: 6 tables differ, row counts unchanged
+(person_entry_credit / person_performance_tally 39,359). Exactly 11 role names change (Оанса→Озиса, Ѳефезъ→Нефезъ,
+Нурединъ→Нуреддинъ, Принцъ→принцъ Фортюне, Аспнччія→Аспиччія on the Moscow credit, 4 counts unglued with times 1/1/1/3,
+2 line-end hyphens removed); credit_summary_text changes on 7 entries; role_tally_exceeds_ballets unchanged; quality
+flags unchanged; person_link alignment 0 shifts. Not promoted.
+
 ## 2026-12-22 — Test build: review-only «Петровъ, декораторъ» and «Яковлевъ, декораторъ» vs production (RG: "Yes, create both")
 
 ```sql
@@ -31767,6 +31905,18 @@ where performer_candidate_ids like '%724fa448%' or performer_candidate_ids like 
 ```
 
 Result: research.person 2,846 -> 2,848 (the two, 1913-14 SP only); every other table count unchanged. Mentions changed: 2 (1913-14 SP p003 «Петровымъ» unlinked -> new Петровъ; «Яковлевымъ» dancer Яковлевъ, Н. Н. -> new Яковлевъ). Credits changed: the same 2 (unlinked -> linked). review_assertion: 0 changes outside candidate lists; 40 rows differ in candidate lists only (tie order, and the two new people now appear as listed, unchosen candidates in 30 unlinked cast assertions «Яковлевъ/Яковлева» 1893-94..1906-07 and «Петровъ/Петрова» 1900-01..1904-05). Alignment 25,900 links, 0 shifts; production md5 unchanged (ea02197f...).
+
+## 2026-12-22 — Role spelling fixes promoted (RG "Promote it")
+
+```sql
+-- outputs/role_spelling_fix_2026-12-22/promote.sh: production md5 checked = ea02197f… (unchanged since the trial), no .wal,
+-- raw drift = the 11 fixed pages only; backups in outputs/backups/role_spelling_fix_2026-12-22 (duckdb, sqlite, 11 raw pages, parsed)
+SELECT role_name FROM person_performance_tally
+ WHERE tally_id IN ('balletartists_1903-04_SP_p007__e003__cr6', 'balletartists_1894-95_MSK_p006__e001__cr6');  -- local sqlite
+```
+
+Result: production md5 5d5ce80f243a50ebce38c26d6c323441 = trial; no .wal; raw == trial; parsed person_entry /
+person_entry_credit copied. Local research_dataset.sqlite rebuilt: «Нефезъ», «приближенный Озиса». Not republished (Andy).
 
 ## 2026-12-22 — Promotion collision check: production overwritten by mistake, then restored (designers, Петровъ/Яковлевъ)
 
@@ -31786,17 +31936,6 @@ where block_id='review_1913-14_SP_ballet_p003__b005' and name_surface in ('Пе�
 ```
 
 Result: production a49e33e2 (from 5d5ce80f; md5 checked as a hard stop right before the copy). research.person 2,848; Петровымъ -> «Петровъ, декораторъ», Яковлевымъ -> «Яковлевъ, декораторъ». Alignment 25,900 / 0 shifts; no .wal.
-
-## 2026-12-22 — Is Клодтъ in the ballet productions lists (the production-team spiski)?
-
-```sql
--- every VARCHAR column of raw.production_entry, raw.production_entry_performance, research.production,
--- research.production_credit, research.production_date, research.production_work: ILIKE '%Клодт%'
-SELECT role_category, count(*) FROM research.production_credit GROUP BY 1 ORDER BY 2 DESC;
--- and raw.production_entry (all VARCHAR columns) ILIKE '%Коровин%' / '%Бакст%' / '%Овчинник%' / '%Ламбин%' / '%Андреев%'
-```
-
-Result: 0 rows for Клодтъ in every productions-list table. The lists credit no designers at all: production_credit roles are music 764, author 690, source 139, libretto 125, staging 58 and instrumentation 22, and the 694 entries contain none of Коровинъ, Бакстъ, Овчинниковъ, Ламбинъ or Андреевъ. The reviews are the only Yearbook source for designers.
 
 ## 2026-12-22 — Design and craft credits with no ballet, no person, or a page-guessed ballet (production)
 
@@ -31846,37 +31985,6 @@ select count(*) from research.review_credit where context_flag='historical';
 
 Result: production 91dd5cb7 (from a49e33e2; md5, .wal and lsof checks as hard stops before the copy). review_credit 2,519; historical-flagged 37. Alignment 25,900 / 0 shifts; no .wal.
 
-## 2026-12-22 — Role spelling zoom check: RG's rulings on the 18 unclear cases, trial vs control
-
-```sql
--- control and trial both built from production 91dd5cb7 (outputs/role_rulings_fix_2026-12-22); trial raw = 14 rulings applied
-select b.role_name, a.role_name from trial.analysis.person_entry_credit a join control.analysis.person_entry_credit b using(credit_id)
-where <any column differs>;
-select count(*) from trial.analysis.person_entry a join control.analysis.person_entry b using(entry_id)
-where a.credit_summary_text is distinct from b.credit_summary_text;
--- production vs control: diff_dbs.py over all 74 tables; quality_flags.csv control vs trial
-```
-
-Result: 18 cases ruled by RG one at a time with crops (175 settled without a question): 14 raw changes (11 worn or clogged type stored as the intended letter, 3 our misreads incl. «Колэна», «Озиса»), 4 kept as printed («старшій чубдарь», «перендъ», «Иннеида», «церемовіймейстеръ»). Production vs control: 0 of 74 tables differ. Trial vs control: 6 tables differ, row counts unchanged; exactly 14 role_names change and 14 summary texts, no other column. Two scan-verified tallies needed their summary text refreshed in credit_totals_scan_verified.csv (totals unchanged); after that quality flags are identical. Alignment 25,900 / 0 shifts both. Production md5 unchanged (91dd5cb7). Not promoted.
-
-## 2026-12-22 — Role spelling rulings promotion: check production after the copy
-
-```sql
-select count(*) from analysis.person_entry_credit where role_name in (<the 14 old forms>);   -- duckdb
-select count(*) from person_performance_tally where role_name in (<the 14 old forms>);       -- research_dataset.sqlite
-```
-
-Result: production 0c0035d4 (= trial; from 91dd5cb7, md5/.wal/lsof/raw-drift checks as hard stops before the copy; backup outputs/backups/role_rulings_fix_2026-12-22). Old forms 0 in both duckdb and the local sqlite; no .wal. sqlite not republished (Andy).
-
-## 2026-12-22 — Role matching stage 3 step 2: proposals refreshed on a copy of production 0c0035d4
-
-```
-uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_refresh.csv
-```
-(build_roles.py's own queries: analysis.person_entry_credit role credits with season/city/person; work index from raw.event_entry_performance + entities.work_link; then a csv diff on candidate_id against docs/eval/role_matching/role_proposals_2026-12-22.csv.)
-
-Result: 12,374 role credits, 2,284 printed forms in 99 works fold to 2,189 roles (95 forms folded in). 1,466 proposals (was 1,521): near_spelling 638 (688), with_or_without_descriptor 521 (525), same_but_case_or_punctuation 252 (253), numbered_or_not 39, word_order 12, word_order_and_spelling 4. 57 old pairs dropped (51 near-spelling: our slips fixed in raw by a5047ef/8ab2362, e.g. «кшатвій», «фся канарескъ», «Пахита3»), 2 new («Трульефу»), 50 kept pairs changed counts or display form. Case/punctuation pairs split: case only 188, punctuation/spacing 28, ё/ѳ 22, ъ/ь 6, mixed 8.
-
 ## 2026-12-22 — Evidence for the 1902-03 SP «Ручей» decor credit «г. Иванова» (#169 open item)
 
 ```sql
@@ -31894,6 +32002,19 @@ select block_id, text from raw.review_block where (text ilike '%Ручей%' or 
 
 Result: credit 1386 (1902-03 SP f. 145, «Ручей», scenery, «2-й картины—г. Иванова», no initials) is the only unresolved Ивановъ credit; 30 other scenery credits to «К. М. Иванова/Ивановымъ» (1891-92 to 1903-04) all link to Ивановъ, Константинъ Матвѣевичъ. In the 1902-03 SP decor department the only Ивановъ is К. М. (Декораторы); the only other Ивановъ in any decor department is Семенъ (Васильевичъ), assistant machinist-mechanic at the Alexandrinsky, 1907-08 to 1912-13, plus Иванъ Ивановичъ, assistant machinist at the Moscow Малый театръ, to 1901-02. The same-block «г. Ламбина» (no initials) is linked by the department rule. The «Ручей» production lists (1902-03 to 1911-12) carry no decor credits; no other review passage credits «Ручей» decor. Scan (zoomed): printed «г. Иванова.», no initials.
 
+## 2026-12-22 — Role spelling zoom check: RG's rulings on the 18 unclear cases, trial vs control
+
+```sql
+-- control and trial both built from production 91dd5cb7 (outputs/role_rulings_fix_2026-12-22); trial raw = 14 rulings applied
+select b.role_name, a.role_name from trial.analysis.person_entry_credit a join control.analysis.person_entry_credit b using(credit_id)
+where <any column differs>;
+select count(*) from trial.analysis.person_entry a join control.analysis.person_entry b using(entry_id)
+where a.credit_summary_text is distinct from b.credit_summary_text;
+-- production vs control: diff_dbs.py over all 74 tables; quality_flags.csv control vs trial
+```
+
+Result: 18 cases ruled by RG one at a time with crops (175 settled without a question): 14 raw changes (11 worn or clogged type stored as the intended letter, 3 our misreads incl. «Колэна», «Озиса»), 4 kept as printed («старшій чубдарь», «перендъ», «Иннеида», «церемовіймейстеръ»). Production vs control: 0 of 74 tables differ. Trial vs control: 6 tables differ, row counts unchanged; exactly 14 role_names change and 14 summary texts, no other column. Two scan-verified tallies needed their summary text refreshed in credit_totals_scan_verified.csv (totals unchanged); after that quality flags are identical. Alignment 25,900 / 0 shifts both. Production md5 unchanged (91dd5cb7). Not promoted.
+
 ## 2026-12-22 — «г. Иванова» → К. М. Ивановъ: trial vs production (RG "Yes, link him")
 
 ```sql
@@ -31903,6 +32024,15 @@ select credit_id, work_surface, role_category, person_id, link_method from resea
 ```
 
 Result: changed: review_mention 16668 «Иванова» (1902-03 SP p003__b005) → Ивановъ, Константинъ Матвѣевичъ (scan-verified); review_credit 1386 («Ручей» scenery) → same person; review_assertion 2638 → same person (already-linked). Every other difference (237 mention candidate lists, 7 assertion candidate lists, 2 review_person page lists, 3 dance-composer and 13 dance-performer rows) is the same set in a different order. Credits 2,519; alignment 0 shifts.
+
+## 2026-12-22 — Role spelling rulings promotion: check production after the copy
+
+```sql
+select count(*) from analysis.person_entry_credit where role_name in (<the 14 old forms>);   -- duckdb
+select count(*) from person_performance_tally where role_name in (<the 14 old forms>);       -- research_dataset.sqlite
+```
+
+Result: production 0c0035d4 (= trial; from 91dd5cb7, md5/.wal/lsof/raw-drift checks as hard stops before the copy; backup outputs/backups/role_rulings_fix_2026-12-22). Old forms 0 in both duckdb and the local sqlite; no .wal. sqlite not republished (Andy).
 
 ## 2026-12-22 — Evidence for three missed design/craft printings (#169 open item): Клодтъ 1905-06 MSK f. 216, «парики — г. Афанасьева» 1905-06 MSK f. 217, second Клодтъ 1901-02 MSK f. 308
 
@@ -31919,6 +32049,15 @@ select season, city, printed_family_name, heading_path from research.person_appe
 ```
 
 Result: (1) 1905-06 MSK f. 216 «для 1-го дѣйствія 1-й картины, „У сфинкса“, художникомъ бар. Н. А. Клодтомъ» (block b004 char 23) has no credit (the sentence is broken by a figure; credits start at char 116); mention 22341 is already linked to «Клодтъ, Н. А.». (2) 1905-06 MSK f. 217, printed «парики — г. Афанасье-ва» (Ф; zoomed scan): no credit; mention 22357 is linked to the dancer Вѣра Михайловна Афанасьева (bare-sentence-initial+ranked, medium), despite «г.». The 1906-07 MSK «парики— г. Аѳанасьева» credit 2110 is linked to Аѳанасьевъ, Павелъ Ивановичъ (department-other-city), a SP wig maker (Russian drama troupe, Alexandrinsky), listed 1890-91 to 1905-06. Moscow staff lists carry no wig department for 1901-02 to 1907-08 (rows only 1890-91..1900-01 and 1908-09..1912-13), so a Moscow Афанасьевъ cannot be checked. Other Афанасьевы: Н. Н. (Moscow office doctor), Вѣра (Moscow dancer). (3) 1901-02 MSK f. 308 «написаны К. А. Коровинымъ совмѣстно съ барономъ К. А. Клодтомъ» (char 568): Коровинъ's credit 1118 exists, Клодтъ has none; mention 13650 is linked to Н. А. (RG ruling 2026-12-22, final).
+
+## 2026-12-22 — Role matching stage 3 step 2: proposals refreshed on a copy of production 0c0035d4
+
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_refresh.csv
+```
+(build_roles.py's own queries: analysis.person_entry_credit role credits with season/city/person; work index from raw.event_entry_performance + entities.work_link; then a csv diff on candidate_id against docs/eval/role_matching/role_proposals_2026-12-22.csv.)
+
+Result: 12,374 role credits, 2,284 printed forms in 99 works fold to 2,189 roles (95 forms folded in). 1,466 proposals (was 1,521): near_spelling 638 (688), with_or_without_descriptor 521 (525), same_but_case_or_punctuation 252 (253), numbered_or_not 39, word_order 12, word_order_and_spelling 4. 57 old pairs dropped (51 near-spelling: our slips fixed in raw by a5047ef/8ab2362, e.g. «кшатвій», «фся канарескъ», «Пахита3»), 2 new («Трульефу»), 50 kept pairs changed counts or display form. Case/punctuation pairs split: case only 188, punctuation/spacing 28, ё/ѳ 22, ъ/ь 6, mixed 8.
 
 ## 2026-12-22 — Two missed Клодтъ scenery credits: trial vs production 0c0035d4 (RG "Yes, add both")
 
@@ -31949,33 +32088,6 @@ select status, count(*) from entities.role_candidate group by 1;   -- on the cop
 
 Result: same 1,466 proposals and candidate ids as the 0c0035d4 refresh; only the 31 ruled pairs changed. role_aliases.csv 219 rulings (all "same"); role_candidate 219 accepted, 1,247 pending.
 
-## 2026-12-22 — Role matching stage 3: trial rebuild after ruling C, on a copy of production c9e11973
-
-```
-uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_C.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_C.csv
-select kind, status, count(*) from entities.role_candidate group by all;   -- on the copy
-select c.credit_id, r.page_id, r.family_name, c.label, sp.season, sp.city from analysis.person_entry_credit c join analysis.person_entry r using(entry_id)
- join raw.source_pages sp on sp.page_id = r.page_id where c.role_name = ?;   -- production, for each single printing scan-checked in groups B and C
-```
-
-Result: 252 rulings (all same); same_but_case_or_punctuation 252 accepted; every other kind pending (near_spelling 638, with_or_without_descriptor 521, numbered_or_not 39, word_order 12, word_order_and_spelling 4). Only the 33 group C statuses changed against the B trial.
-
-## 2026-12-22 — Role matching stage 3: «Рамзесъ»/«Рамзесъ II» and «Флорестанъ»/«Флорестанъ XIV» evidence; trial after the ruling
-
-```sql
--- on the copy of c9e11973 (copy_C), after build_roles.py
-select w.canonical_title, l.printed_role, l.credits from entities.role_link l join entities.work w using(work_id)
- where l.printed_role ilike '%флорест%' or l.printed_role ilike 'рамзе%';
-select sp.season, sp.city, r.family_name, r.first_name, c.label, c.role_name from analysis.person_entry_credit c
- join analysis.person_entry r using(entry_id) join raw.source_pages sp on sp.page_id = r.page_id
- where c.role_name in ('Рамзесъ','Рамзесъ II','Рамзесъ II, фараонъ','Рамзесъ II, Фараонъ','Рамзеа','Флорестанъ','Флорестанъ XIV');
-```
-```
-uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_D.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_D.csv
-```
-
-Result: one king of each name per ballet. Сидоровъ (Moscow) «Рамзесъ II» 1906-07, 1908-09, «Рамзесъ» 1909-10, «Рамзесъ II, фараонъ» 1912-13; «Рамзея»/«Рамзеа» are the slave girl (other part). «Флорестанъ XIV» 23 credits / 6 dancers; «Флорестанъ» 4 credits: Гердтъ 1909-10, Сидоровъ 1908-09/1909-10, Чудиновъ 1-й 1908-09, all printed «Флорестанъ XIV» in other seasons; «Карнавалъ» has its own «Флорестанъ» (Васильевъ, Романовъ). Trial on production db10e524 (moved from c9e11973 by another session): 254 rulings; only the 2 new statuses changed.
-
 ## 2026-12-22 — «парики — г. Афанасьева» (1905-06 MSK f. 217): П. И. Аѳанасьевъ's tenure, Moscow wig/wardrobe lists, every Афанасьева/Аѳанасьева review mention
 
 ```sql
@@ -31987,6 +32099,17 @@ select block_id, text from raw.review_block where page_id like 'review_1905-06_M
 ```
 
 Result: П. И. Аѳанасьевъ: SP wig maker, Russian drama troupe (Михайловскій, then Александринскій), «съ 1 мая 1890 г.», 1890-91..1905-06; the 1905-06 entry adds «Оставилъ службу 1 августа 1906 г.». The Moscow «Дочь Фараона» revival is 27 Nov 1905 (p001__b005), while he was still in SP service. Moscow wig makers: 1900-01 «Отдѣлъ гардеробный / Парикмахеръ» Бьенвеню; no wig heading 1901-02..1907-08; 1908-09 «Парикмахерскій отдѣлъ»: Шанцевъ, Карнѣевъ, Каминская, Конторщиковъ, Логинова, Карнѣева, Сорокинъ (no Афанасьевъ in any Moscow list). Review mentions: every Афанасьева/Аѳанасьева mention in Moscow reviews 1894-95..1907-08 is linked to the dancer Вѣра, except 1906-07 p003__b001 c. 82 (the «Донъ-Кихотъ» wig credit), linked to the doctor Н. Н. Афанасьевъ (honorific-list+ranked, medium), while that block's credit is on П. И. Аѳанасьевъ (department-other-city).
+
+## 2026-12-22 — Role matching stage 3: trial rebuild after ruling C, on a copy of production c9e11973
+
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_C.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_C.csv
+select kind, status, count(*) from entities.role_candidate group by all;   -- on the copy
+select c.credit_id, r.page_id, r.family_name, c.label, sp.season, sp.city from analysis.person_entry_credit c join analysis.person_entry r using(entry_id)
+ join raw.source_pages sp on sp.page_id = r.page_id where c.role_name = ?;   -- production, for each single printing scan-checked in groups B and C
+```
+
+Result: 252 rulings (all same); same_but_case_or_punctuation 252 accepted; every other kind pending (near_spelling 638, with_or_without_descriptor 521, numbered_or_not 39, word_order 12, word_order_and_spelling 4). Only the 33 group C statuses changed against the B trial.
 
 ## 2026-12-22 — 1905-06 MSK wig credit added unlinked: trial vs production c9e11973 (RG "Yes, do that")
 
@@ -32009,6 +32132,22 @@ select season, city, printed_folio, role_category, name_surface, context_flag, l
 ```
 
 Result: production db10e524 (was c9e11973): 2,522 credits; the wig credit is present (wigs, person none, curated); mention 22357 unlinked; alignment 0 shifts; no .wal. Design/craft: 375 credits, 58 distinct people linked, 29 unlinked: 24 flagged historical (pre-1890 stagings, unlinked by RG's rule) and 5 not: «г. Иванова» 1902-03 SP f. 145 (link ruled, promotion held), «Афанасьева» 1905-06 MSK f. 217 (wigs, uncertain), «Пироне» 1905-06 f. 217 and 1906-07 f. 235 (footwear, held), and «Роллера» 1894-95 MSK f. 317 «Пахита» scenery (printed-only, not flagged historical; not yet checked).
+
+## 2026-12-22 — Role matching stage 3: «Рамзесъ»/«Рамзесъ II» and «Флорестанъ»/«Флорестанъ XIV» evidence; trial after the ruling
+
+```sql
+-- on the copy of c9e11973 (copy_C), after build_roles.py
+select w.canonical_title, l.printed_role, l.credits from entities.role_link l join entities.work w using(work_id)
+ where l.printed_role ilike '%флорест%' or l.printed_role ilike 'рамзе%';
+select sp.season, sp.city, r.family_name, r.first_name, c.label, c.role_name from analysis.person_entry_credit c
+ join analysis.person_entry r using(entry_id) join raw.source_pages sp on sp.page_id = r.page_id
+ where c.role_name in ('Рамзесъ','Рамзесъ II','Рамзесъ II, фараонъ','Рамзесъ II, Фараонъ','Рамзеа','Флорестанъ','Флорестанъ XIV');
+```
+```
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_D.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_D.csv
+```
+
+Result: one king of each name per ballet. Сидоровъ (Moscow) «Рамзесъ II» 1906-07, 1908-09, «Рамзесъ» 1909-10, «Рамзесъ II, фараонъ» 1912-13; «Рамзея»/«Рамзеа» are the slave girl (other part). «Флорестанъ XIV» 23 credits / 6 dancers; «Флорестанъ» 4 credits: Гердтъ 1909-10, Сидоровъ 1908-09/1909-10, Чудиновъ 1-й 1908-09, all printed «Флорестанъ XIV» in other seasons; «Карнавалъ» has its own «Флорестанъ» (Васильевъ, Романовъ). Trial on production db10e524 (moved from c9e11973 by another session): 254 rulings; only the 2 new statuses changed.
 
 ## 2026-12-22 — Role matching stage 3: numbered group parts (evidence), held; Коппелія automaton printings
 
@@ -32035,16 +32174,6 @@ uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_
 (then a csv comparison: near_spelling pairs whose side is a single printing, against work + stored_role/print_shows in docs/eval/role_matching/role_spelling_zoom_check_2026-12-22.csv)
 
 Result: 307 rulings (270 same, 37 held); only the 16 word-order statuses changed. Near spelling: 638 pairs, 475 with a single-printing side, 343 distinct single printings, 342 of them already read in the 2026-12-22 zoom check (outcomes there: as_stored 411, for_rg 18, our_parse 5, our_misread 4, our_join 2, all applied); 95 pairs have both forms printed for 3+ dancers.
-
-## 2026-12-22 — Role matching stage 3: near-spelling batches (dancers printed both ways); 86 numbered siblings held
-
-```
-# pipeline/build_roles.py functions on outputs/roles_stage3_2026-12-22/copy_F.duckdb (db10e524): WorkResolver + load_role_rows,
-# then for each near_spelling candidate the person_ids behind each side (entities.person_link) and their family names
-uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_G.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_G.csv
-```
-
-Result: 325 of 638 near-spelling pairs have a dancer printed with both forms. Batches (docs/eval/role_matching/near_spelling_batches_2026-12-22.csv): A_same 456, same_number 2, B_different 39, C_ask 55, held_sibling 86; of the 458 A/same_number pairs 283 have a dancer printed both ways, 227 are a single printing beside a form printed 3+ times. Trial on production e5f9632a: 393 rulings (270 same, 123 held); only the 86 new held statuses changed.
 
 ## 2026-12-22 — Evidence for the 1894-95 MSK f. 317 «Роллера» scenery credit (work «Пахита», not flagged historical)
 
@@ -32080,6 +32209,20 @@ select rc.season, rc.city, rc.name_surface, rc.role_category from research.revie
 
 Result: production e5f9632a (was db10e524): 2,522 credits; Роллера now «Катарина», historical, unlinked; alignment 0 shifts; no .wal. Ready check: 4 — Иванова 1902-03 SP scenery, Афанасьева 1905-06 MSK wigs, Пироне 1905-06 and 1906-07 MSK footwear.
 
+## 2026-12-22 — Design credits from quoted old staging lists (context_flag historical)
+
+- research.review_credit, design/craft roles, context_flag = 'historical': 34 credits on 7 ballets, 11 review pages;
+  25 unlinked, 9 linked (Дочь фараона MSK 1905-06 painters Шеньянъ, Кукановъ ×2, Гроппіусъ, Вальцъ ×2; Млада SP 1896-97
+  Лупановъ, Бочаровъ, Шишковъ). By work: Робертъ и Бертрамъ MSK 1905-06 7, Дочь фараона MSK 1905-06 6, Конекъ-горбунокъ
+  (MSK 1893-94 5, SP 1895-96 4, MSK 1901-02 2), Млада SP 1896-97 5, Катарина 2, Маркитантка SP 1900-01 2, Наяда и рыбакъ 1.
+  Plus 1 'historical?' (Ламбина, Коломбина MSK 1906-07, linked).
+- Excerpts (same credits, context_flag not historical/historical?): 340 design/craft credits on ballets (up from 317 overall
+  this morning; the integration session added credits today), 2 on an excerpt work. Credited season+city: 386 full
+  performances (all credited roles, not only scenery/costume design) plus 15 performances of excerpts of 7 credited ballets
+  (Коппелія, Эсмеральда, Золотая рыбка, Дочь микадо, Звѣзды, Лебединое озеро, Донъ-Кихотъ).
+- Wikidata: 58 linked people with a design/craft credit, 11 with a QID (Пономаревъ, Коровинъ, Головинъ, Ламбинъ,
+  Всеволожской, Вальцъ К. Ѳ., Бенуа А., Глазуновъ А. К., Бакстъ, Анисфельдъ, Клодтъ Н. А.).
+
 ## 2026-12-22 — «г. Иванова» → К. М. Ивановъ: fresh trial vs production e5f9632a, promotion, and the explorer ready check (RG "go ahead and promote")
 
 ```sql
@@ -32091,6 +32234,16 @@ select rc.season, rc.city, rc.name_surface, rc.role_category from research.revie
 ```
 
 Result: trial changes only mention 16668, credit «Иванова» (1902-03 SP p003__b005, «Ручей», scenery) and assertion 2638, all to Ивановъ, Константинъ Матвѣевичъ; other differences are candidate-list order. Promoted: production e5f9632a → 25b38c68, 2,522 credits, alignment 0 shifts, no .wal. Ready check: 3 — Афанасьева 1905-06 MSK wigs, Пироне 1905-06 and 1906-07 MSK footwear.
+
+## 2026-12-22 — Role matching stage 3: near-spelling batches (dancers printed both ways); 86 numbered siblings held
+
+```
+# pipeline/build_roles.py functions on outputs/roles_stage3_2026-12-22/copy_F.duckdb (db10e524): WorkResolver + load_role_rows,
+# then for each near_spelling candidate the person_ids behind each side (entities.person_link) and their family names
+uv run python pipeline/build_roles.py --db outputs/roles_stage3_2026-12-22/copy_G.duckdb --worksheet outputs/roles_stage3_2026-12-22/proposals_G.csv
+```
+
+Result: 325 of 638 near-spelling pairs have a dancer printed with both forms. Batches (docs/eval/role_matching/near_spelling_batches_2026-12-22.csv): A_same 456, same_number 2, B_different 39, C_ask 55, held_sibling 86; of the 458 A/same_number pairs 283 have a dancer printed both ways, 227 are a single printing beside a form printed 3+ times. Trial on production e5f9632a: 393 rulings (270 same, 123 held); only the 86 new held statuses changed.
 
 ## 2026-12-22 — Role matching stage 3: trial after the near-spelling A ruling, on a copy of production 25b38c68
 
@@ -32147,6 +32300,17 @@ select count(*) from research.review_credit rc join research.work w using(work_i
 
 Result: production fe5706b1 (was 25b38c68): 2,522 credits; credit and mention 24601 both unlinked; alignment 0 shifts; no .wal. Ready check: 4 (Афанасьева 1905-06, Аѳанасьева 1906-07, Пироне ×2).
 
+## 2026-12-22 — Designers explorer export (docs/figures/explorer/export_designer_data.py)
+
+- research.review_credit (design/craft roles) + work, person, event, performance, read-only on outputs/full_run. 374 credits
+  on ballets, 34 from earlier stagings (not counted). Designers tab 54 people (41 with counted credits, 12 unlinked);
+  Craftspeople 27 (22 counted, 7 unlinked). Designers, each production once: 47 ballets, 367 credited events, 14 excerpt
+  events, 1,049 possible later events. Craftspeople: 18 ballets, 132 credited, 10 excerpt, 526 possible later.
+  Left out as not ballet: Ламбинъ's «Коломбина» scenery (Moscow 1906-07 ballet review, work art_form drama, flagged
+  historical?). 1913-14 review credits have no events (Repertoire ends 1912-13).
+- Re-export after RG unlinked the 1906-07 «Аѳанасьева» wig credit (production fe5706b1): Craftspeople 8 unlinked;
+  «Афанасьева» (1905-06) and «Аѳанасьева» (1906-07) are separate entries (printed letters differ).
+
 ## 2026-12-22 — Role matching stage 3: «Карабасъ» held; other-sex single printings (evidence)
 
 ```
@@ -32187,64 +32351,6 @@ Result: production e943de42 (was fe5706b1): 0 stored «новыя костюмы
 - Query: zoom-check rows 196/246/319/388 + fresh crops of balletartists_1906-07_MSK_p005 and _1908-09_SP_p001; trial `build_roles.py` on a copy of production e943de42 with 5 new held rows in role_aliases.csv; DB diff vs copy_J.
 - Result: all four printed as stored (not misreads). Trial: rulings 898 (728 same, 39 different, 131 held); only the 5 role_candidate statuses changed (pending → held); role, role_link unchanged.
 
-## 2026-12-22 — Design credits from quoted old staging lists (context_flag historical)
-
-- research.review_credit, design/craft roles, context_flag = 'historical': 34 credits on 7 ballets, 11 review pages;
-  25 unlinked, 9 linked (Дочь фараона MSK 1905-06 painters Шеньянъ, Кукановъ ×2, Гроппіусъ, Вальцъ ×2; Млада SP 1896-97
-  Лупановъ, Бочаровъ, Шишковъ). By work: Робертъ и Бертрамъ MSK 1905-06 7, Дочь фараона MSK 1905-06 6, Конекъ-горбунокъ
-  (MSK 1893-94 5, SP 1895-96 4, MSK 1901-02 2), Млада SP 1896-97 5, Катарина 2, Маркитантка SP 1900-01 2, Наяда и рыбакъ 1.
-  Plus 1 'historical?' (Ламбина, Коломбина MSK 1906-07, linked).
-- Excerpts (same credits, context_flag not historical/historical?): 340 design/craft credits on ballets (up from 317 overall
-  this morning; the integration session added credits today), 2 on an excerpt work. Credited season+city: 386 full
-  performances (all credited roles, not only scenery/costume design) plus 15 performances of excerpts of 7 credited ballets
-  (Коппелія, Эсмеральда, Золотая рыбка, Дочь микадо, Звѣзды, Лебединое озеро, Донъ-Кихотъ).
-- Wikidata: 58 linked people with a design/craft credit, 11 with a QID (Пономаревъ, Коровинъ, Головинъ, Ламбинъ,
-  Всеволожской, Вальцъ К. Ѳ., Бенуа А., Глазуновъ А. К., Бакстъ, Анисфельдъ, Клодтъ Н. А.).
-
-## 2026-12-22 — Designers explorer export (docs/figures/explorer/export_designer_data.py)
-
-- research.review_credit (design/craft roles) + work, person, event, performance, read-only on outputs/full_run. 374 credits
-  on ballets, 34 from earlier stagings (not counted). Designers tab 54 people (41 with counted credits, 12 unlinked);
-  Craftspeople 27 (22 counted, 7 unlinked). Designers, each production once: 47 ballets, 367 credited events, 14 excerpt
-  events, 1,049 possible later events. Craftspeople: 18 ballets, 132 credited, 10 excerpt, 526 possible later.
-  Left out as not ballet: Ламбинъ's «Коломбина» scenery (Moscow 1906-07 ballet review, work art_form drama, flagged
-  historical?). 1913-14 review credits have no events (Repertoire ends 1912-13).
-- Re-export after RG unlinked the 1906-07 «Аѳанасьева» wig credit (production fe5706b1): Craftspeople 8 unlinked;
-  «Афанасьева» (1905-06) and «Аѳанасьева» (1906-07) are separate entries (printed letters differ).
-
-## 2026-12-22 — Role matching stage 3: Эсмеральда «цыганъ» = «цыганка» (RG)
-- Question: is Новиковъ's one 1907-08 «цыганъ» in Эсмеральда the same part as «цыганка»?
-- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Эсмеральд%', role_name like 'цыган%', SP 1905-06..1910-11, dancers + counts by season; scan crops of Новиковъ's four entries (balletartists_1906-07_SP_p008, 1907-08_SP_p008, 1908-09_SP_p006, 1909-10_SP_p008); trial build_roles.py on a copy of production e943de42.
-- Result: two dancers each SP season at equal counts; Новиковъ «цыганка» 1906-07 (2), 1908-09 (1), 1909-10 (1), «цыганъ» 1907-08 (2) beside Эрлеръ 1-я «цыганка» (2); all printed as stored. Trial: rulings 899 (729 same, 39 different, 131 held); only this pair's status changed.
-
-## 2026-12-22 — Role matching stage 3: Жизель «Батильда» = «Матильда» (RG)
-- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name ilike '%тильд%', grouped by season and city.
-- Result: Moscow «Матильда» 1893-94..1898-99 (Крылова 2-я, Востокова, Панова 3-я), «Батильда» 1900-01..1912-13 (Ѳедорова 2-я, Балашова, Адамовичъ 2-я, Шелепина 2-я); SP «Матильда» 1899-00..1911-12 (Махотина, Петипа 2-я); never both in one city and season.
-
-## 2026-12-22 — Role matching stage 3: Жизель «Марта» = «Мирта», not «Берта» (RG)
-- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name in ('Берта','Марта','Мирта'), 1904-05..1908-09 by season and city; Рыхлякова 1-я's Жизель credits; zoom-check item 258.
-- Result: SP 1906-07 «Берта» Яковлева 1-я 2, «Мирта» Егорова 1, «Марта» Рыхлякова 1-я 1 (printed «Мар-/та», clean а); she is «Мирта» 1904-05. Trial on e943de42: rulings 902 (731 same, 40 different, 131 held); only these 2 statuses changed.
-
-## 2026-12-22 — Role matching stage 3: Жизель «крестьяночка» ≠ «крестьянка» (RG)
-- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name ilike '%крестьян%', by season, city, role; zoom-check items 273, 275.
-- Result: «крестьяночка» only 1907-08 Moscow, Бониславскій 3 + Гулинъ 2-й 3 (both «крестьянинъ» 1906-07 and 1908-09); «крестьянка» Другашева, Михайлова, Некрасова 2-я, Рагузина 1907-08 and 1908-09.
-
-## 2026-12-22 — Role matching stage 3: Конекъ-горбунокъ «Луиза» = «Луна» (RG)
-- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Конек%', Moscow, role_name ilike 'лу%' by season; 1908-09 Moscow «Царь%»/«Лу%» credits; research.performance × event × work, canonical_title ilike 'Конек%', 1908-09 Moscow; zoom-check item 303.
-- Result: 7 performances; «Царь-дѣвица» Балашова 4 + Гельцеръ 3; «Луна» Грекова 1-я 2; «Луиза» Балашова 3 (only one in the ballet, printed so).
-
-## 2026-12-22 — Role matching stage 3: Времена года «графъ» = «градъ» (RG)
-- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Времена%', 1905-06..1909-10, by season and role; zoom-check item 282.
-- Result: «градъ» Кякштъ 2 (1906-07), «графъ» Кякштъ 2 (1907-08, only one, clean ф), «градъ» Сѣдова 2 (1908-09); no «градъ» in 1907-08 besides.
-
-## 2026-12-22 — Role matching stage 3: 9 one-off printings = the dancer's usual part (RG)
-- Query: for each pair, analysis.person_entry_credit × person_entry × source_pages, label ilike the work, role_name = the one-off form and = the usual form; the one-off dancer's seasons with the usual form; zoom-check items 189, 201, 227, 262, 300, 357, 412, 413, 416.
-- Result: each one-off form printed once (SP), by a dancer printed with the usual form in other seasons (Макарова 1-я, Легатъ 1-й, Васильевъ, Киселевъ, Гердтъ, Стуколкинъ, Сѣдова, Андріановъ, Офицерова); all printed as stored.
-
-## 2026-12-22 — Role matching stage 3: 4 parts in two wordings = one part each (RG)
-- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike Талисман%/Хрустальн%/Спящая%/Золотая%, role_name in the two wordings, by season, city, dancer.
-- Result: Булгаковъ «старшій чубдаръ» 1895-96 / «старый» 1905-06; Калмыкова 2-я «повелительница жучковъ» 1890-91, 1894-95 / «жуковъ» 1892-94; Тистрова «Фея Сафира» 1890-91 / «Сафировъ» 1891-92; Домашевъ «старикъ-рыбакъ» 1903-05 / «старый рыбакъ» 1905-06.
-
 ## 2026-12-22 — Non-design review-credit audit (#169): scope of guessed/missing ballets and unresolved people
 
 ```sql
@@ -32262,6 +32368,15 @@ several works 1. Gaps: 220 credits in 128 blocks / 106 pages (guessed ballet onl
 only 45; guessed + unresolved 32; none + unresolved 13). By role: music 128, staging 30, author 19, source 18,
 staging-revival 7, choreography 6, ballet_by 6, instrumentation 4, libretto 2. 8 of the 220 carry «historical?».
 Written to docs/eval/nondesign_ballet_audit_2026-12-22/worksheet.csv.
+
+## 2026-12-22 — Role matching stage 3: Эсмеральда «цыганъ» = «цыганка» (RG)
+- Question: is Новиковъ's one 1907-08 «цыганъ» in Эсмеральда the same part as «цыганка»?
+- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Эсмеральд%', role_name like 'цыган%', SP 1905-06..1910-11, dancers + counts by season; scan crops of Новиковъ's four entries (balletartists_1906-07_SP_p008, 1907-08_SP_p008, 1908-09_SP_p006, 1909-10_SP_p008); trial build_roles.py on a copy of production e943de42.
+- Result: two dancers each SP season at equal counts; Новиковъ «цыганка» 1906-07 (2), 1908-09 (1), 1909-10 (1), «цыганъ» 1907-08 (2) beside Эрлеръ 1-я «цыганка» (2); all printed as stored. Trial: rulings 899 (729 same, 39 different, 131 held); only this pair's status changed.
+
+## 2026-12-22 — Role matching stage 3: Жизель «Батильда» = «Матильда» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name ilike '%тильд%', grouped by season and city.
+- Result: Moscow «Матильда» 1893-94..1898-99 (Крылова 2-я, Востокова, Панова 3-я), «Батильда» 1900-01..1912-13 (Ѳедорова 2-я, Балашова, Адамовичъ 2-я, Шелепина 2-я); SP «Матильда» 1899-00..1911-12 (Махотина, Петипа 2-я); never both in one city and season.
 
 ## 2026-12-22 — Non-design audit (#169): how divertissement numbers and outside composers are held now
 
@@ -32285,6 +32400,18 @@ review 27 (designers, craftspeople, a few dancers). Of the scan-read outside fig
 Даль-Аржине К., Асрейтеръ, Сенъ-Жоржъ, Байеръ Іосифъ, Коппини Ахиллъ (roster), Перро / Перро Ж., Делибъ Лео,
 Де-Лазари Иванъ Константиновичъ (roster); none for Мендельсонъ, Глинка, Шубертъ, Гуно, Массенэ, Берліозъ, Цибулька,
 Понкіелли, Вьетанъ, Фильдъ and about 30 more. Music credits 584 (525 linked), author 280 (277), source 73 (61).
+
+## 2026-12-22 — Role matching stage 3: Жизель «Марта» = «Мирта», not «Берта» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name in ('Берта','Марта','Мирта'), 1904-05..1908-09 by season and city; Рыхлякова 1-я's Жизель credits; zoom-check item 258.
+- Result: SP 1906-07 «Берта» Яковлева 1-я 2, «Мирта» Егорова 1, «Марта» Рыхлякова 1-я 1 (printed «Мар-/та», clean а); she is «Мирта» 1904-05. Trial on e943de42: rulings 902 (731 same, 40 different, 131 held); only these 2 statuses changed.
+
+## 2026-12-22 — Role matching stage 3: Жизель «крестьяночка» ≠ «крестьянка» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label like 'Жизел%', role_name ilike '%крестьян%', by season, city, role; zoom-check items 273, 275.
+- Result: «крестьяночка» only 1907-08 Moscow, Бониславскій 3 + Гулинъ 2-й 3 (both «крестьянинъ» 1906-07 and 1908-09); «крестьянка» Другашева, Михайлова, Некрасова 2-я, Рагузина 1907-08 and 1908-09.
+
+## 2026-12-22 — Role matching stage 3: Конекъ-горбунокъ «Луиза» = «Луна» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Конек%', Moscow, role_name ilike 'лу%' by season; 1908-09 Moscow «Царь%»/«Лу%» credits; research.performance × event × work, canonical_title ilike 'Конек%', 1908-09 Moscow; zoom-check item 303.
+- Result: 7 performances; «Царь-дѣвица» Балашова 4 + Гельцеръ 3; «Луна» Грекова 1-я 2; «Луиза» Балашова 3 (only one in the ballet, printed so).
 
 ## 2026-12-22 — Trial: 16 outside composers/authors as review-only persons (RG "Yes, create all 16"), outputs/trial_outside16_2026-12-22 vs production e943de42
 
@@ -32316,6 +32443,18 @@ Applied 2026-12-22 (RG "Yes, promote"): trial copy promoted, production e943de42
 outputs/full_run_pre_promote_backup_2026-12-22_outside16); changed mention files review_assertion, review_credit,
 review_mention, review_mention_unknown, review_solo copied. Check: `select count(*) from research.review_credit` = 2,522;
 `select count(*) from research.person where person_source='review'` = 43; person_link 25,900 / 0 shift; no .wal.
+
+## 2026-12-22 — Role matching stage 3: Времена года «графъ» = «градъ» (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike 'Времена%', 1905-06..1909-10, by season and role; zoom-check item 282.
+- Result: «градъ» Кякштъ 2 (1906-07), «графъ» Кякштъ 2 (1907-08, only one, clean ф), «градъ» Сѣдова 2 (1908-09); no «градъ» in 1907-08 besides.
+
+## 2026-12-22 — Role matching stage 3: 9 one-off printings = the dancer's usual part (RG)
+- Query: for each pair, analysis.person_entry_credit × person_entry × source_pages, label ilike the work, role_name = the one-off form and = the usual form; the one-off dancer's seasons with the usual form; zoom-check items 189, 201, 227, 262, 300, 357, 412, 413, 416.
+- Result: each one-off form printed once (SP), by a dancer printed with the usual form in other seasons (Макарова 1-я, Легатъ 1-й, Васильевъ, Киселевъ, Гердтъ, Стуколкинъ, Сѣдова, Андріановъ, Офицерова); all printed as stored.
+
+## 2026-12-22 — Role matching stage 3: 4 parts in two wordings = one part each (RG)
+- Query: analysis.person_entry_credit × person_entry × source_pages, label ilike Талисман%/Хрустальн%/Спящая%/Золотая%, role_name in the two wordings, by season, city, dancer.
+- Result: Булгаковъ «старшій чубдаръ» 1895-96 / «старый» 1905-06; Калмыкова 2-я «повелительница жучковъ» 1890-91, 1894-95 / «жуковъ» 1892-94; Тистрова «Фея Сафира» 1890-91 / «Сафировъ» 1891-92; Домашевъ «старикъ-рыбакъ» 1903-05 / «старый рыбакъ» 1905-06.
 
 ## 2026-12-22 — Role matching stage 3: 6 names spelt differently over the years = one part each (RG)
 - Query: analysis.person_entry_credit × person_entry × source_pages, label ilike Лебедин%/Донъ%/Арлекинад%/Ручей%/Спящая%, role_name in the spellings, by role, city, season, dancer; entities.role_link printed forms for Донъ-Кихотъ «Жуан%»; crops of the 3 «Оттилія» (balletartists_1907-08_SP_p002, p004, p005).
@@ -32366,10 +32505,6 @@ RG's rulings). The explorer therefore shows each of the three twice; RG: leave b
 - Query: spiski credits for Путешествующая танцовщица 1906-07 SP (Гердтъ «Массо» 1, «Собрино» 2; Легатъ «Матео» 2; Обуховъ «Собрино» 1); research.performance count 3; crop of Гердтъ's entry (balletartists_1906-07_SP_p006 foot, p007 top), clean «Массо».
 - Result: ruled same, with the uncertainty noted in the basis (counts only; review says «бандита»).
 
-## 2026-12-22 — Role matching: first sort of the 521 descriptor pairs (plan only)
-- Query: proposals_Z.csv (build_roles worksheet on d7dc7ad1 + rulings), kind with_or_without_descriptor, no ruling; rough classification by shape (comma, «и» or bracket in a form; capitalised core; plain word shared by several longer forms in one work).
-- Result: 238 capitalised name ± title (includes relational ones such as «подруга Флеръ-де-Лисъ», to split out), 88 combined/bracketed printings, 50 plain word with one longer form, 145 plain word matching several longer forms. Plan only; nothing ruled.
-
 ## 2026-12-22 — Trial: non-design audit fixes (RG "Yes, build them"), outputs/trial_nd_fixes_2026-12-22 vs production d7dc7ad1
 
 ```sql
@@ -32396,84 +32531,9 @@ outputs/full_run_pre_promote_backup_2026-12-22_nd_fixes); changed mention files 
 review_mention, review_solo copied (assertion/mention/solo differ from the previous files only in candidate order).
 Check: `select count(*) from research.review_credit` = 2,512; person_link 25,900 / 0 shift; no .wal.
 
-## 2026-12-22 — Role matching stage 4 trial: research.role and tally links, trial vs control
-
-Question: with RG's 942 role rulings applied, what does research.role hold, and does anything else in the database change?
-Copies only (`outputs/roles_stage4_2026-12-22/`): control = production rebuilt by HEAD's `build_research_model.py`;
-trial = `build_roles.py` + the new `build_research_model.py`. Production md5 908a40a6 before and after.
-
-```
-outputs/role_fixes_2026-12-21/diff_dbs.py control.duckdb trial.duckdb      -- 1 of 74 tables differ (tally: new columns)
-SELECT <old tally columns> FROM trial EXCEPT SELECT ... FROM control        -- 0 rows both ways; 39,359 rows each
-SELECT tally_kind, count(*), count(role_id), count(work_id) ... GROUP BY 1  -- role 12,377 / 12,374 / 12,374
-SELECT sum(credits) FROM research.role                                      -- 12,374
-SELECT count(*) FILTER (joined_by_ruling / ruling_uncertain / display_tie)  -- 377 / 1 / 57
-```
-
-Result: 1,644 parts in 99 works (2,189 folded roles, 545 joined by 'same' rulings). The 3 role rows without a role are
-«дивертиссементъ» items with no part named. Person links 0 shifts; sqlite export built. Example, «Жизель»: «Матильда (21);
-Батильда (10)», «Мирта (22); Марта (1)». Found: Ширяевъ 1899-00 SP role «сатиръ—1). Капризы бабочки (паукъ» (parse ran two
-works together at a printed stop), to scan-check.
-
-## 2026-12-22 — The 521 descriptor pairs measured against a draft merge test
-
-Question: how many pending with/without-descriptor pairs would a dancer-evidence test and group defaults settle?
-Script `docs/eval/role_matching/measure_descriptor_pairs_2026-12-22.py` on the stage 4 trial copy; worksheet
-`docs/eval/role_matching/descriptor_pairs_measure_2026-12-22.csv`. Evidence from `entities.role_credit` joined to
-`research.person_performance_tally` (person, season, city).
-
-Result (group: total / FOR / AGAINST / neither): A name ± title, one longer part 340 / 232 / 0 / 108; B relational word +
-name 10 / 2 / 1 / 7; C two parts or a disguise 46 / 24 / 1 / 21; D fits several longer parts 125 / 63 / 0 / 62. Rough
-classifier, spot-checked by sampling each group; nothing ruled.
-
-## 2026-12-22 — Role matching stage 4 promoted
-
-RG: "Promote it, with the CLAUDE.md update and the message". `outputs/roles_stage4_2026-12-22/promote.sh`: production md5
-908a40a6 (unchanged since the trial was made; no .wal, not open) -> 1751e220; backup in `outputs/backups/roles_stage4_2026-12-22/`.
-Checks after: `SELECT count(*) FROM research.role` = 1,644; `count(role_id)` on person_performance_tally = 12,374;
-person links 0 shifts; local research_dataset.sqlite rebuilt (role 1,644 rows). The designers session was told first to
-rebuild any trial made from 908a40a6. Republishing the sqlite is Andy's job.
-
-## 2026-12-22 — Unlinked earlier-staging surnames that match a credited designer or craftsperson (Designers explorer)
-
-- research.review_credit design/craft roles, context_flag historical%, person_id empty, printed form with its case ending
-  stripped (-ымъ, -омъ, -емъ, -а, -я) vs canonical_family_name of every person with a design/craft credit (production d7dc7ad1).
-  Matches: Шеньяномъ, Шеньяна → Шеньянъ; Кукановымъ ×2 → Кукановъ; Шангинымъ ×2, Шангина → Шангинъ (7 credits);
-  «Ф. Вальца» → Вальцъ, Карлъ Ѳедоровичъ (different printed initial). No match for the other 13 forms. Display option
-  drafted and PAUSED by RG: docs/figures/explorer/paused_same_surname_2026-12-22/README.md.
-
-## 2026-12-23 — Misreads from the non-design credit audit: trial vs baseline (#169)
-
-Production 1751e220 (unchanged). Two chains from the same snapshot: outputs/rebuild_misreads_2026-12-23/base (no text change)
-and /trial (41 proposed rules, 3 work rulings + 1 credit override re-keyed). Attached b = base, research = trial.
-
-```sql
-SELECT table_name FROM information_schema.tables WHERE table_schema='research' AND table_name LIKE 'review%';  -- counts both sides
--- review_mention on the 30 touched pages: (block_id, mention_type, surface, person display_name / work title, link_method), EXCEPT both ways
--- review_mention off those pages: (page_id, block_id, surface, person_id, work_id), symmetric difference
--- review_credit: (block_id, work_surface, work title, role_category, name_surface, person, context_flag, recall_scope), multiset diff
--- review_assertion: (block_id, role_surface, performer_surface, person, work_surface, work title, event_id), multiset diff
-```
-
-Result: review_mention 28,027 → 28,030, all on touched pages, 0 off-page differences; review_credit 2,512 both (13 rows change
-surface only, every person and work kept); review_assertion 2,990 → 2,991 (+«Флорида — г-жа Воронина 1-я», 1850 cast,
-unlinked; 5 change surface only). New links: Сенъ-Жоржа (1896-97 MSK), Сенъ-Леона (1901-02 MSK p011), Жвирблисъ → Марія,
-Гримальди (1903-04 MSK p012), Коппини, Ахиллъ; new unlinked mention «Лащилинъ». Other tables unchanged in count;
-person_link 25,900, 0 SHIFT both sides. Detail: docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.md.
-
-## 2026-12-23 — Misreads promoted: production vs tested copy (#169)
-
-Production 1751e220 → bbf966f4, chain run from a clean HEAD worktree + the 41 rules and 4 re-keys
-(outputs/rebuild_misreads_2026-12-23/promote.sh). Attached f = the tested copy (outputs/rebuild_misreads_2026-12-23/final).
-
-```sql
--- every table in raw, analysis, entities, research: multiset compare, id/offset/candidate-order columns left out
-SELECT count(*) FROM research.review_mention;  SELECT count(*) FROM research.review_credit;  SELECT count(*) FROM research.review_assertion;
-```
-
-Result: 81 tables, 0 differing; review_mention 28,030, review_credit 2,512, review_assertion 2,991; person_link 25,900, 0 SHIFT.
-The copy vs pre-promotion production differed only on the 30 corrected pages (plus «Гримальди» dance-performer rows, the
-assertion-id watermark +3, and city/page list order in entities.review_person).
+## 2026-12-22 — Role matching: first sort of the 521 descriptor pairs (plan only)
+- Query: proposals_Z.csv (build_roles worksheet on d7dc7ad1 + rulings), kind with_or_without_descriptor, no ruling; rough classification by shape (comma, «и» or bracket in a form; capitalised core; plain word shared by several longer forms in one work).
+- Result: 238 capitalised name ± title (includes relational ones such as «подруга Флеръ-де-Лисъ», to split out), 88 combined/bracketed printings, 50 plain word with one longer form, 145 plain word matching several longer forms. Plan only; nothing ruled.
 
 ## 2026-12-22 — Which review credits are flagged historical, and is each staging pre- or post-1890? (RG: tell the two apart)
 
@@ -32510,6 +32570,36 @@ SELECT count(*) FROM research.review_assertion
 
 Result: review_credit 'historical' 49 (43 recall pre-1890 stagings, 6 recall the 1891-92 «Дочь Фараона» in 1905-06 MSK f. 213), 'historical?' 23, 'historical? foreign?' 1. review_historical_passages.csv 60 passages (whole 53, part 7); event_date 35 pre-1890, 1 in 1892 (1905-06 MSK p004 b001), 24 undated. review_dance_performer 'historical passage' 33; review_mention 'quoted old cast' 7. jubilee_obituary has no flag column; 5 rows say "historical back-reference" in notes; 132 review assertions sit in passage blocks.
 
+## 2026-12-22 — Role matching stage 4 trial: research.role and tally links, trial vs control
+
+Question: with RG's 942 role rulings applied, what does research.role hold, and does anything else in the database change?
+Copies only (`outputs/roles_stage4_2026-12-22/`): control = production rebuilt by HEAD's `build_research_model.py`;
+trial = `build_roles.py` + the new `build_research_model.py`. Production md5 908a40a6 before and after.
+
+```
+outputs/role_fixes_2026-12-21/diff_dbs.py control.duckdb trial.duckdb      -- 1 of 74 tables differ (tally: new columns)
+SELECT <old tally columns> FROM trial EXCEPT SELECT ... FROM control        -- 0 rows both ways; 39,359 rows each
+SELECT tally_kind, count(*), count(role_id), count(work_id) ... GROUP BY 1  -- role 12,377 / 12,374 / 12,374
+SELECT sum(credits) FROM research.role                                      -- 12,374
+SELECT count(*) FILTER (joined_by_ruling / ruling_uncertain / display_tie)  -- 377 / 1 / 57
+```
+
+Result: 1,644 parts in 99 works (2,189 folded roles, 545 joined by 'same' rulings). The 3 role rows without a role are
+«дивертиссементъ» items with no part named. Person links 0 shifts; sqlite export built. Example, «Жизель»: «Матильда (21);
+Батильда (10)», «Мирта (22); Марта (1)». Found: Ширяевъ 1899-00 SP role «сатиръ—1). Капризы бабочки (паукъ» (parse ran two
+works together at a printed stop), to scan-check.
+
+## 2026-12-22 — The 521 descriptor pairs measured against a draft merge test
+
+Question: how many pending with/without-descriptor pairs would a dancer-evidence test and group defaults settle?
+Script `docs/eval/role_matching/measure_descriptor_pairs_2026-12-22.py` on the stage 4 trial copy; worksheet
+`docs/eval/role_matching/descriptor_pairs_measure_2026-12-22.csv`. Evidence from `entities.role_credit` joined to
+`research.person_performance_tally` (person, season, city).
+
+Result (group: total / FOR / AGAINST / neither): A name ± title, one longer part 340 / 232 / 0 / 108; B relational word +
+name 10 / 2 / 1 / 7; C two parts or a disguise 46 / 24 / 1 / 21; D fits several longer parts 125 / 63 / 0 / 62. Rough
+classifier, spot-checked by sampling each group; nothing ruled.
+
 ## 2026-12-22 — What do the unread 'historical?' review credits and the jubilee/obituary notes recall that lies outside coverage (other theatres, non-events)? (#169)
 
 Production 908a40a6.
@@ -32524,6 +32614,22 @@ WHERE regexp_matches(lower(coalesce(notes,'')||' '||coalesce(evidence_english,''
 ```
 
 Result: 24 hint credits. Read from stored text (not scans): about 9 are authorship/music credits, not recalls (e.g. «соч. Сень-Жоржа и Петипа» 115-117; music arranged from Шопена/Контскаго/Равецкаго 766-768; Коралли/Готье 2129-2130); the rest recall stagings, mostly pre-1890 imperial ones (1845, 1848, 1862, 1864, 1884); 1669 recalls the coronation gala at the Moscow Bolshoi (a covered season); 1051 is Perrot's «Маркитантка» (foreign?). Jubilee notes: 23 rows, including private Moscow stages, private ballroom teaching, provincial tours, Paris 1876, a 1908-09 article on Russian ballet abroad, and back-references (Соколова, Корсовъ, Хохловъ, Андерсонъ, Глинка).
+
+## 2026-12-22 — Role matching stage 4 promoted
+
+RG: "Promote it, with the CLAUDE.md update and the message". `outputs/roles_stage4_2026-12-22/promote.sh`: production md5
+908a40a6 (unchanged since the trial was made; no .wal, not open) -> 1751e220; backup in `outputs/backups/roles_stage4_2026-12-22/`.
+Checks after: `SELECT count(*) FROM research.role` = 1,644; `count(role_id)` on person_performance_tally = 12,374;
+person links 0 shifts; local research_dataset.sqlite rebuilt (role 1,644 rows). The designers session was told first to
+rebuild any trial made from 908a40a6. Republishing the sqlite is Andy's job.
+
+## 2026-12-22 — Unlinked earlier-staging surnames that match a credited designer or craftsperson (Designers explorer)
+
+- research.review_credit design/craft roles, context_flag historical%, person_id empty, printed form with its case ending
+  stripped (-ымъ, -омъ, -емъ, -а, -я) vs canonical_family_name of every person with a design/craft credit (production d7dc7ad1).
+  Matches: Шеньяномъ, Шеньяна → Шеньянъ; Кукановымъ ×2 → Кукановъ; Шангинымъ ×2, Шангина → Шангинъ (7 credits);
+  «Ф. Вальца» → Вальцъ, Карлъ Ѳедоровичъ (different printed initial). No match for the other 13 forms. Display option
+  drafted and PAUSED by RG: docs/figures/explorer/paused_same_surname_2026-12-22/README.md.
 
 ## 2026-12-22 — Coverage labels for review credits: what each flagged credit recalls, and the trial against production (#169)
 
@@ -32559,6 +32665,39 @@ SELECT recalled_date, count(*) FROM b.research.review_credit WHERE block_id = 'r
 
 Result: credits 2,512 both sides (Леньяни −1, Шангинъ «Оазисъ въ пустынѣ» +1, linked, covered season, event repertoire_1891-92_pair018__s035). recall_scope: before coverage 36, covered season 7 (all 7 with the event id), undated 7. context_flag left: 'foreign?' 2 only. Маркитантка costume credits recall 1855-12-13. raw.review_block: the 4 corrected blocks only; review_mention: 1 row («Московскому» → «Московскомъ» theatre mention); assertions, dances, review_person, person identical; 0 shift.
 
+## 2026-12-23 — Misreads from the non-design credit audit: trial vs baseline (#169)
+
+Production 1751e220 (unchanged). Two chains from the same snapshot: outputs/rebuild_misreads_2026-12-23/base (no text change)
+and /trial (41 proposed rules, 3 work rulings + 1 credit override re-keyed). Attached b = base, research = trial.
+
+```sql
+SELECT table_name FROM information_schema.tables WHERE table_schema='research' AND table_name LIKE 'review%';  -- counts both sides
+-- review_mention on the 30 touched pages: (block_id, mention_type, surface, person display_name / work title, link_method), EXCEPT both ways
+-- review_mention off those pages: (page_id, block_id, surface, person_id, work_id), symmetric difference
+-- review_credit: (block_id, work_surface, work title, role_category, name_surface, person, context_flag, recall_scope), multiset diff
+-- review_assertion: (block_id, role_surface, performer_surface, person, work_surface, work title, event_id), multiset diff
+```
+
+Result: review_mention 28,027 → 28,030, all on touched pages, 0 off-page differences; review_credit 2,512 both (13 rows change
+surface only, every person and work kept); review_assertion 2,990 → 2,991 (+«Флорида — г-жа Воронина 1-я», 1850 cast,
+unlinked; 5 change surface only). New links: Сенъ-Жоржа (1896-97 MSK), Сенъ-Леона (1901-02 MSK p011), Жвирблисъ → Марія,
+Гримальди (1903-04 MSK p012), Коппини, Ахиллъ; new unlinked mention «Лащилинъ». Other tables unchanged in count;
+person_link 25,900, 0 SHIFT both sides. Detail: docs/eval/nondesign_ballet_audit_2026-12-22/misreads/README.md.
+
+## 2026-12-23 — Misreads promoted: production vs tested copy (#169)
+
+Production 1751e220 → bbf966f4, chain run from a clean HEAD worktree + the 41 rules and 4 re-keys
+(outputs/rebuild_misreads_2026-12-23/promote.sh). Attached f = the tested copy (outputs/rebuild_misreads_2026-12-23/final).
+
+```sql
+-- every table in raw, analysis, entities, research: multiset compare, id/offset/candidate-order columns left out
+SELECT count(*) FROM research.review_mention;  SELECT count(*) FROM research.review_credit;  SELECT count(*) FROM research.review_assertion;
+```
+
+Result: 81 tables, 0 differing; review_mention 28,030, review_credit 2,512, review_assertion 2,991; person_link 25,900, 0 SHIFT.
+The copy vs pre-promotion production differed only on the 30 corrected pages (plus «Гримальди» dance-performer rows, the
+assertion-id watermark +3, and city/page list order in entities.review_person).
+
 ## 2026-12-23 — Coverage labels trial rebuilt on production bbf966f4 (after the 41 transcription-slip corrections) (#169)
 
 Same comparison as the entry above, a = production bbf966f4, b = rebuilt trial.
@@ -32586,55 +32725,6 @@ Result: copy vs 2d517de4 differs only in that block's text (hyphen gone), its cr
 one lost «Минъкусъ» name mention (raw/entities/research review_mention), and the 7 «Робертъ и Бертрамъ» decor credits on
 1905-06 MSK p019 b001, whose curator_note is no longer cut short (the coverage-labels session's quoting fix). 5c471993 vs
 copy: 0 of 81 tables differ. person_link 25,900, 0 SHIFT.
-
-## 2026-12-23 — Seven «Гримальды» → «Гримальди»: trial copy vs production, then promotion
-
-Trial: a copy of production 5c47199304ccaac2a4de367479febf30, built from a clean worktree at 201ab59 with the 4 rules (docs/eval/nondesign_ballet_audit_2026-12-22/misreads/grimaldi/proposed_corrections.csv) and the G7 ruling re-keyed. Promotion (RG "Yes, apply them"): the same chain on production, giving ac5a92dc0b72553dc45f6a71f29badc2 (backup outputs/backups/review_grimaldi_2026-12-23).
-
-```sql
--- every table, both directions, after attaching a = production and b = copy (outputs/rebuild_misreads_2026-12-23/compare_dbs.py)
-SELECT count(*) FROM (SELECT * FROM a.<schema>.<table> EXCEPT ALL SELECT * FROM b.<schema>.<table>);
-SELECT page_id, surface, person_id, link_method FROM research.review_mention
-WHERE surface LIKE '%Гримальд%' AND page_id IN ('review_1901-02_SP_ballet_p006','review_1903-04_MSK_ballet_p000',
-  'review_1903-04_MSK_ballet_p019','review_1906-07_MSK_ballet_p010');
-SELECT count(*) FROM raw.review_block WHERE text LIKE '%Гримальды%';
-```
-
-Result:
-- **Text applier:** 7 replacements, no count mismatch. Alignment check: 25,900 links, 0 shift.
-- **Production vs the pre-promotion backup:** raw.review_block 7 rows, review_passage 7, review_mention 347 (mostly candidate order), review_person 4, review_assertion 10, review_dance_performer 15, review_dance_composer 3. No credit or count changed.
-- **Production vs the tested copy:** six tables differ (review_mention 266, review_person 3, review_assertion 7, dance tables 16), all in the order inside "|"-joined lists only. With those lists sorted, 0 rows differ.
-- **The seven mentions:** G1–G6 «Гримальди» linked to fe0e6870 (Гримальди, Генріетта). G7 (1906-07 MSK p010) stays unlinked by its 2026-11-03 old-cast ruling, re-keyed to «Гримальди».
-- **«Гримальды» left in the review text:** 0.
-
-## 2026-12-23 — Three review text leads (Пипарь, 5-го дѣйствія, Оивахъ): occurrences and trial vs production
-
-Production ac5a92dc0b72553dc45f6a71f29badc2 against the trial outputs/rebuild_misreads_2026-12-23/leads3 (clean worktree at e6165d6 + 4 rules + 1 re-key).
-
-```sql
-SELECT block_id, text FROM raw.review_block WHERE page_id IN ('review_1904-05_MSK_ballet_p010','review_1891-92_MSK_ballet_p003','review_1891-92_MSK_ballet_p006')
-  AND (text LIKE '%Пипар%' OR text LIKE '%го дѣйств%' OR text LIKE '%ивах%');
-SELECT credit_id, name_surface, person_id FROM research.review_credit WHERE name_surface LIKE '%Пипар%';
--- every table, both directions, "|"-joined lists sorted before comparing
-```
-
-Result:
-- **Occurrences:** «Пипарь» and «5-го дѣйствія» once each on 1904-05 MSK p010 b003. «Оивахъ» once each on 1891-92 MSK p003 b002 and p006 b002. Credit 1640 «Пипарь» is linked to 65fd5c8d (department-other-city).
-- **Trial vs production:** raw.review_block 3, review_passage 3, review_mention 2 (surfaces only), review_credit 4 (context text only). No link, statement or dance changed. Alignment check: 0 shift.
-
-## 2026-12-24 — Three review text leads promoted: production vs the tested copy
-
-RG "Yes, apply them". Same chain from the clean worktree at e6165d6 on production ac5a92dc0b72553dc45f6a71f29badc2 → c4bec8b9fac03b81efcc96a0d09cf85c (backup outputs/backups/review_leads3_2026-12-24).
-
-```sql
--- every table, both directions, "|"-joined lists sorted, production vs outputs/rebuild_misreads_2026-12-23/leads3
-SELECT count(*) FROM raw.review_block WHERE text LIKE '%Пипарь%' OR text LIKE '%Оивахъ%';
-```
-
-Result:
-- **Applier:** 4 replacements. Alignment check: 0 shift.
-- **Production vs the tested copy:** 0 of 79 tables differ.
-- **«Пипарь» or «Оивахъ» left in the review text:** 0.
 
 ## 2026-12-23 — After the M23 promotion (5c471993): are the «Робертъ» notes whole and the coverage labels intact? (#169)
 
@@ -32718,6 +32808,26 @@ Result:
 - **The work problem:** 3575 (Кшесинская from 1893-01-17) is NOT linked to an event. The note reads "the statement has no work": the «Спящая» list blocks carry work_surface «Король» or none, with no work_id. This is the reader's existing error, inherited by the additions.
 - **Alignment check:** 0 shift.
 
+## 2026-12-23 — Seven «Гримальды» → «Гримальди»: trial copy vs production, then promotion
+
+Trial: a copy of production 5c47199304ccaac2a4de367479febf30, built from a clean worktree at 201ab59 with the 4 rules (docs/eval/nondesign_ballet_audit_2026-12-22/misreads/grimaldi/proposed_corrections.csv) and the G7 ruling re-keyed. Promotion (RG "Yes, apply them"): the same chain on production, giving ac5a92dc0b72553dc45f6a71f29badc2 (backup outputs/backups/review_grimaldi_2026-12-23).
+
+```sql
+-- every table, both directions, after attaching a = production and b = copy (outputs/rebuild_misreads_2026-12-23/compare_dbs.py)
+SELECT count(*) FROM (SELECT * FROM a.<schema>.<table> EXCEPT ALL SELECT * FROM b.<schema>.<table>);
+SELECT page_id, surface, person_id, link_method FROM research.review_mention
+WHERE surface LIKE '%Гримальд%' AND page_id IN ('review_1901-02_SP_ballet_p006','review_1903-04_MSK_ballet_p000',
+  'review_1903-04_MSK_ballet_p019','review_1906-07_MSK_ballet_p010');
+SELECT count(*) FROM raw.review_block WHERE text LIKE '%Гримальды%';
+```
+
+Result:
+- **Text applier:** 7 replacements, no count mismatch. Alignment check: 25,900 links, 0 shift.
+- **Production vs the pre-promotion backup:** raw.review_block 7 rows, review_passage 7, review_mention 347 (mostly candidate order), review_person 4, review_assertion 10, review_dance_performer 15, review_dance_composer 3. No credit or count changed.
+- **Production vs the tested copy:** six tables differ (review_mention 266, review_person 3, review_assertion 7, dance tables 16), all in the order inside "|"-joined lists only. With those lists sorted, 0 rows differ.
+- **The seven mentions:** G1–G6 «Гримальди» linked to fe0e6870 (Гримальди, Генріетта). G7 (1906-07 MSK p010) stays unlinked by its 2026-11-03 old-cast ruling, re-keyed to «Гримальди».
+- **«Гримальды» left in the review text:** 0.
+
 ## 2026-12-23 — Trial rerun on production ac5a92dc (after the «Гримальди» promotion) with the «Спящая красавица» work set on the three list blocks (RG "Yes, set the work")
 
 ```sql
@@ -32731,6 +32841,35 @@ select count(*) from (select mention_id, person_id from a.research.review_mentio
 ```
 
 Result: review_assertion 2,991 → 3,002 (a-b 37, b-a 48); the three blocks' 27 statements now carry work «Спящей Красавицы» / 83d93e9c… (work_source curated); assertion 3575 (Аврора, 1893-01-17) linked to repertoire_1892-93_pair016__s001 ("the only performed event that day in this city with this work"); cast statements linked to an event 564 → 565. review_mention: exactly 19 person_id changes; review_dance 4 rows (re-dated); review_solo, review_credit, person, person_appearance identical; review_dance_composer and review_dance_performer differ only in candidate order. Alignment 0 shift.
+
+## 2026-12-23 — Three review text leads (Пипарь, 5-го дѣйствія, Оивахъ): occurrences and trial vs production
+
+Production ac5a92dc0b72553dc45f6a71f29badc2 against the trial outputs/rebuild_misreads_2026-12-23/leads3 (clean worktree at e6165d6 + 4 rules + 1 re-key).
+
+```sql
+SELECT block_id, text FROM raw.review_block WHERE page_id IN ('review_1904-05_MSK_ballet_p010','review_1891-92_MSK_ballet_p003','review_1891-92_MSK_ballet_p006')
+  AND (text LIKE '%Пипар%' OR text LIKE '%го дѣйств%' OR text LIKE '%ивах%');
+SELECT credit_id, name_surface, person_id FROM research.review_credit WHERE name_surface LIKE '%Пипар%';
+-- every table, both directions, "|"-joined lists sorted before comparing
+```
+
+Result:
+- **Occurrences:** «Пипарь» and «5-го дѣйствія» once each on 1904-05 MSK p010 b003. «Оивахъ» once each on 1891-92 MSK p003 b002 and p006 b002. Credit 1640 «Пипарь» is linked to 65fd5c8d (department-other-city).
+- **Trial vs production:** raw.review_block 3, review_passage 3, review_mention 2 (surfaces only), review_credit 4 (context text only). No link, statement or dance changed. Alignment check: 0 shift.
+
+## 2026-12-24 — Three review text leads promoted: production vs the tested copy
+
+RG "Yes, apply them". Same chain from the clean worktree at e6165d6 on production ac5a92dc0b72553dc45f6a71f29badc2 → c4bec8b9fac03b81efcc96a0d09cf85c (backup outputs/backups/review_leads3_2026-12-24).
+
+```sql
+-- every table, both directions, "|"-joined lists sorted, production vs outputs/rebuild_misreads_2026-12-23/leads3
+SELECT count(*) FROM raw.review_block WHERE text LIKE '%Пипарь%' OR text LIKE '%Оивахъ%';
+```
+
+Result:
+- **Applier:** 4 replacements. Alignment check: 0 shift.
+- **Production vs the tested copy:** 0 of 79 tables differ.
+- **«Пипарь» or «Оивахъ» left in the review text:** 0.
 
 ## 2026-12-24 — Trial rerun on production c4bec8b9 (after the four review-text fixes) vs production
 
@@ -32754,6 +32893,36 @@ SELECT family_name FROM raw.person_entry WHERE page_id='theaterschoolstaff_1912-
 
 Result: «Петровичъ»; «Веего» ×5; «Нарр! Авасъ» ×1; «Михайловекій». All of RG's 2026-12-21 rulings (docs/eval/scan_audit/1912-13_lists_uncertain_readings_rulings.md) are in production. The status-index entry still listing them as open is removed.
 
+## 2026-12-24 — Jubilees/obituaries: what is in the catalogue, ahead of coverage labels (RG: "Explain the coverage labels for the jubilees/obituaries")
+
+```sql
+select schema_name, table_name, estimated_size from duckdb_tables() where table_name ilike '%jubil%' or table_name ilike '%obit%';
+select kind, count(*) from research.jubilee_obituary group by 1 order by 2 desc;
+select count(*), count(nullif(trim(dates),'')) from research.jubilee_obituary;
+select kind, season, name_verbatim, dates, left(evidence_english,160) from research.jubilee_obituary using sample 8 (reservoir, 7);
+select season >= '1913-14', count(*) from research.jubilee_obituary group by 1;
+select count(*) from research.jubilee_obituary where regexp_matches(lower(coalesce(dates,'')||' '||coalesce(evidence_english,'')||' '||coalesce(notes,'')), 'debut|first appear|first danced|created the role|premi');
+```
+
+Result: production 5d649084. Tables raw.jubilee_obituary_entry, research.jubilee_obituary (770 rows each), entities.jubilee_obituary_person_link (717). Kinds: obituary 288, jubilee 148, death_mark 114, memorial_feature 88, farewell 55, other 31, section_heading_only 15, death_notice 11, biographical_feature 9, work_milestone 7, departure 4. 742 rows have a free-text `dates` field mixing birth, death, service spans and event days (e.g. "b. 1846; in service 15 June 1872 - 16 Nov 1874 …"; "15 Feb 1898"). Sample results and the last two counts are in the next entry.
+
+## 2026-12-24 — Jubilees/obituaries: rows from 1913-14 on, and rows naming a debut or first performance
+
+(SQL in the previous entry, last two statements.)
+
+Result: 48 of 770 rows are from season 1913-14 or later (after the database's coverage; 722 within). 23 rows mention a debut / first appearance / created role / premiere in `dates`, `evidence_english` or `notes` (a keyword screen, not read).
+
+## 2026-12-24 — Non-design audit open questions: where do «Кольцо любви» and the Равецкій «Робертъ» credit stand now? (RG: "tell me about the audit questions")
+
+```sql
+select credit_id, season, city, printed_folio, role_category, name_surface, person_id is not null, context_flag, recall_scope, recalled_date, left(curator_note,140), left(printed_phrase,100)
+from research.review_credit where name_surface ilike 'Равецк%' or (work_surface ilike 'Робертъ%' and name_surface ilike 'Кшесинск%') or work_surface ilike 'Кольцо любви%' order by credit_id;
+select w.* from research.work w join research.review_credit r on r.work_id=w.work_id where r.credit_id=87;
+select count(*) from research.performance p join research.review_credit r on r.work_id=p.work_id where r.credit_id=87;
+```
+
+Result (production 5d649084): the audit's credit 1935 is now 1927 (1905-06 MSK f. 229, music «соч. г. Равецкаго», «Робертъ и Бертрамъ», unlinked, no context_flag, no recall label). «Кольцо любви» credits 87-94 (1892-93 MSK f. 333): Крылова libretto, Золотаренко author+music (linked), sources Мендельсона, Берліоза, Делиба linked, Тома, Пуньо printed only. Work b9d1fd27 «Кольцо любви», genre printed «феерія.», art_form ballet (basis: ballet productions lists 1892-93, 1893-94), 16 Repertoire performances. No Кшесинскій staging credit on «Робертъ» was returned by this pattern.
+
 ## 2026-12-24 — Act/scene markers in review dance lists: which pages to read, and what our text holds
 
 Production 5d649084a92f6a0f0d010aac0a548f88 (read-only). Page selection is in docs/eval/act_scene_markers_2026-12-24/select_pages.py; the count itself was made on the scans.
@@ -32768,6 +32937,44 @@ SELECT page_id, printed_folio FROM raw.review_page;
 Result:
 - **Pages:** 143 of 818 pages carry a numbered dance list (981 items). Only 37 of them have any numbered act/scene marker in our text.
 - **Scan reading** (4 Claude helpers, every page, every missing or altered marker checked by Claude): 167 markers printed on 75 pages; 157 stored as printed, 8 missing (6 pages), 2 altered (1901-02 SP p028, 3 read as 5), 0 invented. Detail: docs/eval/act_scene_markers_2026-12-24/README.md.
+
+## 2026-12-24 — #168 run-on lists: where do cast and dance lists break across a page or picture, and what does joining them change? (RG: "let's fix these")
+
+Production 5d649084a92f6a0f0d010aac0a548f88, read from a copy. Breaks: every pair of consecutive text blocks of one review (`raw.review_block` ordered by page_id, block_index; figures/captions skipped) whose first block ends without sentence-final punctuation; classified in Python (`scratchpad runon/find.py`, `classify.py`). Trial v. control: `outputs/crossblock_lists_2026-12-24/compare.py` (+ the by-key dance comparison in the same folder), both DBs rebuilt by `chain.sh` from production copies.
+
+```sql
+SELECT block_id, page_id, block_index, block_type, text FROM raw.review_block ORDER BY page_id, block_index;
+SELECT block_id, continuation FROM entities.review_block_continuation;
+-- trial v. control, dances matched on (block_id, dance_surface, k = row_number() over (partition by block_id, dance_surface order by dance_id))
+```
+
+Result:
+- **Breaks:** 666 mid-sentence breaks (456 in ballet reviews); in ballet, 42 end on a role dash or honorific, 58 inside a name list, 21 in a broken word, 6 before a running head or folio taken for text.
+- **Unjoined broken words:** 28 more joined once plates and running heads are passed over (e.g. «Пахо-|мова», «Ура-|кова», «Ѳедо-|рова 3-я»): +7 name mentions (5 linked).
+- **Run-on lists (trial):** 101 joins. Cast statements 3,002 -> 3,018 (+16, 15 linked). Dances 947 -> 950 (+3 read for the first time). Dancer rows 3,202 -> 3,625 (+423, 405 linked): 29 dances gain 360 dancers, the 3 new ones have 63. Nothing lost: no assertion, dance, dancer, solo or credit removed or relinked; no work or date changed. Control = production except tied-candidate order.
+- **Side effect:** `mention_id` (a row number) shifts for 25,933 mentions after the 7 new ones; `dance_id` likewise. No curation file keys on either.
+- **Scan checks (Claude):** 6 joins confirmed on the scans (Гюльнара, Комета, негръ, Падмана, Египетскія дѣвушки, 1895-96 MSK f. 360). On f. 360 the stored «Danse mousmés— ница Шарпантье» is a misread of «3) Danse d'Izouna — воспитанница Шарпантье», and the page's first lines («Грачевская 2-я … и воспитанница Левенсонъ», end of «Pas japonais») are missing from the stored text.
+
+## 2026-12-24 — Non-design audit identity questions: which answer themselves? (RG: "are some of them really obvious answers?")
+
+```sql
+-- per surname pattern p in (Золотаренк, Гербер, Домашев, Ширяев, Конюс, Лядов, Глазунов, Симонов, Готшалк, Легат, Свѣтлов, Михайлов, Перро, Лазари, Арендс):
+select r.credit_id, r.season, r.city, r.role_category, r.name_surface, r.initials, coalesce(pp.display_name,'-'), r.person_candidates_n, r.link_method, r.work_surface
+from research.review_credit r left join research.person pp on pp.person_id=r.person_id where r.name_surface ilike '%<p>%' order by r.season;
+select person_id, display_name, first_attested_season, last_attested_season, person_source, wikidata_label from research.person
+where canonical_family_name ilike '<p>%' or display_name ilike '<p>%';
+select credit_id, printed_phrase, curator_note from research.review_credit where credit_id in (1438,2215,2442,2503,1118,2205,2494);
+```
+
+Result (production 5d649084):
+- Арендсъ: two records, Андрей Федоровичъ (1890-91..1907-08, all 6 credits) and Андрей Ѳедоровичъ (1912-13 only).
+- Ширяевъ: 1438 (1902-03 SP «Гарлемскій Тюльпанъ», «помощникомъ балетмейстера г. Ширяевымъ») unresolved; 2025 (same work, 1905-06) linked to Александръ Викторовичъ.
+- Легатъ: Сергѣй Густавовичъ last attested 1905-06; 2442 (1910-11 «балетмейстеромъ Легатъ», «Синяя борода») and 2503 (1913-14 «Талисманъ») unresolved; 2215 «балета Н. С. Легата» («Котъ въ сапогахъ», 1906-07) unresolved; 2202/2203 same work linked to Николай Густавовичъ.
+- Домашевъ: 4 staging credits 1893-94..1897-98, all Николай Петровичъ; Федоръ Петровичъ first attested 1900-01.
+- Глазуновъ: all credits linked to А. К.; 2494 (1912-13 SP «Конекъ-Горбунокъ», «„Восточный“—А. К. Глазунова») has role_category scenery though the phrase is a music credit.
+- Перро: source credits (Синяя борода, Спящая красавица, Котъ въ сапогахъ) → «Перро» = Charles Perrault; ballet_by/author/staging → «Перро, Ж.» = Jules Perrot.
+- Готшалкъ (1427), Свѣтловъ (2060, 2403), «Лазари» (1089): printed-only, no person record.
+- Not settled by the data: Золотаренко П. П. (Петръ Петровичъ 1890-91..1893-94 and Павелъ Петровичъ 2-й 1890-91..1912-13 both П. П.); Герберъ 308 (no initial, linked to Ю., the 1892-93 production-list composer, beside Александръ Юліевичъ 1890-91..1905-06); Лядовъ («Фея куколъ» 1730, 2168 linked to «Лядовъ, К.» = Konstantin; a bare «Лядовъ» 1912-13 record also exists); Конюсъ 1466 (no initial, linked Г. Э.; Юлій Эдуардовичъ in rosters 1906-07..1910-11); Симонова 1118 (curated unlinked; Симонъ, Антонъ Юльевичъ in rosters 1898-99..1907-08); Михайлова 2205 «А. Н.» (12 candidates).
 
 ## 2026-12-24 — Trial of the ten act/scene marker corrections vs production
 
@@ -32802,57 +33009,6 @@ Result:
 - **Applier:** 4 replacements and 18 block field edits. Alignment check: 0 shift.
 - **Production vs the tested copy:** 0 of 79 tables differ.
 
-## 2026-12-24 — Jubilees/obituaries: what is in the catalogue, ahead of coverage labels (RG: "Explain the coverage labels for the jubilees/obituaries")
-
-```sql
-select schema_name, table_name, estimated_size from duckdb_tables() where table_name ilike '%jubil%' or table_name ilike '%obit%';
-select kind, count(*) from research.jubilee_obituary group by 1 order by 2 desc;
-select count(*), count(nullif(trim(dates),'')) from research.jubilee_obituary;
-select kind, season, name_verbatim, dates, left(evidence_english,160) from research.jubilee_obituary using sample 8 (reservoir, 7);
-select season >= '1913-14', count(*) from research.jubilee_obituary group by 1;
-select count(*) from research.jubilee_obituary where regexp_matches(lower(coalesce(dates,'')||' '||coalesce(evidence_english,'')||' '||coalesce(notes,'')), 'debut|first appear|first danced|created the role|premi');
-```
-
-Result: production 5d649084. Tables raw.jubilee_obituary_entry, research.jubilee_obituary (770 rows each), entities.jubilee_obituary_person_link (717). Kinds: obituary 288, jubilee 148, death_mark 114, memorial_feature 88, farewell 55, other 31, section_heading_only 15, death_notice 11, biographical_feature 9, work_milestone 7, departure 4. 742 rows have a free-text `dates` field mixing birth, death, service spans and event days (e.g. "b. 1846; in service 15 June 1872 - 16 Nov 1874 …"; "15 Feb 1898"). Sample results and the last two counts are in the next entry.
-
-## 2026-12-24 — Jubilees/obituaries: rows from 1913-14 on, and rows naming a debut or first performance
-
-(SQL in the previous entry, last two statements.)
-
-Result: 48 of 770 rows are from season 1913-14 or later (after the database's coverage; 722 within). 23 rows mention a debut / first appearance / created role / premiere in `dates`, `evidence_english` or `notes` (a keyword screen, not read).
-
-## 2026-12-24 — Non-design audit open questions: where do «Кольцо любви» and the Равецкій «Робертъ» credit stand now? (RG: "tell me about the audit questions")
-
-```sql
-select credit_id, season, city, printed_folio, role_category, name_surface, person_id is not null, context_flag, recall_scope, recalled_date, left(curator_note,140), left(printed_phrase,100)
-from research.review_credit where name_surface ilike 'Равецк%' or (work_surface ilike 'Робертъ%' and name_surface ilike 'Кшесинск%') or work_surface ilike 'Кольцо любви%' order by credit_id;
-select w.* from research.work w join research.review_credit r on r.work_id=w.work_id where r.credit_id=87;
-select count(*) from research.performance p join research.review_credit r on r.work_id=p.work_id where r.credit_id=87;
-```
-
-Result (production 5d649084): the audit's credit 1935 is now 1927 (1905-06 MSK f. 229, music «соч. г. Равецкаго», «Робертъ и Бертрамъ», unlinked, no context_flag, no recall label). «Кольцо любви» credits 87-94 (1892-93 MSK f. 333): Крылова libretto, Золотаренко author+music (linked), sources Мендельсона, Берліоза, Делиба linked, Тома, Пуньо printed only. Work b9d1fd27 «Кольцо любви», genre printed «феерія.», art_form ballet (basis: ballet productions lists 1892-93, 1893-94), 16 Repertoire performances. No Кшесинскій staging credit on «Робертъ» was returned by this pattern.
-
-## 2026-12-24 — Non-design audit identity questions: which answer themselves? (RG: "are some of them really obvious answers?")
-
-```sql
--- per surname pattern p in (Золотаренк, Гербер, Домашев, Ширяев, Конюс, Лядов, Глазунов, Симонов, Готшалк, Легат, Свѣтлов, Михайлов, Перро, Лазари, Арендс):
-select r.credit_id, r.season, r.city, r.role_category, r.name_surface, r.initials, coalesce(pp.display_name,'-'), r.person_candidates_n, r.link_method, r.work_surface
-from research.review_credit r left join research.person pp on pp.person_id=r.person_id where r.name_surface ilike '%<p>%' order by r.season;
-select person_id, display_name, first_attested_season, last_attested_season, person_source, wikidata_label from research.person
-where canonical_family_name ilike '<p>%' or display_name ilike '<p>%';
-select credit_id, printed_phrase, curator_note from research.review_credit where credit_id in (1438,2215,2442,2503,1118,2205,2494);
-```
-
-Result (production 5d649084):
-- Арендсъ: two records, Андрей Федоровичъ (1890-91..1907-08, all 6 credits) and Андрей Ѳедоровичъ (1912-13 only).
-- Ширяевъ: 1438 (1902-03 SP «Гарлемскій Тюльпанъ», «помощникомъ балетмейстера г. Ширяевымъ») unresolved; 2025 (same work, 1905-06) linked to Александръ Викторовичъ.
-- Легатъ: Сергѣй Густавовичъ last attested 1905-06; 2442 (1910-11 «балетмейстеромъ Легатъ», «Синяя борода») and 2503 (1913-14 «Талисманъ») unresolved; 2215 «балета Н. С. Легата» («Котъ въ сапогахъ», 1906-07) unresolved; 2202/2203 same work linked to Николай Густавовичъ.
-- Домашевъ: 4 staging credits 1893-94..1897-98, all Николай Петровичъ; Федоръ Петровичъ first attested 1900-01.
-- Глазуновъ: all credits linked to А. К.; 2494 (1912-13 SP «Конекъ-Горбунокъ», «„Восточный“—А. К. Глазунова») has role_category scenery though the phrase is a music credit.
-- Перро: source credits (Синяя борода, Спящая красавица, Котъ въ сапогахъ) → «Перро» = Charles Perrault; ballet_by/author/staging → «Перро, Ж.» = Jules Perrot.
-- Готшалкъ (1427), Свѣтловъ (2060, 2403), «Лазари» (1089): printed-only, no person record.
-- Not settled by the data: Золотаренко П. П. (Петръ Петровичъ 1890-91..1893-94 and Павелъ Петровичъ 2-й 1890-91..1912-13 both П. П.); Герберъ 308 (no initial, linked to Ю., the 1892-93 production-list composer, beside Александръ Юліевичъ 1890-91..1905-06); Лядовъ («Фея куколъ» 1730, 2168 linked to «Лядовъ, К.» = Konstantin; a bare «Лядовъ» 1912-13 record also exists); Конюсъ 1466 (no initial, linked Г. Э.; Юлій Эдуардовичъ in rosters 1906-07..1910-11); Симонова 1118 (curated unlinked; Симонъ, Антонъ Юльевичъ in rosters 1898-99..1907-08); Михайлова 2205 «А. Н.» (12 candidates).
-
 ## 2026-12-24 — Obvious-identity credit fixes (Ширяевъ, Легатъ ×2, Глазуновъ role): trial vs production 90097f28 (RG "Yes, on a trial")
 
 ```sql
@@ -32881,103 +33037,6 @@ Result:
 - **Doubled words:** 1890-91 SP p002 b011 and 1901-02 SP p038 b001.
 - **«Варцелонъ»:** 1901-02 SP p025 b005.
 - **1890-91 SP p027:** b001-b018 are empty; the whole list is in the b019 caption.
-
-## 2026-12-15 — bilingual text for 1900-01 SP ballet pp. 176-177 (#167): untranslated and stale blocks
-
-`outputs/reviews/merged_full/review_block.csv` (blocks with a body) against `outputs/reviews/translations.csv`;
-a fresh `build_bilingual.py` build into scratch compared row by row with `outputs/reviews/bilingual/` (built 2026-11-25).
-
-Result: 4,766 blocks with text, 4,725 translations (34 for blocks no longer present). Untranslated 75: 1912-13 MSK ballet 65,
-1900-01 SP ballet 8 (the new pp. 176-177), 1893-94 SP ballet 2 (p009 b002 paragraph, b003 caption). Stale (Russian
-corrected since the English was made): 509 blocks in 42 files; most common changes ь->ъ (126), «1.»->«г.» (25).
-Translated now (qwen-plus, 26,036 tokens): the 8 new + the 38 stale in 1900-01 SP ballet; `1900-01_SP_Ballet.md`
-rebuilt (0 empty English cells). Backup `outputs/backups/bilingual_2026-12-15/`. Other 41 files not rebuilt.
-
-## 2026-12-15 — the review person links that changed when 1912-13 people were promoted (#167 side effect)
-
-```sql
--- a = backup production before #167 (outputs/backups/review_1900-01_pp176-177_2026-12-10), b = the #167 control
-SELECT a.block_id, a.char_start, a.surface, a.person_id, b.person_id, b.link_method, b.candidates_n
-FROM a.research.review_mention a JOIN b.research.review_mention b USING (block_id, char_start, char_end, mention_type)
-WHERE a.person_id IS DISTINCT FROM b.person_id;
-```
-
-Result: 105 mentions (not 74; the earlier count was of person-link rows in another table). Current production holds the
-same 105 as the control. Lost a link 70, gained 25, moved 10. Causes: (A) 1912-13 records not merged with the existing
-person: Преображенская Ольга Іосифовна 878b50c6 and Кшесинская Матильда Феликсовна 555020d0 (1912-13 list «Танцовали
-на Петербургской сценѣ», no start date, so no merge candidate was made), Арендсъ Андрей Ѳедоровичъ e5a65fcc,
-Кандаурова, Большакова, Литавкинъ Сергѣй Сергѣевичъ, Обуховъ Анатолій x2 (the last four pending in
-entities.person_candidate). (B) a person first listed in 1912-13 now competes for a mention years earlier:
-Обуховъ Михаилъ 42 mentions 1901-02..1912-13 unlinked (Обуховъ Анатолій), Обухова Евгенія 2 (Обухова (Алексне) Наталья),
-Стремлянова Евгенія 4 (Лидія, start 1 June 1912; one 1905-06 mention now linked to Лидія), Ильина 1, Шереръ 1,
-Каржавина 4 (Коржавина 53c0d911), Лядовъ 6 (a second «Лядовъ» from the 1912-13 production list). (C) wrong new link:
-1906-07 MSK p010 b001 «воспит. О. Николаева» (an 1850s pupil, historical passage) x2 -> Николаевъ Осипъ.
-(D) gains in the 1912-13 reviews: Гельцеръ 10, Карсавина 7, Кшесинская 5 and Преображенская 6 (both to the duplicate
-records), Мендесъ, Мосолова, Смирнова, Рождественская, Кандаурова. Full list: scratchpad shifted_now.csv. Nothing changed.
-
-## 2026-12-15 — season-active tie-break for review names: trial v. control (RG: "Go with option 1, trial first")
-
-Control = production 69dd1794 re-run unchanged (equal to production: 0 link differences); trial = the same with
-`season_active_pick()` in `pipeline/match_review_mentions.py`. Compared with `outputs/season_tiebreak_2026-12-15/compare.py`
-(review_mention joined on block_id, mention_type, char_start, surface; person_id compared).
-
-Eight trial rounds. Round 1: 403 new links, including wrong ones (a feminine «Соколовой» to a man; pupils; production
-team, teachers, an administrator for «Поляковъ:» a dance; «Л. Иванова» creator credits). Narrowed in steps: ballet company
-only, the review's own city, no pupils (pupil words in the clause, «в-кі», «экст. учен.»), no creator or orchestra cue,
-no 1800-1889 year earlier in the block or «первыхъ исполнителей», a bare «-ова/-ина» with no honorific skipped,
-honorific outranks a printed ordinal, honorific v. unambiguous ending conflict skipped, printed initials need a first name.
-Independent reader (subagent, round 5, 272 links): 256 OK, 6 DOUBT, 10 WRONG; the guards above remove 9 WRONG and 5 DOUBT.
-
-Final round 8: research.review_mention 27,933 both; 263 new person links, 0 lost, 0 moved; 24 statements gain a
-performer link; credits, dances, solos, performances, events, persons, works, person_link unchanged; 0 shift blocks.
-255 of the 263 were read OK by the reader, 8 (Фокинъ x6 «г. Фокина», «гг. … Лукьянова», «г. Тихомирова») read OK by
-Claude. Left: 1 WRONG (1895-96 SP p005 «Л. Ивановъ» in the 1864 «Конекъ-Горбунокъ» cast, second block) and
-1 DOUBT (1892-93 SP «г. Волковъ (1 января 1893 г.)» in a dated staff-change list). 46 of the 67 links lost on 12-10 are
-back (Обуховъ Михаилъ 31, Преображенская 11 — to the unmerged 1912-13 record). Lists: `new_links_r5.csv`,
-`reader_verdicts.csv`, `changes_r8.pkl` in the trial folder.
-
-## 2026-12-15 — season-active tie-break: split into two parts, then a random scan sample (RG: "Split it and scan-check a sample")
-
-Split of the 263 trial links (round 8), per mention: (a) the linked person is the only gender-compatible candidate
-on ANY of the review city's lists that season or a neighbouring one: 84 (28 of them listed only in a neighbouring
-season, mostly 1913-14 where the lists stop at 1912-13); (b) needs the ballet-company preference over a listed
-namesake: 179 (Ширяевъ 69 v. Василій Петровичъ, помощникъ декоратора; Александровъ 36; Орловъ 21; Пономаревъ 17;
-Облаковъ 10; Смирновъ 5; Волковъ 3; Гавриловъ 3 ...). `outputs/season_tiebreak_2026-12-15/split.pkl`.
-
-Random sample (seed 1215): 6 of (a) neighbour-only, 9 of (a) same-season, 15 of (b): `scan_sample.csv`. Each read on
-the page image by a reader subagent (checked by Claude, not RG): `scan_check_{1,2,3}.csv`. Result: 30 of 30 CONFIRMED;
-every listed namesake in (b) is a decorator's assistant, musician, librarian, clerk or administrator, not a dancer.
-(Reader 3 also read research.person_appearance in production, read-only, for the namesakes' entries; reader 2 read
-their headings in outputs/full_run/raw.) With 0 errors in 30, the error rate is below about 10% at 95% (rule of
-three); per part (15 each) below about 20%. Transcription slips seen near the names (not fixed): «Моніоліи» for
-«Монголіи» (1897-98 SP p004), «galor» for «galop» (1902-03 SP p019), «Кшесинской);» extra «)» (1913-14 SP p001),
-«участиемъ» for «участіемъ» (1899-00 SP p042), «Федорова 3-я» for «Ѳедорова 3-я» (1905-06 MSK p015), «г-г.» for
-«г.г.» (1901-02 MSK p007).
-
-## 2026-12-24 — #168 run-on lists: where do cast and dance lists break across a page or picture, and what does joining them change? (RG: "let's fix these")
-
-Production 5d649084a92f6a0f0d010aac0a548f88, read from a copy. Breaks: every pair of consecutive text blocks of one review (`raw.review_block` ordered by page_id, block_index; figures/captions skipped) whose first block ends without sentence-final punctuation; classified in Python (`scratchpad runon/find.py`, `classify.py`). Trial v. control: `outputs/crossblock_lists_2026-12-24/compare.py` (+ the by-key dance comparison in the same folder), both DBs rebuilt by `chain.sh` from production copies.
-
-```sql
-SELECT block_id, page_id, block_index, block_type, text FROM raw.review_block ORDER BY page_id, block_index;
-SELECT block_id, continuation FROM entities.review_block_continuation;
--- trial v. control, dances matched on (block_id, dance_surface, k = row_number() over (partition by block_id, dance_surface order by dance_id))
-```
-
-Result:
-- **Breaks:** 666 mid-sentence breaks (456 in ballet reviews); in ballet, 42 end on a role dash or honorific, 58 inside a name list, 21 in a broken word, 6 before a running head or folio taken for text.
-- **Unjoined broken words:** 28 more joined once plates and running heads are passed over (e.g. «Пахо-|мова», «Ура-|кова», «Ѳедо-|рова 3-я»): +7 name mentions (5 linked).
-- **Run-on lists (trial):** 101 joins. Cast statements 3,002 -> 3,018 (+16, 15 linked). Dances 947 -> 950 (+3 read for the first time). Dancer rows 3,202 -> 3,625 (+423, 405 linked): 29 dances gain 360 dancers, the 3 new ones have 63. Nothing lost: no assertion, dance, dancer, solo or credit removed or relinked; no work or date changed. Control = production except tied-candidate order.
-- **Side effect:** `mention_id` (a row number) shifts for 25,933 mentions after the 7 new ones; `dance_id` likewise. No curation file keys on either.
-- **Scan checks (Claude):** 6 joins confirmed on the scans (Гюльнара, Комета, негръ, Падмана, Египетскія дѣвушки, 1895-96 MSK f. 360). On f. 360 the stored «Danse mousmés— ница Шарпантье» is a misread of «3) Danse d'Izouna — воспитанница Шарпантье», and the page's first lines («Грачевская 2-я … и воспитанница Левенсонъ», end of «Pas japonais») are missing from the stored text.
-
-## 2026-12-24 — doubled act/scene markers in production (non-idempotent text rules), fixed
-
-Check: rules in docs/eval/review_text_corrections.csv whose find text survives inside its own replace (1,181 rules): 2,
-both mine (1902-03 SP p009). Doubled «—Дѣйствіе III, картина 3-я.—Дѣйствіе III» left in
-outputs/reviews/merged_full/review_block.csv after the fix: 0. Production d799a38f against the tested copy: the only real
-difference is research.review_credit 308 (Герберъ, curated unlinked by another session's RG-ruled override, built in from
-the working tree); the rest is the order of "|" candidate lists.
 
 ## 2026-12-24 — Identity question 1: «П. П. Золотаренко» (review credits 88, 89, 194, 196) — which П. П.?
 
@@ -33020,6 +33079,14 @@ select credit_id, block_id, char_start, role_category from research.review_credi
 
 Result (production 181d5c69): Золотаренко mentions 528 (1892-93, unlinked), 1533 and 1550 (1893-94 MSK p008 b002, linked to Петръ Петровичъ by the matcher, bare+ranked). Credits 88/89 share char 203 in 1892-93 p002 b001; 194, 196 are occurrences 0 and 1 in 1893-94 p008 b002. Mention 3229 «Герберомъ» (1894-95 MSK p005 b005) is linked to Александръ Юліевичъ by a curated row (review_mention_links.csv line 602: "RG 2026-11-07, general rule G1 only one candidate on that season's list"), while the credit was linked to «Герберъ, Ю.». 26 other «Гербер-» mentions 1896-97..1907-08 are linked to А. Ю. (one 1907-08 to Николай Александровичъ).
 
+## 2026-12-24 — doubled act/scene markers in production (non-idempotent text rules), fixed
+
+Check: rules in docs/eval/review_text_corrections.csv whose find text survives inside its own replace (1,181 rules): 2,
+both mine (1902-03 SP p009). Doubled «—Дѣйствіе III, картина 3-я.—Дѣйствіе III» left in
+outputs/reviews/merged_full/review_block.csv after the fix: 0. Production d799a38f against the tested copy: the only real
+difference is research.review_credit 308 (Герберъ, curated unlinked by another session's RG-ruled override, built in from
+the working tree); the rest is the order of "|" candidate lists.
+
 ## 2026-12-24 — Trial of the Золотаренко and Герберъ unlinks vs production d799a38f (RG "Yes, unlink them", "Yes, unlink it")
 
 ```sql
@@ -33040,6 +33107,16 @@ research.review_mention +6 (S1 persons) and 1 re-keyed (S10); review_credit 1 (S
 review_page 2; review_passage +2; raw.review_block 7 + 2 new. Pages 1899-00 SP p030-p036 checked for why item 4's cast
 did not pick up the restored lines: p032-p033 are a programme plate stored as heading + paragraph.
 
+## 2026-12-24 — Identity question 3: «Лядовъ» in the review credits — which Лядовъ?
+
+```sql
+select credit_id, season, city, printed_folio, block_id, role_category, work_surface, initials, printed_phrase, curator_note from research.review_credit where name_surface ilike 'Лядов%' order by season;
+select person_id, display_name, wikidata_label, wikidata_description, person_source, first_attested_season, last_attested_season from research.person where canonical_family_name ilike 'Лядов%' or display_name ilike 'Лядов%';
+select mention_id, block_id, surface, person_id, link_method from research.review_mention where surface ilike 'Лядов%';
+```
+
+Result (production a42cefd3): 5 credits, all linked to «Лядовъ, К.» (production-list record; Wikidata Konstantin Lyadov, conductor, 1820–1871). 483 (1896-97 MSK f. 371) «съ музыкою Бенуа и Робера, инструментованной К. Лядовымъ» («Сатанилла»), initial printed. The other four print «Лядова» with no initial (scan-checked by Claude): 1428 (1902-03 SP f. 158) and 1730 (1904-05 SP f. 112) «Бебе (муз. Лядова)» in «Фея куколъ»; 2168 (1906-07 SP f. 148) «Бебе (музыка Лядова)», «Фея Куколъ»; 1523 (1903-04 MSK f. 202) «Танецъ маріонетокъ (муз. Лядова)» in a divertissement. A second record, bare «Лядовъ» (production list 1912-13), exists. Mentions: only 6469 (the 1896-97 «К. Лядовымъ») is linked; the four «Лядова» composer mentions are unlinked.
+
 ## 2026-12-24 — «Combat des coraux» as a dance (trial, outputs/combat_dance_2026-12-24)
 - Question: what changes if review cast statements whose role starts «Combat» are read as dances?
 - Query: trial vs control (both copies of production a42cefd3) compared table by table, review_dance/performer matched on (block_id, dance_surface) since dance_id is positional.
@@ -33057,23 +33134,6 @@ select season, city, heading_path, instrument, tenure_note_text from research.pe
 
 Result: 384 (1895-96 MSK f. 354) «Даита … музыка Г. Э. Конюса» (initials printed). 1466 (1903-04 MSK f. 192) «9) японскій танецъ (муз. соч. Конюса)» in the «Золотая рыбка» divertissement, no initial; credit and mention 17711 linked to «Конюсъ, Г. Э.». The mention link is a curated row from RG's ruling of 2026-12-09 ("Yes, record the ruling"): «Даита» is on a Japanese tale and was danced by this company 1896-98; Юлій Эдуардовичъ appears only as a Moscow viola player 1906-07..1909-10 (left 1 Sept 1909); the row notes that reuse of «Даита» is an inference.
 
-## 2026-12-24 — side-find corrections S1-S10 promoted (RG "Yes, apply them")
-
-Production 833f4aa3 against backup 3231f974, every table, row-number ids and char offsets left out, "|" lists sorted
-(`outputs/rebuild_misreads_2026-12-23/compare_noids.py`): 7 tables differ: raw.review_block 7/9, research.review_passage 3/5,
-review_mention and entities.review_mention 1/7, review_page 2/2, review_credit 1/1, review_dance 1/1. Same rows as the
-tested copy; «Combat des coraux» dance (fdb4beb) unchanged.
-
-## 2026-12-24 — Identity question 3: «Лядовъ» in the review credits — which Лядовъ?
-
-```sql
-select credit_id, season, city, printed_folio, block_id, role_category, work_surface, initials, printed_phrase, curator_note from research.review_credit where name_surface ilike 'Лядов%' order by season;
-select person_id, display_name, wikidata_label, wikidata_description, person_source, first_attested_season, last_attested_season from research.person where canonical_family_name ilike 'Лядов%' or display_name ilike 'Лядов%';
-select mention_id, block_id, surface, person_id, link_method from research.review_mention where surface ilike 'Лядов%';
-```
-
-Result (production a42cefd3): 5 credits, all linked to «Лядовъ, К.» (production-list record; Wikidata Konstantin Lyadov, conductor, 1820–1871). 483 (1896-97 MSK f. 371) «съ музыкою Бенуа и Робера, инструментованной К. Лядовымъ» («Сатанилла»), initial printed. The other four print «Лядова» with no initial (scan-checked by Claude): 1428 (1902-03 SP f. 158) and 1730 (1904-05 SP f. 112) «Бебе (муз. Лядова)» in «Фея куколъ»; 2168 (1906-07 SP f. 148) «Бебе (музыка Лядова)», «Фея Куколъ»; 1523 (1903-04 MSK f. 202) «Танецъ маріонетокъ (муз. Лядова)» in a divertissement. A second record, bare «Лядовъ» (production list 1912-13), exists. Mentions: only 6469 (the 1896-97 «К. Лядовымъ») is linked; the four «Лядова» composer mentions are unlinked.
-
 ## 2026-12-24 — Identity questions 5-7: «Симонова» (1118), «А. Н. Михайлова» (2205), «Н. С. Легата» (2215)
 
 ```sql
@@ -33083,6 +33143,13 @@ select person_id, display_name, first_attested_season, last_attested_season from
 ```
 
 Result: 1118 (1901-02 MSK f. 313, «л) Русскій (муз. Симонова)», «Конекъ-Горбунокъ») already unlinked, curated. 2205 (1906-07 SP f. 150, «Котъ въ сапогахъ»: «Постановка и танцы балетмейстера Н. Г. Легатъ… Музыка А. Н. Михайлова») unresolved; the only А. Михайловъ on record is Алексѣй Михайловичъ (1902-03..1912-13), not А. Н. 2215 (1906-07 SP f. 152): «повтореніе балета Н. С. Легата «Котъ въ сапогахъ»», unresolved; the print reads «Н. С.» (scan-checked by Claude); the premiere notice two pages earlier prints «Н. Г. Легатъ», and Сергѣй Густавовичъ (last attested 1905-06) had died before this new ballet.
+
+## 2026-12-24 — side-find corrections S1-S10 promoted (RG "Yes, apply them")
+
+Production 833f4aa3 against backup 3231f974, every table, row-number ids and char offsets left out, "|" lists sorted
+(`outputs/rebuild_misreads_2026-12-23/compare_noids.py`): 7 tables differ: raw.review_block 7/9, research.review_passage 3/5,
+review_mention and entities.review_mention 1/7, review_page 2/2, review_credit 1/1, review_dance 1/1. Same rows as the
+tested copy; «Combat des coraux» dance (fdb4beb) unchanged.
 
 ## 2026-12-24 — Trial of the Лядовъ, Конюсъ and «Н. С. Легата» rulings vs production 833f4aa3
 
@@ -33105,6 +33172,13 @@ where block_id in ('review_1900-01_SP_ballet_p002__b004','review_1900-01_MSK_bal
 
 Result (production 833f4aa3; scans read by Claude on crops): 1900-01 MSK f. 264 prints «до 1873 г.» / «13-го февраля 1887 г.» (stored 1875 / 15; the flat-topped old-style 3); 1900-01 SP f. 155 prints «въ 1873 г. эту роль исполняла г-жа Симская, а въ 1875 г. г-жа Ваземъ» (stored 1875 twice; the second is right); 1902-03 SP f. 161 prints «Іогансонъ» twice (stored «Югансонъ»); 1905-06 MSK f. 213 «Рамзея—г-жа Калмыкова 2-я» (stored «Рамзесъ»); 1904-05 SP f. 107 «Бѣлую жемчужину» (stored «Вѣлую»). Each stored string occurs once on its page (Югансонъ twice). Only dependent row: assertion 688 already dated 1887-02-13 by override; the SP passage (1868..1875) has no statements; no link file keys on these strings.
 
+## 2026-12-24 — six transcription slips (trial, outputs/six_slips_2026-12-24)
+- Question: what changes if the six scan-confirmed slips (Моніоліи, «galor», «Кшесинской);», участиемъ ×3 on 1899-00 SP f. 120, Федорова 3-я, г-г.) are corrected in the review text?
+- Query: control and trial (copies of production 833f4aa3, repo at HEAD c033ebc) through the full review chain; table-by-table EXCEPT ALL.
+- Result: 8 text replacements; 3 curation rows had to follow the text (review_mention_links: the two 1905-06 MSK p015 b001 Ѳедорова rows re-keyed, same people; review_dance_named + review_work_unlinked_reasons «galor» → «galop»; the unlinked reason becomes redundant because «galop» is now read as a dance number by itself). Effects: mention surfaces change (no link changes); «посолъ Монголіи» assertion re-numbered 2240 → 3602; «galop» dance keeps Тщетная предосторожность; 1913-14 SP p001 b002 offsets −1. One LOSS: 1901-02 MSK «цыганъ—г.г. Сидоровъ …» (assertion 2424) disappears, because NON_SENTENCE_PERIOD masks «г.» only before a capital, so «г.г.» reads as a sentence end. «г.г.» is printed 19 times in the reviews (15 blocks), so the reader already misses those (pre-existing gap).
+- Re-test 2026-12-24 with the «г.г.» reader fix (RG: "Fix reader, then all 6"): control3/trial3 = copies of production 2c16db13 (repo HEAD bdfba16); control3 = production in every table. Edits applied by outputs/six_slips_2026-12-24/apply_my_edits.py (text rows, 3 curation re-keys/removal, 6 regex alternatives in build_review_assertions.py: NON_SENTENCE_PERIOD masks the first period of «г.г.», HON_ONLY / PERFORMER_TAIL / plausible_role / LIST_CLAUSE / TIE_HON accept «г.г.»). Result: review_assertion 3,018 → 3,020: 2424 «цыганъ — г.г. Сидоровъ» kept (→ Сидоровъ, Иванъ Емельяновичъ, link unchanged); new 1906-07 SP p006 b001 «гости графини — г.г. Прѣсняковъ 1-й» (→ Прѣсняковъ, Валентинъ Ивановичъ) and «слуги-негры — г.г. Черниковъ» (→ Черниковъ, Дмитрій Абрамовичъ); «посолъ Монголіи» re-numbered 2240 → 3604. Nothing lost. Other «г.г.» lines still unread for reasons not about «г.г.» (same with «гг.»): 1902-03 SP «свита принца — г.г. Обуховъ» (pairs, dropped later), 1906-07 MSK «Друзья Колэна: г.г. …» (colon, not a pair).
+- Promoted 2026-12-24 (RG "Yes, promote"): full review chain from a clean d98aa09 copy + apply_my_edits.py on production 0cc2622d → f5c9a14f, 0 shift blocks; production = trial4 in every table. Backup: outputs/full_run_pre_promote_backup_2026-12-24_six_slips.
+
 ## 2026-12-24 — Trial: seven passage text corrections + Лядовъ/Конюсъ/«Н. С. Легата» rulings vs production 833f4aa3
 
 ```sql
@@ -33123,30 +33197,6 @@ plus 4 verse blocks with repeated line-start words. Production research.review_m
 mentions unlinked (honorific-list), 5 «Легатъ 3-й» linked to Сергѣй Густавовичъ; review_block.csv holds 5 «Легатъ 5-й»
 (p021 ×2, p030, p031 ×2), all printing «3-й».
 
-## 2026-12-24 — doubles side finds promoted (RG "then fix these")
-
-Production 0cc2622d against the tested copy, every table (compare_noids.py): 0 differ. Tested copy against 2c16db13:
-review_mention 7/7 (5 «Легатъ 3-й» now person 714fcaca = Легатъ, Сергѣй Густавовичъ; Ледъ; the re-keyed quote),
-review_assertion 6/6 (+3), review_block and review_passage 9/9.
-
-## 2026-12-24 — doubles draft tested on a copy (RG "Yes, draft them")
-
-Copy of production 0cc2622d, chain from a scratch worktree with the draft merged; compare_noids.py against production:
-8 tables differ — review_block/passage 13, review_mention 4 → 1, review_assertion 1/1, review_dance +1 (Танецъ съ
-кинжалами), review_dance_performer +2, assertion id watermark +1.
-
-## 2026-12-24 — six transcription slips (trial, outputs/six_slips_2026-12-24)
-- Question: what changes if the six scan-confirmed slips (Моніоліи, «galor», «Кшесинской);», участиемъ ×3 on 1899-00 SP f. 120, Федорова 3-я, г-г.) are corrected in the review text?
-- Query: control and trial (copies of production 833f4aa3, repo at HEAD c033ebc) through the full review chain; table-by-table EXCEPT ALL.
-- Result: 8 text replacements; 3 curation rows had to follow the text (review_mention_links: the two 1905-06 MSK p015 b001 Ѳедорова rows re-keyed, same people; review_dance_named + review_work_unlinked_reasons «galor» → «galop»; the unlinked reason becomes redundant because «galop» is now read as a dance number by itself). Effects: mention surfaces change (no link changes); «посолъ Монголіи» assertion re-numbered 2240 → 3602; «galop» dance keeps Тщетная предосторожность; 1913-14 SP p001 b002 offsets −1. One LOSS: 1901-02 MSK «цыганъ—г.г. Сидоровъ …» (assertion 2424) disappears, because NON_SENTENCE_PERIOD masks «г.» only before a capital, so «г.г.» reads as a sentence end. «г.г.» is printed 19 times in the reviews (15 blocks), so the reader already misses those (pre-existing gap).
-- Re-test 2026-12-24 with the «г.г.» reader fix (RG: "Fix reader, then all 6"): control3/trial3 = copies of production 2c16db13 (repo HEAD bdfba16); control3 = production in every table. Edits applied by outputs/six_slips_2026-12-24/apply_my_edits.py (text rows, 3 curation re-keys/removal, 6 regex alternatives in build_review_assertions.py: NON_SENTENCE_PERIOD masks the first period of «г.г.», HON_ONLY / PERFORMER_TAIL / plausible_role / LIST_CLAUSE / TIE_HON accept «г.г.»). Result: review_assertion 3,018 → 3,020: 2424 «цыганъ — г.г. Сидоровъ» kept (→ Сидоровъ, Иванъ Емельяновичъ, link unchanged); new 1906-07 SP p006 b001 «гости графини — г.г. Прѣсняковъ 1-й» (→ Прѣсняковъ, Валентинъ Ивановичъ) and «слуги-негры — г.г. Черниковъ» (→ Черниковъ, Дмитрій Абрамовичъ); «посолъ Монголіи» re-numbered 2240 → 3604. Nothing lost. Other «г.г.» lines still unread for reasons not about «г.г.» (same with «гг.»): 1902-03 SP «свита принца — г.г. Обуховъ» (pairs, dropped later), 1906-07 MSK «Друзья Колэна: г.г. …» (colon, not a pair).
-- Promoted 2026-12-24 (RG "Yes, promote"): full review chain from a clean d98aa09 copy + apply_my_edits.py on production 0cc2622d → f5c9a14f, 0 shift blocks; production = trial4 in every table. Backup: outputs/full_run_pre_promote_backup_2026-12-24_six_slips.
-
-## 2026-12-24 — doubled-span corrections promoted (RG "Yes, apply them")
-
-Re-test on a copy of f5c9a14f: same 8 differing tables as the draft test (review_block/passage 13, review_mention 4 → 1,
-review_assertion 1/1, review_dance +1, review_dance_performer +2). Production b4fb0fdf against the tested copy: 0 differ.
-
 ## 2026-12-24 — «Низія» (1900-01 SP f. 156) and 1896 coronation «Жемчужина» (1904-05 SP f. 107) passages: names, candidates, list credits, Repertoire
 
 ```sql
@@ -33160,6 +33210,18 @@ select season, list, role_name, times_text from research.person_performance_tall
 
 Result (production 2c16db13): no statements in either block. Mentions all unlinked: Низія block 12372 Бріанца (1 cand.), 12373 Горшенкова (2: Марія Николаевна 1-я, Александра Николаевна), 12374 Поллини (1), 12375 Нелидова (3, one woman: Лидія Ричардовна); coronation block 20711 Леньяни (1), 20712 Кшесинская (5). List credits for Низія: 1891-92 Бріанца ×10, 1892-93 Горшенкова 1-я Марія ×3, 1893-94 Поллини ×3; none for Нелидова (no 1896-97/1897-98 tallies for her at all). Repertoire «Царь Кандавлъ»: 1891-92 10, 1892-93 3 (10 Jan–6 Feb 1893), 1893-94 3, 1896-97 1 (9 Feb 1897). Pearls: 1895-96 SP бѣлая — Леньяни ×2, желтая — Кшесинская 2-я ×2. Scan f. 156 read by Claude: «въ 1893 г. г-жа Горшенкова и г-жа Поллини. Въ 1897 г. ее исполняла г-жа Нелидова».
 
+## 2026-12-24 — doubles side finds promoted (RG "then fix these")
+
+Production 0cc2622d against the tested copy, every table (compare_noids.py): 0 differ. Tested copy against 2c16db13:
+review_mention 7/7 (5 «Легатъ 3-й» now person 714fcaca = Легатъ, Сергѣй Густавовичъ; Ледъ; the re-keyed quote),
+review_assertion 6/6 (+3), review_block and review_passage 9/9.
+
+## 2026-12-24 — doubles draft tested on a copy (RG "Yes, draft them")
+
+Copy of production 0cc2622d, chain from a scratch worktree with the draft merged; compare_noids.py against production:
+8 tables differ — review_block/passage 13, review_mention 4 → 1, review_assertion 1/1, review_dance +1 (Танецъ съ
+кинжалами), review_dance_performer +2, assertion id watermark +1.
+
 ## 2026-12-24 — Trial: «Низія» and coronation passage links (RG "Leave Нелидова unlinked", "Yes, link both") vs production f5c9a14f
 
 Trial built from a clean HEAD worktree carrying only these six review_mention_links.csv rows (a peer's uncommitted 1905-06 MSK p015 «Ѳедорова» rows left out), on a copy of production f5c9a14f.
@@ -33172,6 +33234,11 @@ select <cols> from a.research.<t> except all select <cols> from b.research.<t>; 
 
 Result: review_mention 6 rows changed, all intended: Бріанца → 55de5607, Горшенкова → 3f914997 (Марія Николаевна 1-я), Поллини → 25a0f30c (1900-01 SP p003 b001), Леньяни → 8cbef624, Кшесинская → 4168294b (1904-05 SP p002 b003), all scan-verified/high; Нелидова stays unlinked (method now scan-verified). review_assertion, review_dance_performer, review_dance_composer, review_credit, person, person_appearance: 0 content differences (raw EXCEPT ALL differences were only candidate_ids order). Row counts unchanged. Alignment: 25,900 links, 0 shift blocks.
 
+## 2026-12-24 — doubled-span corrections promoted (RG "Yes, apply them")
+
+Re-test on a copy of f5c9a14f: same 8 differing tables as the draft test (review_block/passage 13, review_mention 4 → 1,
+review_assertion 1/1, review_dance +1, review_dance_performer +2). Production b4fb0fdf against the tested copy: 0 differ.
+
 ## 2026-12-24 — Passage links (Низія, coronation) re-trialled on b4fb0fdf and promoted: production vs the tested copy
 
 Production moved f5c9a14f -> b4fb0fdf (a peer's promotion) before the copy, so the trial was rebuilt from a clean eb03dcb worktree carrying only the six review_mention_links.csv rows.
@@ -33181,6 +33248,58 @@ Production moved f5c9a14f -> b4fb0fdf (a peer's promotion) before the copy, so t
 ```
 
 Result: review_mention 6 changed (Бріанца 55de5607, Горшенкова 3f914997, Поллини 25a0f30c, Леньяни 8cbef624, Кшесинская 4168294b linked; Нелидова unlinked); review_assertion, review_dance, review_dance_performer, review_solo, review_credit, review_dance_composer, person, person_appearance: 0. review_assertion.csv differs from the live file only in candidate_ids order. Promoted: b4fb0fdf -> f3a45df2 (backup outputs/full_run_pre_promote_backup_2026-12-24_passage_links); DB, review_mention.csv, review_assertion.csv cmp-identical to the trial; applier on the live review_block.csv: nothing to do, blocks identical; alignment 25,900 links, 0 shift blocks; no .wal.
+
+## 2026-12-24 — Repertoire + ballet-list audit, scoping: what is in production
+
+```sql
+select schema_name, table_name, estimated_size from duckdb_tables() where table_name ilike '%production%' or table_name ilike '%event%' or table_name='source_pages' order by 1,2;
+select entity_type, count(*) pages, count(distinct season) seasons, min(season), max(season) from raw.source_pages group by 1 order by 1;
+select p.season, p.city, count(distinct e.page_id) pages, count(*) events from raw.event_entry e join raw.source_pages p using(page_id) group by 1,2 order by 1,2;
+select season, city, count(*) entries from raw.production_entry group by 1,2 order by 1,2;
+```
+
+Result: raw.event_entry ~33,415 rows, raw.event_entry_performance ~33,442, raw.production_entry ~694, raw.production_entry_performance ~2,631 (estimated sizes).
+Repertoire: 802 pages, 23 seasons 1890-91..1912-13 (1894-95 smallest: 9 pages, 839 events; 1912-13 largest: 60 pages, 1,776 events).
+Ballet lists: 21 seasons x 2 cities (none for 1905-06, 1906-07, which printed no list); smallest 1894-95 Moscow 8 entries, largest 1902-03/1904-05 SP 30.
+
+## 2026-12-24 — 1902-03 SP «Спящая красавица» cast lists (ff. 160-161): which printed parts have no statement
+
+```sql
+select assertion_id, block_id, role_surface, performer_surface, performer_person_id is not null, recall_scope, recalled_date from research.review_assertion where block_id in ('review_1902-03_SP_ballet_p018__b002','review_1902-03_SP_ballet_p019__b001','review_1902-03_SP_ballet_p019__b002') order by block_id, assertion_id;
+select role_surface, performer_surface from research.review_assertion where block_id='review_1902-03_SP_ballet_p019__b003';
+```
+
+Result (production f3a45df2): first-cast list (3 Jan 1890 premiere) prints 30 part/performer pairs; 15 have statements (all «before coverage», unlinked), 15 do not: Король Флорестанъ XIV — Кшесинскій 1; Каталабютъ — Стуколкинъ (runs across the p018/p019 break); Принцъ Дезире — Гердтъ; лакей — Орловъ; Фея Сирени — Петипа 1; Фея Віолантъ — Жукова 1; Фея Кандидъ — Недремская; Фея Флеръ де Фаринъ — Андерсонъ; Фея брилліантовъ — Іогансонъ; Бѣлая кошка — Андерсонъ; Голубая птица — Чекетти; Красная шапочка — Жукова 1; Золушка — Петипа 1; Принцъ Фортюне — Кшесинскій 2. (That is 14; the 15th is Карабоссъ? no -- recount in the message.) The bracketed later casts (12) are present from review_assertion_additions.csv. The 100th-performance list (p019 b003, covered season) has 14 statements; parts with «(въ 100-й разъ)»/«(въ 1-й разъ)» and the shared «Феи Канареекъ и Голубой Птички» are missing (logged as a tangent). Scan f. 161 read by Claude: text as stored.
+
+## 2026-12-24 — Correction to the previous entry («Спящая красавица» first-cast count)
+
+No new query; recount of the previous entry's result. The first-cast list prints 30 parts: 16 have statements (p018 b002: 1152, 1153, 2697-2700; p019 b001: 1154, 1155, 1157, 1158, 2701, 2702, 3602; p019 b002: 1159, 2704, 2705) and 14 do not, the 14 named in the previous entry. The previous entry's "15 / 15" and its parenthetical are wrong.
+
+## 2026-12-24 — Is the 1899-00 Moscow ballet list still the Google Books stand-in?
+
+Production was locked by a peer's build_research_model.py run (PID 42184), so queried today's pre-promote backup
+(outputs/full_run_pre_promote_backup_2026-12-24_passage_links/imperial_theaters.duckdb; raw.production_entry is untouched by that promotion).
+
+```sql
+select source_file, page_id, printed_page_number, count(*) n, sum(total_count) tot, sum(n_dates) dates
+from raw.production_entry where season='1899-00' and city='Moscow' group by 1,2,3;
+```
+
+Result: 1 row: ForUpload_1899-00_Spisok_BalletProductionsMoscow.pdf, balletproductions_1899-00_MSK_p000, p. 55, 13 entries, Всего sum 81, 81 dates.
+That file is md5-identical (f86896501be63ccec38d1036a56433cb, 318,729 bytes, 28 Sep) in the repo, Originals and For Upload, i.e. the
+Google Books / UMich stand-in. No other 1899-00 Moscow list scan on disk; 1899-00_ProductionStats.pdf is p. 40 (season totals) only.
+
+## 2026-12-24 — Trial: 14 «Спящая красавица» premiere-cast statements (RG "Yes, add all 14") vs production f3a45df2
+
+Clean f5e31ba worktree + review_assertion_additions.csv (14 rows, new optional `grammar` column), build_review_assertions.py (reads it), docs/schema.md; on a copy of f3a45df2.
+
+```sql
+-- per research table, EXCEPT ALL both ways, candidate_ids sorted, mention_id/assertion_id dropped
+select assertion_id, block_id, printed_folio, date_undate, role_surface, performer_surface, performer_person_id, link_method, grammar, work_surface, recall_scope, recalled_date, event_id from b.research.review_assertion where grammar='premiere cast, hand-added' order by assertion_id;
+select count(*) from a.research.review_assertion a1 join b.research.review_assertion b1 using(assertion_id) where a1.role_surface<>b1.role_surface or a1.performer_surface<>b1.performer_surface;
+```
+
+Result: review_assertion 3,020 -> 3,034, 0 removed, 14 added (ids 3609-3622), all ff. 160-161, dated 1890-01-03, «before coverage», unlinked (unresolved), work «Спящей Красавицы», grammar «premiere cast, hand-added»; existing ids unchanged (0 mismatches). All other research review tables, person, person_appearance: 0 differences. Alignment 0 shift blocks. Production had moved to 030924b6 (a peer's verse-line-break promotion) during the trial, so this trial is not promotable; to be rebuilt.
 
 ## 2026-12-24 — Review «5-й» ordinals vs the rosters (RG "search the other 5-й ordinals")
 
@@ -33197,31 +33316,6 @@ Result (production f3a45df2): 40 hits; 5 supported by a roster fifth («Иван
 
 Six verse blocks given their printed lines plus 11 stored slips (`docs/eval/verse_line_breaks_2026-12-24/`, curation 19cecb1). Test on a copy of f3a45df2: 4 tables differ, only the 6 blocks and 3 re-keyed «рыбка» mentions. Promoted: production f3a45df2 → 030924b623ef1f33ab9f15745bfe96ab; vs the tested copy 79 tables, 0 differ; alignment 25,900 links, 0 shift blocks; no .wal.
 
-## 2026-12-24 — 1902-03 SP «Спящая красавица» cast lists (ff. 160-161): which printed parts have no statement
-
-```sql
-select assertion_id, block_id, role_surface, performer_surface, performer_person_id is not null, recall_scope, recalled_date from research.review_assertion where block_id in ('review_1902-03_SP_ballet_p018__b002','review_1902-03_SP_ballet_p019__b001','review_1902-03_SP_ballet_p019__b002') order by block_id, assertion_id;
-select role_surface, performer_surface from research.review_assertion where block_id='review_1902-03_SP_ballet_p019__b003';
-```
-
-Result (production f3a45df2): first-cast list (3 Jan 1890 premiere) prints 30 part/performer pairs; 15 have statements (all «before coverage», unlinked), 15 do not: Король Флорестанъ XIV — Кшесинскій 1; Каталабютъ — Стуколкинъ (runs across the p018/p019 break); Принцъ Дезире — Гердтъ; лакей — Орловъ; Фея Сирени — Петипа 1; Фея Віолантъ — Жукова 1; Фея Кандидъ — Недремская; Фея Флеръ де Фаринъ — Андерсонъ; Фея брилліантовъ — Іогансонъ; Бѣлая кошка — Андерсонъ; Голубая птица — Чекетти; Красная шапочка — Жукова 1; Золушка — Петипа 1; Принцъ Фортюне — Кшесинскій 2. (That is 14; the 15th is Карабоссъ? no -- recount in the message.) The bracketed later casts (12) are present from review_assertion_additions.csv. The 100th-performance list (p019 b003, covered season) has 14 statements; parts with «(въ 100-й разъ)»/«(въ 1-й разъ)» and the shared «Феи Канареекъ и Голубой Птички» are missing (logged as a tangent). Scan f. 161 read by Claude: text as stored.
-
-## 2026-12-24 — Correction to the previous entry («Спящая красавица» first-cast count)
-
-No new query; recount of the previous entry's result. The first-cast list prints 30 parts: 16 have statements (p018 b002: 1152, 1153, 2697-2700; p019 b001: 1154, 1155, 1157, 1158, 2701, 2702, 3602; p019 b002: 1159, 2704, 2705) and 14 do not, the 14 named in the previous entry. The previous entry's "15 / 15" and its parenthetical are wrong.
-
-## 2026-12-24 — Trial: 14 «Спящая красавица» premiere-cast statements (RG "Yes, add all 14") vs production f3a45df2
-
-Clean f5e31ba worktree + review_assertion_additions.csv (14 rows, new optional `grammar` column), build_review_assertions.py (reads it), docs/schema.md; on a copy of f3a45df2.
-
-```sql
--- per research table, EXCEPT ALL both ways, candidate_ids sorted, mention_id/assertion_id dropped
-select assertion_id, block_id, printed_folio, date_undate, role_surface, performer_surface, performer_person_id, link_method, grammar, work_surface, recall_scope, recalled_date, event_id from b.research.review_assertion where grammar='premiere cast, hand-added' order by assertion_id;
-select count(*) from a.research.review_assertion a1 join b.research.review_assertion b1 using(assertion_id) where a1.role_surface<>b1.role_surface or a1.performer_surface<>b1.performer_surface;
-```
-
-Result: review_assertion 3,020 -> 3,034, 0 removed, 14 added (ids 3609-3622), all ff. 160-161, dated 1890-01-03, «before coverage», unlinked (unresolved), work «Спящей Красавицы», grammar «premiere cast, hand-added»; existing ids unchanged (0 mismatches). All other research review tables, person, person_appearance: 0 differences. Alignment 0 shift blocks. Production had moved to 030924b6 (a peer's verse-line-break promotion) during the trial, so this trial is not promotable; to be rebuilt.
-
 ## 2026-12-24 — Trial rebuilt on production 030924b6: 14 «Спящая красавица» premiere-cast statements
 
 Same three files on a clean 94587de worktree; same comparison as the previous entry.
@@ -33233,6 +33327,19 @@ Result: review_assertion 3,020 -> 3,034, 0 removed, 14 added (3609-3622, all 189
 Pre-copy: production 030924b6 = the trial's base; no .wal; only fileprovider holding the file. Normalised CSV comparison (candidate_ids sorted, mention_id dropped): review_mention.csv and review_solo.csv identical to live in content (order only); review_assertion.csv +14 rows, 0 removed.
 
 Result: promoted 030924b6 -> fee4dad7 (backup outputs/full_run_pre_promote_backup_2026-12-24_sleeping_premiere); DB and the three CSVs cmp-identical to the trial; applier on the live review_block.csv: nothing to do, blocks identical; alignment 25,900 links, 0 shift blocks; no .wal.
+
+## 2026-12-24 — Full re-read audit: how many Repertoire pages carry a ballet event ("ballet first" ordering)
+
+```sql
+with b as (select distinct e.page_id, e.season from research.event e left join research.performance p using(event_id)
+  left join research.work w using(work_id) where w.art_form='ballet' or e.disciplines ilike '%ballet%')
+select (select count(*) from b), (select count(distinct page_id) from research.event), (select count(distinct page_id) from raw.event_entry);
+-- and the same b grouped by season
+select art_form, count(*) from research.work group by 1;
+```
+
+Result: 709 of 801 research pages carry a ballet event (raw.event_entry has 802 pages: one raw page has no research.event row, a lead to check).
+By season 8 (1894-95) to 52 (1912-13). research.work art_form: drama 2,400, opera 331, ballet 256, null 66, operetta 43, concert 11.
 
 ## 2026-12-24 — «5-й» ordinals: roster check for the two doubtful spots
 
@@ -33278,6 +33385,21 @@ where p.family_name ilike ? and s.season = ? and s.page_id ilike '%msk%' order b
 
 Result (production fee4dad7): each has exactly 1-я–3-я. Ячменева 1900-01: Марія, Софія, Надежда Сергѣевна. Иванова 1903-04: Александра Адріановна, Наталья Евдокимовна, Надежда Михайловна. Ѳедорова 1903-04: Екатерина Никифоровна, Софія Васильевна, Ольга Васильевна. Николаева 1903-04: Марія Алексѣевна, Анна Михайловна, Зинаида Николаевна.
 
+## 2026-12-24 — Full re-read audit (lists): bracketed titles, their work links, and mixed-script words
+
+```sql
+select production_entry_id, title from raw.production_entry where title like '%(%' order by 1;
+select count(*) from raw.production_entry where description_text like '(%';
+select p.production_id, p.season, p.city, pw.work_id, w.canonical_title, pw.n_matched_dates, p.n_dates
+from research.production p left join research.production_work pw using(production_id) left join research.work w on w.work_id=pw.work_id
+where p.list_title like 'Тщетная предосторожность%' or p.list_title like 'Парижскій рынокъ%';
+-- plus a Python scan of title/description_text/performed_text/total_text for words mixing Latin and Cyrillic letters
+```
+
+Result: 13 titles carry brackets (10 Russian alternatives, e.g. «Катарина (Дочь разбойника)»; 2 French: 1897-98 MSK e007 «(La Filie
+mal gardée)», 1904-05 SP p001 e008 «(Le Marché des innocents)»; 1 «Волшебный башмачекъ (Сандрильона)»); 26 descriptions start with a
+bracket. All Тщетная предосторожность (27) and Парижскій рынокъ (5) productions link to one work each. Mixed-script words: 0.
+
 ## 2026-12-24 — Review text: words glued without a space (missing space at a line or name join)
 
 Regex `[а-яѣіъьй][,;]?[А-ЯѢІѲ][а-яѣіъ]` over production review_block.csv text (verse blocks left out): 37 hits on 11 pages, 15 of them on 1894-95 MSK ballet p006 (narrow column beside a picture; each name on its own printed line). Then:
@@ -33295,6 +33417,16 @@ Result (production fee4dad7): 0 person mentions carry a glued join in their surf
 
 12 field edits (curation 30bcc41) promoted: production fee4dad7 → 4a05518ff3432122a18ab3d0b8f007d7; compare_noids vs the tested copy: 79 tables, 0 differ; review_block.csv identical; alignment 25,900 links, 0 shift blocks; no .wal.
 
+## 2026-12-24 — Full re-read audit: every printing of «Аленьк…» in the ballet lists and the Repertoire titles
+
+```sql
+select page_id, list_number, title from raw.production_entry where title ilike 'Аленьк%';
+select distinct performance_title from raw.event_entry_performance where performance_title ilike 'Аленьк%';
+```
+
+Result: 4 list entries: 1907-08 SP, 1908-09 SP, 1910-11 MSK «Аленькій цвѣточекъ»; 1911-12 MSK «Аленький цвѣточекъ» (the
+print has «Аленькій», checked on the scan). Repertoire titles carry both spellings («Аленькій», «Аленький»).
+
 ## 2026-12-24 — «5-й» ordinals promoted (RG "Yes, apply them")
 
 35 rules (curation c41c6b9, fold 5044e05) tested on a copy of 4a05518ff3432122a18ab3d0b8f007d7: 35/35 matched 1/1, compare_noids 7 of 79 tables differ; review_mention person rows with an ordinal before/after: 11 newly linked, 0 lost. Promoted: production 4a05518f → 25e25196d9bc4d4fb163809caae01ac2; vs the tested copy 79 tables, 0 differ; review_block.csv identical; alignment 25,900 links, 0 shift blocks; no .wal.
@@ -33302,6 +33434,52 @@ Result (production fee4dad7): 0 person mentions carry a glued join in their surf
 ## 2026-12-24 — What is still open in review transcription slips? (RG)
 
 Production review_block.csv (25e25196): «Легать» 0, «Легатъ» 357; «Сирышинск» 0 (restored to «Спрышинская» 2026-11-30); «Прѣсниковъ» 1902-03 SP p009 b016 present, research.review_mention row present, unlinked. Honorific glued to a name, regex `(г-жи|г-жа|гг\.|г\.)[А-ЯѢІѲ]`: 11 spots (2 read on the scan today as printed glued: «г-жиКрылова», «г-жаЛень-»; 9 unread). «и» glued to «воспитанни-/г-жи/гг.»: 1 left.
+
+## 2026-12-24 — Ballet-list misprints promote: trial vs control, production vs trial and vs backup, table by table
+
+```sql
+-- for every base table s.t: count(*) of (A except all B) and (B except all A)
+select count(*) from (select * from s.t except all select * from ref.s.t);
+```
+
+Result: trial vs control (production 25e25196): only raw.production_entry 6, raw.production_entry_performance 3,
+research.production 2 (description_text), research.production_date 3 (month_printed; 2 date_correction_notes). After the
+promote, production f6c3996d = trial in all 79 tables; vs backup the same 4 tables only. Spot check: 1893-94 SP no. 2
+total_text = «Всго—6 разъ.».
+
+## 2026-12-24 — «Аленькій/Аленький»: list entries' work links and Repertoire printings (before ruling on 1911-12 MSK no. 1)
+
+```sql
+select p.production_id, p.list_title, p.work_id, w.canonical_title, p.work_basis
+from research.production p left join research.work w using(work_id) where p.list_title ilike 'Аленьк%';
+select e.season, e.city, ep.performance_title, count(*) from raw.event_entry_performance ep
+join raw.event_entry e using(event_id) where ep.performance_title ilike 'Аленьк%' group by all order by 1;
+```
+
+Result: all 4 list entries link to work 91ca9496 (canonical «Аленькій цвѣточекъ»); 1911-12 MSK no. 1 is the only list
+title stored «Аленький» (1 of 1 dates matched). Repertoire: «Аленькій» 12 performances (1907-08 SP 3, 1908-09 SP 2,
+1910-11 MSK 6, 1911-12 MSK 1); «Аленький» 1 (1910-11 MSK), for the Repertoire phase to check on the scan.
+
+## 2026-12-24 — «нумера/номера» in the ballet-list descriptions (before ruling on 1908-09 SP no. 16 «Пахита»)
+
+```sql
+select production_entry_id, title, description_text from raw.production_entry
+where description_text like '%номера%' or description_text like '%нумера%';
+```
+
+Result: 9 «Пахита» entries. «нумера» in 1900-01, 1901-02, 1902-03, 1903-04, 1904-05, 1909-10, 1910-11 SP; «номера» in
+1908-09 SP (print has «нумера», checked on the scan) and 1912-13 SP («номера соч.», both blind readers agreed with it).
+The credit reader accepts both spellings (build_production_credits.py).
+
+## 2026-12-24 — «взятъ/взять» in the ballet-list descriptions (before ruling on 1909-10 SP no. 9 «Корсаръ»)
+
+```sql
+select production_entry_id, title, regexp_extract(description_text, '.{0,25}взят.{0,25}') from raw.production_entry
+where description_text like '%взят%' order by 1;
+```
+
+Result: 20 «Корсаръ» entries (1891-92 to 1909-10); 19 store «взятъ», only 1909-10 SP no. 9 stores «взять» (the print has
+«взятъ», checked at 3x). The credit reader accepts both.
 
 ## 2026-12-24 — glued joins round 2 tested on a copy of f6c3996d (RG "Yes, read them", "Change the applier")
 
@@ -33316,6 +33494,22 @@ entities/research.review_mention 1: 1894-95 MSK p006 b007 «Полякова» c
 Pre-check: production f6c3996d (= the test's base), merged_full/review_block.csv identical to the test's input, no .wal.
 Promote from worktree b581380 (promote_glued2.sh; backup outputs/backups/review_glued2_2026-12-24): production -> 14f4cbc3.
 compare_noids.py tested copy v. production: 79 tables, 0 differ; review_block.csv identical to the tested copy; alignment 0 shift.
+
+## 2026-12-24 — Three printed forms (Аленькій, нумера, взятъ): trial vs control (production 14f4cbc3), table by table
+
+```sql
+-- every base table: (trial except all control), (control except all trial); then the changed rows' columns
+select count(*) from raw.production_entry where total_text in ('Всго—6 разъ.','Ввего—3 раза.') or description_text like '%Москвоскихъ%'
+  or performed_text like '%апрѣлн 13%' or performed_text like '%феграля 25%';   -- 5 on 14f4cbc3 (misprints survived)
+```
+
+Result: raw.production_entry 3, research.production 3, analysis.production_entry_credit 2, research.production_credit 2
+(role_text only); all else identical; 1911-12 MSK no. 1 still work 91ca9496.
+
+## 2026-12-24 — Printed-forms promote: production db3626bd vs trial and vs backup (14f4cbc3), table by table
+
+Result: identical to the trial in all 79 tables; vs backup only analysis.production_entry_credit 2, raw.production_entry 3,
+research.production 3, research.production_credit 2.
 
 ## 2026-12-24 — Five small scan-workable items from the status index (RG "take care of these")
 
@@ -33342,6 +33536,19 @@ v. «Джентльмэнъ» drama 102 (1897-10-29..1908-12-30, both cities); a
 Tenure «(»: dancer-list tenure notes 6,315 with both brackets, 1,025 with «)» and no «(» (20 seasons; e.g. Пахомова 1904-05, whose scan
 prints «(съ 1»), 2,085 with neither, 2 with «(» only. Большакова 2-я is one of the 1,025, not a one-off.
 
+## 2026-12-24 — Full re-read audit: 1890-91 Repertoire events on dates where readers and DB disagree on presence/session
+
+```sql
+select e.page_id, e.event_id, e.date_text, e.date_undate::varchar d, e.time_of_day, e.theater, e.event_status, string_agg(p.performance_title, ' | ') w
+from raw.event_entry e left join raw.event_entry_performance p using(event_id)
+where e.page_id like 'repertoire_1890-91%' and e.date_undate::varchar in ('1890-09-08','1891-02-02','1891-04-26','1891-04-27','1891-04-28','1891-05-11','1891-05-12','1891-05-13','1891-05-14','1891-05-15')
+group by all order by d, e.theater, e.time_of_day
+```
+
+Result: 44 rows. No Александринскій event on 12-14 May 1891 (print has «—»); 2 Feb Александринскій one unspecified
+no_performance event (print has утро + веч. dashes); 27 Apr no Мар./Алекс. evening or Мих. morning event (print has
+dashes); 8 Sep Большой/Малый second half stored as evening (unlabelled in print).
+
 ## 2026-12-24 — Small status-index items: control v. trial on copies of production db3626bd (RG "Yes, draft them")
 
 outputs/small_items_2026-12-24/trial.sh: control = code ccaa57a~1 + production raw; trial = code ccaa57a + raw with Пахомова 51
@@ -33353,6 +33560,15 @@ pas» into «On n'oublie pas», now 10), entities.work_id_crosswalk +2, work_lin
 entities.role 3 display_name flips, all display_tie = true (Одетта—Одиллія, флеръ-де Фаринъ, онъ же/онъ-же) -- the same tie-break
 nondeterminism as production v. control, not from these changes. Raw titles unchanged («Джентльменъ», «Ou n’oublie pas»).
 person_link alignment 0 shift in both.
+
+## 2026-12-24 — Full re-read audit: work id of «Старое старится молодое ростеть/ростетъ» in the 1890-91 group 1 control and trial copies (not production)
+
+```sql
+select work_id, verbatim_title from research.performance where performance_id='repertoire_1890-91_pair016__s012__w2';
+select work_id, canonical_title from research.work where canonical_title like 'Старое старится%';
+```
+
+Result: same work_id 460f866b… in control («ростеть») and trial («ростетъ»); the title fix keeps the work id.
 
 ## 2026-12-24 — Small items re-trial: Пахомова text «51» as well as count (RG: "it's actually a poorly printed number ... the arithmetic tells us")
 
@@ -33406,6 +33622,18 @@ select work_id, canonical_title, appearance_count from research.work where canon
 Result: the work «Жена» (2) exists in db3626bd and is gone in 47828fe1 (folded by the Repertoire 1890-91 group 1 promote, d53cff3),
 whose chain does not re-match review mentions; production's 4 «Жена» mentions are stale, and any review rebuild drops them.
 
+## 2026-12-24 — Review work-mentions of «Жена»/«Женя» in production 47828fe1 (after the 1890-91 «Жена» -> «Женя» fold)
+
+```sql
+select m.block_id, m.surface, m.entity_id, m.link_method, m.unlinked_reason, w.canonical_title
+from entities.review_mention m left join research.work w on w.work_id::varchar=m.entity_id
+where m.mention_type='work' and (m.surface ilike '%Жена%' or m.surface ilike '%Женя%');
+```
+
+Result: 8 rows. 4 «Своенравная жена» linked (quoted-exact). 4 bare «Жена» (1896-97 MSK p010 b005, p011 b001;
+1897-98 SP p011 b003; 1900-01 SP p032 b002) unlinked, reason "unquoted word (role name or ordinary word)": candidates
+only because a work titled «Жена» existed; none was linked.
+
 ## 2026-12-24 — glued joins round 3 promoted (RG "go ahead and promote, commit and push")
 
 Re-test on a copy of production bfcd5348 from a clean worktree at 8e71ace (after the peer's 1890-91 group 3 promote): the same 5
@@ -33413,3 +33641,582 @@ tables differ as the first test. Promote (outputs/rebuild_misreads_2026-12-23/pr
 outputs/backups/review_glued3_2026-12-24): production bfcd5348 -> cab552219bab522900ca0296a46e27a1; person_link alignment 25,900
 checked, 0 shift; no .wal; merged_full/review_block.csv identical to the test's; compare_noids.py test copy v. production: 79 tables,
 0 differ.
+
+## 2026-12-24 — Group 4 trial: control v trial rows for p012 after mapping ids s015+ -> s018+ (trial copies of production cab55221)
+
+```sql
+SELECT * FROM <table>  -- raw/analysis.event_entry, event_entry_date_check, event_entry_performance, entities.work_link,
+                       -- research.event/performance/production_date/events_with_dancers(_performance); set diff in Python
+SELECT event_id, event_status, time_of_day FROM research.event WHERE event_id LIKE 'repertoire_1890-91_p012__s01%';
+```
+
+Result: only the 3 Александринскій 12-14 May 1891 rows differ: added to raw.event_entry and date_check (verified); in
+analysis.event_entry and research.event they replace 3 synthesized_gap rows (count unchanged 36,262), status
+no_performance. Everything else identical after mapping; entities.role identical apart from display_name.
+
+## 2026-12-24 — Group 4 promote check: new production fa1111f2 v trial; restored p012 rows; research.event count
+
+```sql
+SELECT event_id, date_text, theater, event_status FROM raw.event_entry
+ WHERE event_id BETWEEN 'repertoire_1890-91_p012__s015' AND 'repertoire_1890-91_p012__s018' ORDER BY 1;
+SELECT count(*) FROM research.event;
+```
+
+Result: s015-s017 = Александринскій 12, 13, 14 May (no_performance), s018 = 15 May; research.event 36,262. New production
+v trial: only entities.role display-name ties.
+
+## 2026-12-24 — Group 5 trial (copies of fa1111f2): control v trial, columns other than the date text
+
+```sql
+SELECT <all columns except date_text> FROM raw.event_entry / analysis.event_entry / analysis.event_entry_date_check;
+SELECT * FROM research.event;  -- per-event column diff in Python
+SELECT date_text, count(*) FROM raw.event_entry WHERE season = '1890-91' GROUP BY 1;
+```
+
+Result: identical except date_text (raw/analysis) and research.event.date_verbatim on 87 events; 11 new printed forms
+(«1 Пон.», «16 Четв.», «20 Четвер.», «25 Пятница.», …); no date_undate / date / date_confidence change.
+
+## 2026-12-24 — Group 6 trial (copies of aa891509): work ids of the 12 edited cells; research.work count
+
+```sql
+SELECT performance_id, work_id FROM research.performance WHERE event_id IN (<the 12 group-6 events>);
+SELECT count(*) FROM research.work;
+```
+
+Result: 30 performances on those events, 0 work_id changes control v trial; research.work 3,098 in both.
+
+## 2026-12-25 — Repertoire 1890-91 group 6 promote: verify new production (c5209bc3)
+
+```sql
+-- compare_noids.py new production v trial, backup (aa891509) v new production; then
+SELECT <entities.role columns except display_name> FROM entities.role
+EXCEPT SELECT <same> FROM trial.entities.role;   -- and the reverse
+```
+
+Result: new prod v trial only entities.role (4/4 display ties); role check 0/0. Backup v new: entities.work 1,
+research.work 4, raw.event_entry_performance 12, research.performance 12, entities.role 2/2. person_link 0 shift.
+
+## 2026-12-25 — Full re-read audit, Repertoire 1891-92: diff of two blind reads v raw, and checks on the differences
+
+```sql
+-- diff_repertoire_reads.py --season 1891-92 (raw.event_entry + raw.event_entry_performance v reads, keyed by theatre/month/day/session)
+SELECT e.event_id, e.date_text, e.time_of_day, e.theater, e.event_status, e.annotation,
+       string_agg(p.performance_title||', '||coalesce(p.genre,''),' | ' ORDER BY p.performance_order)
+FROM raw.event_entry e LEFT JOIN raw.event_entry_performance p USING(event_id)
+WHERE e.season='1891-92' AND e.date_undate IN ('1891-12-26','1891-12-27','1891-12-28','1891-12-29','1892-01-04','1891-10-01')
+GROUP BY ALL;
+SELECT performance_title, genre, count(*), min(season), max(season) FROM raw.event_entry_performance JOIN raw.event_entry USING(event_id)
+WHERE performance_title LIKE ? GROUP BY 1,2;   -- Шато%, Эсклар%, Замшев%, Гамлетъ Сидоровичъ%, масл_ница, ...
+SELECT DISTINCT p.work_id, w.canonical_title FROM research.performance p JOIN research.work w USING(work_id) WHERE p.verbatim_title=?;
+```
+
+Result: 276 diff rows (DB 1,238 cells, readers 1,242 each). One work missing (23 Oct Alex «Фотографъ-любитель»);
+5 misread titles are separate research.works (Шато-нѣмъ, Эскларманда, Замшевыя люди, «Офеля Кузьминишна», масленица);
+Эскларманда also 5 cells in 1892-93..1896-97; «Не все коту масленица» 39 cells v «масляница» 4 (two works).
+28 Dec / 4 Jan dash halves partly stored (Alex, Maly 4 Jan) and partly not.
+
+## 2026-12-25 — Repertoire 1891-92 no-ruling items: trial and promote checks (production c5209bc3 -> 016d26d1)
+
+```sql
+-- compare_noids.py prod v control, control v trial, new prod v trial, backup v new prod; then per-performance check:
+SELECT t.performance_id, c.verbatim_title, t.verbatim_title, wc.canonical_title, wt.canonical_title, c.work_id = t.work_id
+FROM research.performance t LEFT JOIN ctl.research.performance c USING(performance_id)
+LEFT JOIN ctl.research.work wc ON wc.work_id = c.work_id LEFT JOIN research.work wt ON wt.work_id = t.work_id
+WHERE c.performance_id IS NULL OR c.verbatim_title IS DISTINCT FROM t.verbatim_title OR c.verbatim_genre IS DISTINCT FROM t.verbatim_genre OR c.work_id <> t.work_id;
+SELECT season, date_undate, count(*), min(annotation) FROM raw.event_entry WHERE annotation ILIKE '%безплатн%утренн%' AND season < '1896' GROUP BY 1,2;
+```
+
+Result: 30 performances (1 new); 12 moved work (Шато, Эсклармонда ×4, Замшевые ×3, Офелія, масляница ×3, the added
+Фотографъ-любитель); research.work 3,098 -> 3,095; roles identical apart from display_name; 0 person_link shift.
+Pupils' bands 1890-91..1895-96: one day per season besides 14 Nov (26 Feb 1891, 4 Feb 1893, 26 Feb 1894, 9 Feb 1895),
+except 1895-96 where 30 Jan (3 theatres) + 31 Jan (2 theatres) = one per theatre.
+
+## 2026-12-29 — Repertoire 1891-92 rulings trial (Ou riers, 13 Feb band, four closed evenings, масляница alias)
+
+Trial outputs/full_reread_audit_2026-12-24/trial_rep9192r (control = production raw 016d26d1 + aliases; trial = + 10 ruled raw edits on 4 pages). compare_noids over 79 tables.
+
+```sql
+SELECT e.event_id, t.canonical_name, e.date, e.time_of_day, e.event_status, e.n_works, e.receipts_total_kopecks, left(e.annotation,40)
+FROM research.event e JOIN research.theater t USING (theater_id)
+WHERE e.event_id IN ('repertoire_1891-92_pair012__s113','repertoire_1891-92_pair012__s114','repertoire_1891-92_pair012__s115','repertoire_1891-92_pair014__s113')
+   OR (e.date='1892-02-13' AND e.time_of_day='morning')
+   OR (e.date IN ('1891-12-28','1892-01-04') AND t.canonical_name LIKE '%Больш%');
+SELECT count(*) FROM research.event WHERE event_id LIKE 'repertoire_1891-92%';
+```
+
+Result: prod v control: entities.role display ties only + масляница work (7 cells) folded into «Не все коту масленица» 7df090c9 (36 -> 43 appearances, crosswalk row 8a74d98d). control v trial: 8 tables differ: raw/analysis/research event +4 (pair012 s113-115 = 28 Dec 1891 Маріинскій/Большой/Малый evening, pair014 s113 = 4 Jan 1892 Большой evening; all no_performance, 0 works, no receipts, date verified), 5 annotations on 13 Feb 1892 morning (Маріинскій, Александринскій, Михайловскій, Большой, Малый); 1 title «Les Ouvriers» -> «Les Ou riers» (work 7638e534 kept, title_note added); role display ties. 1891-92 research.event = 1442 in trial. Alignment 0 SHIFT both.
+
+## 2026-12-29 — Repertoire 1891-92 rulings promoted: verification
+
+compare_noids new production (349f2d39) v trial; backup (016d26d1) v new production; `SELECT <role cols except display_name> FROM entities.role EXCEPT ...` both ways.
+
+Result: new prod v trial 1 table differs (entities.role 3/3, display ties); role non-display columns 0/0; backup v new prod 11 tables differ, as in the trial (+4 closed evening events, 5 band annotations, Les Ou riers, масляница fold 7 cells). Alignment 0 SHIFT. No .wal.
+
+## 2026-12-29 — Closed halves of split cells, corpus-wide (RG "All 22 now"): raw check + trial
+
+Raw check: each cell of docs/eval/title_check_2026-10-10/align/halfdash_slots.csv outside 1891-92 re-found by page/theater/day/first title (October event ids stale); sessions of the same theater+date listed per cell; event_id vs raw position checked on all 13 pages (match, theater trailing stop aside). Scan check by Claude of every cell.
+Trial outputs/full_reread_audit_2026-12-24/trial_halves (from production 349f2d39), compare_noids, then:
+
+```sql
+SELECT e.event_id, e.date, e.time_of_day, e.event_status, e.n_works, e.receipts_total_kopecks, d.date_confidence
+FROM research.event e LEFT JOIN analysis.event_entry_date_check d USING (event_id)
+WHERE e.event_id NOT IN (SELECT event_id FROM control.research.event);
+SELECT (SELECT count(*) FROM research.event), (SELECT count(*) FROM control.research.event);
+```
+
+Result: 21 listed cells need a session (1892-93 Малый 21 Nov already stores its dark evening); +1 found on the scan (1903-04 Большой 6 Dec 1903). Trial v control: raw/analysis event_entry, date_check, research.event +22 each, nothing else (entities.role display ties); 20 closed evenings + 2 closed mornings (1890-91 Михайловскій 27 Apr 1891, 1898-99 Новый 29 Dec 1898), all no_performance, 0 works, no receipts, date verified. research.event 36,266 -> 36,288. Alignment 0 SHIFT.
+
+## 2026-12-29 — Closed halves corpus-wide promoted: verification
+
+compare_noids new production (84a8b388) v trial and backup (349f2d39) v new production; entities.role non-display columns EXCEPT both ways; `SELECT count(*) FROM research.event`.
+
+Result: new prod v trial 1 table (entities.role display ties 3/3); role other columns 0/0; backup v new prod: raw/analysis event_entry, date_check, research.event +22 each, role ties; research.event 36,288. Alignment 0 SHIFT; no .wal; production raw == trial raw.
+
+## 2026-12-29 — Repertoire 1892-93 re-read: stored text of the cells the two readers disputed (raw JSON, production)
+
+```python
+# outputs/full_run/raw/repertoire_1892-93_pair0NN.raw.json, sessions[i-1] for every event_id in
+# outputs/full_reread_audit_2026-12-24/repertoire/diff_1892-93.csv (works/note/receipts/date rows); fold-log rows from
+# docs/eval/fold_log/readings_1892-93.csv; pupils' band annotations on the 14 Nov 1892 + 4 Feb 1893 утро cells
+```
+
+Result: 468 edits drafted (apply_repertoire_1892-93.py): 66 date rows (date positions all equal raw positions), 64
+title/genre fields, 3 appended works, 29 receipts, 9 notes. Both pupils' bands already stored. 20 Feb 1893 Мих. «La
+Soucoupe» and 11 Apr Малый «Чудовище» kept (fold-hidden). 4 dates and 2 receipts left as stored (fold or faint).
+
+## 2026-12-29 — Repertoire 1892-93 trial (first run, no aliases): control v trial
+
+```python
+# compare_noids.py control v trial (outputs/full_reread_audit_2026-12-24/trial_rep9293/first_run); then
+SELECT count(*) FROM research.work;  -- control 3,094, trial 3,091
+SELECT ... FROM a.research.performance a JOIN research.performance b USING(performance_id)  -- column diffs
+SELECT ... research.work only in trial / only in control
+```
+
+Result: production v control: role display ties only. Control v trial: only 1892-93 rows plus discipline_basis on 21
+«Заварила кашу» rows in other seasons (canonical genre «фарсъ.»). 8 works folded into existing ones (Шато-икемъ x3,
+Фенизы, Ризооръ, Бельсаруссура, Tête-à-tête, «къ преступленію»); 5 new one-cell works (фараопа scope line, монстою,
+монетой, raisonable, Дивертис.); 2 cells lost their excerpt link (фараопа -> no ballet; «Уверт.» -> no opera). Led to
+6 aliases (bf81af8) and a re-run.
+
+## 2026-12-29 — 1892-93 audit trial (third run): production v trial, s091 receipts, season_stat_check, roles
+
+```sql
+-- compare_noids.py outputs/full_run/imperial_theaters.duckdb trial_rep9293/trial/imperial_theaters.duckdb
+SELECT receipts_total_kopecks, receipts_source FROM research.event WHERE event_id='repertoire_1892-93_pair002__s091';
+SELECT season, city, repertoire_receipts_kopecks FROM research.season_stat_check WHERE season LIKE '1892%';
+SELECT count(*) FROM (SELECT * EXCLUDE(display_name,display_tie) FROM a.entities.role EXCEPT SELECT * EXCLUDE(display_name,display_tie) FROM entities.role);
+```
+
+Result: 12 tables differ, counts identical to second run's control v trial; s091 233495 corrected_print_typo; SP 91936411 -> 91932515, Moscow 46921078 -> 46959984; roles non-display 0/0; work 3094 -> 3086, event 36288 both, performance 33449 -> 33452; 0 SHIFT.
+
+## 2026-12-29 — verify 1892-93 promotion (production 2e8f5bf0 v trial, backup v production)
+
+```sql
+-- compare_noids.py new production v trial; backup v new production
+SELECT count(*) FROM (SELECT * EXCLUDE(display_name,display_tie) FROM entities.role EXCEPT SELECT * EXCLUDE(display_name,display_tie) FROM t.entities.role);
+SELECT receipts_total_kopecks, receipts_source FROM research.event WHERE event_id='repertoire_1892-93_pair002__s091';
+SELECT count(*) FROM research.work / research.event / research.performance;
+```
+
+Result: new prod v trial only entities.role (7/7 display ties), non-display 0/0; backup v new prod same 12 tables as prod v trial; s091 233495 corrected_print_typo; work 3086, event 36288, performance 33452; 0 SHIFT; no .wal.
+
+## 2026-12-29 — 1892-93 weekday forms for Sunday/Wednesday (fold question evidence)
+
+```sql
+SELECT regexp_extract(date_text,'^\d+ (.*)$',1) w, count(distinct page_id||date_text) FROM raw.event_entry WHERE page_id LIKE 'repertoire_1892-93%' AND (date_text ILIKE '%воскр%' OR date_text ILIKE '%сред%') GROUP BY 1 ORDER BY 2 DESC;
+```
+
+Result: see 2026-12-29 transcript (weekday-form counts for the 26 Aug / 11 Apr question).
+
+## 2026-12-29 — 1892-93 rulings trial (two fold dates): production 2e8f5bf0 v trial
+
+```sql
+-- compare_noids.py production v trial_rep9293r/trial
+SELECT event_id, date_verbatim, date, date_confidence, date_correction_note FROM research.event WHERE event_id IN (pair002__s046..s050, pair022__s011..s015);
+SELECT count(*) FROM (SELECT * EXCLUDE(display_name,display_tie) FROM a.entities.role EXCEPT SELECT * EXCLUDE(display_name,display_tie) FROM entities.role);
+```
+
+Result: 5 tables differ (raw/analysis event_entry 10/10, date_check 5/5, research.event 10/10, role display ties 5/5); dates unchanged (1892-08-26, 1893-04-11); 11 Apr date_confidence no_weekday -> verified; 26 Aug stays verified; roles non-display 0; 0 SHIFT.
+
+## 2026-12-29 — verify 1892-93 rulings promotion (production b5028590)
+
+```sql
+-- compare_noids.py new production v trial_rep9293r/trial; backup v new production
+SELECT date_verbatim, date_confidence, count(*) FROM research.event WHERE event_id LIKE 'repertoire_1892-93_pair0%' AND date_verbatim IN ('26 Среда.','11 Воскрес.') GROUP BY ALL;
+```
+
+Result: new prod v trial only entities.role display ties (non-display 0); backup v new prod: event_entry 10/10, date_check 5/5, research.event 10/10, role ties 3/3; «26 Среда.» 5 verified, «11 Воскрес.» 11 verified (5 new + 6 on pair006); 0 SHIFT; no .wal.
+
+## 2026-12-29 — Full re-read audit, Repertoire 1893-94 + 1894-95: two blind reads v raw; 1894-95 pair006 Nov/Dec events
+
+```sql
+-- diff_repertoire_reads.py --season 1893-94 / 1894-95 (reads copied to scratch; pdf008_UNMAPPED renamed to its db page id repertoire_1894-95_p008)
+SELECT page_id, min(date), max(date), count(*) FROM research.event WHERE season='1894-95' AND city='SP' GROUP BY 1;
+SELECT substr(date::varchar,1,7), event_status, count(*) FROM research.event WHERE page_id='repertoire_1894-95_pair006' GROUP BY ALL;
+```
+
+Result: 1893-94 506 diff rows (DB 1,250 cells, readers 1,254 each); 1894-95 303 (DB 840, readers 841). The "unmapped" PDF page 8 is db page repertoire_1894-95_p008 (28 Apr-7 May 1895, 30 events). pair006: Oct 74 performed + 8 no_performance + 60 not_captured; Nov 150 and Dec 155 not_captured; Jan 27 performed -- 365 placeholder rows span the printed jump 19 Oct 1894 -> 1 Jan 1895 (known_issues: closure after Alexander III's death).
+
+## 2026-12-29 — Full re-read audit 1893-94 + 1894-95: how excerpt titles with «арія … изъ оп.» link (production b5028590)
+
+```sql
+select p.performance_title, w.canonical_title, w.excerpt_of_work_id, count(*) n
+from raw.event_entry_performance p join entities.work_link l on l.raw_performance_id=p.performance_id join entities.work w using(work_id)
+where p.performance_title ilike '%аріозо%' or p.performance_title ilike 'арія%' or p.performance_title ilike '%изъ оп.%' group by all order by n desc limit 15
+```
+
+Result: 5 rows; «...и арія 2-й карт. 2-го д. изъ оп. Евгеній Онѣгинъ», «Прологъ изъ оп. «Паяцы».», «Увертюра изъ оп. «Динора».» and «„Письмо Татьяны“, сц. изъ оп. ...» all carry excerpt_of_work_id; no «Аріозо» title in production; «Арія и Мессалина» (5, a misreading of «Аррія») is its own work.
+
+## 2026-12-29 — Full re-read audit 1893-94 + 1894-95: current work for each corrected / misprinted title (production b5028590)
+
+```sql
+-- run once per title t
+select count(*), list(distinct w.canonical_title) from raw.event_entry_performance p
+join entities.work_link l on l.raw_performance_id=p.performance_id join entities.work w using(work_id)
+where p.performance_title = ?;
+select canonical_title from entities.work where canonical_title ilike '%синичкин%' or canonical_title ilike '%сипичкин%' or canonical_title ilike '%счастье лучше%';
+```
+
+Result: alias targets exist (Горячее сердце 82, Женихъ на расхватъ 7, Гони любовь хоть въ дверь 10, Конекъ-горбунокъ 123, Правда хорошо, а счастье лучше 25, Левъ Гурычъ Синичкинъ 38, Коппелія 118). Stray works the corrections should fold: «Гуръчъ Сипичкинъ» 1, «Бѣби» 4 (v «Бэби» 1), «Арія и Мессалина» 5 (v «Аррія» 2), «Майорша» 1 (v «Маіорша» 16). «Le Tattersall brûle!» already links to «Le Tattersall brûlé!». No production rows for «La Marieuse», «Чѣмъ ушибся, тѣмъ и лѣчись», «Аріозо изъ оп. Опричникъ», «Коронаціонная кантата».
+
+## 2026-12-29 — Full re-read audit 1893-94 + 1894-95: raw sessions of the date rows where dash cells are missing (raw JSON, not SQL)
+
+Read outputs/full_run/raw/repertoire_1893-94_pair006/pair010 and 1894-95_pair008 sessions for 16 Oct, 13 + 20 Nov 1893 and 21 Jan 1895.
+Result: each row is a Saturday where every other theatre's cell is a stored dash (is_dark) and one theatre's printed dash is missing: Алекс. 16 Oct, Мар. + Большой 13 Nov, Алекс. 20 Nov 1893, Малый 21 Jan 1895.
+
+## 2026-12-29 — Trial 1 (trial_rep9395/trial_run1) v production b5028590: new/gone works, memorial-bill performances, event status counts 1893-94 + 1894-95
+
+```sql
+select w.canonical_title, w.canonical_genre, w.appearance_count from entities.work w where work_id not in (select work_id from p.entities.work);
+select canonical_title, canonical_genre, appearance_count from p.entities.work where work_id not in (select work_id from entities.work);
+select p.performance_order, p.verbatim_title, p.discipline, w.canonical_title, parent.canonical_title from research.performance p ... where event_id in (pair018 s036/s100, 1894-95 pair004 s039, p008 s014, pair016 s079, 1893-94 pair010 s049);
+select verbatim_title, verbatim_genre, discipline from p.research.performance where verbatim_title ilike '%кантат%' or verbatim_genre ilike '%кантат%';
+select season, event_status, count(*) from research.event where season in ('1893-94','1894-95') group by all;
+```
+
+Result: research.work 3,086 -> 3,067 (23 misread works folded; 4 new: «2-я карт. 1-го д. оп. Пиковая дама» excerpt, «Аида» бп. (separate work, discipline Russian drama -- fixed by an art-form override), «Аріозо изъ оп. Опричникъ» (unlinked -- excerpt link added), «Коронаціонная кантата» (no discipline, like every production cantata)); research.performance 33,452 -> 33,455; «2-е д. бал. Лебединое озеро» = ballet excerpt of Лебединое озеро on both memorial events; «3 е д. балета Коппелія» lost its excerpt parent (link added). Events: 1893-94 no_performance 257 -> 261, not_captured 109 -> 105; 1894-95 237 -> 238, 501 -> 500; performed unchanged (993, 603).
+
+## 2026-12-29 — Trial 3 (trial_rep9395/trial) v production b5028590: receipts, counts, season-stat check, other-season performances, roles
+
+```sql
+select a.event_id, r.receipts_text, b.receipts_total_kopecks, a.receipts_total_kopecks, a.receipts_source from research.event a join p.research.event b using(event_id) left join raw.event_entry r using(event_id) where a.receipts_total_kopecks is distinct from b.receipts_total_kopecks or a.receipts_source is distinct from b.receipts_source;
+select (select count(*) from research.work),(select count(*) from research.event),(select count(*) from research.performance);
+select * from research.season_stat_check where season in ('1893-94','1894-95') except select * from p.research.season_stat_check;
+select count(*) from (select performance_id,work_id,discipline,company,verbatim_title from research.performance where event_id not like 'repertoire_189%-9%' except select ... from p.research.performance);
+-- entities.role: every column but display_name/display_tie, EXCEPT both ways
+```
+
+Result: 5 print-form receipts keep their value via pending receipts_print_typos rows (corrected_print_typo); 3 digit corrections (+11, +30, +30 р.). research.work 3,066 (prod 3,086), event 36,288 (unchanged: 5 not_captured -> no_performance), performance 33,455 (+3). season_stat_check 1893-94 SP: computed 991,696.00 р. v printed 991,788.77 р. (diff -92.77 р.; was -163.77 р.). 0 performances outside 1893-95 changed. Role diffs are display ties only (see next line of the session log).
+
+## 2026-12-29 — Promotion check (production a5809c97 v trial_rep9395/trial): counts, role columns, print-form receipts
+
+```sql
+select (select count(*) from research.work),(select count(*) from research.event),(select count(*) from research.performance);
+-- entities.role all columns but display_name/display_tie, EXCEPT both ways against the trial
+select event_id, receipts_total_kopecks, receipts_source from research.event where event_id in ('repertoire_1893-94_pair008__s047','repertoire_1893-94_pair020__s031','repertoire_1894-95_pair006__s016');
+```
+
+Result: 3,066 / 36,288 / 33,455 (= trial); role non-display columns 0/0; the print-form receipts 289745, 158154, 359850, all corrected_print_typo.
+
+## 2026-12-29 — 1894-95 not_captured placeholders by month, and not_captured by season (trial_rep9395/trial = production a5809c97 content)
+
+```sql
+select substr(date,1,7) m, count(*), count(distinct date), min(date), max(date) from research.event where season='1894-95' and event_status='not_captured' group by 1 order by 1;
+select event_status, count(*) from research.event where season='1894-95' and date between '1894-10-20' and '1894-12-31' group by 1;
+select season, count(*) from research.event where event_status='not_captured' group by 1 order by 1;
+```
+
+Result: 1894-95 not_captured 500; 365 fall 20 Oct-31 Dec 1894 (60 + 150 + 155, 73 dates x 5 theatres; every event in that window is a placeholder, all on pair006); the rest in Aug-Sep 1894 and Jan-May 1895 (135). Corpus: 1890-91 130 ... 1903-04 224, then 44, 2, 5, 1, 1 (1904-05 onward).
+
+## 2026-12-29 — unprinted-dates trial (trial_unprinted) v production: what changes besides placeholder removal
+
+```sql
+-- trial DB attached production as p
+select count(*) from (select * from research.performance except select * from p.research.performance);  -- and reverse
+-- same for research.person_appearance, research.work, research.person
+-- entities.role, all columns but display_name/display_tie, both directions
+select e.season, t.canonical_name, e.date, e.page_id from research.event e join research.theater t using(theater_id)
+where event_status='not_captured' order by 1,3,2;
+```
+
+Result: performance, person_appearance, work, person 0/0 both ways; entities.role non-display columns 0/0 (the 2/2 role rows
+are display ties). 25 not_captured placeholders remain in the trial, all on printed date rows: 1895-96 1, 1896-97 6, 1897-98 1,
+1898-99 1, 1899-00 1, 1900-01 1, 1902-03 1, 1903-04 2, 1904-05 2, 1905-06 2, 1906-07 5 (Новый 12-16 Mar 1907), 1907-08 1,
+1909-10 1.
+
+## 2026-12-29 — after promoting the unprinted-dates change (a5809c97 -> e7385ceb): production v trial
+
+```sql
+-- compare_noids.py new production v trial_unprinted; entities.role all columns but display_name/display_tie, both ways
+select event_status, count(*) from research.event group by 1;
+select count(*) from research.performance; select count(*) from research.work;
+```
+
+Result: only entities.role differs (7/7), all display ties (non-display columns 0/0); events no_performance 8,993,
+not_captured 25, performed 24,426 (total 33,444 = 36,288 - 2,844); performance 33,455; work 3,066; 0 SHIFT; no .wal.
+
+## 2026-12-29 — printed all-dash dates kept? and which removed placeholder dates could be printed rows lost in capture
+
+```sql
+-- production e7385ceb
+select season, count(*) from (select season, city, date from research.event where date is not null group by 1,2,3
+  having bool_and(event_status='no_performance')) group by 1 order by 1;
+-- backup a5809c97 (o) v production: placeholder dates removed, per page; runs of consecutive dates and Julian weekday in Python
+select distinct page_id, season, date from o.research.event where event_status='not_captured' and date is not null
+except select distinct page_id, season, date from research.event;
+```
+
+Result: dates on which every theater in a city has a dash, still in the database: 43-157 per season (1890-91 74 ... 1912-13
+100). Removed placeholder dates form 262 runs (153 single dates, 73-day 1894 mourning run, Lent/Holy-week runs of 6-9). Short
+runs are almost all Saturdays (outside Lent) or dates recurring across seasons (5 Jan 13 seasons, 7 Sept 12, 23 Dec 11, 13
+Sept 10, 1 May 9, 1 Mar 8, 20 Oct 8, 28 Aug 6, 20 Nov 6). Scan spot checks (checked by Claude): 1895-96 pair018 prints 25 ->
+27 Feb (26 Feb not printed) and 4 -> 11 Feb; 1902-03 p036 prints May 1, 3, 4, 6, 9, 11, 15 only. Both match the removed dates.
+
+## 2026-12-29 — 1895-96 re-read: Fold Log notes in raw, «Своенравная жена» cells in raw and research
+
+```sql
+-- raw JSON scan (Python): sessions of repertoire_1895-96_* whose _fix_note mentions the Binding Fold Log
+select p.event_id, p.performance_order, p.performance_title, p.genre from raw.event_entry_performance p
+where p.event_id like 'repertoire_1895-96%' and (p.performance_title ilike '%своенравн%' or p.performance_title ilike '%карт. бал%');
+select w.canonical_title, w.appearance_count from research.work w where w.canonical_title ilike '%своенравн%' or w.canonical_title ilike '2-я и 3-я карт%';
+select p.event_id, p.performance_order, p.verbatim_title, w.canonical_title, p.discipline from research.performance p
+left join research.work w using(work_id) where p.event_id in (pair004__s020, pair004__s040, pair008__s075, pair010__s006);
+```
+
+Result: RG Fold Log readings in raw for 1895-96: 3 Sept Алекс., 27 Sept Малый, 17 Oct Малый, 16 Dec Мих., 7 Jan Мих., 16 Feb
+Мих. + Алекс., 8 Apr Большой (others in fold rows came from extraction). «2-я и 3-я карт. бал.» stored as its own performance in
+4 Маріинскій cells (20 + 24 Sept, 12 + 19 Nov 1895), linked in research to the ballet before it (Коппелія 2x, Лебединое озеро
+2x: an extra performance each); «Своенравная жена» work has appearance_count 4 (exactly these cells), not marked as excerpt.
+
+## 2026-12-29 — what the Yearbooks say about «Своенравная жена»
+
+```sql
+-- every VARCHAR column of production/review tables, ilike '%своенравн%'
+select * from raw.production_entry where title ilike '%своенравн%';
+select title, description_text, performed_text, total_text from raw.production_entry
+where season='1895-96' and city='SP' and (title ilike '%коппел%' or title ilike '%лебедин%');
+select block_id, text from raw.review_block where text ilike '%своенравн%';
+```
+
+Result: 1895-96 SP ballet productions list, p. 34, no. 13: «Своенравная жена» — «2-я и 3-я карт. балета, соч. Мазилье, музыка
+Адама.», performed 1895 Sept 20, 24; Nov 12, 19; «Всего—4 раза.» Коппелія list (7 times) includes Sept 20, 24; Лебединое озеро
+(5 times) includes Nov 12, 19, each once. Reviews: 1895-96 SP ballet review counts it as «1 отрывокъ балета» among 16 ballets
+carried over, and says its 2nd and 3rd scenes need no ballerina; 1892-93 jubilee text names the countess role; 1907-08 a pas de
+deux «изъ балета "Своенравная жена"» danced at a graduation début (20 Apr 1908). Repertoire mentions: only these 4 cells.
+
+## 2026-12-29 — Repertoire 1895-96 trial (trial_rep9596) v production e7385ceb: works gained/lost, counts, productions, season stats
+
+```sql
+-- a = outputs/full_run (e7385ceb), b = trial_rep9596/trial
+select canonical_title,canonical_genre,appearance_count from b.entities.work where work_id not in (select work_id from a.entities.work);
+select canonical_title,canonical_genre,appearance_count from a.entities.work where work_id not in (select work_id from b.entities.work);
+select a1.canonical_title,a1.appearance_count,b1.appearance_count from a.entities.work a1 join b.entities.work b1 using(work_id) where a1.appearance_count<>b1.appearance_count;
+select count(*) from {a,b}.research.{event,performance,person_appearance,work,person};
+select event_status,count(*) from b.research.event group by 1;
+select * from a.research.production except select * from b.research.production;  -- and reverse, by production_id
+select * from a.research.season_stat_check except select * from b.research.season_stat_check;
+```
+
+Result: new works only «2-я и 3-я карт. бал. Своенравная жена» (4, excerpt_of «Своенравная жена, бал.» 0 appearances, curated parent, work_id 9c3fa39e). Gone: standalone «Своенравная жена» (4, 57035c50) plus 9 misread-title works folded into their canonical works (Онѣгинъ→Евгеній Онѣгинъ 3, Орестея→Орестейя 2, Monde où l'on s'amuse 4, Утка и станканъ воды 2, Чужомъ пиру 1, Нечай-Погаевъ 1, Chatouilleur 2, 1-й карт. Пиковая 1, Въ глушь Сибири 1). research.event 33444=33444; performance 33455→33454 (−4 Своенравная standalone, +3 added lines); person_appearance 25900, person 2864 unchanged; work 3066→3058. Events: performed 24426, no_performance 8994 (+1), not_captured 24 (−1, 11 Feb Большой dash). Productions: Коппелія «9 of the entry's 7 dates» → 7 of 7, Лебединое озеро 7 of 5 → 5 of 5; Своенравная production now on 9c3fa39e. Season stat 1895-96 SP repertoire receipts 107161925 → 107161875 (−50 kop). Role diffs: 41 tally rows/13 roles move work_id 57035c50→9c3fa39e. person_link 0 SHIFT.
+
+## 2026-12-29 — 1895-96 trial: two receipts lost kopecks («к,»); fixed via receipts_print_typos.csv, re-checked
+
+```sql
+select x.event_id,x.receipts_total_kopecks,y.receipts_total_kopecks from a.research.event x join b.research.event y using(event_id) where x.receipts_total_kopecks is distinct from y.receipts_total_kopecks;
+select e.event_id,e.receipts_text,e.receipts_rubles,e.receipts_kopecks,r.receipts_total_kopecks from raw.event_entry e left join research.event r using(event_id) where e.receipts_kopecks<>'' and not regexp_full_match(e.receipts_kopecks,'[0-9]+');  -- production
+select * from a.research.season_stat_check except select * from b.research.season_stat_check;
+```
+
+Result: before the fix, pair006__s036 (18 Oct 1895 Алекс.) 501415→501400 and pair022__s090 (16 Apr 1896 Алекс.) 45935→45900, because raw is now «к,» as printed. Production: 317 rows with non-digit kopecks; existing «к,» rows already corrected via receipts_print_typos.csv. Added 2 rows; after re-run, 0 receipts differ from production and season_stat_check is identical. person_link 0 SHIFT, no .wal.
+
+## 2026-12-29 — 1895-96 PROMOTED (e7385ceb -> 7375ed42): new production v trial, backup v new production
+
+```sql
+-- compare_noids.py new production v trial_rep9596/trial; backup (e7385ceb) v new production
+select {all entities.role columns except display_name, display_tie} from a.entities.role except ... from b.entities.role;  -- both directions
+select count(*) from research.event; select count(*) from research.performance;
+```
+
+Result: production v trial differ only in entities.role (6/6 rows), and those only in display_name/display_tie (0/0 on every other column). Backup v new production shows the same tables as prod v trial. research.event 33444, research.performance 33454. person_link 0 SHIFT, no .wal.
+
+## 2026-12-29 — Do later-season lessons apply to the audited seasons? (receipts kopecks lost; scope lines with no excerpt link)
+
+```sql
+-- kopecks printed after р but research total a whole number of rubles
+select e.event_id,e.receipts_text,r.receipts_total_kopecks from raw.event_entry e join research.event r using(event_id)
+where regexp_extract(e.receipts_text,'[рp][.,:\s-]*\s*(\d{1,2})',1) not in ('','0','00') and r.receipts_total_kopecks % 100 = 0;
+-- works whose title starts with a digit (scope lines) and that have no excerpt_of_work_id
+select canonical_title, appearance_count from entities.work where excerpt_of_work_id is null and regexp_matches(canonical_title,'^\d');
+-- then their events, via work_link -> event_entry_performance -> event_entry
+```
+
+Result: receipts 1 row only (1893-94 pair024 s047 «380 р. 1? к.», illegible digit, already known). Scope lines 15 rows, most real titles (1807, 2 Rue Boutron, 13-й женихъ, concerts); 5 true scope lines with no parent link: 1890-91 pair018 s062 «1-й актъ драмы Русалка.» (Мих., 28 Понед.); 1893-94 pair002 s053 «1-е д. др. Русалка» (Мих., 30 Понедѣльн.); 1895-96 pair024 s024 «1-е, 2-е, 4-е и 5-е д» genre ком. (Алекс., 26 Пятн., looks cut off); 1909-10 p037 s018 «1-е д. изъ семейной хроники Холопы.»; 1912-13 p044 s014 Мининъ scene.
+
+## 2026-12-29 — Repertoire 1896-97 trial (trial_rep9697) v production 7375ed42: new/gone works, receipts and event deltas
+
+```sql
+-- trial attached against production
+select coalesce(a.event_id,b.event_id), a.receipts_total_kopecks, b.receipts_total_kopecks, coalesce(a.event_status,b.event_status)
+from p.research.event a full join research.event b using(event_id)
+where a.receipts_total_kopecks is distinct from b.receipts_total_kopecks or a.event_id is null or b.event_id is null;
+select count(*), sum(receipts_total_kopecks) from research.event;   -- both DBs
+select work_id, canonical_title, canonical_genre, appearance_count from research.work;  -- set difference both ways
+```
+
+Result: events 33444 -> 33445 (7 printed dash cells added as no_performance, 6 not_captured placeholders on those dates gone); receipts −2,057 kop: expected pair006 s30 −3,000 and pair010 s36 +1,000, plus two «р,» receipts (pair004 s58 «3593 р, 30 к.», s83 «1134 р, 27 к.») losing their kopecks (−57) -> 2 receipts_print_typos rows. 7 misprint titles split off as new works (Везчестные, Ches l'Avocat, Ночпое, Бабушкины грѣшкя, Осенній вечѳръ въ деревнѣ, Конекъ-горбуиокъ, Венеціанскій купепъ) -> 7 matching-only aliases; 7 old misread works gone (folded, crosswalked). «1-е, 2-е, 4-е и 5-е д, ком. Послѣдняя жертва,» excerpt_of «Послѣдняя жертва».
+
+## 2026-12-29 — Repertoire 1896-97 trial 2 v production 7375ed42: receipts, works, persons
+
+```sql
+select count(*), sum(receipts_total_kopecks) from research.event;  -- trial v p
+select work_id, canonical_title, appearance_count from research.work except select ... from p.research.work;  -- both ways
+select production_id, n_matched_dates from research.production_work except select ... from p.research.production_work;
+select * from research.season_stat_check except select * from p.research.season_stat_check;
+select p.performance_title, p.genre, e.event_id, e.date_undate from raw.event_entry_performance p join raw.event_entry e using(event_id)
+ where p.performance_title like 'Я имен%' or p.performance_title like 'Я имеп%';
+```
+
+Result: events 33445 (+1), receipts −2,000 kop (pair006 s30 −3,000, pair010 s36 +1,000 only); performance +1; work 3058 -> 3051; person 2864 and person_appearance 25900 unchanged; production_work unchanged (Конекъ-горбунокъ back to full match); season_stat_check only 1896-97 Moscow receipts (−2,000). Still split: «Я имениниикъ» (2 Jan, 2 Feb 1897) and «Я имепинникъ» (21 Apr 1897) apart from «Я именинникъ» -> 2 more aliases.
+
+## 2026-12-29 — Repertoire 1896-97 trial 3 (final) v production 7375ed42
+
+```sql
+select count(*) from research.work; select count(*), sum(receipts_total_kopecks) from research.event;
+select canonical_title, appearance_count from research.work where canonical_title like 'Я имен%' or canonical_title like 'Я имеп%';
+select count(*) from research.person_appearance;
+```
+
+Result: work 3049 (production 3058); events 33445 / receipts 3,697,939,469 kop (production 33444 / 3,697,941,469: −2,000 as expected); «Я именинникъ» 15 (all variants folded); person_appearance 25900 unchanged; check_person_link_alignment 0 SHIFT; no .wal.
+
+## 2026-12-29 — Repertoire 1896-97 trial 4 (with RG's «е» ruling) v production 7375ed42
+
+```sql
+select count(*) from research.work; select count(*), sum(receipts_total_kopecks) from research.event; select count(*) from research.person_appearance;
+select canonical_title, appearance_count from research.work where canonical_title like 'Жоржъ Данд%' or canonical_title like 'Кому ве%';
+```
+
+Result: work 3047 (production 3058); events 33445, receipts 3,697,939,469 kop (−2,000); person_appearance 25900; «Жоржъ Данденъ» 3, «Кому весело живется» 28 (misread forms folded); 0 SHIFT; no .wal; 12 tables differ.
+
+## 2026-12-29 — Repertoire 1896-97 PROMOTED (7375ed42 -> a205ccfa): production v trial
+
+```sql
+-- compare_noids.py production v trial_rep9697/trial; then per column:
+select count(*) from p.entities.role a join entities.role b using(role_id) where a.<col> is distinct from b.<col>;
+select count(*), sum(receipts_total_kopecks) from p.research.event; select count(*) from p.research.work;
+```
+
+Result: 79 tables, only entities.role differs (4/4; display columns only); raw identical to trial; 0 SHIFT; no .wal; production events 33445, receipts 3,697,939,469 kop, work 3047.
+
+## 2026-12-29 — Repertoire 1897-98 trial 1 (trial_rep9798) v production a205ccfa; fold cells v Binding Fold Log
+
+```sql
+-- production: raw.event_entry receipts_text for 1897-98, compared with docs/eval/fold_log/readings_1897-98.csv (reading or stored)
+select event_id, receipts_text from raw.event_entry where season='1897-98';
+-- trial v production
+select count(*), sum(receipts_total_kopecks) from research.event;
+select work_id, canonical_title, canonical_genre, appearance_count, excerpt_of_work_id is not null from research.work except ...;  -- both ways
+select * from research.production_work except select * from p.research.production_work;
+```
+
+Result: all 60 Fold Log cards match production (differences only «04 к.»/«4 к.», a stop; two cards are cell text, both match). Trial: events 33445 -> 33446 (2 dash cells, 1 placeholder replaced), receipts unchanged (3,697,939,469 kop), performance 33455 and person_appearance 25900 unchanged; work 3047 -> 3049: «Спящак красавица» and «Африканка, эп.» split off, «2-е д. ком. Безъ вины виповатые» lost its excerpt link; Спящая красавица production 1897-98 SP n_matched_dates 10 -> 9. -> alias, art-form override, excerpt link. 0 SHIFT.
+
+## 2026-12-29 — Repertoire 1897-98 trial 2 v production a205ccfa
+
+```sql
+select count(*), sum(receipts_total_kopecks) from research.event;
+select count(*) from research.performance / work / person_appearance / person;  -- trial and production
+select work_id, canonical_title, ... from research.work except select ... from p.research.work;
+select * from research.production_work except ...; select * from research.season_stat_check except ...;
+-- entities.role column-by-column comparison on role_id
+```
+
+Result: events 33446 (+1: 2 printed dash cells replace 1 placeholder), receipts 3,697,939,469 kop (unchanged); performance 33455, work 3047, person_appearance 25900, person 2864 all unchanged; production_work and season_stat_check unchanged; research.work differs only in display title/genre of 9 works (printed stops, «....Et Violence», «Дуэтъ», «виповатые» excerpt still linked); entities.role display columns only; 0 SHIFT; no .wal.
+
+## 2026-12-29 — Repertoire 1897-98 promoted: production v trial_rep9798
+
+```sql
+-- every base table: (prod except all trial) union all (trial except all prod), counted
+select count(*), sum(receipts_total_kopecks) from research.event;
+```
+
+Result: production b6e17410 differs from the trial only in entities.role (12 rows = 6 display_name both ways); events 33,446, receipts 3,697,939,469 kop; person_link 0 SHIFT; no .wal.
+
+## 2026-12-29 — Repertoire 1898-99 full re-read: blind reads v raw.event_entry (diff_repertoire_reads.py)
+
+```sql
+-- diff_repertoire_reads.py: select event/performance rows for page_id like 'repertoire_1898-99_%' from raw.event_entry + raw.event_entry_performance, keyed theatre/month/day/session against 80 blind reads
+```
+
+Result: DB 1,474 cells, readers 1,475 each; 802 disagreements (date_text 451, mostly weekday stops; works 257; (cell) 40; note 36; receipts 18). p005 Moscow headings stored «театр.» (key fix in thkey).
+
+## 2026-12-29 — Repertoire 1898-99 trial 1 v production: performances whose work / art form / company changed
+
+```sql
+-- prod (a) v trial_rep9899/trial (b), research.performance joined to research.work, performance_id LIKE 'repertoire_1898-99%',
+-- rows where canonical_title, art_form, discipline, company or includes_dance differ
+```
+
+Result: 76 performances. Intended (DB misreads fixed, now joining the right work): Девятый валъ, Contrôleur, Шато-Икемъ, уголкѣ, поставитъ, Поздняя, Бой бабочекъ, Парики, Мотя ... 21 misprinted titles split off as 1-2 performance works (aliases added). «Разгромъ» (8) and «Евгеній Онѣгинъ (Письмо Татьяны)» (1) lose their art form: no genre printed anywhere ("pending RG: no printed genre").
+
+## 2026-12-29 — Repertoire 1898-99 trial 1: receipts and event counts v production
+
+```sql
+SELECT count(*), sum(receipts_total_kopecks) FROM research.event WHERE event_id LIKE 'repertoire_1898-99%';  -- both DBs
+-- events whose receipts_total_kopecks differ, with the trial's analysis.event_entry.receipts_text
+```
+
+Result: 1898-99 events 1,475 both (the appended 2 May Михайловскій dash cell replaces the gap placeholder ..._gap_18990502_Михайловскій). Receipts 194,913,367 -> 194,902,911 kop.: 8 print slips drop kopecks («р,», «к,», «64 м.», «5о к.»; typo rows added) + 12 Nov Мар. 3602 -> 3502 р. (scan-confirmed correction).
+
+## 2026-12-29 — Work groups for variant titles, production v trial (1898-99)
+
+```sql
+SELECT canonical_title, canonical_genre, appearance_count FROM research.work WHERE canonical_title ILIKE ?;  -- Отъ преступл%, Если женщина рѣшила%, Мот%, Jeph%, Счастье въ угол%, Le B_si%, Конекъ%, Донъ%Жуанъ%
+```
+
+Result: «Отъ преступленія къ преступленію» (13 -> 12) and «Отъ преступленья ...» (4 -> 5) are separate works in production already (spelling split, not from this audit). «Моты» (1) folds into «Мотя» (8). «Счастье въ угольѣ» folds into «уголкѣ» (6). «Le Bèsique chinois» split (1, alias added).
+
+## 2026-12-29 — How many works already wait on "pending RG: no printed genre"
+
+```sql
+SELECT count(*), sum(appearance_count) FROM research.work WHERE art_form_basis = 'pending RG: no printed genre';
+```
+
+Result (production): 7 works, 13 appearances (concert items: Торжественная увертюра 1812 года, кантаты ...). "Follow the troupe" basis used by 9 works.
+
+## 2026-12-29 — Repertoire 1898-99 trial 2 (aliases + receipts typos) v production
+
+```sql
+-- same performance comparison as trial 1 (work_id / art_form / discipline differ), plus
+SELECT count(*), sum(receipts_total_kopecks) FROM research.event [WHERE season='1898-99'];
+SELECT count(*) FROM research.performance; SELECT count(*) FROM research.work;
+```
+
+Result: every misprint alias resolves; remaining art-form losses only «Разгромъ» (8 perf., Малый, no genre printed) and «Евгеній Онѣгинъ (Письмо Татьяны)» (1). 1898-99 receipts 194,913,367 -> 194,903,367 (only 12 Nov Мар. -100 р.); events 33,446 both; performances 33,455 both; works 3,047 -> 3,033 (misread splits merged). align: 0 SHIFT.
+
+## 2026-12-29 — Repertoire 1898-99 trial 4 (Pushkin bill works + concert section) v production
+
+```sql
+SELECT w.canonical_title, w.art_form, w.art_form_basis FROM research.performance p JOIN research.work w USING (work_id)
+WHERE p.event_id = 'repertoire_1898-99_p034__s022';
+-- plus event / receipts / performance / work counts and pending-RG works, both DBs
+```
+
+Result: 3 Apr Мар.: Пиръ во время чумы drama; Сцена изъ траг. Борисъ Годуновъ drama (parent); Цыгане... pending; Декламаціонное и музыкальное отдѣленіе programme item (concert section); Апоѳеозъ programme item. Events 33,446 both; receipts 3,697,939,469 -> 3,697,929,469; performances 33,455 -> 33,460; works 3,047 -> 3,036; pending RG 7 -> 10 (+ Разгромъ, Письмо Татьяны, Цыгане). align 0 SHIFT; production md5 b6e17410 unchanged.
+
+## 2026-12-29 — Repertoire 1898-99 promotion: production totals after rebuild
+
+```sql
+select (select count(*) from research.event) ev,(select count(*) from research.performance) perf,(select count(*) from research.work) works,(select sum(receipts_total_kopecks) from research.event) rec;
+```
+
+Result: 33,446 events / 33,460 performances / 3,036 works / 3,697,929,469 kopecks — identical to trial 4. DB md5 3e76c295.
+
+## 2026-12-29 — Repertoire 1898-99 promotion: production vs trial_rep9899, every research/entities table (EXCEPT both ways)
+
+```sql
+-- for each table in research.* and entities.*:
+select count(*) from (select * from p.<s>.<t> except select * from t.<s>.<t>);  -- and reverse
+```
+
+Result: only entities.role differs (2 rows each way, display names); all research tables identical.
