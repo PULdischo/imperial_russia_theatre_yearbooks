@@ -1730,3 +1730,23 @@ above already lists «Шоиеніана», «цьеса», «моледежи»
   Маріинскій 7 Jan) and «р,» (Малый 7 Jan); «1092 р. 21 к .» with a space (Александринскій 28 Nov); a hyphen «р-»
   (Малый 31 Jan evening); «р.» for «к.» «727 р. 70 р.» (Малый 16 Feb).
 - **Date cells:** «14 Пятница·» (14 May 1910, p. 56), a raised point.
+
+## Repertoire 1910-11, full re-read audit (added 2026-12-31)
+
+Read by two blind readers, checked on the scan by checker agents and zoomed by Claude
+(`docs/eval/full_reread_audit_2026-12-24/findings.md`, "Repertoire 1910-11"). Stored as printed; the sections above
+already list «901 с. 80 к.» (19 Dec) and «1)-е 1 д.» (13 Feb).
+- **Session label:** Большой 17 Apr 1911 (p. 50, printed p. 51): a split cell with «УТРО.» on BOTH halves (Русалка;
+  Аленькій цвѣточекъ). RG: raw as printed, evening in research.
+- **Titles:** «Трагедія о **Гамяетѣ**, принцѣ Датскомъ.» (Александринскій 29 Apr), «Amor—omnia (**Люборь**—все)»
+  (Малый 16 Oct), «Amor**—-**omnia» (29 Oct) and «Amor**--**omnia» (26 Dec), «Не свои сани не садись» with «въ»
+  dropped (Александринскій 23 Oct), «Le **médicin** malgré lui», «**Le** nuit de mai» (Михайловскій, Oct-Nov), «Мнимый больной
+  (Le **madame imiginaire**)» (Малый), «отрывки **иаъ** романа» (Михайловскій 26 Apr).
+- **Genres:** «**пьееа**.» (Александринскій 20 Dec), «**драмз**.» (Михайловскій 20 Dec), «**гороич**. ком.» (Большой
+  21 Dec), «**eom**.» (Михайловскій 7 Nov); «Coeur de moineau**,,** com.» with a double comma (Михайловскій 28 Nov);
+  a comma for the stop «Le voleur, com,» (Михайловскій 19 Feb).
+- **Notes and bills:** «**Спентакль** по уменьшеннымъ цѣнамъ» (Александринскій 17 Oct); «**освожденія** крестьянъ»
+  (Малый 19 Feb, «освобожденія» beside it); the wrong-way guillemet «**»**Отрѣзанный ломоть»» (Александринскій 19 Feb);
+  «Zur Feier des **Hunderthöhrichen** Geburtstages des **Lustspieltichters**.» (Михайловскій 28 Feb).
+- **Receipts marks:** «3977 р 50 к.» with no stop after р (Большой 22 Oct); «1542 р, 59 к.» with a comma (Малый
+  11 Nov); «1874 р, 29 к.» (Александринскій 19 Feb, a checker's aside, not zoomed by Claude).

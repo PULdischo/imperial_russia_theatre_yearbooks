@@ -1682,3 +1682,77 @@ the five numbered bills.
 - Moscow +31,748.39 р. (unchanged); the Repertoire's Moscow charity events now carry 31,794.37 р. (the Иверская banner
   added 20 Apr Малый), so without them Moscow is within 45.98 р. of the printed total. 458 events v 351 printed.
 - SP +16,585.24 р. (unchanged); charity events 5,942.75 р.; 644 events v 626 printed, 569 v 566 with receipts.
+
+## Repertoire 1910-11
+
+Two blind readers on all 56 table pages (p001-p056 = printed pp. 2-57; embedded scan images about 2,450-2,580 px wide;
+the PDF's first page, the section title, was not read). The readers and the database disagree on only 109 cells (401 in
+1909-10): this season already had blind column reads and a reconciliation on 2026-10-27 (`receipts_print_typos.csv`,
+ledger 1910-11). Every one was checked on the scan by checker agents (`repertoire/check/checked_1011.csv`). p056
+(printed p. 57, an SP-headed page of dashes on the Moscow side) is left out of research (`RESEARCH_EXCLUDED_PAGES`), so
+its 50 presence rows were not checked; p055 «9 Четвергъ.» is already ruled 19 May (2026-10-06). Verdicts:
+- works: both readers 13, reader B 6, database 48, none 5;
+- receipts: both readers 2, reader A 1, database 1;
+- notes: reader A 2, reader B 3, database 26;
+- whole cells: both readers 2 (17 Apr, below).
+Confidence: high 84, medium 20, low 5. Claude zoomed again the receipts and letter-level cells, the medium- and
+low-confidence ones. `presence_row_sweep.py` found one difference (17 Apr Большой, below); the scope-prefix sweep found
+the two «Гугеноты» act lines and the numbered bills.
+
+- **RG ruling (2026-12-31), 17 Apr 1911 Большой (p. 50, printed p. 51):** the cell is split by a rule and BOTH halves
+  are labelled «УТРО.» (Русалка, оп. 463 р. 74 к. over Аленькій цвѣточекъ, балетъ-сказка. 1980 р. 63 к.; both readers,
+  the checker and Claude agree). No other split cell in the corpus prints the same label twice; the same theatre's
+  24 Apr prints «УТРО.» / «ВЕЧЕРЪ.». RG: "keep the raw text as утро but the research layer the second should be
+  evening". Raw now stores the second cell as `morning` with a `_fix_note`; `RESEARCH_TIME_OF_DAY_OVERRIDES` in
+  `build_research_model.py` (new) gives `evening` in research.event only, and the build fails if the key ever matches
+  no event or more than one. `docs/schema.md` notes the exception. The title is now «Аленькій» as printed (stored
+  «Аленький»), which closes that open item.
+- **RG ruling (2026-12-31), numbered bills** (the 1909-10 ruling applied): Маріинскій 28 Nov (Бенефисъ кордебалета),
+  Большой 30 Dec, Маріинскій 29 Jan (six items), Малый 12 Apr and Маріинскій 13 Feb (Кшесинская's 20-year jubilee):
+  titles without the numbers, the numbered bill verbatim in the note, one item per line after the banner. On 13 Feb
+  the first item is printed «1)-е 1 д. бал. «Донъ-Кихотъ»» (for «1) 1-е д.»). RG: "Drop just «1)»": the title is
+  «-е 1 д. бал. «Донъ-Кихотъ»», still an excerpt of «Донъ-Кихотъ» (`work_excerpt_links.csv` row renamed; the build
+  stopped on it in the trial). No title in the corpus begins with a number now. On 12 Apr the database had given the
+  three act lines genres that are not printed (траг., др., ком.): removed.
+- **No-ruling items** (`apply_repertoire_1910-11.py`: 31 edits on 14 pages, with the two rulings above):
+  - Misprints restored as printed and joined by `work_title_aliases.csv`: «Трагедія о **Гамяетѣ**, принцѣ Датскомъ.»
+    (Александринскій 29 Apr, p. 51; the checker read я at 8x, Claude agrees), «Amor—-omnia» (Малый 29 Oct, p. 14) and
+    «Amor--omnia» (26 Dec, p. 26). Five misprints already stored, each a one-performance work, now joined: «Amor—omnia
+    (**Люборь**—все)» (Малый 16 Oct), «Не свои сани не садись» (Александринскій 23 Oct, «въ» not printed), «Le **médicin**
+    malgré lui» (Михайловскій 14 Nov morning), «**Le** nuit de mai» (Михайловскій 28 Oct), «Мнимый больной (Le
+    **madame imiginaire**)».
+  - Notes as printed: «**Спентакль** по уменьшеннымъ цѣнамъ» (Александринскій 17 Oct morning), «Въ день 50-ти-лѣтія
+    **освожденія** крестьянъ.» (Малый 19 Feb; the Большой cell beside it has «освобожденія»).
+  - Act lines: «1, 2, 3 и 4 д. оп. «Гугеноты».» (Большой 30 Sep, p. 8; Маріинскій 16 Apr, p. 49) had the prefix in
+    the note and the opera stored whole; now one title, an excerpt, as the other five «Гугеноты» cells.
+  - Stops and commas as printed: «Садко, опера-былина.», «Дмитрій Самозванецъ и Василій Шуйскій, драмат. хроника.»
+    (Малый 23 Jan morning), «Le voleur, com,» (Михайловскій 19 Feb).
+  - Receipts: «3977 р 50 к.» (Большой 22 Oct, no stop after р; low, zoomed by Claude) and «3977 р. 50 к.» (Большой
+    4 Oct, a faint stop after к). Both parse unchanged.
+- **Kept as the database has it:**
+  - «1542 р, 59 к.» (Малый 11 Nov): readers and checker read a stop; Claude's zoom shows a narrow tailed mark, as the
+    2026-10-27 check read it. `receipts_print_typos.csv` keeps 1542.59 either way.
+  - Misprints the database already stores verbatim (checker: database): «Поле брани, **пьееа**.» (Александринскій
+    20 Dec), «Анжело, **драмз**.» (Михайловскій 20 Dec), «Донъ-Кихотъ, **гороич**. ком.» (Большой 21 Dec), «La joie du
+    Talion, **eom**.» (Михайловскій 7 Nov), «отрывки **иаъ** романа» (Михайловскій 26 Apr), the wrong-way guillemet
+    «**»**Отрѣзанный ломоть»» (Александринскій 19 Feb), «Zur Feier des **Hunderthöhrichen** Geburtstages des
+    **Lustspieltichters**.» (Михайловскій 28 Feb).
+  - Михайловскій 28 Feb: «Roderich Benedict» stays in the note (the author line), as 1909-10's 11-12 May.
+  - Not representable in title + genre: «Coeur de moineau,, com.» (Михайловскій 28 Nov, double comma).
+  - Spaced hyphen «Акушерско - Гинекологиче-» (Маріинскій 11 Sep note): justification spacing.
+  - Banners across Новый театръ dash cells (14 Nov, 6 Dec, 16 Feb): no banner given to the dash cell, as 1909-10.
+  - Curly, straight and turned apostrophes («L‘aventurière», «L‘énigme») are cosmetic; the raised o of «C⁰» likewise.
+- **Held:** final stops after bare titles (the deferred question): «Сказаніе о невидимомъ градѣ Китежѣ и дѣвѣ
+  Февроніи» 3, 13, 19 and 28 Dec (stop) and 21 Dec (comma «Февроніи,»).
+- **Promoted 2026-12-31** (RG: "Promote"): production 944094fb -> f2623fac; curation commit a1014e2. New production v
+  trial: 79 tables, 1 differs (entities.role display ties only); person_link 0 SHIFT.
+  - events 33,446, performances 33,489 and receipts 3,698,294,997 kopecks (all unchanged);
+  - works 3,002 -> 2,997 (the five misprints joined); works with no art form 83 (unchanged);
+  - 1910-11: 1,704 events, 1,042 with receipts, 206,470,544 kopecks (unchanged).
+- Evidence: `evidence_rep_1910-11_rulings.png`; crops in `repertoire/check/crops/1910-11_*`, with
+  `1910-11_17apr_vs_24apr_bolshoi.jpg` for the «УТРО.» ruling.
+
+**For the box-office pass (after the full audit).** `research.season_stat_check` 1910-11, Repertoire minus printed
+(unchanged by this pass):
+- Moscow +13,948.31 р.; charity-text events 5,812.33 р.; 474 events v 471 printed, 463 v 471 with receipts.
+- SP +19,416.40 р.; charity-text events 16,864.32 р.; 660 events v 655 printed, 579 v 587 with receipts.

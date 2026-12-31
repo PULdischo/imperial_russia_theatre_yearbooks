@@ -34461,3 +34461,16 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - Final trial (after RG's numbered-bill ruling): events 33,446 =; receipts 3,698,294,997 =; performances 33,486 -> 33,489; works 3,011 -> 3,002; 83 with no art form =; person_link 0 SHIFT.
 - Promotion (RG "Promote", 2026-12-31): c284b506 -> 944094fb. New production v trial: 79 tables, 1 differs (entities.role, display ties).
   - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,997 kopecks, 33,489 performances, 3,002 works, 83 with no art form. 1909-10: 1,729 events, 1,020 with receipts, 198,486,150 kopecks.
+
+## 2026-12-31 — Repertoire 1910-11 full re-read: checks, trials and promotion
+- Queries on production 944094fb and the trials (`outputs/full_reread_audit_2026-12-24/trial_rep1011/trial`):
+  - raw JSON scans (not SQL) over `outputs/full_run/raw`: cells sharing page, theatre, date and session label (none in the corpus before 1910-11 p050); split cells near p050 (УТРО/ВЕЧЕРЪ pairs); the 17 Apr and 13 Feb cells.
+  - `research.performance` for p035 s010 (verbatim_title, excerpt parent): «1)-е 1 д. бал. «Донъ-Кихотъ»» excerpt of «Донъ-Кихотъ»; titles beginning «N)»: 1 in production, 0 after.
+  - `analysis.event_entry` for p050 s007 (stored theater «Большой театръ», no stop: the override key).
+  - `research.event` time_of_day counts (evening 2,680, morning 2,685, unspecified 28,081) in production and trial: unchanged.
+  - `research.season_stat_check where season='1910-11'`: Moscow receipts_minus_printed +1,394,831 kopecks (474 events v 471, charity-text 581,233); SP +1,941,640 (660 v 655, charity-text 1,686,432).
+- Trial 1 stopped at build_research_model: RESEARCH_TIME_OF_DAY_OVERRIDES keyed «Большой театръ.» with a stop, which analysis does not store; key fixed.
+- Trial 2 stopped at build_entities: work_excerpt_links.csv excerpt «1)-е 1 д. бал. «Донъ-Кихотъ»» matched 0 works after RG's "Drop just «1)»"; row renamed.
+- Final trial: events 33,446 =; receipts 3,698,294,997 =; performances 33,489 =; works 3,002 -> 2,997; 83 with no art form =; 1910-11 events 1,704 =; person_link 0 SHIFT.
+- Promotion (RG "Promote", 2026-12-31): 944094fb -> f2623fac. New production v trial: 79 tables, 1 differs (entities.role, display ties).
+  - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,997 kopecks, 33,489 performances, 2,997 works, 83 with no art form. 1910-11: 1,704 events, 1,042 with receipts, 206,470,544 kopecks.
