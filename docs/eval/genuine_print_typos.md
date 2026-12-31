@@ -1658,3 +1658,35 @@ Claude; stored as printed under RG's 2026-12-24 raw-layer rule; printed page = p
   (no stop after р).
 - **Session labels (not stored):** «УТСО.» for УТРО (Александринскій 4 Feb, p. 112), «ВЕЕЕРЪ.» for ВЕЧЕРЪ (Маріинскій
   19 Nov, p. 98); month label «Сентябь .» (p. 85).
+
+Repertoire 1907-08 (full re-read audit 2026-12-30). Method: two blind readers, a checker on every disagreement and a
+scan zoom by Claude. Stored as printed under RG's 2026-12-24 raw-layer rule. Printed page = p + 76.
+
+Already listed above and confirmed again: «1055 к. 04 к.», «1107 к. 62 к.», «1497 р. 75 р.», «.575 р. 40 к.».
+
+New in this audit:
+
+- **Genres:**
+  - «Коппелія, оп.» (Большой 11 Nov, p. 89), «Баядерка, оп.» (Большой 13 Jan, p. 101) and «Конекъ-Горбунокъ, оп.»
+    (Большой 10 Feb, p. 107): ballets labelled opera.
+  - «Карменъ, бал.» (Большой 16 Sep, p. 79): the opera labelled ballet.
+  - Art form is unchanged in each case.
+- **Notes:** «Бъ пользу» for «Въ пользу» (Большой 19 Jan, p. 103).
+- **Comma for the stop after the genre:**
+  - «Риголетто, оп,» (Большой 12 Oct, p. 83);
+  - «Кавказскій плѣнникъ, оп,» (Маріинскій 9 Dec morning, p. 94);
+  - «Снѣгурочка, оп,» (Большой 17 Jan, p. 103);
+  - «Маттео Фальконе, оп,» (Большой 25 Jan, p. 103);
+  - «Доходное мѣсто, ком,» (Малый 22 Feb evening, p. 109);
+  - «L'instinct, pièce,» (Михайловскій 27 Dec, p. 98).
+- **Receipts:**
+  - `receipts_print_typos.csv` keeps the kopecks of «957 р, 50 к.», «1281 р, 85 к.» and «2786 р. 93 к,».
+  - Stored and parsed as printed:
+    - no stop after р: «1021 р 52½ к.» (p. 90), «2999 р 23 к.» (p. 101);
+    - no stop after к: «3048 р. 78 к» (p. 97), «2154 р. 41 к» (p. 99), «1912 р. 95 к» (p. 104).
+- **Spellings within one season:**
+  - «Зилотти» (6 Oct, p. 82) and «Зилоти» (from 20 Oct);
+  - «Уорренъ» (18 Dec, p. 96) and «Уоррэнъ»;
+  - «Le feu sous la gendre» (p. 96) and «… cendre» (pp. 98, 100);
+  - «Le gendre de M. Poirer» (14 Nov, p. 90) and «M-r Poirier» (20 Feb, p. 108);
+  - «Madame l'ordonnancé» (Михайловскій 11 Dec, p. 94) and «l'ordonnance».

@@ -34398,3 +34398,21 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - Trial 1 (762 edits on 46 pages): events 33,446 = 33,446 (5 Новый dash cells 12-16 Mar replace 5 synthesized gaps); performances 33,476 =; works 3,021 = (display genres gain stops only); no art form 77 =; only receipts change p024 s012 «3600 р. 30 к,» 360,030 -> 360,000 (typo row added); excerpts with no parent 0; person_link 0 SHIFT. Production already split nine one-off misprints + «Перепелка» (5) / «Перепалка» (7) into separate works.
 - Trial 2 (766 edits; RG rulings 4 Dec 3595, 9 Feb 360, 2 Mar 1808, 22 Mar 25 к., 14 Mar 644 kept; ten aliases): works 3,021 -> 3,011; receipts +4,202 kopecks (p016 s035 +4,000, p031 s012 −300, p034 s013 +500, p038 s009 +2); events/performances/no art form unchanged; excerpts with no parent 0; entities.role 6 display ties; person_link 0 SHIFT.
 - Promotion (RG "Promote", 2026-12-30): production e0189e5b -> b443bb56. New production v trial: 79 tables, 1 differs (entities.role, 6 display ties). Totals: 33,446 events (includes no_performance / not_captured), 3,698,152,897 kopecks, 33,476 performances, 3,011 works, 77 with no art form; 1906-07: 1,713 events, 182,131,651 kopecks. season_stat_check 1906-07: SP receipts_minus_printed 133,667 -> 138,169 kopecks; Moscow 787,231 -> 786,931.
+
+## 2026-12-31 — Repertoire 1907-08 full re-read, trials v production and promotion
+- Queries (production b443bb56 and trial_rep0708/trial, both sides diffed):
+  - `select count(*), sum(receipts_total_kopecks) from research.event`, overall and `where season='1907-08'`;
+  - counts of research.performance, research.work, and research.work `where art_form is null` (diffed against the backup);
+  - raw.event_entry_performance performance_title spellings for the corrected titles (Валкирія, Тангейзеръ, Кавказскій плѣнникъ, Сказаніе о невидимомъ градѣ Китежѣ): each corrected form is the majority spelling;
+  - entities.work_link joined to entities.work for canonical_title «Балъ-маскарадъ»;
+  - research.performance joined to research.event for the masquerade-ball rows and the misprinted-genre performances (Карменъ бал.; Коппелія / Баядерка / Конекъ-Горбунокъ оп.);
+  - analysis.event_entry receipts_text keys for the new typo rows;
+  - `select * from research.season_stat_check where season='1907-08'`; ledger row 1907-08-10.
+- Trials:
+  - The first trial linked the appended «Балъ-маскарадъ» bill line to Verdi's opera, as production already did for three cells. This went to RG as a question; RG ruled "Not a work".
+  - A receipts shortfall in the trial was traced to three comma-separated figures whose kopecks the parser drops; they got typo rows.
+  - Final trial: research.work 3,004. Opera «Балъ-маскарадъ» 28 -> 25 performances; new programme item «Балъ-маскарадъ» (4 performances, no art form, excluded from n_works). Receipts +2,100 kopecks. Excerpts with no parent: 0. person_link: 0 SHIFT.
+- Promotion (RG "Promote", 2026-12-31): production b443bb56 -> dc91d294.
+  - New production v trial: 79 tables, 2 differ.
+  - Totals: 33,446 events (includes no_performance / not_captured), 3,698,154,997 kopecks, 33,478 performances, 3,004 works, 82 with no art form. 1907-08: 1,707 events, 177,680,923 kopecks.
+  - season_stat_check 1907-08: SP receipts_minus_printed −473,649.5 -> −471,549.5 kopecks; Moscow +9,600 unchanged.

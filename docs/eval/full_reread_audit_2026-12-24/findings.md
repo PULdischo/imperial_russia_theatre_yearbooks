@@ -1336,3 +1336,107 @@ SP receipts +1,381.69 р. (was +1,336.67; 609 events v 575 printed), Moscow +7,8
 The ledger rows 1906-07-06/-11/-12/-14 carry the per-theatre gaps; their "now" figures move by the rulings above.
 Still on the HathiTrust list: 28 Jan (Большой kopecks), 6 Feb and 4 Mar (Михайловскій); 9 Feb and 22 Mar are RG's
 tentative readings, worth confirming there too.
+
+## Repertoire 1907-08
+
+Two blind readers on all 50 pages (p000-p049 = printed pp. 76-125; single-page format, even pages Petersburg, odd
+pages Moscow; images about 5,800 px wide). The readers and the database disagree on 400 cells; every one was checked
+on the scan by checker agents (`repertoire/check/checked_0708.csv`). Verdicts:
+- date cells: both readers 125 (the weekday as printed, e.g. «27 Четвергъ.» where the database had «27 Четв.»);
+- works: both readers 183, reader A 19, reader B 1, database 13, none 23;
+- notes: both readers 7, reader A 1, reader B 1, database 9, none 5;
+- receipts: both readers 9, reader B 2, database 1;
+- whole cells: both readers 1 (the Малый dash cell of 5 Jan 1908, p. 101).
+Confidence: high 347, medium 52, low 1. Claude zoomed again: letter-level readings, every receipts disagreement, the
+low-confidence row and every receipts digit a reader called damaged, even where both readers agreed with the
+database. `presence_row_sweep.py` found no database cell the readers missed.
+
+- **Method gap found and closed: scope prefixes.** The reads keep each work's full printed `line` and a `title`.
+  Readers often dropped a scope prefix («1-е д. оп.») from the title. The diff compares titles only, so a prefix lost
+  on BOTH sides went unflagged. A new sweep (`outputs/full_reread_audit_2026-12-24/tools/prefix0708.py <season>`,
+  reader line v stored title) found one such cell here: the 7 Dec Фриде farewell benefit (p. 94), whose bill lines
+  («1-е д. оп. Царская невѣста.», «1-я карт. 1-го д. оп. Евгеній Онѣгинъ.», «3-е д. оп. Ромео и Джульетта.», …) the
+  database had kept only in the note; they are now works. On 1898-99..1906-07 it found nothing missed (all hits were
+  matcher artefacts). On the spread seasons it found two promoted cells, logged for RG and not changed:
+  - 1895-96 pair016 s6/s47: «1-е, 2-е, 3-е и 4-е д. оп.» sits in the note and the title is bare;
+  - 1897-98 pair022 s6/s19: the German bill lines are only in the note.
+- **RG rulings (2026-12-30):**
+  - Александринскій 17 Oct 1907 (p. 84) «6?7 р. 06 к.»: shown beside a clean 9 two cells below («636 р. 69 к.»), "it
+    looks like a broken 9 to me": 697 (database 677; ledger 1907-08-10 now −40.03).
+  - Charity masquerade balls: "Not a work"; "I want to be able to search them, but not as works". «Балъ-маскарадъ.» is
+    printed with no genre or receipts under a charity heading:
+    - Маріинскій 27 Oct 1907, p. 86;
+    - Михайловскій 7 Jan 1908, p. 100;
+    - Маріинскій 26 Jan 1908, p. 104;
+    - Маріинскій 31 Jan 1909.
+
+    These had folded into Verdi's opera. `same_title_works.csv` now keeps them apart, and `NOT_A_WORK_KEYS`
+    (build_research_model.py) gives them item_kind «masquerade ball», no art form and entry_kind «programme item». They
+    are not counted in event.n_works. The opera keeps 25 performances.
+- **Read as printed without a ruling (checked by Claude):**
+  - Михайловскій 12 Jan 1908 (p. 100), «1826 р. — к.»: the last digit has a closed lower loop, like the clean 6s on
+    p. 104 (database 1825).
+  - Every other damaged digit a reader flagged holds as stored: 543.05, 941.95, 568.65, 603.25, 3048, 729.35, 757,
+    2257, 1399, 3518, 1905, 1552, 1885.25, 3976.50, 1644.75, 2380.
+  - «.575» (Малый) is a real stop.
+  - The mark before «465» (Александринскій) is a smudge, not a 1.
+- **No-ruling items** (`apply_repertoire_1907-08.py`: 424 edits on 43 pages, made up of 53 date-cell groups, 263
+  works, 18 cell fields, 15 splits, 2 bill lines and 1 dash cell):
+  - Weekdays and stops as printed; genre stops restored.
+  - Scope lines that print the genre before the title are kept in printed order with no separate genre («1, 2, 3 и 4
+    дд. оп. Гугеноты», «4-е д. оп. Гугеноты», «3-е д. оп. Аида»). The database had moved «оп.» behind the title.
+  - Descriptors folded into the title, with the genre repeated, now split as printed:
+    - «Les Fresnay», «Les coteaux du Médoc», «Le commissaire est bon enfant»: com. nouv.;
+    - «La neige»: pièce-nouv.;
+    - «Le coeur et le reste»: com. vaud.;
+    - «Die Räuber», «Die Rabensteinerin»: Schausp.
+  - Titles corrected from the print («Валкирія», «Тангейзеръ», «Кавказскій плѣнникъ», «Сказаніе о невидимомъ градѣ
+    Китежѣ…»). Each is already the majority spelling, so no alias was needed.
+  - Genres the print does not show were removed: «Ифигенія въ Авлидѣ», «Комедія о настоящей бѣдѣ…», the «оп.» of
+    Китежъ (p. 78), and the genre stored for «Раскольниковъ и Порфирій Петровичъ…». These four works are now "pending
+    RG: no printed genre".
+  - «Жизнь человѣка»: genre «представленіе.» as printed.
+- **Bill lines and notes:**
+  - «Литературно-Музыкальное отдѣленіе.» (Маріинскій, p. 84) became a bill line, and so did «Балъ-маскарадъ.» (7 Jan
+    Михайловскій, p. 100; the database note had «Баль»).
+  - Notes cut back to the banner on pp. 84, 94 and 100.
+  - «Убѣжища» (p. 100), «M-elle» (p. 104) and «Пушкинскаго дома» (p. 118) now read as printed.
+- **Printed dash cell:** Малый 5 Jan 1908 (p. 101).
+- **Receipts:** stored as printed.
+  - Where a comma made the parser drop the kopecks, new `receipts_print_typos.csv` rows keep them: «957 р, 50 к.»
+    (Большой 9 Sep morning, p. 77), «2786 р. 93 к,» (Большой 4 Dec, p. 93), «1281 р, 85 к.» (Малый 7 Feb, p. 107).
+  - «799 р. 92½ к.» (Михайловскій 26 Dec, p. 98): the ½ is cut off at this image's edge and was read on the facing
+    page's image.
+  - Missing stops parse unchanged.
+  - A 1900-01 row in the typo file had an unquoted comma in its basis (12 fields). It is now quoted; no value changed.
+- **Kept as the database has it:**
+  - The standalone Зилоти concerts (banner in the note, works empty) were not changed in this pass.
+  - Curly v straight apostrophes are cosmetic.
+- **Genre misprints kept verbatim; art form unchanged** (checked in the trial):
+  - «Коппелія, оп.» (Большой 11 Nov, p. 89), «Баядерка, оп.» (Большой 13 Jan, p. 101) and «Конекъ-Горбунокъ, оп.»
+    (Большой 10 Feb, p. 107) stay ballet.
+  - «Карменъ, бал.» (Большой 16 Sep, p. 79) stays opera.
+- **Held:** final stops after bare titles and scope lines (the standing deferred question).
+- **Follow-up for RG:** «Литературно-Музыкальное отдѣленіе» is a bill section like «Концертное отдѣленіе». It may belong
+  in CONCERT_SECTION_TITLES; for now it is "pending RG: no printed genre".
+
+**Promoted 2026-12-31 (b443bb56 -> dc91d294; RG "Promote").**
+- The curation and apply script were committed first (09634e6). Backup:
+  `outputs/full_run_pre_promote_backup_2026-12-31_rep0708`.
+- Production raw == trial raw; person_link 0 SHIFT; no .wal.
+- New production v trial: 79 tables, 2 differ: entities.role (four display ties) and entities.work_id_crosswalk
+  (recorded_on date only).
+- Totals:
+  - 33,446 events (includes no_performance / not_captured), unchanged;
+  - 3,698,152,897 -> 3,698,154,997 kopecks (+2,000 for 697, +100 for 1826);
+  - performances 33,476 -> 33,478 (the two bill lines);
+  - works 3,011 -> 3,004;
+  - works with no art form 77 -> 82 (the four "pending RG" above, plus the masquerade-ball row);
+  - 1907-08: 1,707 events, 177,680,923 kopecks.
+- Evidence: `evidence_rep_1907-08_rulings.png`; crops in `repertoire/check/crops/1907-08_*` (digits in
+  `1907-08_zoom/`).
+
+**For the box-office pass (after the full audit).** `research.season_stat_check` 1907-08, Repertoire minus printed:
+- SP receipts −4,715.50 р. (was −4,736.50); 624 events v 554 printed, 545 with receipts.
+- Moscow +96.00 р. (unchanged); 434 v 396.
+- Ledger 1907-08-10 (Александринскій) now −40.03.
