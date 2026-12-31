@@ -2034,6 +2034,7 @@ CONCERT_SECTION_TITLES = {
     "Музыкальное и литературное отдѣленія",  # Александринскій 24 Sep 1905 benefit, a bill line moved from the note (full re-read audit 2026-12-30)
     "Литературно-Музыкальное отдѣленіе",  # Маріинскій 13 Oct 1907, Литературный фондъ benefit (RG 2026-12-31: "Yes, concert section")
     "Concert-Abtheilung.",  # Маріинскій 15 + 22 Mar 1898 German charity bills, bill lines moved from the note (RG 2026-12-31: "Yes, apply 1897-98")
+    "Концертное отдѣленіе изъ сочиненій А. Львова.",  # Большой 20 Dec 1908, anthem jubilee: a bill line in title type, moved from the note (full re-read audit 2026-12-31)
 }
 #: Works whose art form RG has left open (blank = unknown): (title, genre) -> basis.
 OPEN_ART_FORMS = {
