@@ -104,6 +104,20 @@ RESEARCH_PAGE_MONTH_OVERRIDES = {
     "repertoire_1908-09_p003": (1908, 9),
 }
 
+#: research.event.time_of_day for a cell whose printed session label is a misprint. raw and analysis keep the label
+#: as printed; only the research layer reads the corrected slot. Keyed on analysis.event_entry (page_id, date_text,
+#: theater, receipts_text) -> (printed time_of_day, research time_of_day, reason). The build fails if a key
+#: matches no event, more than one, or an event whose stored label is no longer the printed one.
+RESEARCH_TIME_OF_DAY_OVERRIDES = {
+    # Большой 17 Apr 1911: a cell split by a rule, BOTH halves labelled «УТРО.» (Русалка 463 р. 74 к. over
+    # Аленькій цвѣточекъ 1980 р. 63 к.); every other split cell prints «УТРО.» over «ВЕЧЕРЪ.», as the same
+    # theatre's 24 Apr. RG 2026-12-31: "keep the raw text as утро but the research layer the second should be
+    # evening" (full re-read audit).
+    ("repertoire_1910-11_p050", "17 Воскр.", "Большой театръ", "1980 р. 63 к."): (
+        "morning", "evening",
+        "second half of a split cell printed «УТРО.» like the first; evening in the research layer (RG 2026-12-31)"),
+}
+
 
 #: Pages left out of the research layer entirely (raw/analysis keep them verbatim).
 #: Only for a page that is superfluous in the print itself, never for a page
@@ -2712,6 +2726,18 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
     con.execute("CREATE OR REPLACE TEMP TABLE excluded_page (page_id VARCHAR)")
     if RESEARCH_EXCLUDED_PAGES:
         con.executemany("INSERT INTO excluded_page VALUES (?)", [(p,) for p in RESEARCH_EXCLUDED_PAGES])
+    con.execute("CREATE OR REPLACE TEMP TABLE tod_override (page_id VARCHAR, date_text VARCHAR, theater VARCHAR, "
+                "receipts_text VARCHAR, printed_tod VARCHAR, research_tod VARCHAR)")
+    for (p, dt, th, rt), (printed, research_tod, _why) in RESEARCH_TIME_OF_DAY_OVERRIDES.items():
+        hits = con.execute("SELECT time_of_day FROM analysis.event_entry WHERE page_id = ? AND date_text = ? "
+                           "AND theater = ? AND receipts_text = ?", [p, dt, th, rt]).fetchall()
+        if not hits and not con.execute("SELECT 1 FROM analysis.event_entry WHERE page_id = ? LIMIT 1", [p]).fetchone():
+            print(f"  WARNING: RESEARCH_TIME_OF_DAY_OVERRIDES: {p} not found in analysis.event_entry")
+            continue
+        if len(hits) != 1 or hits[0][0] != printed:
+            raise SystemExit(f"RESEARCH_TIME_OF_DAY_OVERRIDES: {(p, dt, th, rt)} matches {hits}, "
+                             f"expected one event stored as {printed!r}")
+        con.execute("INSERT INTO tod_override VALUES (?, ?, ?, ?, ?, ?)", [p, dt, th, rt, printed, research_tod])
     con.execute("CREATE OR REPLACE TEMP TABLE page_month_override (page_id VARCHAR, y INTEGER, m INTEGER)")
     if RESEARCH_PAGE_MONTH_OVERRIDES:
         con.executemany("INSERT INTO page_month_override VALUES (?, ?, ?)",
@@ -2783,7 +2809,7 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
                  THEN 'printed "' || r.receipts_text || '": half-kopeck dropped, whole kopecks stored' END
                  AS receipts_correction_note,
             r.printed_page_number,
-            r.time_of_day,
+            coalesce(tod.research_tod, r.time_of_day) AS time_of_day,
             nullif(r.receipts_text, '') AS receipts_verbatim,
             nullif(r.annotation, '') AS annotation,
             regexp_matches(lower(coalesce(r.annotation, '')), '{is_benefit}') AS is_benefit,
@@ -2802,6 +2828,9 @@ def build_research_model(con: duckdb.DuckDBPyConnection) -> None:
         LEFT JOIN receipts_correction rc
           ON rc.page_id = r.page_id AND rc.date_text = r.date_text AND rc.theater = r.theater
          AND rc.time_of_day = r.time_of_day AND rc.receipts_text_verbatim = r.receipts_text
+        LEFT JOIN tod_override tod
+          ON tod.page_id = r.page_id AND tod.date_text = r.date_text AND tod.theater = r.theater
+         AND tod.receipts_text = r.receipts_text AND tod.printed_tod = r.time_of_day
         WHERE r.page_id NOT IN (SELECT page_id FROM excluded_page)
           AND NOT (
             r.event_status = 'not_captured' AND EXISTS (
