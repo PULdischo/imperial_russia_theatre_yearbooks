@@ -1574,3 +1574,111 @@ readers missed; the scope-prefix sweep (`prefix0809.py`) found 8 printed lines t
 - SP +9,721.01 р. (was +8,321.01); 608 events v 553 printed, 546 with receipts; the Repertoire's SP charity events
   carry 8,638.50 р.
 - Moscow +10,775.35 р. (unchanged); 445 v 439.
+
+## Repertoire 1909-10
+
+Two blind readers on all 56 table pages (p001-p056 = printed pp. 2-57; odd pages Petersburg, even pages Moscow, whose
+Новый театръ column is all dashes; embedded scan images about 2,500-2,600 px wide, extracted from the PDF because
+`outputs/full_run/images` has no 1909-10 renders). The readers and the database disagree on 401 cells; every one was
+checked on the scan by four checker agents (`repertoire/check/checked_0910.csv`). Verdicts:
+- works: both readers 274, reader A 10, reader B 6, database 5, none 20;
+- receipts: both readers 13, reader A 1, none 1;
+- date cells: both readers 46, none 3;
+- notes: both readers 14, reader A 2, reader B 1, database 2, none 2;
+- whole cells: both readers 1 (the missing dash cell, below).
+Confidence: high 358, medium 42, low 1 (the 12 Oct fraction, below). Claude zoomed again the receipts and letter-level
+cells, the medium-confidence ones and the raised points. `presence_row_sweep.py` found no database cell the readers
+missed; the scope-prefix sweep (`prefix0910.py`) found one act line split between title and note (21 Apr, below) and
+the five numbered bills.
+
+- **RG ruling (2026-12-31), numbered programmes:** five benefit bills number their items «1)», «2)» … (Маріинскій
+  18 Dec 1909 p. 24, 6 Feb p. 34 and 28 Feb p. 40; Большой 10 Feb p. 37; Александринскій 24 Feb, Савина's 35-year
+  jubilee, p. 38). No title in the database had ever kept such numbers. RG: "drop the numbers but store them in the
+  notes". Titles stay without the numbers; each event's note now ends with the numbered bill verbatim, one item per
+  line after the banner, and `_fix_note` quotes the ruling. The act lines in these bills had been given genres that
+  are not printed («2 д. оп. Снѣгурочка.», оп.): removed (scope lines carry no genre). The 1910-11 title «1)-е 1 д.
+  бал. «Донъ-Кихотъ»» keeps a number and should follow this ruling when that season is audited.
+- **Already ruled, kept:** «Шоиеніана» (Маріинскій 8 Apr, p. 48): both readers and a checker (medium) read п, but RG
+  read the scan on 2026-09-30 and ruled и printed (`RESEARCH_TITLE_CORRECTIONS` gives «Шопеніана» in research).
+  «3049 р. 78⅞ к.» (Большой 12 Oct, p. 11): Claude's zoom shows small marks between 78 and к that could be a piece
+  fraction (the 15 Oct «3049 р. 78 к.» beside it has none); RG ruled the mark print damage on 2026-09-30, and
+  `receipts_print_typos.csv` keeps 3049.78.
+- **No-ruling items** (`apply_repertoire_1909-10.py`: 416 edits on 53 pages, made up of 49 date cells, 313 works
+  edits, 33 cell fields, 12 title/genre splits, 3 inserted works, 1 dash cell and 5 ruling notes):
+  - Date cells as printed: «18 Четвергъ.» and «23 Вторн.» (18 and 23 Feb, p. 38-39; stored «18 Четверг.», «23
+    Вторник.»); stops restored on 22-30 Apr (pp. 52-53), 8 Apr and 13-15 May; no stop on «13 Суббота» (13 Feb, p. 37),
+    «26 Пятница» (p. 41) and «7 Среда» (p. 9); «14 Пятница·» (14 May, p. 56) a raised point.
+  - Genre stops restored where printed; raised points kept («ком·», «шутка·», «карт· изъ семейной хроники.»,
+    «фант· бал.», «com·»); commas printed after the genre kept, as in 81 earlier cells: «Зимняя сказка, оп,» (Большой
+    12 Sep), «Травіата, оп,» (Маріинскій 29 Sep), «Идеальный мужъ, пьеса,» (Малый 27 Oct), «Трагикъ по неволѣ, шутка,»
+    (Александринскій 4 Jan), «Евгеній Онѣгинъ, оп,» (Маріинскій 24 Feb morning), «Le duel, pièce,» (Михайловскій
+    23 Feb), «Свѣтлая личность, ком,» (Александринскій 28 Mar evening).
+  - Titles as printed: «Валкирія» (Маріинскій 15 and 17 Mar; stored «Валкірія»), «Бѣдность не порокъ» (6 Feb; stored
+    «Вѣдность»), «Юдиѳь» (20 Dec morning; stored «Юдифь»), «Дмитрій Самозванецъ и Василій Шуйскій» (Малый 4 Jan;
+    «Дмитрій» had been dropped). Misprints kept and joined by `work_title_aliases.csv`: «Обывателм» (Александринскій
+    8 Feb), «Дмитрій Самозванецъ и Василяй Шуйскій» (Малый 24 Sep), «Венеціанскій купецъ (Шейлокъ» with no closing
+    parenthesis (Александринскій 26 Feb), «Venéz, je m'ennuie» (Михайловскій 24 Oct), «Le monde où Cón s'amuse»
+    (Михайловскій 27 Feb; stored «Côn»).
+  - Missing genres supplied where printed: «Zaza, pièce.» (Михайловскій 4 Nov), «La femme de César, com.»,
+    «Le paradis, com.», «La veille du bonheur, com. nouv.» (Михайловскій 26-30 Dec).
+  - Notes as printed: «Открытіе …» twice (Маріинскій 30 Aug, 2 Sep; stored with modern «и»), «…литературно-драматической
+    …» (1 Oct, line-break hyphen joined), «Спекталь» (Александринскій 30 Oct), «Императорского» (Большой 12 Dec),
+    «…Савиной.» (24 Feb), «opres» (Михайловскій 27 Feb), «Концертъ въ пользу инвалидовъ.» (19 Mar), «Ѳеодоровны» and
+    «Артура Никиша» (Маріинскій 6 Apr; stored «Феодоровны», «Никша»).
+- **Title and genre put back apart.** Where the stored title had swallowed the printed genre and the database had added a
+  genre of its own, the cell is split into the printed title and genre: «Спящая красавица, бал.-феерія.» (Маріинскій
+  2 Sep, stored with «бал.»), «Дмитрій Самозванецъ и Василій Шуйскій, драмат. хроника.» (Малый, 5 cells, stored with
+  «др.»/«драм.»), «Привидѣнія, семейная драма.» / «семейная др.» (Малый 27 Nov, 2 Dec, stored with «ком.»), «Валкирія.
+  оп.» (Маріинскій 9 Dec; the stop for the comma cannot be kept). Gen also split «Идеальный мужъ, пьеса.», «Золотой
+  телецъ, шутка.», «Садко, опера-былина.», «Жены, пьеса.», «Предложеніе, шутка.», «Холопы, картины.» (stored with the
+  genre twice). «Вожди, …» and «Холопы, … семейной хроники» keep the subtitle in the title, as `work_title_aliases.csv`
+  already expects; only the added genre goes (one new alias for «Холопы, пять картинъ изъ семейной хроники.»).
+  «Свадьба Кречинскаго, ориг. ком.» (Александринскій 8 Mar): «ориг.» had been put in the note.
+- **Bills put right:**
+  - Малый 10 and 14 Nov (p. 17): two works each had been stored as one («Привидѣнія, семейная драма. Литература», ком.;
+    «… Предложеніе», шутка): split, the second work inserted after the first.
+  - Александринскій 2 Feb 1910 morning (p. 34): «Женитьба, соверш. невѣроятное событіе.» is the first work of the bill;
+    it had been stored as the note.
+  - Маріинскій 21 Apr (p. 50): «2-я карт· 2-го д. бал. Конекъ-горбунокъ.» is one act line; the prefix had been put in
+    the note and the ballet stored whole. Now an excerpt linked to the ballet (`work_excerpt_links.csv`), as is «1-е д.
+    изъ семейной хроники Холопы.» (Савина's jubilee).
+  - Михайловскій 11 and 12 May (p. 56): the second line of the cell is the author («гр. А. К. Толстого.»,
+    «И. С. Тургенева.»). It had been folded into the genre («траг. гр. А. К. Толстого.»); now genre «траг.» / «ком.»
+    and the author line in the note.
+  - Малый 20 Apr (p. 51): the Иверская Община banner runs across Большой and Малый; the Малый cell had no note.
+  - Большой 28 Nov (p. 21): a printed dash cell the page lacked (appended; ids unchanged).
+- **Receipts:** stored as printed. Eight new `receipts_print_typos.csv` rows keep the totals where the parser drops the
+  kopecks: raised points «3570 р· 30 к.» (Маріинскій 29 Sep) and «734 р· 30 к.» (Михайловскій 23 Feb, zoomed by
+  Claude); commas «1191 р. 50 к,» (Михайловскій 24 Oct), «3605 р. 50 к,» (Маріинскій 7 Jan), «1074 р, 24 к.» (Малый
+  7 Jan); «1092 р. 21 к .» (Александринскій 28 Nov); «1388 р- 90 к.» (Малый 31 Jan evening); «727 р. 70 р.» (Малый 16
+  Feb). Missing stops (e.g. «3598 р. 50 к», «1557 р 80 к.») parse unchanged; «1630 р. 73 к.» (Александринскій 23 Feb)
+  had lost its «к.». «1019 р. -- к.» (Михайловскій 22 Oct) keeps the stored dash.
+- **Kept as the database has it:**
+  - Not representable in title + genre: «Свѣтлая личность. ком.» (Александринскій 12 Jan, stop for comma, medium),
+    «Предложеніе шутка.» (Малый 29 Nov, no comma), «Der Brandstifter Schauspiel.» (Михайловскій 10 and 14 Mar), «Hohe
+    Politik. Lustspiel.» (16 Mar), «Wenn der junge Wein blüht. Lusispiel.» (29 Mar), «Das Fräulein in Schwarz Komödie.»
+    (31 Mar, 1 Apr).
+  - Большой 5 Dec: «Большой музыкально-литературный вечеръ.» stays in the note (a concert, RG's 1907-08 "Not a work").
+  - Новый театръ 24 Feb morning: the free-performance banner runs across the row into a dash cell; no banner given.
+  - «-Евгеній Онѣгинъ, оп.» (Большой 21 Sep): the stray hyphen is printed (database verdict, issue #119).
+  - Александринскій 2 Feb morning «Утро дѣлового человѣка»: the second ѣ looks short at 5x (a checker's aside); not
+    clear enough to call a misprint (Claude).
+  - Curly v straight apostrophes are cosmetic.
+- **Held:** final stops after bare titles and title + subtitle lines (15 cells, e.g. «Миранда (послѣдняя борьба).»,
+  «Дивертиссементъ.», «Colombine, Bajazzade.»).
+- **Curation:** the stops restored made «драмат. хроника.» the most frequent printing of «Дмитрій Самозванецъ и Василій
+  Шуйскій», so the 7 excerpt links naming its display genre «др. хрон.» now name «драмат. хроника.» (the build
+  stopped on them in the first trial).
+- **Promoted 2026-12-31** (RG: "Promote"): production c284b506 -> 944094fb; curation commit 38b124c. New production v
+  trial: 79 tables, 1 differs (entities.role display ties only); person_link 0 SHIFT.
+  - events 33,446 and receipts 3,698,294,997 kopecks (both unchanged);
+  - performances 33,486 -> 33,489 (the two split bills, «Женитьба»);
+  - works 3,011 -> 3,002 (misprints and swallowed genres joined);
+  - works with no art form 83 (unchanged);
+  - 1909-10: 1,729 events, 1,020 with receipts, 198,486,150 kopecks.
+- Evidence: `evidence_rep_1909-10_rulings.png`; crops in `repertoire/check/crops/1909-10_*`.
+
+**For the box-office pass (after the full audit).** `research.season_stat_check` 1909-10, Repertoire minus printed:
+- Moscow +31,748.39 р. (unchanged); the Repertoire's Moscow charity events now carry 31,794.37 р. (the Иверская banner
+  added 20 Apr Малый), so without them Moscow is within 45.98 р. of the printed total. 458 events v 351 printed.
+- SP +16,585.24 р. (unchanged); charity events 5,942.75 р.; 644 events v 626 printed, 569 v 566 with receipts.

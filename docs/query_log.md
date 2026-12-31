@@ -34448,3 +34448,16 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - Promotion (RG "Promote", 2026-12-31): 59a0c86c -> c284b506. New production v trial: 79 tables, 1 differs (entities.role, display ties).
   - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,997 kopecks, 33,486 performances, 3,011 works, 83 with no art form. 1908-09: 1,668 events, 985 with receipts, 178,597,903 kopecks.
   - season_stat_check 1908-09: SP +832,101 -> +972,101 kopecks; Moscow +1,077,535 unchanged.
+
+## 2026-12-31 — Repertoire 1909-10 full re-read: checks, trials and promotion
+- Queries on production c284b506 and the trials (`outputs/full_reread_audit_2026-12-24/trial_rep0910/trial`):
+  - raw JSON scans (not SQL) over `outputs/full_run/raw`: genres ending in «,» (81 before 1909-10); stored forms of the recurring drama titles 1908-09..1910-11 (Холопы, Вожди, Дмитрій Самозванецъ, Привидѣнія, Спящая красавица …); titles beginning «N)» (none) and scope-line titles with and without a genre; genre forms of «Дмитрій Самозванецъ и Василій Шуйскій» before and after the edits (др. хрон. 17 -> 17, драмат. хроника. 8 -> 20).
+  - `entities.work` for «%Самозванецъ и Васил%» (canonical_genre, excerpt_of_work_id) in production and trial 1.
+  - `research.work` art_form null, and works only in production / only in trial; excerpt parents for the 1909-10 act lines.
+  - `research.season_stat_check where season='1909-10'`: Moscow receipts_minus_printed +3,174,839 kopecks, charity-text 3,046,475 -> 3,179,437 (Иверская banner on 20 Apr Малый); SP +1,658,524, charity 594,275 (unchanged).
+  - `analysis.event_entry.annotation` for p037 s018 (numbered bill in the note).
+- Trial 1 stopped at build_entities: work_excerpt_links.csv parent «Дмитрій Самозванецъ и Василій Шуйскій» [др. хрон.] matched 0 works (display genre now «драмат. хроника.»); 7 rows updated.
+- Trial 2: works with no art form 83 -> 85 («Холопы, пять картинъ изъ семейной хроники.», «1-е д. изъ семейной хроники Холопы.»): an alias and an excerpt link added, plus the excerpt link for «2-я карт· 2-го д. бал. Конекъ-горбунокъ».
+- Final trial (after RG's numbered-bill ruling): events 33,446 =; receipts 3,698,294,997 =; performances 33,486 -> 33,489; works 3,011 -> 3,002; 83 with no art form =; person_link 0 SHIFT.
+- Promotion (RG "Promote", 2026-12-31): c284b506 -> 944094fb. New production v trial: 79 tables, 1 differs (entities.role, display ties).
+  - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,997 kopecks, 33,489 performances, 3,002 works, 83 with no art form. 1909-10: 1,729 events, 1,020 with receipts, 198,486,150 kopecks.

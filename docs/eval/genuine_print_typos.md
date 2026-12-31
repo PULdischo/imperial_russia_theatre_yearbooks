@@ -1705,3 +1705,28 @@ above already lists the season's title misprints («flambean», «maisou», «К
   commas «к,» (Маріинскій 26 Oct; Александринскій 17 Feb) and «р,» (Маріинскій 17 Feb); a colon «к:» (Большой 7 Apr);
   «1321р. 62 ½ к.» with no space before «р.» (Михайловскій 20 Feb).
 - **Raised point after a date:** «8 Пятница·» (8 May 1909, p. 55), beside baseline stops in the rows above.
+
+## Repertoire 1909-10, full re-read audit (added 2026-12-31)
+
+Read by two blind readers, checked on the scan by checker agents and zoomed by Claude
+(`docs/eval/full_reread_audit_2026-12-24/findings.md`, "Repertoire 1909-10"). Stored as printed; the issue #119 section
+above already lists «Шоиеніана», «цьеса», «моледежи», the «2466 о.» / «727 р. 70 р.» receipts and others.
+- **Titles:** «Обывателм» (Александринскій 8 Feb 1910, p. 36), «Дмитрій Самозванецъ и **Василяй** Шуйскій» (Малый
+  24 Sep 1909, p. 7), «Венеціанскій купецъ (Шейлокъ» with no closing parenthesis (Александринскій 26 Feb, p. 40),
+  «**Venéz**, je m'ennuie» (Михайловскій 24 Oct, p. 12), «Le monde où **Cón** s'amuse» for «l'on» (Михайловскій 27 Feb,
+  p. 40), «Трагикъ по **новолѣ**» (Александринскій 28 Oct, p. 12), «Русланъ и **Людмилы**» (Маріинскій 6 Feb, p. 34).
+- **Notes and banners:** «**Спекталь** для учащейся молодежи.» (Александринскій 30 Oct, p. 14); «Императорск**ого**»
+  among «-аго» endings (Большой 12 Dec, p. 23); «въ пользу **пестрадавшихъ** отъ наводненія во Франціи» (Маріинскій
+  6 Feb, p. 34; both readers); «Au bénéfice de m-r Andrieu **opres** 35 ans de service.» (Михайловскій 27 Feb, p. 40).
+- **Comma after the genre** for the stop: «Зимняя сказка, оп,» (Большой 12 Sep), «Травіата, оп,» (Маріинскій 29 Sep),
+  «Идеальный мужъ, пьеса,» (Малый 27 Oct), «Трагикъ по неволѣ, шутка,» (Александринскій 4 Jan), «Евгеній Онѣгинъ,
+  оп,» (Маріинскій 24 Feb morning), «Le duel, pièce,» (Михайловскій 23 Feb), «Свѣтлая личность, ком,»
+  (Александринскій 28 Mar evening).
+- **Stop for the comma, or no comma, between title and genre:** «Свѣтлая личность. ком.» (Александринскій 12 Jan),
+  «Валкирія. оп.» (Маріинскій 9 Dec), «Hohe Politik. Lustspiel.», «Wenn der junge Wein blüht. Lusispiel.» (also
+  «Lusispiel» for Lustspiel); no comma: «Предложеніе шутка.» (Малый 29 Nov), «Der Brandstifter Schauspiel.», «Das
+  Fräulein in Schwarz Komödie.» (Михайловскій, March-April).
+- **Receipts marks:** raised points «р·» (Маріинскій 29 Sep; Михайловскій 23 Feb); commas «к,» (Михайловскій 24 Oct;
+  Маріинскій 7 Jan) and «р,» (Малый 7 Jan); «1092 р. 21 к .» with a space (Александринскій 28 Nov); a hyphen «р-»
+  (Малый 31 Jan evening); «р.» for «к.» «727 р. 70 р.» (Малый 16 Feb).
+- **Date cells:** «14 Пятница·» (14 May 1910, p. 56), a raised point.
