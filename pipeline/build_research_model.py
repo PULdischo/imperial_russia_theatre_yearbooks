@@ -1548,11 +1548,18 @@ def resolve_discipline_and_company(con: duckdb.DuckDBPyConnection) -> None:
                         WHEN pa.art_form_basis LIKE 'opera with a Latin-script title%' THEN 'Italian opera'
                         WHEN pa.item_kind = 'opera' THEN 'German opera'
                         WHEN pa.item_kind = 'operetta' THEN 'German operetta'
+                        WHEN pa.item_kind = 'concert' AND pb.event_id IN (
+                            SELECT pb2.event_id FROM perf_art pa2 JOIN perf_base pb2 USING (performance_id)
+                            WHERE pa2.art_form = 'visiting troupe' AND pa2.item_kind = 'opera') THEN 'German opera'
                         ELSE 'German drama' END AS discipline,
                    CASE WHEN pb.visiting_troupe IS NOT NULL
                         THEN 'visiting troupe (' || pb.visiting_troupe || '): discipline by its personnel (RG, 2026-10-22)'
                         WHEN pa.art_form_basis LIKE 'opera with a Latin-script title%'
                         THEN 'unnamed visiting opera season, Italian titles: Italian opera (RG, 2026-10-22)'
+                        WHEN pa.item_kind = 'concert' AND pb.event_id IN (
+                            SELECT pb2.event_id FROM perf_art pa2 JOIN perf_base pb2 USING (performance_id)
+                            WHERE pa2.art_form = 'visiting troupe' AND pa2.item_kind = 'opera')
+                        THEN 'concert section on a German opera bill: the troupe''s discipline (the 1898 charity bills are German opera, RG 2026-10-23, known_issues #141)'
                         ELSE 'unnamed German-language visiting troupe: German drama, opera or operetta by the kind of item (RG, 2026-10-22)'
                    END AS why
             FROM perf_art pa JOIN perf_base pb USING (performance_id)
@@ -1818,6 +1825,9 @@ def build_art_forms(con: duckdb.DuckDBPyConnection) -> None:
          "item of an event headed «Симфоническій концертъ» (SYMPHONY_CONCERT_EVENT_RE; RG, 2026-10-28)"),
         (f"ct IN ({concert_titles or 'NULL'})", "concert",
          "concert item given by a company, by title (CONCERT_KIND_TITLES; Гибель Фауста: RG, 2026-10-27)"),
+        # «Concert-Abtheilung.» on the visiting German opera troupe's charity bills (Маріинскій 15 + 22 Mar 1898; bill
+        # lines moved from the note, RG 2026-12-31 "Yes, apply 1897-98"): a concert section, like «Концертное отдѣленіе».
+        ("regexp_matches(lt, '^concert-abtheilung')", "concert", "printed title: a concert section of a German bill"),
         (f"regexp_matches(lt, {lit(CINEMA_TITLE_RE)})", "cinema", "printed title"),
         (f"regexp_matches(lt, {lit(LECTURE_TITLE_RE)})", "lecture", "printed title"),
         (f"regexp_matches(lt, {lit(RECITATION_TITLE_RE)})", "recitation / reading", "printed title"),
@@ -2022,12 +2032,21 @@ CONCERT_SECTION_TITLES = {
     "7-й концертъ А. Зилоти",
     "Декламаціонное и музыкальное отдѣленіе",  # Маріинскій 3 Apr 1899, Пушкинскій вечеръ (RG 2026-12-29)
     "Музыкальное и литературное отдѣленія",  # Александринскій 24 Sep 1905 benefit, a bill line moved from the note (full re-read audit 2026-12-30)
+    "Литературно-Музыкальное отдѣленіе",  # Маріинскій 13 Oct 1907, Литературный фондъ benefit (RG 2026-12-31: "Yes, concert section")
+    "Concert-Abtheilung.",  # Маріинскій 15 + 22 Mar 1898 German charity bills, bill lines moved from the note (RG 2026-12-31: "Yes, apply 1897-98")
 }
 #: Works whose art form RG has left open (blank = unknown): (title, genre) -> basis.
 OPEN_ART_FORMS = {
     ("Гибель Фауста", "драм. лег."): "open (RG, 2026-11-03): printed «драм. лег.» / «драмат. легенда», given 14 times by the opera "
                                      "company; opera or concert not decided -- a season review may settle it. Its performances are "
                                      "concert items (CONCERT_KIND_TITLES, RG 2026-10-27)",
+    ("Ифигенія въ Авлидѣ", None): "open (RG, 2026-12-31: \"Leave open, log it\"): Маріинскій 9 Feb 1908, a charity performance for the "
+                                  "Общество защиты дѣтей отъ жестокаго обращенія, printed with no genre and no receipts; in none of the "
+                                  "1907-08 «Списокъ пьесъ» sections (scan checked by Claude), so Gluck's opera or Euripides' tragedy is "
+                                  "not decided -- a newspaper or theatre weekly of Feb 1908 may settle it (findings.md, Repertoire 1907-08, follow-ups)",
+    ("Комедія о настоящей бѣдѣ Московскому Государству, о царѣ Борисѣ и о Гришкѣ Отрепьевѣ, Александра Сергѣева Пушкина", None):
+        "open (RG, 2026-12-31: \"Leave it open\"): Маріинскій 14 Apr 1908, a benefit for the Pushkin memorial fund, printed as "
+        "Pushkin's with no genre and no receipts; in no section of the 1907-08 «Списокъ пьесъ» (findings.md, Repertoire 1907-08)",
 }
 #: One-off items with no genre (RG, 2026-11-03: "5, leave 2 unknown"). research.work title -> basis.
 ONE_OFF_ITEMS = {
