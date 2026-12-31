@@ -1750,3 +1750,23 @@ already list «901 с. 80 к.» (19 Dec) and «1)-е 1 д.» (13 Feb).
   «Zur Feier des **Hunderthöhrichen** Geburtstages des **Lustspieltichters**.» (Михайловскій 28 Feb).
 - **Receipts marks:** «3977 р 50 к.» with no stop after р (Большой 22 Oct); «1542 р, 59 к.» with a comma (Малый
   11 Nov); «1874 р, 29 к.» (Александринскій 19 Feb, a checker's aside, not zoomed by Claude).
+
+## Repertoire 1911-12, full re-read audit (added 2026-12-31)
+
+Read by two blind readers, checked on the scan by checker agents and zoomed by Claude
+(`docs/eval/full_reread_audit_2026-12-24/findings.md`, "Repertoire 1911-12"). Stored as printed. The scan sweep section
+above (2026-11-11) already lists the season's title misprints, «81 Среда.» and the p040 header; «Герцогиня
+**Паддуанскяя**» (Малый 19 Apr) is now joined by an alias.
+- **Receipts marks:** a colon «1146 р**:** 01 к.» (Александринскій 18 Sep); a hyphen «1831 р. 12 к**-**»
+  (Александринскій 21 Dec); a comma «1640 р. 30 к**,**» (Михайловскій 31 Dec); raised points for stops, after р
+  («1571 р·», Малый 26 Jan; «1563 р·», Малый 4 Feb; «1838 р·», Александринскій 8 Mar; «1174 р·», Малый 9 Mar) and
+  after к («1313 … к·», Александринскій 14 Mar; «1407 … к·», Малый 8 Mar; «3592 … к·», Маріинскій 16 Mar; «4719 р. —
+  к·», Маріинскій 22 Apr). Probably raised or wrong-fount stops rather than misprints proper.
+- **Raised points elsewhere:** dates «21 Суббота·» (21 Jan) and «5 Суббота·» (5 May), each across the three Moscow
+  theatres; «Травіата, оп·» (Большой 28 Dec); «Вишневый садъ, пьеса·» (Михайловскій 22 Apr); act lines «драматич·
+  хроники» (Малый 27 Mar), «3-е д· ком.» (Михайловскій 17 Apr), «3-я карт· 1-го д.» (Маріинскій 25 Apr).
+- **Title/genre separators:** a stop for the comma in «Das Familienkind**.** Schwank.» (Михайловскій 13-15 Mar),
+  «Провинціалка**.** ком.» (Михайловскій 26 Mar) and «Панъ сотникъ**.** оп.» (Маріинскій 13 Apr); a semicolon
+  «Убѣжденія г-жи Обрэ**;** ком.» (Малый 5 Apr); no comma at all in «Die fünf Frankfurter Lustsp.» (Михайловскій
+  10-12 Mar) and «Lottchens Geburtstag Lustsp.» (16 Mar, with «Tanzpoeme,» ending in a comma). Not representable in
+  title + genre, so the database keeps the comma form.

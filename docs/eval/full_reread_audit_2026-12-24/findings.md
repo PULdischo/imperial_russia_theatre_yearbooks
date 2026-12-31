@@ -1756,3 +1756,61 @@ the two «Гугеноты» act lines and the numbered bills.
 (unchanged by this pass):
 - Moscow +13,948.31 р.; charity-text events 5,812.33 р.; 474 events v 471 printed, 463 v 471 with receipts.
 - SP +19,416.40 р.; charity-text events 16,864.32 р.; 660 events v 655 printed, 579 v 587 with receipts.
+
+## Repertoire 1911-12
+
+Two blind readers on all 54 table pages (p001-p054 = printed pp. 2-55; embedded scan images about 2,150-2,660 px wide;
+the PDF's first page, the section title, was not read). The readers and the database disagree on 130 cells. This season
+had already had a scan sweep, a 6-page blind audit and blind column reads in November 2026, with RG's rulings of
+2026-11-12. Every cell was checked on the scan by checker agents (`repertoire/check/checked_1112.csv`). Verdicts:
+- receipts: both readers 7, reader A 6, reader B 1;
+- works: database 52, reader B 16, reader A 2, none 13;
+- notes: database 25, reader B 2;
+- dates: both readers 3, reader A 3.
+Confidence: high 95, medium 31, low 4. Claude zoomed again every receipts cell, every raised point and the medium- and
+low-confidence cells. `presence_row_sweep.py` and the scope-prefix sweep found nothing (every database cell paired; act
+lines already whole in the titles).
+
+- **Rulings already on record (RG 2026-11-12), confirmed again:** «Снѣгурочкз», «Лоэнгрииъ», «Ровизоръ», «Вишневым
+  садъ», the «Герцогиня» variants, «Le vogage», «Le bois saeré», «Убѣжденіе», «Псковитяака» stored as printed; «Грова»
+  (Малый 16 Oct morning) stored «Гроза»; «81 Среда.» = 18 Apr; «кэм.» = a broken «ком.». One gap: «Герцогиня
+  **Паддуанскяя**» (Малый 19 Apr, p. 51), ruled a misprint, had no `work_title_aliases.csv` row and was a work of its
+  own. Row added; works 2,997 -> 2,996.
+- **No-ruling items** (`apply_repertoire_1911-12.py`: 22 edits on 13 pages), all as the ink shows them:
+  - Receipts marks the parser reads as the end of the figure, so each has a `receipts_print_typos.csv` row (10 rows;
+    without them the trial lost 447 kopecks): «1146 р**:** 01 к.» (Александринскій 18 Sep, colon), «1831 р. 12 к**-**»
+    (Александринскій 21 Dec, hyphen), «1640 р. 30 к**,**» (Михайловскій 31 Dec, comma), raised points «1571 р**·** 50
+    к.» (Малый 26 Jan), «1563 р**·** 85 к.» (Малый 4 Feb evening), «1838 р**·** 11 к.» (Александринскій 8 Mar),
+    «1313 р. 68 к**·**» (Александринскій 14 Mar), «1407 р. 58 к**·**» (Малый 8 Mar), «1174 р**·** 82 к.» (Малый 9 Mar),
+    «3592 р. 50 к**·**» (Маріинскій 16 Mar). «4719 р. — к**·**» (Маріинскій 22 Apr) parses unchanged.
+  - Raised points in dates: «21 Суббота**·**» (21 Jan, all three Moscow theatres, p. 33) and «5 Суббота**·**» (5 May,
+    all three Moscow theatres, p. 55). Dates unchanged.
+  - Raised points in genres and act lines: «Травіата, оп**·**» (Большой 28 Dec evening), «Вишневый садъ, пьеса**·**»
+    (Михайловскій 22 Apr evening), «5-ая сц. 1 ч. драматич**·** хроники. Дмитрій Самозванецъ и Василій Шуйскій.»
+    (Малый 27 Mar), «3-е д**·** ком. Мѣсяцъ въ деревнѣ.» (Михайловскій 17 Apr), «3-я карт**·** 1-го д. балета
+    Лебединое озеро.» (Маріинскій 25 Apr). The excerpt matcher cannot parse «карт·», so the trial lost that act line's
+    parent and moved its SP ballet-list link: `work_excerpt_links.csv` row added (and the «драматич·» row renamed; the
+    build stopped on it), `research_performance_genre.csv` bill text updated.
+- **Kept as the database has it:**
+  - Receipts: «1066 р. 20 к.» (Большой 20 Nov morning: only a faint stroke after р, low), «1899 р 17 к.»
+    (Александринскій 24 Jan: only a speck, as 1910-11's «3977 р 50 к.»), «1262 р. 57 к.» (Александринскій 13 Feb:
+    the point stands as high as ordinary «р.» stops in the same column, `evidence_rep_1911-12_misprints.png`).
+  - Title/genre separators not representable in title + genre: «Die fünf Frankfurter Lustsp.» (Михайловскій 10, 11,
+    12 Mar), «Das Familienkind. Schwank.» (13, 14, 15 Mar), «Lottchens Geburtstag Lustsp.» and «Tanzpoeme,» (16 Mar),
+    «Провинціалка. ком.» (Михайловскій 26 Mar), «Убѣжденія г-жи Обрэ; ком.» (Малый 5 Apr), «Панъ сотникъ. оп.»
+    (Маріинскій 13 Apr).
+  - Spaced banner hyphens («Литературно - Драматическое», Большой 26 Nov; Большой 28 Dec evening): justification
+    spacing. Curly, straight and turned apostrophes are cosmetic.
+- **Promoted 2026-12-31** (RG: "Promote"): production f2623fac -> e6dddde1; curation commit 20839ae. Three trial stops
+  before the clean trial: the «драматич·» excerpt row, the `pipeline/` guard (now allows
+  `research_performance_genre.csv`) and the lost kopecks and «карт·» parent above. New production v trial: 79 tables,
+  1 differs (entities.role display ties only); person_link 0 SHIFT; no .wal.
+  - events 33,446, performances 33,489 and receipts 3,698,294,997 kopecks (all unchanged);
+  - works 2,997 -> 2,996 («Паддуанскяя» joined); works with no art form 83 (unchanged);
+  - 1911-12: 1,673 events, 1,007 with receipts, 230,383,835 kopecks (unchanged); no research.event changed.
+- Evidence: `evidence_rep_1911-12_misprints.png`; crops in `repertoire/check/crops/1911-12_*`.
+
+**For the box-office pass (after the full audit).** `research.season_stat_check` 1911-12, Repertoire minus printed
+(printed p. 56; unchanged by this pass):
+- Moscow +918.24 р.; charity-text events 0.00 р.; 473 events v 466 printed, 458 v 466 with receipts.
+- SP +23,730.46 р.; charity-text events 0.00 р.; 637 events v 618 printed, 549 v 552 with receipts.

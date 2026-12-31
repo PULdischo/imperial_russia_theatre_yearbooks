@@ -34474,3 +34474,17 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - Final trial: events 33,446 =; receipts 3,698,294,997 =; performances 33,489 =; works 3,002 -> 2,997; 83 with no art form =; 1910-11 events 1,704 =; person_link 0 SHIFT.
 - Promotion (RG "Promote", 2026-12-31): 944094fb -> f2623fac. New production v trial: 79 tables, 1 differs (entities.role, display ties).
   - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,997 kopecks, 33,489 performances, 2,997 works, 83 with no art form. 1910-11: 1,704 events, 1,042 with receipts, 206,470,544 kopecks.
+
+## 2026-12-31 — Repertoire 1911-12 full re-read: checks, trials and promotion
+- Queries on production f2623fac and the trials (`outputs/full_reread_audit_2026-12-24/trial_rep1112/trial`):
+  - `research.performance` one-performance works in 1911-12 v `work_title_aliases.csv`: only «Герцогиня Паддуанскяя» (Малый 19 Apr, ruled a misprint 2026-11-12) had no alias row; 17 act lines all with an excerpt parent.
+  - `research.event` receipts for the 10 receipts cells with «р:», «к-», «к,», «р·», «к·» (trial before typo rows: 447 kopecks lost; after: each equals the printed rubles and kopecks).
+  - `research.event` changes production v trial (receipts, date, session, disciplines, flags, genre_families): 0; `research.production` and `research.season_stat_check`: unchanged; time_of_day counts unchanged.
+  - Cited dates and theatres verified on new production by joining `research.event` / `research.performance` to `research.theater` for every edited and kept cell.
+  - `research.season_stat_check where season='1911-12'`: Moscow receipts_minus_printed +91,824 kopecks (473 events v 466, 458 v 466 with receipts, charity-text 0); SP +2,373,046 (637 v 618, 549 v 552, charity-text 0).
+- Trial 1 stopped at build_entities: the work_excerpt_links.csv «драматич.» row matched no title after the raised point; row renamed.
+- Trial 2 stopped at the run_trial guard: `pipeline/research_corrections/research_performance_genre.csv` edited but not in the allow-list; added.
+- Trial 3 compare: 10 receipts lost kopecks (typo rows added) and «3-я карт·» lost its excerpt parent (excerpt row added).
+- Final trial: events 33,446 =; receipts 3,698,294,997 =; performances 33,489 =; works 2,997 -> 2,996; 83 with no art form =; 1911-12 1,673 events =; person_link 0 SHIFT.
+- Promotion (RG "Promote", 2026-12-31): f2623fac -> e6dddde1. New production v trial: 79 tables, 1 differs (entities.role, display ties); no .wal.
+  - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,997 kopecks, 33,489 performances, 2,996 works, 83 with no art form. 1911-12: 1,673 events, 1,007 with receipts, 230,383,835 kopecks.
