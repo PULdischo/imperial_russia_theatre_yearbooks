@@ -365,3 +365,37 @@ lists' «музыка» credits).
     (25 -> 27 Feb, 4 -> 11 Feb) and 1902-03 p036 (May 1, 3, 4, 6, 9, 11, 15 only) match. No new extraction needed.
 - **Where now:** closures are explained only in prose: `docs/eval/known_issues.md`, the season findings under
   `docs/eval/full_reread_audit_2026-12-24/findings.md`, and `docs/schema.md` (analysis.event_entry, assumption 1).
+
+### 10. Programme items as a way to track unnamed divertissements
+
+- **Raised:** 2026-12-31 by RG, after the charity masquerade balls of 1907-08 became a searchable programme item that is
+  not a work ("Maybe it's a way we can track divertissements that aren't named").
+- **What exists already (production dc91d294):**
+  - research.work has 54 rows with entry_kind «programme item» (2,944 works, 4 ceremonial).
+  - The unnamed divertissements are already among them, for example «Дивертиссементъ» (93 performances), «Балетный
+    дивертиссементъ» (11), «Дивертиссментъ» (5, a separate row for the print spelling), «Большой дивертиссементъ» (2), and
+    «Балетное отдѣленіе» and «Балетъ» (one each).
+  - All titles containing «дивертис» together: 118 performances on 10 work rows.
+  - Rules in place: «Балетный дивертиссементъ» / «Балетное отдѣленіе» / «Балетъ» get ballet in the research layer (#114;
+    RG 2026-10-13 and 2026-11-06). A plain «Дивертиссементъ» gets its genre per performance (ballet on a ballet bill,
+    unknown on a drama bill; RG 2026-10-12).
+- **Open:**
+  - Should every unnamed divertissement be one tracked category across its spellings and forms, rather than separate
+    title rows?
+  - How should it connect to what the Season Reviews say was danced in each one (`research.review_dance_composer`,
+    Future directions 8) and to the dancers named there?
+  - Should named divertissements (section F of the ballet lists, #101) and unnamed ones be searchable together?
+- **Not yet:** nothing is changed until RG returns to this.
+
+### 11. Linking works across visiting troupes and languages (after the Repertoire audit)
+
+- **Raised:** 2026-12-31 by RG: "Once we're done with our repertoire audit, we can return to the questions of linking
+  works across visiting troupes or languages."
+- **Current state:** the visiting German opera troupe's productions (1898) are separate works from the Directorate's
+  Russian-titled stagings, for example «Die Walküre» / «Валкирія» and «Die Hugenotten» / «Гугеноты». Its act lines link
+  only to its own German-titled productions (`work_excerpt_links.csv`). Four acts on the 1898 charity bills have no
+  German parent and stay unlinked by RG's ruling: Tannhäuser, Fidelio and Die lustigen Weiber (Russian-titled parents
+  exist: «Тангейзеръ», «Фиделіо», «Виндзорскія кумушки»), and Parsifal (no parent at all).
+- **To decide later:** whether a work is one canonical work across troupes and languages (RG 2026-10-23: printed variants
+  and stagings sit under one canonical work), or whether to connect without equating (RG 2026-10-12). The same question
+  applies to the Italian and French visiting seasons.

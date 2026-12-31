@@ -34416,3 +34416,21 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
   - New production v trial: 79 tables, 2 differ.
   - Totals: 33,446 events (includes no_performance / not_captured), 3,698,154,997 kopecks, 33,478 performances, 3,004 works, 82 with no art form. 1907-08: 1,707 events, 177,680,923 kopecks.
   - season_stat_check 1907-08: SP receipts_minus_printed −473,649.5 -> −471,549.5 kopecks; Moscow +9,600 unchanged.
+
+## 2026-12-31 — Programme items and unnamed divertissements (for research_questions.md Future directions 10)
+- Production dc91d294. `select entry_kind, count(*) from research.work group by 1`: work 2,944; programme item 54; ceremonial 4; NULL 2.
+- Programme items by performance count (research.work left join research.performance where entry_kind='programme item'): «Дивертиссементъ» 93, «Сцена г. Горбунова» 48, «Апоѳеозъ» 30, «Сцена г. Вейнберга» 25, «Концертное отдѣленіе» 14, «Балетный дивертиссементъ» 11, «Живая картина» 6, «Дивертиссментъ» 5, …
+- `select count(*), count(distinct work_id) from research.performance where regexp_matches(lower(verbatim_title),'дивертис')`: 118 performances, 10 work rows.
+
+## 2026-12-31 — Audit follow-ups (1907-08 rulings, 1895-96 act lines, 1897-98 German bills): trials and promotion
+- Queries on production dc91d294, then the trials (`outputs/full_reread_audit_2026-12-24/trial_followups_1231/trial`), then new production 59a0c86c:
+  - pending-genre works: research.work joined to research.performance and research.event for Раскольниковъ%, %Ифиген%, «Комедія о настоящей%», «Борисъ Годунов%» / «%Самозван%», plus raw.event_entry_performance titles «Раскольник%»;
+  - concert sections: research.work where art_form_basis like 'programme item: a concert section%', grouped by title, genre_family and discipline;
+  - acts-1-4 cells: performances with verbatim_title like '1-е, 2-е, 3-е и 4-е%' and their parents;
+  - German items: research.performance where discipline like 'German%' and entry_kind <> 'work'; `select event_id, n_works, disciplines, companies from research.event` for pair022 s006/s019; 1897-98 SP events with disciplines like '%German opera%' / '%German drama%';
+  - entities.work for Tannhäuser / Siegfried / Fidelio / Parsifal / Weiber and the Russian titles;
+  - research.season_stat_check for 1895-96 and 1897-98 SP; totals as in earlier entries.
+- Trial 1 stopped at build_research_model: event_labels.csv 1898-03-15 matched an event with titled works. Its two rows (RG #141) were retired.
+- Trial 2: both German bills read "German drama; German opera", because «Concert-Abtheilung» had fallen to German drama. Two narrow rules were added and the Siegfried act linked.
+- Trial 3, compared with production: events 33,446 =; receipts 3,698,154,997 =; performances 33,478 -> 33,485; works 3,004 -> 3,010; 82 with no art form =. The pair022 events are German opera only, with n_works 3 and 4. 1897-98 SP German opera events 31 = (printed 31); German drama 35 =. person_link 0 SHIFT.
+- Promotion: dc91d294 -> 59a0c86c. New production v trial: 79 tables, 1 differs (entities.role, display ties).

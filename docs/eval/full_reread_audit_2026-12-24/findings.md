@@ -1417,8 +1417,65 @@ database. `presence_row_sweep.py` found no database cell the readers missed.
     (Большой 10 Feb, p. 107) stay ballet.
   - «Карменъ, бал.» (Большой 16 Sep, p. 79) stays opera.
 - **Held:** final stops after bare titles and scope lines (the standing deferred question).
-- **Follow-up for RG:** «Литературно-Музыкальное отдѣленіе» is a bill section like «Концертное отдѣленіе». It may belong
-  in CONCERT_SECTION_TITLES; for now it is "pending RG: no printed genre".
+- **Follow-ups, ruled 2026-12-31 (in the code; they take effect at the next research rebuild):**
+  - «Литературно-Музыкальное отдѣленіе» (Маріинскій 13 Oct 1907, p. 84): RG "Yes, concert section". It is added to
+    CONCERT_SECTION_TITLES, like «Музыкальное и литературное отдѣленія» (1905).
+  - «Раскольниковъ и Порфирій Петровичъ, двѣ сцены изъ ром. Преступленіе и наказаніе.» (12 and 15 Oct, pp. 82, 84, no
+    genre): RG asked whether a production list could settle it. The 1907-08 «Списокъ пьесъ» (p. 128, Русская драма *34,
+    scan checked by Claude) lists one production with 13 dates, which are exactly the Repertoire's 13 printings, 12 and
+    15 Oct among them. RG: "Yes, one work". Two `work_title_aliases.csv` rows join the long title to «Раскольниковъ и
+    Порфирій Петровичъ» (сц.).
+  - «Ифигенія въ Авлидѣ» (Маріинскій 9 Feb 1908, p. 106): a charity performance for the Общество защиты дѣтей отъ
+    жестокаго обращенія, with no genre and no receipts printed.
+    - Searched in the Yearbook, without result:
+      - every section of the «Списокъ пьесъ» (scan): the drama list runs «Жанина», «Жеманницы», «Коломбина»; the
+        opera list runs «Золото Рейна», «Кавказскій плѣнникъ»;
+      - the p. 126 season-total footnotes (benefits and free performances only);
+      - the database: no other performance of the title; reviews and credits have nothing.
+    - Gluck's opera or Euripides' tragedy is undecided. RG: "Leave open, log it". It is in OPEN_ART_FORMS with art form
+      blank.
+    - **Lead for later (secondary sources):** a St Petersburg newspaper or theatre weekly («Театръ и Искусство»,
+      «Обозрѣніе театровъ») of early February 1908, for a playbill or notice of this charity performance (who performed,
+      opera or play).
+  - «Комедія о настоящей бѣдѣ Московскому Государству, о царѣ Борисѣ и о Гришкѣ Отрепьевѣ, Александра Сергѣева Пушкина.»
+    (Маріинскій 14 Apr 1908, p. 118): a benefit for the Pushkin memorial fund («на устройство Пушкинскаго дома»).
+    - No genre and no receipts are printed, and it is in no section of the «Списокъ пьесъ».
+    - Not from the print (Claude): this is the title of the first version of Pushkin's «Борисъ Годуновъ».
+    - RG: "Leave it open". It is in OPEN_ART_FORMS with art form blank, not connected to the «Борисъ Годуновъ» drama
+      (Александринскій 26 Apr 1899, Михайловскій 21 Jan 1908) or the opera.
+  - **The two older cells the prefix sweep found** (scan crops `repertoire/check/crops/1907-08_zoom/prefix_1895-96_pair016.jpg`,
+    `bill_1897-98_pair022.jpg`):
+    - 1895-96 pair016, Маріинскій 25 and 31 Jan 1896: the act line «1-е, 2-е, 3-е и 4-е д. оп.» was printed above
+      «Гугеноты.» / «Вражья сила.» and stored only in the note, so the database counted whole operas. RG 2026-12-31:
+      "okay, confirming that we treat these as excerpts of a larger work". Joined in printed order, genre None, note
+      emptied (`apply_scope_line_followup_1895-96_pair016.py`). Now excerpts of «Гугеноты» / «Вражья сила», like the
+      nine other «1-е, 2-е, 3-е и 4-е д. …» cells.
+    - 1897-98 pair022, Маріинскій 15 Mar and 22 Mar 1898 morning: the German charity bills (banner plus act lines and
+      «Concert-Abtheilung.») were all in the note, so both events had no works. RG 2026-12-31: "Yes, apply 1897-98". The
+      banners stay in the note; the 7 bill lines are works (`apply_bill_lines_followup_1897-98_pair022.py`). «3·ter»:
+      a broken hyphen read as «3-ter».
+      - Your 2026-10-23 ruling (#141) labelled these two annotation-only events German opera through `event_labels.csv`.
+        That label applies only to events with no works, so its two rows were removed; the works now carry the
+        discipline.
+      - «Concert-Abtheilung.» joins CONCERT_SECTION_TITLES. Two narrow rules (build_research_model.py) make it a concert
+        item, and German opera when the rest of the bill is German opera.
+      - Result: both events are German opera only, and the season's German opera count stays 31 (printed
+        «Нѣмецкихъ оперныхъ» 31); German drama is unchanged at 35.
+      - «3-ter Akt aus der Oper Siegfried.» is linked to the troupe's «Siegfried» (`work_excerpt_links.csv`, as for
+        Walküre/Holländer).
+      - Tannhäuser, Fidelio, Die lustigen Weiber (only Russian-titled parents) and Parsifal (no parent): RG 2026-12-31
+        "Leave them unlinked". They are filed as German opera with no parent.
+  - **Trial** (`outputs/full_reread_audit_2026-12-24/trial_followups_1231`, from production dc91d294), compared with
+    production:
+    - events 33,446 = (includes no_performance / not_captured); receipts 3,698,154,997 kopecks =;
+    - performances 33,478 -> 33,485; works 3,004 -> 3,010; works with no art form 82 =;
+    - person_link 0 SHIFT; no .wal; entities.role: 3 display ties.
+  - **Promoted 2026-12-31 (dc91d294 -> 59a0c86c; RG "go ahead and promote").** Curation committed first (e4814dc). Backup:
+    `outputs/full_run_pre_promote_backup_2026-12-31_followups`. Production raw == trial raw; person_link 0 SHIFT; no
+    .wal. New production v trial: 79 tables, 1 differs (entities.role, display ties only). Totals: 33,446 events
+    (includes no_performance / not_captured), 3,698,154,997 kopecks, 33,485 performances, 3,010 works (82 with no art
+    form). Cross-language and cross-troupe work linking is parked until after the audit (RG; research_questions.md,
+    Future directions 11).
 
 **Promoted 2026-12-31 (b443bb56 -> dc91d294; RG "Promote").**
 - The curation and apply script were committed first (09634e6). Backup:
