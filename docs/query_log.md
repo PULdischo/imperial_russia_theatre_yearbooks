@@ -34434,3 +34434,17 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - Trial 2: both German bills read "German drama; German opera", because «Concert-Abtheilung» had fallen to German drama. Two narrow rules were added and the Siegfried act linked.
 - Trial 3, compared with production: events 33,446 =; receipts 3,698,154,997 =; performances 33,478 -> 33,485; works 3,004 -> 3,010; 82 with no art form =. The pair022 events are German opera only, with n_works 3 and 4. 1897-98 SP German opera events 31 = (printed 31); German drama 35 =. person_link 0 SHIFT.
 - Promotion: dc91d294 -> 59a0c86c. New production v trial: 79 tables, 1 differs (entities.role, display ties).
+
+## 2026-12-31 — Repertoire 1908-09 full re-read: checks, trials and promotion
+- Queries on production 59a0c86c:
+  - `research.season_stat_check where season='1908-09'`: SP receipts_minus_printed +832,101 kopecks (608 events v 553 printed, 546 with receipts; charity-text events 863,850 kopecks); Moscow +1,077,535 (445 v 439).
+  - `research.event` 1908-09 SP, performed events grouped by companies (count, receipts, charity receipts): Russian drama 225 events / 28,562,362 kopecks (charity 397,500); printed «Русскихъ драматическихъ» 223 / 28,196,605. With «152» the non-charity sum is 317.43 р. under the printed total; 1512, 1532, 1552 and 1572 overshoot by 1,042.57-1,102.57 р. French drama 9,434,437 and ballet 15,619,722 equal the printed lines; German drama 3,812,474 v 3,812,480.
+  - SP Russian drama events that are charity, free, receipt-less or under 300 р. (to look for the gap; none explains it).
+  - `research.performance` for p044 s014 (Женитьба) and the concert-section works (art_form, entry_kind); `analysis.event_entry` theatre spelling for the typo-row join.
+- Trial (`outputs/full_reread_audit_2026-12-24/trial_rep0809/trial`) v production:
+  - Trial 1 stopped at build_entities: work_excerpt_links.csv keeps «Женитьба (1-е дѣйствіе)» unlinked, and the apply script had renamed it. The change was dropped.
+  - Trial 2: «Концертное отдѣленіе изъ сочиненій А. Львова.» came out as a work "pending RG"; it was added to CONCERT_SECTION_TITLES.
+  - Final trial: events 33,446 =; receipts +140,000 kopecks (p009 s015, 1552); performances 33,485 -> 33,486; works 3,010 -> 3,011; 83 with no art form; no research.work art_form or entry_kind change; the only performance change is p024 s009 w1 (the concert line now first); no event date, discipline or charity/free flag change. Карменъ «др.», Черевички «эп,» stay opera; Сполохи «ком.» Russian drama. person_link 0 SHIFT.
+- Promotion (RG "Promote", 2026-12-31): 59a0c86c -> c284b506. New production v trial: 79 tables, 1 differs (entities.role, display ties).
+  - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,997 kopecks, 33,486 performances, 3,011 works, 83 with no art form. 1908-09: 1,668 events, 985 with receipts, 178,597,903 kopecks.
+  - season_stat_check 1908-09: SP +832,101 -> +972,101 kopecks; Moscow +1,077,535 unchanged.

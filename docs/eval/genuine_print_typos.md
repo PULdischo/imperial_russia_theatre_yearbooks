@@ -1690,3 +1690,18 @@ New in this audit:
   - «Le feu sous la gendre» (p. 96) and «… cendre» (pp. 98, 100);
   - «Le gendre de M. Poirer» (14 Nov, p. 90) and «M-r Poirier» (20 Feb, p. 108);
   - «Madame l'ordonnancé» (Михайловскій 11 Dec, p. 94) and «l'ordonnance».
+
+## Repertoire 1908-09, full re-read audit (added 2026-12-31)
+
+Read by two blind readers, checked on the scan by checker agents and zoomed by Claude
+(`docs/eval/full_reread_audit_2026-12-24/findings.md`, "Repertoire 1908-09"). Stored as printed; the issue #93 section
+above already lists the season's title misprints («flambean», «maisou», «Карменъ, др.», «аведеній» and others).
+- **Александринскій 11 Oct 1908 (p. 10) «15?2 р. 34 к.»** (the issue #93 entry says "11 Сентября"; the cell is 11
+  October): the third digit is almost blank. RG 2026-12-31: stored as 1552, noted as unclear (a 5 or a 3).
+- **Stop for the comma between title and genre:** «Petit chagrin. com. n.» (Михайловскій 23 Sep, p. 6), «Ромео и
+  Джульетта. оп.» (Маріинскій 14 Apr, p. 50). **No comma:** «La belle m-me Héber pièce.» (Михайловскій 3 Feb, p. 34).
+- **Genre before the act:** «Женитьба, оп. (1-е дѣйствіе).» (Малый 20 Mar 1909, p. 45).
+- **Receipts marks:** raised points «р·» (Маріинскій 11 Sep, 6 Oct; Большой 4 Feb) and «к·» (Малый 25 Oct, 11 Mar);
+  commas «к,» (Маріинскій 26 Oct; Александринскій 17 Feb) and «р,» (Маріинскій 17 Feb); a colon «к:» (Большой 7 Apr);
+  «1321р. 62 ½ к.» with no space before «р.» (Михайловскій 20 Feb).
+- **Raised point after a date:** «8 Пятница·» (8 May 1909, p. 55), beside baseline stops in the rows above.

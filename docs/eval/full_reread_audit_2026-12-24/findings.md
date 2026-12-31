@@ -1497,3 +1497,80 @@ database. `presence_row_sweep.py` found no database cell the readers missed.
 - SP receipts −4,715.50 р. (was −4,736.50); 624 events v 554 printed, 545 with receipts.
 - Moscow +96.00 р. (unchanged); 434 v 396.
 - Ledger 1907-08-10 (Александринскій) now −40.03.
+
+## Repertoire 1908-09
+
+Two blind readers on all 54 table pages (p001-p054 = printed pp. 2-55; odd pages Petersburg, even pages Moscow, whose
+Новый театръ column is all dashes; the embedded scan images are about 2,300-2,500 px wide, so readers enlarged 2-3x).
+The readers and the database disagree on 254 cells; every one was checked on the scan by four checker agents
+(`repertoire/check/checked_0809.csv`). Verdicts:
+- works: both readers 187, reader A 7, reader B 1, database 9, none 10;
+- receipts: both readers 4, reader A 7, reader B 3;
+- date cells: both readers 8, reader A 3;
+- notes: both readers 1, reader A 2, reader B 1, database 5;
+- whole cells: database 3, both readers 3 (the two «4» rows of p022, below).
+Confidence: high 216, medium 38, low 0. Claude zoomed again every medium-confidence receipts cell, the two
+genre-order cells and the one receipts digit no checker could read. `presence_row_sweep.py` found no database cell the
+readers missed; the scope-prefix sweep (`prefix0809.py`) found 8 printed lines that start with a numeral, all stored.
+
+- **RG ruling (2026-12-31), Александринскій 11 Oct 1908 (p. 10):** the database had «152 р. 34 к.», three digits.
+  The print has four (as wide as 1545, 1045, 1835 and 1459 in the same column); the third is almost blank, with only a
+  short stroke at the top left and a speck at the baseline. RG: "it's either a 5 or a 3", then "the top looks like a
+  five. store it as a 5 with the note that it's unclear". Stored «1552 р. 34 к.», the doubt in the event's
+  `_fix_note`. The season totals cannot decide it: SP Russian drama (printed 223 events, 281,966 р. 05 к.) misses by
+  317.43 р. with 152, and overshoots by 1,042.57-1,102.57 р. with any four-digit reading (1,062.57 with 1532, 1,082.57 with 1552), so other differences exist
+  in that company. (The issue #93 sweep had logged this cell in genuine_print_typos.md as "15?2"; the stored value was
+  never changed.)
+- **No-ruling items** (`apply_repertoire_1908-09.py`: 225 edits on 46 pages, made up of 11 date cells, 196 works, 16
+  cell fields, 1 bill line and RG's note):
+  - Date cells as printed: «17 Среда» (17 Sep, p. 4) and «14 Пятница» (14 Nov, p. 17) carry no stop; «8 Пятница·»
+    (8 May, p. 55) a raised point.
+  - Genre stops restored where printed, and raised points «·» kept (e.g. «Сполохи, пьеса·», «Вожди, эпизоды·»,
+    «Ревизоръ, ком·»); «Жизнь за царя, оп,» (Большой 21 Oct, p. 13) has a comma.
+  - Notes: «Въ 1-й разъ,» (Михайловскій 27 Sep, p. 6) and «…Александры Ѳеодоровны·» (Маріинскій 14 Apr, p. 50) as
+    printed.
+- **Bill line:** Большой 20 Dec 1908 (p. 25), the 75th anniversary of the anthem. «Концертное отдѣленіе изъ сочиненій
+  А. Львова.» is printed in title type below the banner, so it is a bill line: moved from the note to the works,
+  printed first, and added to `CONCERT_SECTION_TITLES` (a programme item, RG 2026-11-03). The banner stays in the note.
+- **Receipts:** stored as printed. Ten new `receipts_print_typos.csv` rows keep the totals where the parser drops the
+  kopecks:
+  - raised points «3598 р· 50 к.» (Маріинскій 11 Sep), «3600 р· 30 к.» (Маріинскій 6 Oct), «516 р· 50 к.»
+    (Большой 4 Feb morning), «1171 р. 68 к·» (Малый 25 Oct), «560 р. 35 к·» (Малый 11 Mar);
+  - commas «3505 р. 25 к,» (Маріинскій 26 Oct evening), «3598 р, 50 к.» and «439 р. 90 к,» (Маріинскій and
+    Александринскій 17 Feb);
+  - a colon «1295 р. 15 к:» (Большой 7 Apr);
+  - «1321р. 62 ½ к.» (Михайловскій 20 Feb), no space before «р.».
+  - The short kopeck dash «–» (Михайловскій 29 Oct and 9 Jan) parses unchanged.
+- **The database was right on the act lines.** «Послѣдняя жертва, 1, 2, 4 и 5 д(ѣйствія) изъ ком(едіи).» (Малый,
+  pp. 7, 9, 13, 23, 25, 27), «2-е д.—Лебединое озеро.» (Большой 7 Dec) and «2-е д. бал. Корсаръ.» / «4-я карт. 3-го
+  д. Аленькій цвѣточекъ.» (Маріинскій 16 Nov) are printed as stored; readers had dropped them or added a genre.
+- **p022, two rows dated «4»:** «4 Четвергъ.» then «4 Пятница.» (for 5 December). Both rows' cells exist for every
+  theatre; raw keeps «4 Пятница.» and the research date is already 5 Dec 1908 (known_issues #93).
+- **Kept as the database has it:**
+  - Not representable in title + genre: «Petit chagrin. com. n.» (Михайловскій 23 Sep) and «Ромео и Джульетта. оп.»
+    (Маріинскій 14 Apr) print a stop for the comma; «La belle m-me Héber pièce.» (Михайловскій 3 Feb) has no comma.
+  - Малый 20 Mar 1909 (Gogol centenary): printed «Женитьба, оп. (1-е дѣйствіе).». The stored «Женитьба (1-е
+    дѣйствіе)», оп. stays: `work_excerpt_links.csv` keeps it apart from Gogol's comedy (RG 2026-11-03).
+  - Новый театръ 4 Feb 1909: the free-performance banner runs across the row into a dash cell; a cell with no
+    performance gets no banner.
+  - Маріинскій 12 Apr «3387 р. 90 к.»: a faint, under-inked stop after «р» (Claude).
+  - The two concerts printed wholly in banner type (Большой 8 Mar, Маріинскій 19 Mar) stay as notes with no works, as
+    the standalone Зилоти concerts did in 1907-08.
+  - Curly v straight apostrophes are cosmetic.
+- **Genre misprints kept verbatim; discipline unchanged:** «Карменъ, др.» (Большой 23 Sep) and «Черевички, эп,»
+  (Маріинскій 6 Feb) stay opera; «Сполохи, ком.» (3 Nov) stays Russian drama.
+- **Held:** final stops after bare titles and scope lines (9 cells, e.g. «Un négociant de Besançon.»,
+  «Дивертиссментъ.»).
+- **Promoted 2026-12-31** (RG: "Promote"): production 59a0c86c -> c284b506; curation commit f41cdf6. New production v
+  trial: 79 tables, 1 differs (entities.role display ties only); person_link 0 SHIFT.
+  - events 33,446 (unchanged);
+  - 3,698,154,997 -> 3,698,294,997 kopecks (+140,000 for 1552);
+  - performances 33,485 -> 33,486 and works 3,010 -> 3,011 (the concert section);
+  - works with no art form 82 -> 83 (the concert section, a programme item);
+  - 1908-09: 1,668 events, 985 with receipts, 178,597,903 kopecks.
+- Evidence: `evidence_rep_1908-09_rulings.png`; crops in `repertoire/check/crops/1908-09_*`.
+
+**For the box-office pass (after the full audit).** `research.season_stat_check` 1908-09, Repertoire minus printed:
+- SP +9,721.01 р. (was +8,321.01); 608 events v 553 printed, 546 with receipts; the Repertoire's SP charity events
+  carry 8,638.50 р.
+- Moscow +10,775.35 р. (unchanged); 445 v 439.
