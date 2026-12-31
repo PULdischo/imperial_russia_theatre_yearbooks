@@ -238,7 +238,8 @@ VISITING_TROUPE_DISCIPLINE = {
 #: live here and NOT in art_form (all RG, 2026-10-13). Play sub-types (comedy,
 #: drama, vaudeville ...) are not normalised: read verbatim_genre for those.
 ITEM_KINDS = ["ballet", "opera", "operetta", "play", "comedy-ballet", "pantomime", "divertissement",
-              "concert", "recitation / reading", "lecture", "tableau / apotheosis", "cinema", "anthem"]
+              "concert", "recitation / reading", "lecture", "tableau / apotheosis", "cinema", "anthem",
+              "masquerade ball"]
 CINEMA_TITLE_RE = r"инематограф|^фотографія въ натуральн"
 LECTURE_TITLE_RE = r"лекція|^рефератъ"
 RECITATION_TITLE_RE = r"^сцена г\. |^чтеніе|отдѣленіе литературное|литературное отдѣленіе|отдѣленіе поэзіи|^monologues|^scènes et monologues"
@@ -345,6 +346,13 @@ CEREMONIAL_TITLE_RE = r"^(Гимнъ|Hymne)"
 #: and that is stored as a performance title. Not a work: no art form, not
 #: counted in event.n_works; "Bénéfice" still sets event.is_benefit.
 HEADING_TITLE_RE = r"^(Bénéfice |Clôture de la saison|Réouverture)"
+
+#: same_title_works.csv rows whose work_key names a thing that is NOT a work: the performances are kept apart from the
+#: same-titled work (one research.work row of their own, so they stay searchable by title and by item_kind) but get no
+#: art form and are left out of event.n_works, like the anthem. «Балъ-маскарадъ» printed with no genre on a charity
+#: bill is a masquerade ball, not Verdi's opera (RG, 2026-12-30: "Not a work"; "I want to be able to search them,
+#: but not as works").
+NOT_A_WORK_KEYS = {"masquerade ball": "a charity masquerade ball: searchable, not a work (RG, 2026-12-30)"}
 
 #: Event annotations that name an outside troupe: (lower-case regex, troupe).
 #: Deliberately explicit. A guest soloist appearing WITH a house troupe
@@ -1346,6 +1354,8 @@ def load_same_title_works(con: duckdb.DuckDBPyConnection) -> int:
     genre splits, before research.performance exists."""
     con.execute("""CREATE OR REPLACE TEMP TABLE same_title_split
                    (performance_id VARCHAR, split_work_id UUID, production_entry_id VARCHAR)""")
+    con.execute("""CREATE OR REPLACE TEMP TABLE not_a_work_perf
+                   (performance_id VARCHAR, split_work_id UUID, item_kind VARCHAR, basis VARCHAR)""")
     if not SAME_TITLE_WORKS_CSV.exists():
         return 0
     rows = list(csv.DictReader(open(SAME_TITLE_WORKS_CSV, encoding="utf-8")))
@@ -1371,6 +1381,9 @@ def load_same_title_works(con: duckdb.DuckDBPyConnection) -> int:
         split = uuid.uuid5(PERFORMANCE_GENRE_NAMESPACE, f"{base}|same-title:{row['work_key']}")
         con.execute("INSERT INTO perf_split VALUES (?, ?, ?, NULL, NULL, ?)", [perf_id, base, split, row["basis"]])
         con.execute("INSERT INTO same_title_split VALUES (?, ?, ?)", [perf_id, split, row["production_entry_id"] or None])
+        if row["work_key"] in NOT_A_WORK_KEYS:
+            con.execute("INSERT INTO not_a_work_perf VALUES (?, ?, ?, ?)",
+                        [perf_id, split, row["work_key"], NOT_A_WORK_KEYS[row["work_key"]]])
         new_works.setdefault(split, (base, genre, row["title_note"], row["basis"]))
     for split, (base, genre, note, basis) in new_works.items():
         con.execute("""
@@ -1470,6 +1483,7 @@ def apply_work_artform_overrides(con: duckdb.DuckDBPyConnection) -> int:
         FROM perf_art pa JOIN perf_base pb USING (performance_id)
         JOIN raw.event_entry_performance eep USING (performance_id)
         WHERE NOT coalesce(pa.is_ceremonial, false) AND NOT coalesce(pa.is_heading, false)
+          AND NOT coalesce(pa.is_not_work, false)
           AND pa.art_form IS DISTINCT FROM 'visiting troupe'""").fetchall()
     changed = 0
     for pid, title, genre, theater, art, kind in rows:
@@ -1688,6 +1702,8 @@ def build_art_forms(con: duckdb.DuckDBPyConnection) -> None:
     rules = [
         (f"regexp_matches(canonical_title, {lit(CEREMONIAL_TITLE_RE)})",
          "NULL", "'ceremonial item (anthem): not a work, no art form (RG, 2026-10-12)'"),
+        ("performance_id IN (SELECT performance_id FROM not_a_work_perf)",
+         "NULL", "(SELECT basis FROM not_a_work_perf n WHERE n.performance_id = pb.performance_id)"),
         (f"regexp_matches(coalesce(title, ''), {lit(HEADING_TITLE_RE)})",
          "NULL", "'a benefit or season heading stored as a title: not a work'"),
         ("visiting_troupe IS NOT NULL",
@@ -1766,6 +1782,7 @@ def build_art_forms(con: duckdb.DuckDBPyConnection) -> None:
                END AS includes_dance_basis,
                regexp_matches(canonical_title, {lit(CEREMONIAL_TITLE_RE)}) AS is_ceremonial,
                regexp_matches(coalesce(title, ''), {lit(HEADING_TITLE_RE)}) AS is_heading,
+               performance_id IN (SELECT performance_id FROM not_a_work_perf) AS is_not_work,
 
                regexp_matches(lower(coalesce(title, '')), 'bénéfice') AS title_benefit
         FROM perf_base pb
@@ -1795,6 +1812,7 @@ def build_art_forms(con: duckdb.DuckDBPyConnection) -> None:
     # The kind of item (ITEM_KINDS). First rule that applies decides.
     kind_rules = [
         ("pa.is_ceremonial", "anthem", "the anthem"),
+        ("pa.is_not_work", "masquerade ball", NOT_A_WORK_KEYS["masquerade ball"]),
         ("pa.is_heading", None, None),
         ("sym", "concert",
          "item of an event headed «Симфоническій концертъ» (SYMPHONY_CONCERT_EVENT_RE; RG, 2026-10-28)"),
@@ -1878,7 +1896,7 @@ def build_art_forms(con: duckdb.DuckDBPyConnection) -> None:
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE event_art AS
         SELECT event_id,
-               count(*) FILTER (WHERE NOT is_ceremonial AND NOT is_heading) AS n_works,
+               count(*) FILTER (WHERE NOT is_ceremonial AND NOT is_heading AND NOT is_not_work) AS n_works,
                (SELECT string_agg(af, '; ' ORDER BY o) FROM (
                     SELECT DISTINCT discipline AS af, {order_case} AS o FROM perf_art p2
                     WHERE p2.event_id = p.event_id AND discipline IS NOT NULL)) AS disciplines,
@@ -2102,12 +2120,16 @@ def assign_work_art_forms(con: duckdb.DuckDBPyConnection) -> None:
     titles_now = {r[1] for r in rows}
     for t in (CONCERT_WORK_TITLES | CONCERT_SECTION_TITLES | set(ONE_OFF_ITEMS) | {t for t, _ in OPEN_ART_FORMS}) - titles_now:
         raise SystemExit(f"CONCERT_WORK_TITLES / CONCERT_SECTION_TITLES: «{t}» matches no research.work")
+    not_a_work = {str(w): (k, b) for w, k, b in con.execute(
+        "SELECT DISTINCT split_work_id, item_kind, basis FROM not_a_work_perf").fetchall()}
     out = []
     for wid, title, ent_title, genre, gsrc, excerpt_of, wsrc, ballet_note in rows:
         fold = _fold_genre(genre)
         canon = _canon_genre(fold)
         if re.match(CEREMONIAL_TITLE_RE, title or ""):
             form, basis = None, "anthem: a ceremonial item, not a work (RG, 2026-10-12)"
+        elif str(wid) in not_a_work:
+            form, basis = None, f"programme item: {not_a_work[str(wid)][1]}"
         elif excerpt_of is not None:
             form, basis = None, None  # copied from the parent below
         elif re.match(r"(?i)(большой |балетный |концертный и балетный )?(дивертис|дивертим|divertissement)", title or ""):
@@ -2193,6 +2215,8 @@ def assign_work_art_forms(con: duckdb.DuckDBPyConnection) -> None:
             basis += f"; {WORK_IDENTITY_LEADS[title]}"
         if re.match(CEREMONIAL_TITLE_RE, title or ""):
             kind = "ceremonial"
+        elif str(wid) in not_a_work:
+            kind = "programme item"  # its performances carry item_kind «masquerade ball»
         elif basis and basis.startswith("programme item"):
             kind = "programme item"
         elif basis and basis.startswith("unidentified"):
