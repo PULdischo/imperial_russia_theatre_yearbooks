@@ -81,3 +81,16 @@ and the 14 Apr 1908 Pushkin «Комедія о настоящей бѣдѣ…»
 Малый −1.48) are step 4.
 
 Ledger only: it lands in `research.season_stat_gap` with the next production rebuild.
+
+## Step 3: open rows (started 2027-01-01)
+
+13 rows were open. Twelve wait on sources RG has already named or on unscanned lists: 1893-94-09 (her volume / the
+Binding Fold Log), 1897-98-09 (her reading of the printed total; RGIA), 1906-07-08 and -14 (HathiTrust), 1909-10-13 and
+1908-09-10 (RGIA, newspapers), 1911-12-13 (kept open by RG 2026-12-21), 1903-04-08 (the unscanned 1903-04 SP opera
+list), and the non-ballet count gaps with no single event to name (1896-97-08, 1901-02-09, 1902-03-09 and -10). Left open.
+
+- **1898-99-05 (SP French, 147 events v printed 141, receipts +0.45): yearbook_own.** RG had held it for a comparison
+  with 1899-00, which shows no shared pattern: there the 6 extra French events are guest stars at the Александринскій with
+  no receipts, and the Михайловскій count is exact. In 1898-99 all 147 events are at the Михайловскій, one per date, all
+  with receipts summing to the printed total; the printed «141» is clean type (p. 42; checked by Claude). No French play
+  list is scanned for the season. RG 2027-01-01: "Yes, record it". Evidence `docs/eval/scan_audit/1898-99_rg_french_141.png`.

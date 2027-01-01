@@ -34519,3 +34519,9 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - `raw.event_entry` for the cells behind each change (1893-94 pair008 s092, pair012 s086, pair016 s092; 1900-01 p000 s023; 1898-99 p034 s022; 1903-04 p004 s005).
 - `checked_0001.csv` row for 12 Sep 1900 (both readers 1647, high) and its crop, zoomed again by Claude.
 - Result: 6 rows' "now" figures updated, 2 notes added; ledger 301 rows, all 14 fields. Not yet rebuilt into research.season_stat_gap.
+
+## 2027-01-01 — Box-office pass, step 3: 1898-99 SP French count
+- `compare_season_stats.classify_event` on production 8cd4e87c for 1897-98, 1898-99, 1899-00 SP: French events by theatre and by date (1898-99: 147, all Михайловскій, 147 dates, all with receipts; 1897-98 and 1899-00 two double days each).
+- `research.season_stat_line` 1898-99 (both cities): no city total printed; French 141 / 185,003 р. 96 к., fn. 7 (20 benefits).
+- `family_totals.csv` SP French 1891-92..1912-13: 1898-99 and 1899-00 the only +6 seasons; 1899-00's six are the Александринскій guest nights (ledger 1899-00-02).
+- Stats page scan (`pdf/Spiski_ProductionStats/1898-99_ProductionStats.pdf`, p. 42) cropped at full resolution.
