@@ -34537,3 +34537,7 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - Per-event lists from `compare_season_stats.LEVEL2_SQL` + `classify_work`/`classify_event` (`step5/events.py`) for 1900-01, 1901-02, 1902-03, 1903-04, 1904-05, 1906-07, 1911-12, 1912-13; `raw.event_entry.annotation` for every unnamed event without receipts.
 - Scan `repertoire_1903-04_p024.jpg` (printed p. 26), 31 Jan 1904 Маріинскій cell, zoomed 4x.
 - Result: rows 1900-01-19, 1903-04-26, -27, 1911-12-14 added; 1903-04-08 closed (RG). Ledger 313 rows, 11 open. Not yet rebuilt.
+
+## 2027-01-01 — Box-office pass steps 2-5 promoted
+- compare_noids.py production 8cd4e87c v trial (build_research_model only): 2 of 79 tables differ (season_stat_gap 301 -> 313, season_stat_gap_event 602 -> 628); per-row check: 9 gap_ids changed, 12 new, as the ledger commits say.
+- After promote (8cd4e87c -> 04adf233): trial v production 0 tables differ; research.season_stat_gap 313, season_stat_gap_event 628, research.event 33,446 / 3,698,293,597 kop; 1903-04-08 excluded_by_yearbook.

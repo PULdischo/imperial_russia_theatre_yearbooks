@@ -143,3 +143,12 @@ Ledger now 313 rows: 141 yearbook_own, 66 corrected, 57 excluded_by_yearbook, 25
 open (each waiting on a source RG named: 1893-94-09, 1896-97-08, 1897-98-09, 1901-02-09, 1902-03-09, -10, 1906-07-08,
 -14, 1908-09-10, 1909-10-13, 1911-12-13). Every printed line's gap is now accounted for by ledger rows. Steps 2-5 change
 only the ledger: they reach research.season_stat_gap with the next trial build and RG's "Promote".
+
+## Steps 2-5 promoted (2027-01-01)
+
+Ledger-only, so the trial reran `build_research_model.py` alone on a copy of production 8cd4e87c
+(`outputs/boxoffice_pass_2027-01-01/run_trial_ledger.sh`): 2 of 79 tables differ, `research.season_stat_gap` (301 -> 313;
+9 rows updated: 1893-94-04, -07, -08, 1898-99-05, -07, 1900-01-09, 1903-04-08, 1907-08-10, -13; 12 added) and
+`research.season_stat_gap_event` (602 -> 628). RG 2027-01-01: "Promote". `promote_ledger.sh` (backup
+`outputs/full_run_pre_promote_backup_2027-01-01_boxoffice_ledger/`): production 8cd4e87c -> 04adf233; new production v
+trial 0 tables differ. research.event unchanged (33,446 events, 3,698,293,597 kop). The sqlite is not republished (Andy).
