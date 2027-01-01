@@ -449,7 +449,7 @@ COMEDY_BALLET_GENRE = "ком.-бал."
 WORKS_WITH_DANCERS_CSV = Path(__file__).parent / "entity_curation" / "works_with_dancers.csv"
 
 #: Printed genre labels (on the work or its excerpt parent).
-OPERA_GENRE_RE = r"^(оп\.|опера$|опера-былина)"
+OPERA_GENRE_RE = r"^(оп\.|опера\.?$|опера-былина)"  # «опера.» with its stop: «Каморро» 1903-04 (box-office pass 2027-01-01)
 OPERETTA_GENRE_RE = r"^(опер\.|оперет|шут\.-оперет|опера-вод)"
 GERMAN_GENRE_RE = (r"^(Lustsp|Lustp|Lust\.|Schausp|Schwank|Schw\.|Oper|Posse|Trauersp|Volksst|Comödie|Komödie|Drama|"
                    r"Genrebild|Märchen|Charakter|Plauderei|Dr\.|Trag\.|Tragödie|dram\. Ged|dr\. Ged|Offiz|Rokoko|"
