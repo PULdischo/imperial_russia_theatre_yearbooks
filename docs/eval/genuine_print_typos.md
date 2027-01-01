@@ -1770,3 +1770,21 @@ above (2026-11-11) already lists the season's title misprints, «81 Среда.�
   «Убѣжденія г-жи Обрэ**;** ком.» (Малый 5 Apr); no comma at all in «Die fünf Frankfurter Lustsp.» (Михайловскій
   10-12 Mar) and «Lottchens Geburtstag Lustsp.» (16 Mar, with «Tanzpoeme,» ending in a comma). Not representable in
   title + genre, so the database keeps the comma form.
+
+## Repertoire 1912-13, full re-read audit (added 2027-01-01)
+
+Read by two blind readers, checked on the scan by checker agents and zoomed by Claude
+(`docs/eval/full_reread_audit_2026-12-24/findings.md`, "Repertoire 1912-13"). Stored as printed. The scan sweep section
+above (2026-11-25) already lists the season's title and note misprints.
+- **Wrong sort:** «Князь Игорь, **сп.**» for оп. (Маріинскій 10 Jan 1913, p. 30): a whole с, the same shape as the с
+  of «Пснед.» on the page. Kept on the opera by `work_artform_overrides.csv`.
+- **Raised points for stops:** «Чайковскаго·» (Александринскій 26 Aug bill); «истор· хроника·» (Малый 5 Sep);
+  «сюита·» (Маріинскій 23 Sep); «pièce·» (Михайловскій 25 Sep); «Двѣнадцатый годъ·» (Александринскій 24 Feb);
+  «симф· поэма.» (Маріинскій 31 Mar); «драмат· хроника.» (Александринскій 17 Apr); «драмат· хроники» (Малый 21 Apr
+  bill); «драматич· поэмы.» (Михайловскій 26 Apr); «народн· драма.» (Александринскій 29 Apr). Probably raised or
+  wrong-fount stops rather than misprints proper.
+- **A comma for the final stop:** «Романъ тети Ани, пьеса**,**» (Александринскій 3 Nov).
+- **Title/genre separators:** a stop for the comma in «Отъ ней всѣ качества**.** ком.» (Александринскій 24 Sep), «Le
+  million**.** pièce.» (Михайловскій 30 Sep) and «Messieurs les Ronds-de-Cuir**.** pièce.» (Михайловскій 7 Feb); an
+  ellipsis with no comma in «Une femme passa... com.» (Михайловскій 6 Oct), with four dots on 9 Oct. Not representable
+  in title + genre, so the database keeps the comma form.

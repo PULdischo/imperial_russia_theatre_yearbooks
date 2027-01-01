@@ -34488,3 +34488,18 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - Final trial: events 33,446 =; receipts 3,698,294,997 =; performances 33,489 =; works 2,997 -> 2,996; 83 with no art form =; 1911-12 1,673 events =; person_link 0 SHIFT.
 - Promotion (RG "Promote", 2026-12-31): f2623fac -> e6dddde1. New production v trial: 79 tables, 1 differs (entities.role, display ties); no .wal.
   - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,997 kopecks, 33,489 performances, 2,996 works, 83 with no art form. 1911-12: 1,673 events, 1,007 with receipts, 230,383,835 kopecks.
+
+## 2027-01-01 — Repertoire 1912-13 full re-read: checks, trials and promotion
+- Queries on production e6dddde1 and the trials (`outputs/full_reread_audit_2026-12-24/trial_rep1213/trial`):
+  - `diff_repertoire_reads.py` whole season: both readers paired with all 1,776 cells; 217 disagreements; `presence_row_sweep.py` 0; scope-prefix sweep 10 hits, all numbered bills (p044, p054).
+  - `checked_1213.csv` verdicts: database 189, none 12, both readers 11, reader A 3, reader B 2; confidence high 188, medium 28, low 1.
+  - `raw.event_entry` Михайловскій 11 Jan 1913 (p029 s029) receipts «582 р. 90 к.» v print «57?»; `known_issues.md` #164 shows the November best reading «572» and RG's ruling "third digit 8".
+  - `research.event` changes production v final trial: annotations on six bills and the 11 Jan receipts (-400 kopecks); `research.production` and `research.role` unchanged; `research.season_stat_check` SP only.
+  - Cited dates and theatres verified on new production against `raw.event_entry` for every edited and kept cell.
+  - `research.season_stat_check where season='1912-13'`: Moscow receipts_minus_printed -627,340 kopecks (479 events v 476, 464 v 476 with receipts, charity-text 1,244,570); SP +309,363 (672 v 667, 589 v 602, charity-text 0).
+- Trial 1 stopped at build_entities: the work_excerpt_links.csv «…Двѣнадцатый годъ.» row matched no title after the raised point; row renamed (and the «драмат·» row, alias row 129).
+- Trial 2: «сп» in the оп genre group made 1899-00's «Не отъ міра сего» [сп., for сц.] an opera; reverted.
+- Trial 3: «Князь Игорь» [сп.] became a drama work of its own, taking the blank-genre 1905-06 Маріинскій cell; `work_artform_overrides.csv` row (сп. -> opera).
+- Trial 4 clean (33 edits); trial 5 with RG's 578 (35 edits): events 33,446 =; receipts 3,698,294,997 -> 3,698,294,597; performances 33,489 =; works 2,996 =; 83 with no art form =; person_link 0 SHIFT.
+- Promotion (RG "Promote", 2027-01-01): e6dddde1 -> cd0faa89. New production v trial: 79 tables, 1 differs (entities.role, display ties); no .wal.
+  - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,597 kopecks, 33,489 performances, 2,996 works, 83 with no art form. 1912-13: 1,776 events, 1,053 with receipts, 244,426,543 kopecks.

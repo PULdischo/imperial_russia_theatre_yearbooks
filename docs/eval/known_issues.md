@@ -25537,6 +25537,8 @@ B, C, D2 ledger, D3 blind column reads, E: no 1912-13 lists or ballet lists yet 
    reading «572 р. 90 к.»; Claude's zoom favoured 2, alternatives 3/8). Changed in `outputs/full_run/raw/`,
    `outputs/repertoire_1912-13/raw_columnwise_repaired/` and `outputs/integration_1912-13/raw/` (old-value assertion).
    Re-parse + production rebuild held until the rest of the list is ruled, so it runs once.
+   **Corrected 2027-01-01:** the stored «582» put the 8 in the second place; the print has a clear «57». RG: «578 р. 90
+   к.» (full re-read audit, `docs/eval/full_reread_audit_2026-12-24/findings.md`, "Repertoire 1912-13").
 2. RG 2026-11-26: non-ballet cells don't need the same scan checking -- the stored best reading stands. Kept as stored,
    no raw change: p045 Александринскій 15 Mar «1650 р. 82 к.» (drama; Claude's zoom shows a faint narrow oval, fits 0);
    p054 Большой 17 Apr «1808 р: 35 к.» («Валкирія», opera with no dances; colon kept, so its receipts_print_typos row

@@ -1814,3 +1814,69 @@ lines already whole in the titles).
 (printed p. 56; unchanged by this pass):
 - Moscow +918.24 р.; charity-text events 0.00 р.; 473 events v 466 printed, 458 v 466 with receipts.
 - SP +23,730.46 р.; charity-text events 0.00 р.; 637 events v 618 printed, 549 v 552 with receipts.
+
+## Repertoire 1912-13
+
+Two blind readers on all 60 table pages (p001-p060 = printed pp. 2-61; hand-held photographs of the UMich loan copy,
+about 2,400-2,600 px wide; the PDF's first page, the section title, was not read). Reader B filed 32 unsplit two-work
+cells as a morning plus an empty "same cell" evening; these were merged back to one cell before the diff (originals in
+`repertoire/reads_orig_1213/`). Both readers paired with all 1,776 database cells; `presence_row_sweep.py` found
+nothing, and the scope-prefix sweep found only the numbered bills below. The season had already had a scan sweep, a blind
+audit and blind column reads in November 2026 (#164), with RG's rulings of 2026-11-26. The readers and the database
+disagree on 217 cells, every one checked on the scan by five checkers (`repertoire/check/checked_1213.csv`). Verdicts:
+- works: database 175, both readers 10, reader A 1, none 12;
+- dates: database 9; notes: database 4, both readers 1, reader A 2, reader B 1;
+- receipts: database 1, reader B 1.
+Confidence: high 188, medium 28, low 1. Claude zoomed again every raised point, the receipts cells and the medium- and
+low-confidence cells.
+
+- **Rulings already on record (RG 2026-11-26), confirmed again:** «1808 р. 35 к.» (Большой 17 Apr, a stop plus a
+  speck); «Вторн.» (Moscow 6 Nov, 25 Dec); «Kammermusiк» (Cyrillic к); concert cells stay works, with «еснователя» as
+  printed (Маріинскій 2 Apr); the 20 Feb banner («Безплатные спектакли…») not repeated on the dark Новый cell;
+  «Перъ Гюитъ»; «хрон.» (Малый 22 Feb morning).
+- **RG decision 2027-01-01:** Михайловскій 11 Jan 1913 receipts «582 р. 90 к.» -> **«578 р. 90 к.»** (printed p. 30).
+  The print shows a clear «5» and «7» and a faint third digit (checker and reader B: 8; reader A: 3, 5 or 8). The
+  November best reading was «572»; RG ruled the third digit 8 on 2026-11-26, but «582» was stored. Evidence:
+  `evidence_rep_1912-13_11jan_receipts.png` (the cell, the checker's crop and same-column 5s, 7s and 8s). SP receipts
+  -4.00 р.
+- **No-ruling items** (`apply_repertoire_1912-13.py`: 35 edits on 15 pages), all as the ink shows them:
+  - Numbered bills (RG's 1909-10 ruling, "any later season"): titles without the numerals, the bill verbatim in the
+    note, one item per line after the banner: Александринскій 26 and 27 Aug, Большой 26 Aug, Малый 10 Mar morning
+    (item III printed as one item, RG 2026-11-26), 31 Mar morning and 21 Apr morning.
+  - Guillemets on the Большой 26, 27, 28 Aug titles «Торжественная увертюра 1812 года». and «Двѣнадцатый годъ».
+  - Raised points: «Увертюра «Двѣнадцатый годъ», П. И. Чайковскаго·» (Александринскій 26 Aug; alias row renamed),
+    «истор· хроника·» (Малый 5 Sep), «Шопеніана, сюита·» (Маріинскій 23 Sep evening), «Ames sauvages, pièce·»
+    (Михайловскій 25 Sep), «10 картинъ изъ драм. хроники Двѣнадцатый годъ·» (Александринскій 24 Feb evening;
+    excerpt row renamed), «Les préludes, симф· поэма.» (Маріинскій 31 Mar evening), «драмат· хроника.»
+    (Александринскій 17 Apr morning), «1-я сц. 2-го д. изъ драмат· хроники» (Малый 21 Apr morning; excerpt row
+    renamed), «Перъ Гюитъ, отрывки изъ драматич· поэмы.» (Михайловскій 26 Apr), «народн· драма.» (Александринскій
+    29 Apr).
+  - «Романъ тети Ани, пьеса,» (Александринскій 3 Nov: a comma, its tail dips below the baseline); «Обширная страна,
+    траги-ком.» (Малый 2 Dec and 6 Jan, evening; the line-end hyphen as ruled for p018).
+  - «Князь Игорь, **сп.**» (Маріинскій 10 Jan): a whole с, the same shape as the с of «Пснед.» on the page, so a
+    wrong sort for «оп.». Kept as printed; `work_artform_overrides.csv` keeps the cell on the opera. Not added to the
+    оп genre group, because 1899-00's «Не отъ міра сего, сп.» stands for сц. (trial 2 made that work an opera).
+- **Kept as the database has it:**
+  - Title/genre separators not representable in title + genre: «Отъ ней всѣ качества**.** ком.» (Александринскій
+    24 Sep), «Le million**.** pièce.» (Михайловскій 30 Sep), «Une femme passa**...** com.» (Михайловскій 6 Oct) and
+    «passa**....** com.» (9 Oct), «Messieurs les Ronds-de-Cuir**.** pièce.» (Михайловскій 7 Feb).
+  - Points only a quarter of x-height above the baseline, read as stops: Александринскій 29 Sep, Малый 30 Sep,
+    Михайловскій 11, 12, 29 and 30 Mar.
+  - Curly apostrophes (cosmetic); the «1613 г. —избраніе» spacing in the Малый 31 Mar bill note.
+- Reader notes, all already stored as printed: «1036 р: 14 к.» and «1133 р. 94 р.» (Александринскій 24 and 29 Oct); «р,» receipts on p022-p027;
+  the p048 header «23 марта» over a first row of 22 Mar.
+- **Promoted 2027-01-01** (RG: "Promote"): production e6dddde1 -> cd0faa89; curation commit 7fb99ba. Three trial stops
+  before the clean trial: the «годъ·» excerpt row (renamed, with the «драмат·» row and alias row 129), the «сп»
+  genre-group attempt (reverted), and «Князь Игорь» [сп.] becoming a drama work of its own (art-form override row).
+  New production v trial: 79 tables, 1 differs (entities.role display ties only); person_link 0 SHIFT; no .wal.
+  - events 33,446, performances 33,489, works 2,996, works with no art form 83 (all unchanged);
+  - receipts 3,698,294,997 -> 3,698,294,597 kopecks (-400, 11 Jan);
+  - 1912-13: 1,776 events, 1,053 with receipts, 244,426,943 -> 244,426,543 kopecks. research.event changes:
+    annotations on the six bills and the 11 Jan receipts only.
+- Evidence: `evidence_rep_1912-13_11jan_receipts.png`; crops in `repertoire/check/crops/1912-13_*`.
+
+**For the box-office pass (after the full audit).** `research.season_stat_check` 1912-13, Repertoire minus printed
+(printed p. 62):
+- Moscow -6,273.40 р.; charity-text events 12,445.70 р.; 479 events v 476 printed, 464 v 476 with receipts.
+- SP +3,093.63 р. (was +3,097.63 before the 11 Jan change); charity-text events 0.00 р.; 672 events v 667 printed, 589
+  v 602 with receipts.
