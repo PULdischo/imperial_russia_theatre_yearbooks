@@ -1795,3 +1795,7 @@ above (2026-11-25) already lists the season's title and note misprints.
   middle digit is broken type, a top bowl and a thin stroke down the right with no lower bowl. The printed season total
   («Смѣшанныхъ (опера и драма)», 3,527 р. 98 к.) gives 884.46; stored «884 р. 46 к.» (RG 2027-01-01).
   `docs/eval/reconciliation/boxoffice_pass_2027-01.md`.
+
+## Box-office pass step 5 (added 2027-01-01)
+
+- 1903-04 Repertoire p. 26, Маріинскій 31 Jan 1904: «Корневильскіе коловола, комич. оп.» (в for к; checked by Claude at 4x). Raw stores «колокола»: to restore the misprint verbatim (not yet done).

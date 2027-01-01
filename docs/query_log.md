@@ -34531,3 +34531,9 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - `raw.event_entry` 1903-04: drama events without receipts by theatre (Александринскій p018 s027, p030 s012, p032 s023, p034 s030, p036 s013, p036 s020; Малый p031 s012); cells printing ½ к. (6: two French, four German); Михайловскій 7 Apr 1904 p032 s032 «329 р. — к.».
 - Scan `repertoire_1903-04_p032.jpg` (printed p. 34) cropped at full resolution for the 7 Apr row.
 - Result: ledger rows 1903-04-18 to -25 added (309 rows); RG ruled 18 ("yes"). Not yet rebuilt.
+
+## 2027-01-01 — Box-office pass, step 5: remaining gaps season by season
+- `family_totals.csv` (production 8cd4e87c) v `outcome_ledger.csv`: each gap line's count and receipts against its rows' events_gap and "now" figures (`outputs/boxoffice_pass_2027-01-01/step5/residuals.py`, `season.py`).
+- Per-event lists from `compare_season_stats.LEVEL2_SQL` + `classify_work`/`classify_event` (`step5/events.py`) for 1900-01, 1901-02, 1902-03, 1903-04, 1904-05, 1906-07, 1911-12, 1912-13; `raw.event_entry.annotation` for every unnamed event without receipts.
+- Scan `repertoire_1903-04_p024.jpg` (printed p. 26), 31 Jan 1904 Маріинскій cell, zoomed 4x.
+- Result: rows 1900-01-19, 1903-04-26, -27, 1911-12-14 added; 1903-04-08 closed (RG). Ledger 313 rows, 11 open. Not yet rebuilt.

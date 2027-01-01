@@ -115,3 +115,31 @@ opera and ballet only. Eight rows added (1903-04-18 to -25):
 
 With these rows the 1903-04 drama subtotals follow: SP +318.60 = +329.00 − 10.40; Moscow +16.52 = −1.48 + 18.00.
 Ledger now 309 rows. Not yet rebuilt into research.season_stat_gap (steps 2-4 need a trial build and RG's "Promote").
+
+## Step 5: the remaining gaps, season by season (2027-01-01)
+
+Every season × city × category line with a gap on production 8cd4e87c (`family_totals.csv`; 187 printed lines and the
+families with no printed line) was set against its ledger rows: the row's "now" figures and event counts should add up to
+the line's gap. Where they did not, the events behind the line were listed from the comparison tool's own classification
+(`outputs/boxoffice_pass_2027-01-01/step5/events.py`) and matched to the rows' named events. Scripts and worksheets:
+`outputs/boxoffice_pass_2027-01-01/step5/`.
+
+Fully explained already: 1891-92 to 1899-00, 1901-02, 1902-03, 1904-05, 1906-07 to 1910-11, 1912-13. Found and recorded:
+
+- **1900-01-19 (classification).** The title audit restored the printed «Балетный дивертиссементъ» on Малый 6 Jan 1901
+  (drama-course charity, 1,570.88), so the comparison tool filed the event as mixed and the Малый drama line read −1 /
+  −1,721.25. The stats count it under drama (no Moscow mixed line): 174 = 174 and −150.37, as row 16 says.
+- **1903-04-26 and -27 (excluded_by_yearbook).** Nine Маріинскій and three Большой charity events without receipts that
+  no row named (the season prints no footnotes).
+- **1903-04-08 closed (excluded_by_yearbook).** The open SP opera count: the third event outside the printed 139 is 31 Jan
+  1904 «Корневильскіе колокола, комич. оп.» (Русское Театральное Общество, no receipts), not among the row's candidates.
+  142 − Каморро − 4 Oct − 31 Jan = 139, receipts exact. RG 2027-01-01: "Yes, close it". Evidence
+  `docs/eval/scan_audit/1903-04_mar_0131_rto.png`. The cell prints «коловола»; raw stores «колокола» (noted in
+  `genuine_print_typos.md`; restoring the misprint in raw is left for later).
+- **1911-12-14 (excluded_by_yearbook).** Большой 28 Sep and 28 Dec 1911 charity opera + ballet-act bills, no receipts, in
+  no printed line (row 06 already names them as the ballet review's «частичные»).
+
+Ledger now 313 rows: 141 yearbook_own, 66 corrected, 57 excluded_by_yearbook, 25 classification, 13 comparison_rule, 11
+open (each waiting on a source RG named: 1893-94-09, 1896-97-08, 1897-98-09, 1901-02-09, 1902-03-09, -10, 1906-07-08,
+-14, 1908-09-10, 1909-10-13, 1911-12-13). Every printed line's gap is now accounted for by ledger rows. Steps 2-5 change
+only the ledger: they reach research.season_stat_gap with the next trial build and RG's "Promote".
