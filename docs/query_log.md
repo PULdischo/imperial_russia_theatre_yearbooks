@@ -34513,3 +34513,9 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - `checked_0809.csv` receipts rows: the 1908-09 Александринскій column's only disagreements are stop shapes and the ruled 11 Oct cell.
 - Trial (`outputs/boxoffice_pass_2027-01-01/trial`): the three moved lines return to their pre-audit figures; events 33,446 =, performances 33,489 =, receipts −1,000 kopecks, works +1; person_link 0 SHIFT.
 - Promotion (RG "Promote"): cd0faa89 -> 8cd4e87c. New production v trial: 79 tables, 1 differs (entities.role display ties). Totals: 33,446 events (includes no_performance / not_captured), 3,698,293,597 kopecks, 33,489 performances, 2,997 works, 83 with no art form; research.season_stat_gap 301 rows.
+
+## 2027-01-01 — Box-office pass, step 2: ledger refresh
+- `compare_season_stats.py` on production 8cd4e87c v the pre-audit backup: lines whose gap or count changed (`outputs/boxoffice_pass_2027-01-01/step2/lines_changed.csv`), each matched to its `outcome_ledger.csv` rows by season, city, category and theatre.
+- `raw.event_entry` for the cells behind each change (1893-94 pair008 s092, pair012 s086, pair016 s092; 1900-01 p000 s023; 1898-99 p034 s022; 1903-04 p004 s005).
+- `checked_0001.csv` row for 12 Sep 1900 (both readers 1647, high) and its crop, zoomed again by Claude.
+- Result: 6 rows' "now" figures updated, 2 notes added; ledger 301 rows, all 14 fields. Not yet rebuilt into research.season_stat_gap.

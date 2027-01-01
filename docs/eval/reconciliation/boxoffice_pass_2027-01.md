@@ -58,3 +58,26 @@ trial: 79 tables, 1 differs (entities.role display ties only); person_link 0 SHI
 - events 33,446 and performances 33,489 (unchanged); receipts 3,698,294,597 -> 3,698,293,597 kopecks (−1,000, the 884);
 - works 2,996 -> 2,997 (the curated opera parent «Орлеанская дѣва» [оп.], no performances of its own); 83 with no art
   form (unchanged); research.season_stat_gap 297 -> 301 rows.
+
+## Step 2: ledger rows brought up to date (2027-01-01)
+
+Every line whose gap or count changed between the first backup of 2026-12-24 (pre-audit) and production 8cd4e87c
+(`outputs/boxoffice_pass_2027-01-01/step2/lines_changed.csv`), checked against its ledger rows. Rows written or revised
+after the change (1901-02-04/06/07, 1906-07-06/11/12/14 and the step 1 rows) were already current. Updated:
+- 1893-94-04 and -07 (Маріинскій opera): −130.00 -> −100.00 (16 Dec 1893, 2946.20).
+- 1893-94-08 (Александринскій drama): −33.32 -> +7.68 (2 Nov 1893, 933.40; 25 Jan 1894, 1045.75).
+- 1900-01-09 (Александринскій drama remainder): +46.87 -> +76.87. The audit stored 12 Sep «1647 р. 46 к.», where the
+  October read had kept 1617; zoomed again by Claude, the third digit has the same broken shape as the 4 of «46» in the
+  same cell, so 1647 holds and the remainder widens.
+- 1907-08-10 (Александринскій drama): −40.03 -> −20.03 (RG's 697).
+- 1907-08-13 (Михайловскій French): +799.78 -> +800.78 (12 Jan 1908, 1826).
+- Notes only: 1898-99-07 (the 3 Apr 1899 Pushkin evening now counts as drama in the comparison, as «Смѣшанныхъ» on the
+  stats page) and 1903-04-08 (the 4 Oct 1903 Pushkin-monument benefit now has works and counts as opera: 142 v 139).
+
+Count-only changes with no ledger effect: the 1902-03 and 1903-04 Moscow «Музыкально-Литературный вечеръ» (no works ->
+concert), the 1907-08 and 1908-09 «Балъ-маскарадъ» (opera -> no art form under the not-a-work rule, 1907-08 audit), «Ифигенія въ Авлидѣ»
+and the 14 Apr 1908 Pushkin «Комедія о настоящей бѣдѣ…» (drama -> no art form), all without receipts. The 1892-93 and
+1905-06 receipts changes have no printed totals to compare. Lines with a gap and no ledger row (e.g. 1903-04 Moscow
+Малый −1.48) are step 4.
+
+Ledger only: it lands in `research.season_stat_gap` with the next production rebuild.
