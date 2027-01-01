@@ -1798,4 +1798,4 @@ above (2026-11-25) already lists the season's title and note misprints.
 
 ## Box-office pass step 5 (added 2027-01-01)
 
-- 1903-04 Repertoire p. 26, Маріинскій 31 Jan 1904: «Корневильскіе коловола, комич. оп.» (в for к; checked by Claude at 4x). Raw stores «колокола»: to restore the misprint verbatim (not yet done).
+- 1903-04 Repertoire p. 26, Маріинскій 31 Jan 1904: «Корневильскіе коловола, комич. оп.» (в for к; checked by Claude at 4x). Raw had stored «колокола»; restored to the print 2027-01-01 (RG "Restore it", promoted 04adf233 -> 476226b4), alias in work_title_aliases.csv, same work.

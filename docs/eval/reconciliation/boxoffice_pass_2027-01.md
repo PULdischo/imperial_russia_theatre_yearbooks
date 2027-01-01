@@ -152,3 +152,13 @@ Ledger-only, so the trial reran `build_research_model.py` alone on a copy of pro
 `research.season_stat_gap_event` (602 -> 628). RG 2027-01-01: "Promote". `promote_ledger.sh` (backup
 `outputs/full_run_pre_promote_backup_2027-01-01_boxoffice_ledger/`): production 8cd4e87c -> 04adf233; new production v
 trial 0 tables differ. research.event unchanged (33,446 events, 3,698,293,597 kop). The sqlite is not republished (Andy).
+
+## «Корневильскіе коловола» restored (2027-01-01)
+
+RG 2027-01-01: "Restore it". `fix_boxoffice_pass_2027_01.py` sets the title of Маріинскій 31 Jan 1904 (repertoire_1903-04_p024
+s21) to the print, «Корневильскіе коловола»; `work_title_aliases.csv` matches it to «Корневильскіе колокола»; the operetta
+ruling in `work_artform_overrides.csv` now has a row under each spelling (work identity looks it up after the alias, the
+research-layer labels under the printed title; the first trial, with the printed spelling only, split a new work). Curation
+4742338. Trial from raw: 4 of 79 tables differ (the title in raw and research, the work's title_note, role display ties).
+RG "Promote": production 04adf233 -> 476226b4 (backup `outputs/full_run_pre_promote_backup_2027-01-01_boxoffice_title/`);
+trial v new production: only role display ties. Same work (603104f0…, 2 appearances), opera / operetta.

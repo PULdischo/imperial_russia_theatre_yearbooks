@@ -34541,3 +34541,7 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 ## 2027-01-01 — Box-office pass steps 2-5 promoted
 - compare_noids.py production 8cd4e87c v trial (build_research_model only): 2 of 79 tables differ (season_stat_gap 301 -> 313, season_stat_gap_event 602 -> 628); per-row check: 9 gap_ids changed, 12 new, as the ledger commits say.
 - After promote (8cd4e87c -> 04adf233): trial v production 0 tables differ; research.season_stat_gap 313, season_stat_gap_event 628, research.event 33,446 / 3,698,293,597 kop; 1903-04-08 excluded_by_yearbook.
+
+## 2027-01-01 — «Корневильскіе коловола» restored and promoted
+- Trials from raw (compare_noids v production 04adf233): first 7 tables differ (new work split on genre), second 4 (title, title_note, role ties).
+- After promote (04adf233 -> 476226b4): trial v production, only entities.role ties; performance repertoire_1903-04_p024__s021__w1 «Корневильскіе коловола», opera / operetta, work 603104f0; research.event 33,446 / 3,698,293,597 kop; research.performance 33,489; research.work 2,997; season_stat_gap 313; no Repertoire event without printed_page_number.
