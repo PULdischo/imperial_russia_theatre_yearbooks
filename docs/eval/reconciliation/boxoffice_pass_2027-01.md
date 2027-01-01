@@ -94,3 +94,24 @@ list), and the non-ballet count gaps with no single event to name (1896-97-08, 1
   no receipts, and the Михайловскій count is exact. In 1898-99 all 147 events are at the Михайловскій, one per date, all
   with receipts summing to the printed total; the printed «141» is clean type (p. 42; checked by Claude). No French play
   list is scanned for the season. RG 2027-01-01: "Yes, record it". Evidence `docs/eval/scan_audit/1898-99_rg_french_141.png`.
+
+## Step 4: lines with no ledger row (2027-01-01)
+
+Every printed line whose gap had no ledger row, from `family_totals.csv` on production 8cd4e87c. The 1908-09 opera lines
+are covered by the charity rows 1908-09-01 and -04; everything else was 1903-04, where the earlier reconciliation ledgered
+opera and ballet only. Eight rows added (1903-04-18 to -25):
+
+- **18, SP Михайловскій Russian drama, 55 v 54, +329.00: excluded_by_yearbook, provisional.** 7 Apr 1904, in the French
+  season, the column prints «На всякаго мудреца довольно простоты, ком.» «329 р. — к.» with no annotation (Repertoire
+  p. 34; checked by Claude). Without it the line is exact on count and to the kopeck. The yearbook gives no reason. RG
+  2027-01-01: "yes". Evidence `docs/eval/scan_audit/1903-04_mikh_0407_329.png`.
+- **19, SP Александринскій Russian drama, 195 v 189: excluded_by_yearbook.** Six charity events with no receipts
+  (27 Dec 1903; 30 Mar, 10, 17, 24 Apr, 1 May 1904). **20: the remaining −10.40 is the yearbook's own**, provisional.
+- **21, Moscow Малый Russian drama, 167 v 166: excluded_by_yearbook.** 30 Mar 1904 Иверская Община charity, no receipts,
+  like the same day's Большой ballet and Новый opera. **22: the remaining −1.48 is the yearbook's own**, provisional.
+- **23, Moscow Новый Russian drama, 166 = 166, +18.00; 24, SP French, 127 = 127, +0.98: yearbook_own**, provisional (no
+  unique single-cell candidate; non-ballet, small).
+- **25, SP German, 25 = 25, −0.04: comparison_rule.** Four cells print ½ к., stored as whole kopecks (#161).
+
+With these rows the 1903-04 drama subtotals follow: SP +318.60 = +329.00 − 10.40; Moscow +16.52 = −1.48 + 18.00.
+Ledger now 309 rows. Not yet rebuilt into research.season_stat_gap (steps 2-4 need a trial build and RG's "Promote").

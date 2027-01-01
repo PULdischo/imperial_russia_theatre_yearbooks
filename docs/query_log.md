@@ -34525,3 +34525,9 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - `research.season_stat_line` 1898-99 (both cities): no city total printed; French 141 / 185,003 р. 96 к., fn. 7 (20 benefits).
 - `family_totals.csv` SP French 1891-92..1912-13: 1898-99 and 1899-00 the only +6 seasons; 1899-00's six are the Александринскій guest nights (ledger 1899-00-02).
 - Stats page scan (`pdf/Spiski_ProductionStats/1898-99_ProductionStats.pdf`, p. 42) cropped at full resolution.
+
+## 2027-01-01 — Box-office pass, step 4: 1903-04 lines with no ledger row
+- `family_totals.csv` (production 8cd4e87c) lines with a count or receipts gap and no matching `outcome_ledger.csv` row: 1903-04 SP and Moscow drama, SP French, SP German (the 1908-09 opera lines are covered by rows 01/04).
+- `raw.event_entry` 1903-04: drama events without receipts by theatre (Александринскій p018 s027, p030 s012, p032 s023, p034 s030, p036 s013, p036 s020; Малый p031 s012); cells printing ½ к. (6: two French, four German); Михайловскій 7 Apr 1904 p032 s032 «329 р. — к.».
+- Scan `repertoire_1903-04_p032.jpg` (printed p. 34) cropped at full resolution for the 7 Apr row.
+- Result: ledger rows 1903-04-18 to -25 added (309 rows); RG ruled 18 ("yes"). Not yet rebuilt.
