@@ -8,6 +8,10 @@ value is counted as "already"). Ledger rows: docs/eval/reconciliation/outcome_le
   broken 9 and stored 894; before that the database had 884. The season totals (Moscow «Смѣшанныхъ (опера и драма)»,
   2 events, 3,527 р. 98 к.) less the only other such event, Большой 24 Nov «2643 р. 52 к.», give 884.46 exactly.
   RG 2027-01-01: "Store 884". Evidence: docs/eval/full_reread_audit_2026-12-24/evidence_boxoffice_1896-97_894.png.
+- 1903-04 Маріинскій 31 Jan 1904 (repertoire_1903-04_p024 s21, printed p. 26): the title prints «Корневильскіе
+  коловола» (в for к; checked by Claude at 4x); raw held the corrected «колокола». Misprints stay verbatim in raw:
+  restored, with an alias (work_title_aliases.csv) and the art-form ruling re-keyed to the printed form
+  (work_artform_overrides.csv). RG 2027-01-01: "Restore it". Evidence: docs/eval/scan_audit/1903-04_mar_0131_rto.png.
 
 uv run python docs/eval/reconciliation/fix_boxoffice_pass_2027_01.py [--raw-dir DIR] [--write]
 """
@@ -22,6 +26,10 @@ FIXES = [  # (page_id, 1-based session index, date_text, theater prefix, titles,
      "box-office pass, RG 2027-01-01: receipts «894 р. 46 к.» -> «884 р. 46 к.»; middle digit broken (top bowl, no lower "
      "bowl), read 9 by the re-read audit; the printed «Смѣшанныхъ (опера и драма)» total (2 events, 3,527 р. 98 к.) "
      "less 24 Nov «2643 р. 52 к.» gives 884.46"),
+    ("repertoire_1903-04_p024", 21, "31 Суббота.", "Маріинскій", ["Корневильскіе колокола"], "work_title:1",
+     "Корневильскіе колокола", "Корневильскіе коловола",
+     "box-office pass, RG 2027-01-01 (\"Restore it\"): title as printed, «Корневильскіе коловола» (в for к), was stored "
+     "corrected; alias in work_title_aliases.csv"),
 ]
 
 
@@ -41,10 +49,18 @@ for pid, i, date_text, th, titles, field, old, new, why in FIXES:
     if p not in pages: pages[p] = load(p)
     S = pages[p][0]["sessions"][i - 1]
     assert S["date_text"] == date_text and S["theater"].startswith(th), (pid, i, S["date_text"], S["theater"])
-    assert [w["work_title"] for w in S["works"]] == titles, (pid, i, S["works"])
-    if S.get(field) == new and why in (S.get("_fix_note") or ""): already += 1; print("already", pid, i); continue
-    assert S.get(field) == old, (pid, i, field, S.get(field))
-    S[field] = new
+    cur_titles = [w["work_title"] for w in S["works"]]
+    if field.startswith("work_title:"):  # a work's title: titles may already show the new value
+        wi = int(field.split(":")[1]) - 1; W = S["works"][wi]
+        assert cur_titles in (titles, titles[:wi] + [new] + titles[wi + 1:]), (pid, i, S["works"])
+        if W["work_title"] == new and why in (S.get("_fix_note") or ""): already += 1; print("already", pid, i); continue
+        assert W["work_title"] == old, (pid, i, field, W["work_title"])
+        W["work_title"] = new
+    else:
+        assert cur_titles == titles, (pid, i, S["works"])
+        if S.get(field) == new and why in (S.get("_fix_note") or ""): already += 1; print("already", pid, i); continue
+        assert S.get(field) == old, (pid, i, field, S.get(field))
+        S[field] = new
     S["_fix_note"] = (S["_fix_note"] + "; " if S.get("_fix_note") else "") + why
     n += 1; print(pid, i, date_text, S["theater"], field, f"«{old}» -> «{new}»")
 
