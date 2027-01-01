@@ -1788,3 +1788,10 @@ above (2026-11-25) already lists the season's title and note misprints.
   million**.** pièce.» (Михайловскій 30 Sep) and «Messieurs les Ronds-de-Cuir**.** pièce.» (Михайловскій 7 Feb); an
   ellipsis with no comma in «Une femme passa... com.» (Михайловскій 6 Oct), with four dots on 9 Oct. Not representable
   in title + genre, so the database keeps the comma form.
+
+## Box-office pass (added 2027-01-01)
+
+- **Damaged digit, Repertoire 1896-97:** Большой 26 Nov 1896 «8?4 р. 46 к.» («О время!» + «Ѳедулъ съ дѣтьми»): the
+  middle digit is broken type, a top bowl and a thin stroke down the right with no lower bowl. The printed season total
+  («Смѣшанныхъ (опера и драма)», 3,527 р. 98 к.) gives 884.46; stored «884 р. 46 к.» (RG 2027-01-01).
+  `docs/eval/reconciliation/boxoffice_pass_2027-01.md`.

@@ -34503,3 +34503,13 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 - Trial 4 clean (33 edits); trial 5 with RG's 578 (35 edits): events 33,446 =; receipts 3,698,294,997 -> 3,698,294,597; performances 33,489 =; works 2,996 =; 83 with no art form =; person_link 0 SHIFT.
 - Promotion (RG "Promote", 2027-01-01): e6dddde1 -> cd0faa89. New production v trial: 79 tables, 1 differs (entities.role, display ties); no .wal.
   - Totals: 33,446 events (includes no_performance / not_captured), 3,698,294,597 kopecks, 33,489 performances, 2,996 works, 83 with no art form. 1912-13: 1,776 events, 1,053 with receipts, 244,426,543 kopecks.
+
+## 2027-01-01 — Box-office pass, step 1: lines the audit moved away from the printed totals
+- `compare_season_stats.py` on production cd0faa89 and on the first backup of 2026-12-24 (pre-audit): 392 lines, 157 with a receipts gap; line-by-line comparison in `outputs/boxoffice_pass_2027-01-01/lines_moved_by_audit.csv`.
+- `research.event` receipts production v pre-audit backup: 34 events changed (`receipts_changed_by_audit.csv`).
+- `compare_season_stats.classify_event` per event, pre-audit v production: category changes from «1-е д. оп. Орлеанская дѣва» (6 Маріинскій bills now linked to the tragedy), «Каморро» («опера.» read as drama), «Разгромъ» (3 Малый matinées, pending genre), plus 1890-91 and no-works label changes with no line effect.
+- `research.work` excerpts whose printed scope (оп./бал./drama words) differs from the parent's art form: only «1-е д. оп. Орлеанская дѣва» («1-е д. оп. Прекрасная Елена» is an operetta under its operetta parent).
+- `research.season_stat_line` 1896-97 Moscow: «Смѣшанныхъ (опера и драма)» 2 events, 3,527 р. 98 к.; the two drama+opera events are Большой 24 Nov (2643.52) and 26 Nov, giving 884.46.
+- `checked_0809.csv` receipts rows: the 1908-09 Александринскій column's only disagreements are stop shapes and the ruled 11 Oct cell.
+- Trial (`outputs/boxoffice_pass_2027-01-01/trial`): the three moved lines return to their pre-audit figures; events 33,446 =, performances 33,489 =, receipts −1,000 kopecks, works +1; person_link 0 SHIFT.
+- Promotion (RG "Promote"): cd0faa89 -> 8cd4e87c. New production v trial: 79 tables, 1 differs (entities.role display ties). Totals: 33,446 events (includes no_performance / not_captured), 3,698,293,597 kopecks, 33,489 performances, 2,997 works, 83 with no art form; research.season_stat_gap 301 rows.
