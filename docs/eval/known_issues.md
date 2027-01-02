@@ -259,6 +259,11 @@ pp. 130-135 are all done and filed). RG 2026-12-11: no Repertoire or spiski were
 
 - Dramas and plays with dancers (planned investigation; leads entry at the end of this file).
 - Genre carried in `performance_title` (~76 + 138) and possible invented genres (4 titles); a normalised genre level.
+- Line-ending stops across fields (RG 2027-01-02, "a separate question for later"): titles now carry no line-ending stop
+  (final-stop convention, docs/schema.md `performance_title`) while `genre` keeps its printed punctuation. Open: whether the
+  line's final stop should be recorded per cell instead of per field. Blockers: abbreviation stops are the same mark
+  («бал.»), and ~1,100 titles stored stopless from the start are unknown as printed. Detail: full re-read findings.md,
+  "Final-stop convention". The kept title + phrase stops (51 kept in all, with the abbreviation stops) tie in with the genre-in-title item above.
 - Display-name audit, once every season and list is loaded (includes the Егорова 0eea687d patronymic leftover; and Лукьяновъ, Иліодоръ 309ce977, which lost «2-й» on 2026-12-22 when the 1909-10 «Лукъяновъ» misread was fixed: 4 plain vs 3 «2-й» printings). Every
   season with lists (to 1912-13) is now loaded (#166); whether to start is RG's call.
 - 17 ballet works with no Repertoire performance (2026-11-16).

@@ -1880,3 +1880,43 @@ low-confidence cells.
 - Moscow -6,273.40 р.; charity-text events 12,445.70 р.; 479 events v 476 printed, 464 v 476 with receipts.
 - SP +3,093.63 р. (was +3,097.63 before the 11 Jan change); charity-text events 0.00 р.; 672 events v 667 printed, 589
   v 602 with receipts.
+
+## Final-stop convention (RG 2027-01-02): PROMOTED
+
+The question put off since 1890-91 ("Not now"): the print ends most bill lines with a stop. Where a genre follows the
+title, the stop sits in the genre field and is kept as printed (the audit's genre rule). Where no genre follows (bare
+titles, scope lines), it would sit at the end of `work_title`, and the database stored it only some of the time.
+**RG 2027-01-02: "let's do option 2"**: bare titles and scope lines are stored **without** the line-ending stop,
+everywhere. Then, for titles followed by a descriptive phrase standing for the genre (no genre field): **"Keep the
+stop"**, since it is genre text in the title field and keeps its stop if it is ever split into the genre field.
+- `apply_final_stop_convention_2027-01-02.py`: of 314 genre-less titles ending in «.» or «·», **263 stripped on 100
+  pages** (most in 1910-11 38, 1911-12 62, 1912-13 60; 2 raised points), **51 kept**: stops that end an abbreviation
+  («Chéri! vaud.», «... so ich dir! Schausp.», «Дивертис.», «C⁰.», «De 1 h. à 3 h.», «…изъ ком.», «…изъ траг.»,
+  «…оперет.», «…лѣтняя сц.», «…невѣроят. соб.») and title + descriptive phrase («Вожди, пять эпизодовъ изъ жизни.»,
+  «Наканунѣ, возможный случай.», «Золото Рейна, прологъ къ трилогіи.», «Tais-toi, mon coeur, pièce.», «Братья
+  Карамазовы (первая часть).», «…сказаніе въ лицахъ.» and the others listed in the script). Every edited cell's
+  `_fix_note` records the printed stop. Final commas and semicolons are not stops and were not touched.
+- Judgement calls inside the keep list, for RG's eye: «Monsieur Lambert, marchand de tableaux.» (kept as a phrase; may be
+  the whole play title), «Colombine, Basazzade.» (kept: a pantomime genre word), «Раскольниковъ и Порфирій Петровичъ, двѣ
+  сцены изъ ром. Преступленіе и наказаніе.» (kept: the descriptive phrase ends in the novel's title). Stripped as
+  titles, not phrases: «Трагедія о Гамлетѣ, принцѣ Датскомъ», «Увертюра «Двѣнадцатый годъ», П. И. Чайковскаго» (an
+  author, not a genre), «Дивертиссементъ (Etudes)», «Корделія (Месть)», «Amor-omnia (Любовь—все)».
+- Curation keys renamed to the stop-less titles by `update_curation_final_stop_2027-01-02.py` (key columns only; basis
+  text as written): work_excerpt_links 30 rows, work_title_aliases 7 (2 stop-ended rows dropped because their stop-less
+  twin already exists: «Конекъ-горбунокъ или Царь-дѣвица», «Трагедія о Гамлетѣ, принцѣ Датскомъ»),
+  research_performance_genre 8, performance_work_overrides 1, art_form_by_performance 1; in build_research_model.py
+  «Кантата», «Concert-Abtheilung», «Музыкально-литературный вечеръ съ живыми картинами», «Концертное отдѣленіе изъ
+  сочиненій А. Львова».
+- **Trial** (`outputs/full_reread_audit_2026-12-24/trial_finalstop/`, from production 476226b4): trial 1 stopped on
+  CONCERT_SECTION_TITLES «Музыкально-Литературный вечеръ»: the stripped «Музыкально-литературный вечеръ.» joined the
+  lower-case printing, making a 2-2 tie that the first printing now wins; the key follows (display-name audit list).
+  Trial 2 clean. Trial v production, 79 tables, 5 differ: raw.event_entry_performance and research.performance 263
+  rows (verbatim title only), entities.work 105 and research.work 105 canonical titles (the stop dropped; 1 display flip,
+  above) + 5 title notes (alias notes quoting the printed form), entities.role 1 display tie. Events 33,446,
+  performances 33,489, works 2,997, works with no art form 83, receipts 3,698,293,597 kopecks, productions 694: all
+  unchanged; no work gained or lost, no excerpt parent or art form moved; person_link 0 SHIFT.
+- **Promoted 2027-01-02** (RG: "okay go ahead and promote"): production 476226b4 -> 651effc8; curation commit cbc60f5.
+  Backup `outputs/full_run_pre_promote_backup_2027-01-02_finalstop/` (DB, parsed/, quality_flags, every repertoire raw
+  page); production raw == trial raw; no .wal; person_link 0 SHIFT. New production v trial: 79 tables, 1 differs
+  (entities.role display ties only). The wider question (line-ending stops per cell rather than per field) is parked
+  in the known_issues status index, section 4 (RG: "a separate question for later").

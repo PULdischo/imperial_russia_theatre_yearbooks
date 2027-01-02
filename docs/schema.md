@@ -232,7 +232,7 @@ single receipts figure (e.g. two one-act comedies).
 | `performance_id` | string (PK) | |
 | `event_id` | FK → event_entry | |
 | `performance_order` | int | 1-based, order printed in the cell |
-| `performance_title` | string | verbatim. `[?]` marks a character the scan can't show (e.g. a digit hidden in the binding fold: "[?]-е д. бал. Пахита"); brackets never occur in printed titles (RG, 2026-09-29, issue #115) |
+| `performance_title` | string | verbatim. `[?]` marks a character the scan can't show (e.g. a digit hidden in the binding fold: "[?]-е д. бал. Пахита"); brackets never occur in printed titles (RG, 2026-09-29, issue #115). **Line-ending stop:** a title with no genre after it (a bare title «Гимнъ», a scope line «3-е д. бал. Раймонда») is stored without the stop that ends the printed line; the printed stop is recorded in the cell's `_fix_note` in raw JSON (RG 2027-01-02). Kept: stops that end an abbreviation («Chéri! vaud.») and stops after a descriptive phrase standing for the genre («Вожди, пять эпизодовъ изъ жизни.»). The `genre` column keeps its printed punctuation («пьеса.», «пьеса,», «сюита·») |
 | `genre` | string, nullable | verbatim abbreviation (`оп.`, `бал.`, `ком.`, `др.`, `сц.`, `вод.`, `траг.`, `пьеса`, `карт.`, etc.) |
 
 ---

@@ -34545,3 +34545,9 @@ Result: run 1 stopped (CONCERT_SECTION_TITLES «Музыкально-литер�
 ## 2027-01-01 — «Корневильскіе коловола» restored and promoted
 - Trials from raw (compare_noids v production 04adf233): first 7 tables differ (new work split on genre), second 4 (title, title_note, role ties).
 - After promote (04adf233 -> 476226b4): trial v production, only entities.role ties; performance repertoire_1903-04_p024__s021__w1 «Корневильскіе коловола», opera / operetta, work 603104f0; research.event 33,446 / 3,698,293,597 kop; research.performance 33,489; research.work 2,997; season_stat_gap 313; no Repertoire event without printed_page_number.
+
+## 2027-01-02 — Final-stop convention (RG option 2), trial and promotion
+- `outputs/full_run/raw/repertoire_*.raw.json` (production 476226b4): genre-less works by final character: 1,417 genre-less, 311 ending «.», 3 «·», 3 «,»; the 314 stop-ended listed and sorted into abbreviation / title + phrase / strip (scratch scan_stops.py).
+- `pipeline/` curation CSVs and code grepped for the stripped titles as key values (30 excerpt links, 9 aliases, 8 performance-genre rows, 2 other rows, 4 code titles).
+- Trial (`trial_finalstop`) v production, compare_noids.py: 5 of 79 tables differ (performance titles 263, work canonical titles 105 + 5 title notes, role ties); per-column check on research.work / research.performance: only canonical_title, title_note, verbatim_title; research.event 33,446, performance 33,489, work 2,997 (83 no art form), receipts 3,698,293,597 kop, production 694 unchanged; one display flip («Музыкально-Литературный вечеръ» -> «Музыкально-литературный вечеръ», 2-2 tie).
+- After promote (476226b4 -> 651effc8): trial v production 1 table differs (entities.role ties); person_link 0 SHIFT.
