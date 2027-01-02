@@ -2034,21 +2034,21 @@ PROGRAMME_ITEM_TITLE_RE = r"^(Monologues|Scènes et monologues|Prolog)\.?$"
 #: programme item, not a work, and stays NULL. Exact research.work titles; the build
 #: fails if one matches no work. Move a title between the two sets to change it.
 CONCERT_WORK_TITLES = {
-    "Реквіемъ", "Месса Реквіемъ", "Кантата.", "Донъ-Жуанъ, музыка къ драм. поэмѣ",
+    "Реквіемъ", "Месса Реквіемъ", "Кантата", "Донъ-Жуанъ, музыка къ драм. поэмѣ",
     "Цыганскія пѣсни", "Цыганскія пѣсни въ лицахъ", "Цыганскіе романсы",
 }
 CONCERT_SECTION_TITLES = {
     "Концертное отдѣленіе", "Музыкальное отдѣленіе", "Музыкальное и декламаціонное отдѣленіе",
     "Симфоническій концертъ", "Концертъ", "Концертъ русской оперы",
-    "Музыкально-Литературный вечеръ",  # display title since 1903-04 Большой 20 Dec added a 4th printing (full re-read audit 2026-12-30)
-    "Музыкально-литературный вечеръ съ живыми картинами.", "1-й концертъ подъ управленіемъ Э. Колоннъ",
+    "Музыкально-литературный вечеръ",  # display title: 2-2 tie with «Музыкально-Литературный» since the final-stop convention (RG 2027-01-02) joined «…вечеръ.»; first printing wins (display-name audit list)
+    "Музыкально-литературный вечеръ съ живыми картинами", "1-й концертъ подъ управленіемъ Э. Колоннъ",
     "2-й концертъ подъ управленіемъ Э. Колоннъ", "4-й концертъ А. Зилоти", "6-й концертъ А. Зилоти",
     "7-й концертъ А. Зилоти",
     "Декламаціонное и музыкальное отдѣленіе",  # Маріинскій 3 Apr 1899, Пушкинскій вечеръ (RG 2026-12-29)
     "Музыкальное и литературное отдѣленія",  # Александринскій 24 Sep 1905 benefit, a bill line moved from the note (full re-read audit 2026-12-30)
     "Литературно-Музыкальное отдѣленіе",  # Маріинскій 13 Oct 1907, Литературный фондъ benefit (RG 2026-12-31: "Yes, concert section")
-    "Concert-Abtheilung.",  # Маріинскій 15 + 22 Mar 1898 German charity bills, bill lines moved from the note (RG 2026-12-31: "Yes, apply 1897-98")
-    "Концертное отдѣленіе изъ сочиненій А. Львова.",  # Большой 20 Dec 1908, anthem jubilee: a bill line in title type, moved from the note (full re-read audit 2026-12-31)
+    "Concert-Abtheilung",  # Маріинскій 15 + 22 Mar 1898 German charity bills, bill lines moved from the note (RG 2026-12-31: "Yes, apply 1897-98")
+    "Концертное отдѣленіе изъ сочиненій А. Львова",  # Большой 20 Dec 1908, anthem jubilee: a bill line in title type, moved from the note (full re-read audit 2026-12-31)
 }
 #: Works whose art form RG has left open (blank = unknown): (title, genre) -> basis.
 OPEN_ART_FORMS = {
